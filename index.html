@@ -1734,7 +1734,7 @@ async function login(){
   const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
   try{await f.auth.signInWithPopup(p)}catch(e){
     const c=e&&e.code||'';
-    if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment')return f.auth.signInWithRedirect(p);
+    if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'){acctUI('Permita pop-ups deste site e toque de novo');return}
     if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request')acctUI('Não deu para entrar ('+(c||'erro')+'). Tente de novo.');
   }
 }
