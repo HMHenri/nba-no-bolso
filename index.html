@@ -50,7 +50,7 @@ button,select{font:inherit;color:inherit}
         <select id="fav" aria-label="Escolher meu time"><option value="">Nenhum</option></select>
       </label>
     </div>
-    <div class="row2"><span class="stamp" id="stamp"></span><button type="button" class="acct" id="acct" hidden></button></div>
+    <div class="row2"><span class="stamp" id="stamp"></span><span class="acctW"><button type="button" class="acct adb" id="adBtn" hidden>🔑 Painel admin</button><button type="button" class="acct" id="acct" hidden></button></span></div>
   </div>
 </header>
 
@@ -422,6 +422,8 @@ section.view.on{display:block}
   <p class="note">Horários: no verão americano a diferença para Brasília é de 1 hora; de novembro a março, 2 horas (jogo às 19h de Nova York = 21h em Brasília).</p>
 </section>
 
+<section class="view" id="v-admin" aria-label="Painel administrativo"><div id="adRoot"></div></section>
+
 </main>
 
 <style>
@@ -472,6 +474,13 @@ nav.tabs a[aria-current=page]{color:var(--org)}
 .gate .note{margin-top:16px;font-size:14px;line-height:1.45}
 .gmsg{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:var(--org2);font-weight:600;font-size:15px;overflow-wrap:anywhere}
 .mtabs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.acctW{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.acct.adb{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.adc{padding:14px 16px;margin-top:12px}
+.adc h3{font-size:22px;font-weight:800}
+.adc h4{font:800 19px/1.1 "Barlow Condensed",sans-serif;margin:16px 0 6px;overflow-wrap:anywhere}
+.adr .adbs{display:flex;gap:6px;flex:none}
+@media(min-width:1000px){#v-admin{max-width:880px}}
 .adr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .adr:last-child{border:0}
 .adr span{min-width:0;overflow-wrap:anywhere;font-weight:600}
@@ -1790,24 +1799,39 @@ function asGuest(){try{localStorage.setItem('nba-guest','1')}catch(e){}GUEST=tru
 // ===== Acessos (só o administrador): e-mails liberados ficam na coleção "allowed" =====
 let ADL={},adArm='';
 function adSetup(){
-  if(!IS_ADMIN||!FB)return;$('#tbAd').hidden=false;$('.mtabs').classList.add('three');
+  if(!IS_ADMIN||!FB)return;$('#adBtn').hidden=false;if(location.hash==='#admin')route();
   FB.fs.collection('allowed').onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data()||{});ADL=o;adList()},()=>adNote('Não deu para carregar a lista de acessos.'));
 }
 function adNote(t){const m=$('#adMsg');if(m){m.textContent=t;m.hidden=!t}}
-function adPanel(){
+function adPanelOld(){
   $('#tabAd').innerHTML='<h3>🔑 Acessos</h3><p class="note" style="margin:2px 0 8px">Só os e-mails desta lista entram com Google no NBA no bolso. Você ('+esc(ADMIN)+') é o administrador e sempre entra. Quem não está na lista pode usar o modo convidado.</p><p class="bfmsg" id="adMsg" role="status" hidden></p><label class="swl" for="adEm" style="display:block;margin-top:12px">E-mail Google da pessoa</label><input id="adEm" class="bfin" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="amigo@gmail.com" enterkeyhint="done"><div class="bfbtns"><button type="button" class="bfbtn pri" data-ad="add">Liberar acesso</button></div><h4>Com acesso <small id="adCount"></small></h4><div class="card bfrk" id="adList"></div><p class="note">Remover tira o acesso a partir da próxima vez que a pessoa abrir o app. O jogador e os palpites dela continuam guardados.</p><div class="sbtns"><button type="button" data-ad="close">Fechar</button></div>';
+  adList();
+}
+function adPanel(){
+  const r=$('#adRoot');if(!r)return;
+  r.innerHTML='<div class="h2"><h2>🔑 Painel administrativo</h2><span>só para '+esc(ADMIN)+'</span></div><p class="note" style="margin-top:-4px">Libere o e-mail Google de quem pode entrar no NBA no bolso e mande o convite. Quem não está na lista só entra como convidado.</p><p class="bfmsg" id="adMsg" role="status" hidden></p><div class="card adc"><h3>Liberar e convidar</h3><label class="swl" for="adEm" style="display:block;margin-top:10px">E-mail Google da pessoa</label><input id="adEm" class="bfin" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="amigo@gmail.com" enterkeyhint="send"><div class="bfbtns"><button type="button" class="bfbtn pri" data-ad="add">Liberar e convidar</button></div><div id="adInvite" hidden></div></div><div class="h2"><h2>Com acesso</h2><span id="adCount"></span></div><div class="card bfrk" id="adList"></div><p class="note">Remover tira o acesso a partir da próxima vez que a pessoa abrir o app. O jogador e os palpites dela continuam guardados. Você sempre tem acesso.</p>';
   adList();
 }
 function adList(){
   const el=$('#adList');if(!el)return;const L=Object.keys(ADL).sort();
   $('#adCount').textContent=L.length+(L.length===1?' e-mail':' e-mails');
-  el.innerHTML=L.length?L.map(e=>'<div class="adr"><span>'+esc(e)+'<small>'+(ADL[e].at?'liberado em '+esc(new Date(ADL[e].at).toLocaleDateString('pt-BR')):'')+'</small></span><button type="button" class="bfbtn" data-ad="del" data-e="'+esc(e)+'">'+(adArm===e?'Confirmar':'Remover')+'</button></div>').join(''):'<p class="note" style="margin:10px 0">Ninguém além de você por enquanto.</p>';
+  el.innerHTML=L.length?L.map(e=>'<div class="adr"><span>'+esc(e)+'<small>'+(ADL[e].at?'liberado em '+esc(new Date(ADL[e].at).toLocaleDateString('pt-BR')):'')+'</small></span><span class="adbs"><button type="button" class="bfbtn" data-ad="inv" data-e="'+esc(e)+'">Convite</button><button type="button" class="bfbtn" data-ad="del" data-e="'+esc(e)+'">'+(adArm===e?'Confirmar':'Remover')+'</button></span></div>').join(''):'<p class="note" style="margin:10px 0">Ninguém além de você por enquanto.</p>';
 }
+const invText=em=>'🏀 Você foi convidado para o NBA no bolso, o app para acompanhar a NBA em português e no horário de Brasília, com palpites entre amigos.\n\n1) Abra: '+SITE_URL+'\n2) Toque em "Entrar com Google" e use a conta '+em+'\n\nTe vejo no ranking do Basketball Friends!';
+function adInv(em){
+  const box=$('#adInvite');if(!box)return;const t=invText(em),su='Convite para o NBA no bolso',q=encodeURIComponent;
+  box.hidden=false;
+  box.innerHTML='<h4>Convite para '+esc(em)+'</h4><textarea id="adTa" class="bfta" readonly aria-label="Mensagem de convite">'+esc(t)+'</textarea><div class="bfbtns"><a class="bfbtn pri" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to='+q(em)+'&su='+q(su)+'&body='+q(t)+'">Enviar pelo Gmail</a><a class="bfbtn" href="mailto:'+q(em)+'?subject='+q(su)+'&body='+q(t)+'">Outro app de e-mail</a><a class="bfbtn" target="_blank" rel="noopener" href="https://wa.me/?text='+q(t)+'">WhatsApp</a><button type="button" class="bfbtn" data-ad="copy">Copiar convite</button></div><p class="note">O convite sai da sua própria conta: o app abre a mensagem pronta e você só confere e envia.</p>';
+  box.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});
+}
+function adCopy(){const ta=$('#adTa');if(!ta)return;const ok=()=>adNote('Convite copiado. Cole onde quiser.');
+  const fb=()=>{ta.select();try{document.execCommand('copy');ok()}catch(e){adNote('Selecione o texto do convite e copie.')}};
+  try{navigator.clipboard.writeText(ta.value).then(ok,fb)}catch(e){fb()}}
 function adAdd(){
   const i=$('#adEm'),em=((i&&i.value)||'').trim().toLowerCase();
   if(!/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(em)){adNote('Digite um e-mail válido, por exemplo amigo@gmail.com.');return}
-  if(em===ADMIN||ADL[em]){adNote(em+' já tem acesso.');return}
-  FB.fs.doc('allowed/'+em).set({by:FBU.email||'',at:Date.now()}).then(()=>{i.value='';adNote('Pronto: '+em+' já pode entrar. Mande o link do site para a pessoa: '+SITE_URL)}).catch(()=>adNote('Não deu para salvar. Confira a conexão e tente de novo.'));
+  if(em===ADMIN||ADL[em]){adNote(em+' já tem acesso. O convite está logo abaixo, se quiser mandar de novo.');adInv(em);return}
+  FB.fs.doc('allowed/'+em).set({by:FBU.email||'',at:Date.now()}).then(()=>{i.value='';adNote('Pronto: '+em+' já pode entrar. Agora mande o convite.');adInv(em)}).catch(()=>adNote('Não deu para salvar. Confira a conexão e tente de novo.'));
 }
 function adDel(em){
   if(adArm!==em){adArm=em;adList();setTimeout(()=>{if(adArm===em){adArm='';adList()}},4000);return}
@@ -1917,12 +1941,13 @@ function favSel(){
 
 function route(){
   const v=(location.hash||'#jogos').slice(1);
-  const ok=['jogos','lances','rodadas','tabela','lideres','recordes','copa','guia'].includes(v)?v:'jogos';
+  const ok=['jogos','lances','rodadas','tabela','lideres','recordes','copa','guia'].includes(v)||(v==='admin'&&IS_ADMIN)?v:'jogos';
   const nv=ok==='copa'?'rodadas':ok;
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
   document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   window.scrollTo(0,0);
   if(ok==='rodadas')chart();
+  if(ok==='admin'&&!$('#adEm'))adPanel();
 }
 
 const toggle=e=>{const g=e.target.closest('.g');if(g)g.classList.toggle('open')};
@@ -2269,8 +2294,9 @@ async function bfInit(){
 $('#tbMe').addEventListener('click',()=>bfTab('me'));
 $('#tbBF').addEventListener('click',()=>bfTab('bf'));
 $('#tbAd').addEventListener('click',()=>bfTab('ad'));
-$('#tabAd').addEventListener('click',e=>{const b=e.target.closest('[data-ad]');if(!b)return;const a=b.dataset.ad;if(a==='add')adAdd();else if(a==='del')adDel(b.dataset.e);else if(a==='close')$('#sheet').hidden=true});
-$('#tabAd').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='adEm'){e.preventDefault();adAdd()}});
+$('#adRoot').addEventListener('click',e=>{const b=e.target.closest('[data-ad]');if(!b)return;const a=b.dataset.ad;if(a==='add')adAdd();else if(a==='del')adDel(b.dataset.e);else if(a==='inv')adInv(b.dataset.e);else if(a==='copy')adCopy()});
+$('#adRoot').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='adEm'){e.preventDefault();adAdd()}});
+$('#adBtn').addEventListener('click',()=>{if(location.hash==='#admin')route();else location.hash='admin'});
 $('#tabBF').addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled||b.tagName==='A')return;
   const a=b.dataset.act,d=b.dataset.d,k=b.dataset.k;BF.msg='';if(a!=='leave')BF.leave=false;
