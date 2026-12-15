@@ -31,6 +31,14 @@ button,select{font:inherit;color:inherit}
 .fav select option{color:#1a1410}
 .stamp{margin-top:10px;display:inline-block;background:rgba(0,0,0,.18);border-radius:999px;padding:4px 12px;font-size:13px}
 </style>
+<div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gateT">
+  <div class="gateIn">
+    <div class="gateBall" aria-hidden="true">🏀</div>
+    <h1 id="gateT">NBA no bolso</h1>
+    <p class="gateSub">Jogos, tabela, líderes e palpites com os amigos, no horário de Brasília.</p>
+    <div id="gateBody"><p class="note">Carregando…</p></div>
+  </div>
+</div>
 <header class="top">
   <div class="wrap">
     <div class="row">
@@ -48,7 +56,7 @@ button,select{font:inherit;color:inherit}
 
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetT">
   <div class="sheetIn card">
-    <div class="mtabs" role="tablist" aria-label="Menu do jogador"><button type="button" role="tab" id="tbMe" aria-selected="true" aria-controls="tabMe">Meu jogador</button><button type="button" role="tab" id="tbBF" aria-selected="false" aria-controls="tabBF">Basketball Friends</button></div>
+    <div class="mtabs" role="tablist" aria-label="Menu do jogador"><button type="button" role="tab" id="tbMe" aria-selected="true" aria-controls="tabMe">Meu jogador</button><button type="button" role="tab" id="tbBF" aria-selected="false" aria-controls="tabBF">Basketball Friends</button><button type="button" role="tab" id="tbAd" aria-selected="false" aria-controls="tabAd" hidden>🔑 Acessos</button></div>
     <div id="tabMe" role="tabpanel" aria-labelledby="tbMe">
     <h3 id="sheetT">👤 Seu jogador</h3>
     <p class="note" style="margin:2px 0 0">Ele aparece quando o seu time joga: acerta a cesta na vitória e erra na derrota, sempre com o uniforme nas cores do time escolhido em ⭐ Meu time.</p>
@@ -67,6 +75,7 @@ button,select{font:inherit;color:inherit}
     <div class="sbtns"><button type="button" class="pri" id="tryWin">🏀 Ver a cesta</button><button type="button" id="tryMiss">Ver o erro</button><button type="button" id="sheetClose">Fechar</button></div>
     </div>
     <div id="tabBF" class="bf" role="tabpanel" aria-labelledby="tbBF" hidden></div>
+    <div id="tabAd" class="bf" role="tabpanel" aria-labelledby="tbAd" hidden></div>
   </div>
 </div>
 
@@ -451,6 +460,22 @@ nav.tabs a[aria-current=page]{color:var(--org)}
 .acct{margin-top:6px;min-height:36px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:700 13px Barlow,sans-serif;padding:4px 14px;cursor:pointer}
 .acct[data-s=out]{background:var(--org);border-color:var(--org);color:#fff}
 .acct[data-s=err]{color:var(--west)}
+.gate{position:fixed;inset:0;z-index:90;background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--org) 30%,var(--bg)),var(--bg) 62%);display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));overflow-y:auto}
+.gate[hidden]{display:none}
+.gateIn{width:100%;max-width:400px;text-align:center}
+.gateBall{font-size:68px;line-height:1}
+.gate h1{font-size:42px;font-weight:800;margin:12px 0 6px}
+.gateSub{color:var(--mut);margin:0 0 26px;font-size:17px}
+.gbtns{display:grid;gap:10px}
+.gbtns button{min-height:54px;border-radius:14px;font:700 17px Barlow,sans-serif;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.gbtns button.pri{background:var(--org);border-color:var(--org);color:#fff}
+.gate .note{margin-top:16px;font-size:14px;line-height:1.45}
+.gmsg{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:var(--org2);font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.mtabs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.adr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.adr:last-child{border:0}
+.adr span{min-width:0;overflow-wrap:anywhere;font-weight:600}
+.adr small{display:block;color:var(--mut);font-weight:500;font-size:12px}
 main{padding-top:4px}
 .h2{margin:28px 0 10px}
 .h2 h2{font-size:22px;font-weight:800}
@@ -634,7 +659,7 @@ const T={ATL:['Atlanta Hawks','#e03a3e'],BOS:['Boston Celtics','#007a33'],BKN:['
 // [time, V, D, %, JA, casa, fora, pontos feitos, pontos sofridos, sequência, últimos 10]
 // DADOS-INICIO
 // META: carimbo e rótulos de data. dia = data (AAAA-MM-DD, Brasília) dos jogos de "hoje"; ontemDia = data (AAAA-MM-DD, EUA) da rodada de "ontem".
-const META={stamp:'Dados de terça-feira, 15/12/2026, 17:41 (Brasília)',dia:'2026-12-15',ontemDia:'2026-12-14',hoje:'ter, 15/12',ontem:'seg, 14/12',tabela:'após a rodada de 14/12',lideres:'média por jogo, até 13/12',nota:'Placares coletados às 17:41 (Brasília): os 2 jogos de hoje ainda não começaram (o primeiro é às 22:00). Toque num jogo para ver detalhes e os pontos de cada quarto.'};
+const META={stamp:'Dados de terça-feira, 15/12/2026, 18:41 (Brasília)',dia:'2026-12-15',ontemDia:'2026-12-14',hoje:'ter, 15/12',ontem:'seg, 14/12',tabela:'após a rodada de 14/12',lideres:'média por jogo, até 13/12',nota:'Placares coletados às 18:41 (Brasília): os 2 jogos de hoje ainda não começaram (o primeiro é às 22:00). Toque num jogo para ver detalhes e os pontos de cada quarto.'};
 
 // EAST/WEST: [sigla, V, D, '%', 'JA', 'casa', 'fora', pontos feitos, pontos sofridos, 'W3'/'L2' sequência, 'últimos 10'], em ordem de classificação.
 // TODAY: {t:'HH:MM' (Brasília), d?:'AAAA-MM-DD' se diferente de META.dia, a:visitante, h:mandante, arena, tv, info, snap?:{a,h,txt} parcial ao vivo, fin?:{a,h} placar final, q?:[[pontos por quarto do visitante até agora],[do mandante]]}
@@ -1711,7 +1736,8 @@ function drawBack(x,cx,gy,s){
 const FB_CFG={apiKey:'AIzaSyBGiXQpLWvlqjZyJKjQvGl5hHP7XTBnA1g',authDomain:'nba-no-bolso.firebaseapp.com',projectId:'nba-no-bolso',storageBucket:'nba-no-bolso.firebasestorage.app',messagingSenderId:'483079117436',appId:'1:483079117436:web:9cd21796bfaffc6339c7f9'};
 const WEB=/(^|\.)github\.io$/.test(location.hostname)||location.hostname==='localhost'||location.hostname==='127.0.0.1';
 const SITE_URL='https://hmhenri.github.io/nba-no-bolso/';
-let FB=null,FBU=null,fbP=null,outArm=0;
+let FB=null,FBU=null,fbP=null,outArm=0,FBOK=false,IS_ADMIN=false,GUEST=false;
+const ADMIN='hmchenrique23@gmail.com';
 const loadJs=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 function fbStart(){
   if(fbP)return fbP;
@@ -1719,14 +1745,14 @@ function fbStart(){
     for(const m of ['app','auth','firestore'])await loadJs('https://www.gstatic.com/firebasejs/10.14.1/firebase-'+m+'-compat.js');
     if(!firebase.apps.length)firebase.initializeApp(FB_CFG);
     const f={auth:firebase.auth(),fs:firebase.firestore()};
-    await new Promise(ok=>{let first=true;f.auth.onAuthStateChanged(u=>{if(first){first=false;FB=f;FBU=u;acctUI();ok()}else if((u&&u.uid)!==(FBU&&FBU.uid))location.reload()})});
+    await new Promise(ok=>{let first=true;f.auth.onAuthStateChanged(async u=>{if(first){first=false;FB=f;FBU=u;FBOK=u?await checkAccess(f,u):false;IS_ADMIN=FBOK&&String(u.email||'').toLowerCase()===ADMIN;if(FBOK){try{localStorage.removeItem('nba-guest')}catch(e){}GUEST=false}acctUI();gateRender();adSetup();ok()}else if((u&&u.uid)!==(FBU&&FBU.uid))location.reload()})});
     return f;
-  })().catch(()=>{acctUI('Login indisponível. Confira a conexão.');return null});
+  })().catch(()=>{acctUI('Login indisponível. Confira a conexão.');gateRender('Não deu para carregar o login. Confira a conexão ou entre como convidado.');return null});
   return fbP;
 }
 async function useAcct(){
   if(!WEB){if(!window.claude||!claude.use)return null;const db=await claude.use('db'),u=await claude.use('user');return db&&u?{db,user:u}:null}
-  const f=await fbStart();if(!f||!FBU)return null;const uid=FBU.uid;
+  const f=await fbStart();if(!f||!FBU||!FBOK)return null;const uid=FBU.uid;
   return {db:{doc:p=>{const r=f.fs.doc(p);return {get:()=>r.get(),set:o=>r.set(o),update:o=>r.set(o,{merge:true})}},collection:n=>f.fs.collection(n)},user:{id:async()=>uid,can:async()=>true}};
 }
 async function login(){
@@ -1734,15 +1760,58 @@ async function login(){
   const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
   try{await f.auth.signInWithPopup(p)}catch(e){
     const c=e&&e.code||'';
-    if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'){acctUI('Permita pop-ups deste site e toque de novo');return}
-    if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request')acctUI('Não deu para entrar ('+(c||'erro')+'). Tente de novo.');
+    if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'){acctUI('Permita pop-ups deste site e toque de novo');gateRender('O navegador bloqueou a janela do Google. Permita pop-ups deste site e toque de novo.');return}
+    if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request'){acctUI('Não deu para entrar ('+(c||'erro')+'). Tente de novo.');gateRender('Não deu para entrar ('+(c||'erro')+'). Tente de novo.')}
   }
 }
 function acctUI(msg){
   const b=$('#acct');if(!b)return;b.hidden=!WEB;if(!WEB)return;
   if(msg){b.textContent='⚠️ '+msg;b.dataset.s='err';return}
-  if(FBU){const n=(FBU.displayName||FBU.email||'Conta').split(' ')[0];b.textContent=outArm?'Toque de novo para sair':'☁️ '+n+' · Sair';b.dataset.s='in';b.title=FBU.email||''}
+  if(FBU&&FBOK){const n=(FBU.displayName||FBU.email||'Conta').split(' ')[0];b.textContent=outArm?'Toque de novo para sair':'☁️ '+n+' · Sair';b.dataset.s='in';b.title=FBU.email||''}
   else{b.textContent=FB?'Entrar com Google':'Carregando login…';b.dataset.s='out';b.title=''}
+}
+// ===== Tela de entrada (só no site): Google com e-mail liberado, ou convidado =====
+async function checkAccess(f,u){
+  const em=String(u.email||'').toLowerCase();if(!em)return false;if(em===ADMIN)return true;
+  try{return (await f.fs.doc('allowed/'+em).get()).exists}catch(e){return false}
+}
+function gateRender(msg){
+  const g=$('#gate');if(!g)return;
+  if(!WEB||(FBU&&FBOK)||(!FBU&&GUEST&&!msg)){g.hidden=true;document.body.style.overflow='';return}
+  g.hidden=false;document.body.style.overflow='hidden';
+  const gn='<p class="note">Como convidado, você vê jogos, tabela, líderes e recordes. Suas escolhas ficam só neste aparelho e o Basketball Friends fica fechado.</p>';
+  let h=msg?'<p class="gmsg" role="status">'+esc(msg)+'</p>':'';
+  if(!FB&&!msg)h+='<p class="note">Carregando…</p>';
+  else if(FBU&&!FBOK)h+='<p class="gmsg" role="status">A conta '+esc(FBU.email||'')+' ainda não tem acesso ao NBA no bolso. Peça ao administrador para liberar o seu e-mail.</p><div class="gbtns"><button type="button" class="pri" data-g="other">Entrar com outra conta</button><button type="button" data-g="guest">Entrar como convidado</button></div>'+gn;
+  else h+='<div class="gbtns"><button type="button" class="pri" data-g="login">Entrar com Google</button><button type="button" data-g="guest">Entrar como convidado</button></div><p class="note">Com Google, seu jogador, o Meu time e os palpites ficam salvos na sua conta e aparecem no celular e no computador. Só entram e-mails liberados pelo administrador.</p>'+gn;
+  $('#gateBody').innerHTML=h;
+}
+function asGuest(){try{localStorage.setItem('nba-guest','1')}catch(e){}GUEST=true;if(FBU&&FB){FB.auth.signOut();return}gateRender();acctUI()}
+// ===== Acessos (só o administrador): e-mails liberados ficam na coleção "allowed" =====
+let ADL={},adArm='';
+function adSetup(){
+  if(!IS_ADMIN||!FB)return;$('#tbAd').hidden=false;$('.mtabs').classList.add('three');
+  FB.fs.collection('allowed').onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data()||{});ADL=o;adList()},()=>adNote('Não deu para carregar a lista de acessos.'));
+}
+function adNote(t){const m=$('#adMsg');if(m){m.textContent=t;m.hidden=!t}}
+function adPanel(){
+  $('#tabAd').innerHTML='<h3>🔑 Acessos</h3><p class="note" style="margin:2px 0 8px">Só os e-mails desta lista entram com Google no NBA no bolso. Você ('+esc(ADMIN)+') é o administrador e sempre entra. Quem não está na lista pode usar o modo convidado.</p><p class="bfmsg" id="adMsg" role="status" hidden></p><label class="swl" for="adEm" style="display:block;margin-top:12px">E-mail Google da pessoa</label><input id="adEm" class="bfin" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="amigo@gmail.com" enterkeyhint="done"><div class="bfbtns"><button type="button" class="bfbtn pri" data-ad="add">Liberar acesso</button></div><h4>Com acesso <small id="adCount"></small></h4><div class="card bfrk" id="adList"></div><p class="note">Remover tira o acesso a partir da próxima vez que a pessoa abrir o app. O jogador e os palpites dela continuam guardados.</p><div class="sbtns"><button type="button" data-ad="close">Fechar</button></div>';
+  adList();
+}
+function adList(){
+  const el=$('#adList');if(!el)return;const L=Object.keys(ADL).sort();
+  $('#adCount').textContent=L.length+(L.length===1?' e-mail':' e-mails');
+  el.innerHTML=L.length?L.map(e=>'<div class="adr"><span>'+esc(e)+'<small>'+(ADL[e].at?'liberado em '+esc(new Date(ADL[e].at).toLocaleDateString('pt-BR')):'')+'</small></span><button type="button" class="bfbtn" data-ad="del" data-e="'+esc(e)+'">'+(adArm===e?'Confirmar':'Remover')+'</button></div>').join(''):'<p class="note" style="margin:10px 0">Ninguém além de você por enquanto.</p>';
+}
+function adAdd(){
+  const i=$('#adEm'),em=((i&&i.value)||'').trim().toLowerCase();
+  if(!/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(em)){adNote('Digite um e-mail válido, por exemplo amigo@gmail.com.');return}
+  if(em===ADMIN||ADL[em]){adNote(em+' já tem acesso.');return}
+  FB.fs.doc('allowed/'+em).set({by:FBU.email||'',at:Date.now()}).then(()=>{i.value='';adNote('Pronto: '+em+' já pode entrar. Mande o link do site para a pessoa: '+SITE_URL)}).catch(()=>adNote('Não deu para salvar. Confira a conexão e tente de novo.'));
+}
+function adDel(em){
+  if(adArm!==em){adArm=em;adList();setTimeout(()=>{if(adArm===em){adArm='';adList()}},4000);return}
+  adArm='';FB.fs.doc('allowed/'+em).delete().then(()=>adNote('Acesso de '+em+' removido.')).catch(()=>adNote('Não deu para remover. Tente de novo.'));
 }
 // ===== Personalizar jogador (cor de pele) e salvar preferências =====
 let DBP=null,lastSaved='';
@@ -2165,7 +2234,7 @@ function levelsHTML(){const lv=career(BF.uid).lv;return `<h4>Níveis e itens <sm
 function bfHTML(){
   let h='<h3>🤝 Basketball Friends</h3><p class="note" style="margin:2px 0 8px">Palpite nos jogos da NBA antes de começarem, ganhe pontos e suba no ranking dos amigos. Sem dinheiro: vale só a resenha.</p>';
   if(BF.msg)h+=`<p class="bfmsg" role="status">${esc(BF.msg)}</p>`;
-  if(!BF.ok)return h+`<div class="card bfcard">${BF.fail?(WEB?'Entre com a sua conta Google para jogar com os amigos.<div class="bfbtns"><button type="button" class="bfbtn pri" data-act="login">Entrar com Google</button></div>':'O Basketball Friends precisa da sua conta do Claude. Entre na sua conta e abra o app de novo para jogar.'):BF.slow?'Os dados do grupo ainda não chegaram. Confira a conexão.':'Carregando…'}</div>`+rulesHTML()+closeB;
+  if(!BF.ok)return h+`<div class="card bfcard">${BF.fail?(WEB?'O Basketball Friends é para quem entra com uma conta Google liberada pelo administrador. No modo convidado ele fica fechado.<div class="bfbtns"><button type="button" class="bfbtn pri" data-act="login">Entrar com Google</button></div>':'O Basketball Friends precisa da sua conta do Claude. Entre na sua conta e abra o app de novo para jogar.'):BF.slow?'Os dados do grupo ainda não chegaram. Confira a conexão.':'Carregando…'}</div>`+rulesHTML()+closeB;
   if(BF.ro)h+=`<p class="bfmsg">${esc(BF.ro)}</p>`;
   const me=BF.players[BF.uid];
   if(!me)return h+'<h4>Comece aqui</h4>'+joinFormHTML(true)+rulesHTML()+closeB;
@@ -2178,9 +2247,10 @@ function bfHTML(){
   return h+closeB;
 }
 function bfTab(t){
-  BF.tab=t;$('#tbMe').setAttribute('aria-selected',t==='me');$('#tbBF').setAttribute('aria-selected',t==='bf');
-  $('#tabMe').hidden=t!=='me';$('#tabBF').hidden=t!=='bf';
-  if(t==='me')requestAnimationFrame(()=>{wheel();preview()});else{BF.force=true;bfRender()}
+  if(t==='ad'&&!IS_ADMIN)t='me';
+  BF.tab=t;$('#tbMe').setAttribute('aria-selected',t==='me');$('#tbBF').setAttribute('aria-selected',t==='bf');$('#tbAd').setAttribute('aria-selected',t==='ad');
+  $('#tabMe').hidden=t!=='me';$('#tabBF').hidden=t!=='bf';$('#tabAd').hidden=t!=='ad';
+  if(t==='me')requestAnimationFrame(()=>{wheel();preview()});else if(t==='ad'){if(!$('#adEm'))adPanel()}else{BF.force=true;bfRender()}
   $('.sheetIn').scrollTop=0;
 }
 async function bfInit(){
@@ -2198,6 +2268,9 @@ async function bfInit(){
 }
 $('#tbMe').addEventListener('click',()=>bfTab('me'));
 $('#tbBF').addEventListener('click',()=>bfTab('bf'));
+$('#tbAd').addEventListener('click',()=>bfTab('ad'));
+$('#tabAd').addEventListener('click',e=>{const b=e.target.closest('[data-ad]');if(!b)return;const a=b.dataset.ad;if(a==='add')adAdd();else if(a==='del')adDel(b.dataset.e);else if(a==='close')$('#sheet').hidden=true});
+$('#tabAd').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='adEm'){e.preventDefault();adAdd()}});
 $('#tabBF').addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled||b.tagName==='A')return;
   const a=b.dataset.act,d=b.dataset.d,k=b.dataset.k;BF.msg='';if(a!=='leave')BF.leave=false;
@@ -2226,7 +2299,8 @@ setInterval(()=>{if(!$('#sheet').hidden&&BF.tab==='bf')bfRender();else{bfMemo={}
 {const m=/convite=([A-Za-z0-9]{8})/.exec((location.hash||'')+(location.search||''));if(m){BF.code=m[1].toUpperCase();BF.tab='bf';setTimeout(()=>$('#skinBtn').click(),900)}}
 
 $('#acct').addEventListener('click',()=>{if(!FB){fbStart();return}if(!FBU){login();return}if(!outArm){outArm=1;acctUI();setTimeout(()=>{outArm=0;acctUI()},4000);return}FB.auth.signOut()});
-acctUI();if(WEB)fbStart();
+$('#gate').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const a=b.dataset.g;if(a==='login')login();else if(a==='guest')asGuest();else if(a==='other'&&FB){try{localStorage.removeItem('nba-guest')}catch(x){}FB.auth.signOut()}});
+acctUI();if(WEB){try{GUEST=localStorage.getItem('nba-guest')==='1'}catch(e){}gateRender();fbStart()}
 genUI();somUI();favSel();fixNum();tmSel();skinIcon();today();week();prefsInit();bfInit();yday();table();leaders();feed();cestJ();rounds();route();
 setTimeout(()=>{if($('#v-jogos').classList.contains('on'))celebrate(META.dia,1)},700);
 if(fav){const inW=WEST.some(r=>r[0]===fav);if(inW){conf='W';table()}}
