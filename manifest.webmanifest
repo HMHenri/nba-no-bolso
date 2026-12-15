@@ -1,0 +1,18 @@
+{
+  "name": "NBA no bolso",
+  "short_name": "NBA no bolso",
+  "description": "Jogos, tabela, líderes, recordes e palpites com os amigos, no horário de Brasília.",
+  "lang": "pt-BR",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f0f10",
+  "theme_color": "#e8590c",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
