@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NBA no bolso</title>
+<script>try{var t=localStorage.getItem('nba-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <meta name="claude:search" content="App para celular e computador para acompanhar a NBA: jogos do dia e da semana com horário de Brasília, placares e destaques da última rodada, um feed de vídeos dos lances, rodadas anteriores com cestinhas, um gráfico de pontos de cada time por jogo, recordes históricos da NBA, classificação da Costa Leste e da Costa Oeste, líderes de estatística e a final da Copa NBA. Visual de placar esportivo em laranja de bola de basquete, com abas na parte de baixo da tela e um guia para iniciantes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -32,6 +33,7 @@ button,select{font:inherit;color:inherit}
 .stamp{margin-top:10px;display:inline-block;background:rgba(0,0,0,.18);border-radius:999px;padding:4px 12px;font-size:13px}
 </style>
 <div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gateT">
+  <button type="button" class="acct thBtn gateTh"></button>
   <div class="gateIn">
     <div class="gateBall" aria-hidden="true">🏀</div>
     <h1 id="gateT">NBA no bolso</h1>
@@ -50,7 +52,7 @@ button,select{font:inherit;color:inherit}
         <select id="fav" aria-label="Escolher meu time"><option value="">Nenhum</option></select>
       </label>
     </div>
-    <div class="row2"><span class="stamp" id="stamp"></span><span class="acctW"><button type="button" class="acct adb" id="adBtn" hidden>🔑 Painel admin</button><button type="button" class="acct" id="acct" hidden></button></span></div>
+    <div class="row2"><span class="stamp" id="stamp"></span><span class="acctW"><button type="button" class="acct thBtn" id="thBtn"></button><button type="button" class="acct adb" id="adBtn" hidden>🔑 Painel admin</button><button type="button" class="acct" id="acct" hidden></button></span></div>
   </div>
 </header>
 
@@ -475,6 +477,7 @@ nav.tabs a[aria-current=page]{color:var(--org)}
 .gmsg{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:var(--org2);font-weight:600;font-size:15px;overflow-wrap:anywhere}
 .mtabs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .acctW{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.gateTh{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px}
 .acct.adb{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .adc{padding:14px 16px;margin-top:12px}
 .adc h3{font-size:22px;font-weight:800}
@@ -1779,6 +1782,17 @@ function acctUI(msg){
   if(FBU&&FBOK){const n=(FBU.displayName||FBU.email||'Conta').split(' ')[0];b.textContent=outArm?'Toque de novo para sair':'☁️ '+n+' · Sair';b.dataset.s='in';b.title=FBU.email||''}
   else{b.textContent=FB?'Entrar com Google':'Carregando login…';b.dataset.s='out';b.title=''}
 }
+// ===== Visual: claro, escuro ou automático (vale para este aparelho) =====
+let theme='auto',thHost=document.documentElement.getAttribute('data-theme'),thLock=false;
+try{const v=localStorage.getItem('nba-theme');if(v==='light'||v==='dark'){theme=v;if(thHost===v)thHost=null}}catch(e){}
+const THL={auto:['🌓','Automático'],light:['☀️','Claro'],dark:['🌙','Escuro']};
+function applyTheme(){
+  const r=document.documentElement;thLock=true;
+  if(theme==='auto'){if(thHost)r.setAttribute('data-theme',thHost);else r.removeAttribute('data-theme')}else r.setAttribute('data-theme',theme);
+  thLock=false;
+  document.querySelectorAll('.thBtn').forEach(b=>{b.textContent=THL[theme][0]+' '+THL[theme][1];b.title='Visual: '+THL[theme][1]+' (toque para trocar)';b.setAttribute('aria-label','Visual '+THL[theme][1]+'. Toque para trocar entre claro, escuro e automático.')});
+}
+new MutationObserver(()=>{if(thLock)return;thHost=document.documentElement.getAttribute('data-theme');if(theme!=='auto'&&thHost!==theme)applyTheme()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 // ===== Tela de entrada (só no site): Google com e-mail liberado, ou convidado =====
 async function checkAccess(f,u){
   const em=String(u.email||'').toLowerCase();if(!em)return false;if(em===ADMIN)return true;
@@ -2327,6 +2341,7 @@ setInterval(()=>{if(!$('#sheet').hidden&&BF.tab==='bf')bfRender();else{bfMemo={}
 $('#acct').addEventListener('click',()=>{if(!FB){fbStart();return}if(!FBU){login();return}if(!outArm){outArm=1;acctUI();setTimeout(()=>{outArm=0;acctUI()},4000);return}FB.auth.signOut()});
 $('#gate').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const a=b.dataset.g;if(a==='login')login();else if(a==='guest')asGuest();else if(a==='other'&&FB){try{localStorage.removeItem('nba-guest')}catch(x){}FB.auth.signOut()}});
 acctUI();if(WEB){try{GUEST=localStorage.getItem('nba-guest')==='1'}catch(e){}gateRender();fbStart()}
+document.querySelectorAll('.thBtn').forEach(b=>b.addEventListener('click',()=>{theme=theme==='auto'?'light':theme==='light'?'dark':'auto';try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme()}));applyTheme();
 genUI();somUI();favSel();fixNum();tmSel();skinIcon();today();week();prefsInit();bfInit();yday();table();leaders();feed();cestJ();rounds();route();
 setTimeout(()=>{if($('#v-jogos').classList.contains('on'))celebrate(META.dia,1)},700);
 if(fav){const inW=WEST.some(r=>r[0]===fav);if(inW){conf='W';table()}}
