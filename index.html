@@ -71,11 +71,11 @@ button,select{font:inherit;color:inherit}
       <details class="hlpG"><summary>📖 O que tem em cada tela</summary>
       <p><b>Topo</b> · ⭐ nível com a barra até o próximo, 🔥 dias seguidos e 📺 jogos assistidos (toque para ver os níveis). Embaixo, a temporada fica fixa à esquerda e uma esteira mostra o Meu time no dia escolhido em Jogos (hoje, por padrão): jogo ou resultado, chance de vitória, ginásio e TV, último e próximo jogo, campanha, sequência, casa e fora, pontos e cestinhas. Toque na esteira para pausar e toque de novo para continuar. Ela fica girando as mesmas informações e só troca quando surge algo novo do dia (no fim da volta) ou quando você escolhe outro dia. ⭐ Meu time pinta o app nas cores do time.</p>
       <p><b>Jogos</b> · dias da semana, jogos de hoje (toque para o placar por quarto; antes do jogo, a chance de vitória), 📺 "Assisti?" (vale XP) e resultados de ontem.</p>
-      <p><b>Lances</b> · vídeos oficiais, com filtros. <b>Rodadas</b> · resultados, cestinhas e gráfico de um time. <b>Tabela</b> · Costa Leste e Oeste; toque num time para o elenco; Um por vez, Abrir todos e Recolher todos. <b>Líderes</b> e <b>Recordes</b> · escolha a estatística. <b>Guia</b> · o básico do basquete e as siglas.</p>
+      <p><b>Lances</b> · vídeos oficiais, com filtros. <b>Rodadas</b> · resultados, cestinhas e gráfico de um time. <b>Tabela</b> · Costa Leste e Oeste; toque num time para o elenco; Um por vez, Abrir todos e Recolher todos. <b>Líderes</b> e <b>Recordes</b> · escolha a estatística. <b>Comparar</b> · escolha time e jogador dos dois lados; cartas nas cores dos times e barras com quem leva vantagem em cada estatística. <b>Guia</b> · índice de tópicos no topo, com regras, pontos, faltas, posições, temporada, tabela, estatísticas, termos, draft e horários, sempre com exemplos. No celular, arraste a barra de abas para ver todas.</p>
       <p><b>Meu jogador</b> · nome, número (joinha), cor do cabelo (olha para cima), rosto com 10 expressões (cada uma com a sua reação), pele (dois joinhas), 👟 30 tênis e 🏀 14 bolas (arraste; 🎲 Aleatório diário troca todo dia sem repetir), Frente/Costas/Lado, sexo, 🎲 Aleatório, penteado e som da torcida. Vitória e derrota usam o seu visual, o tênis e a bola.</p>
       <p><b>Basketball Friends</b> · grupos e convites, palpites antes do jogo, Ficha de Ouro e bônus contra a estatística, ranking por dia, semana e temporada.</p>
       <p><b>Conta</b> · Visual (Automático, Claro, Escuro), Avisos, 🏅 Emblemas, ⭐ Níveis e itens, 🧭 Ajuda e Instalar app.</p>
-      <p><b>Emblemas</b> · cada um sobe de nível conforme você completa: Bronze, Prata, Ouro, Platina, Diamante, Rubi, Esmeralda e Lenda (os de dias seguidos vão até 365 dias). Entre eles 👟 Colecionador de tênis, 🏀 Dono da bola e 🎖️ Colecionador de emblemas, que soma os níveis de todos.</p>
+      <p><b>Emblemas</b> · cada um sobe de nível conforme você completa: Bronze, Prata, Ouro, Platina, Diamante, Rubi, Esmeralda e Lenda (os de dias seguidos vão até 365 dias). Entre eles 👟 Colecionador de tênis, 🏀 Dono da bola, 🔎 Olheiro (jogadores comparados) e 🎖️ Colecionador de emblemas, que soma os níveis de todos.</p>
       <p><b>Rodapé</b> · hora da última atualização da ESPN; todos os horários são de Brasília.</p>
       </details><div id="expBox"></div></section>
       <section class="ctS" data-sec="app" id="ctInst" hidden><h4>📲 Instalar app</h4><p class="note" style="margin:0 0 8px">Coloque o NBA no bolso na tela inicial do celular ou do computador, como um aplicativo.</p><button type="button" class="bfbtn pri" id="instBtn">Instalar app</button></section>
@@ -343,7 +343,7 @@ section.view.on{display:block}
 #expBox .bfbar{height:8px;border-radius:6px;background:var(--line);overflow:hidden}#expBox .bfbar i{display:block;height:100%;background:var(--org)}
 .prog{display:flex;align-items:center;gap:10px;margin-top:3px;font-size:12px;color:var(--mut);cursor:pointer;white-space:nowrap;flex-wrap:wrap;row-gap:2px}
 .prog .plv{display:inline-flex;align-items:center;gap:5px}.prog b{color:var(--ink);font-weight:800}
-.pbar{display:inline-block;width:46px;height:6px;border-radius:4px;background:var(--line);overflow:hidden;vertical-align:middle}.pbar>i{display:block;height:100%;background:var(--org);border-radius:4px}
+.pbar{position:relative;display:inline-block;width:60px;height:14px;border-radius:7px;background:var(--line);overflow:hidden;vertical-align:middle}.pbar em{position:absolute;inset:0;font:800 10px/14px Barlow,sans-serif;font-style:normal;text-align:center;color:var(--ink);text-shadow:0 0 3px var(--card),0 0 2px var(--card)}.pbar>i{display:block;height:100%;background:var(--org);border-radius:4px}
 .subbar{display:flex;align-items:center;gap:8px;margin-top:8px;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--org) 12%,var(--card));border:1px solid color-mix(in srgb,var(--org) 35%,var(--line));font-size:12.5px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
 .subbar::-webkit-scrollbar{display:none}.subbar>*{flex:none}
 .subbar{overflow:hidden;padding:5px 0 5px 10px}.sbfix{display:inline-flex;align-items:center;gap:6px;padding-right:8px;position:relative;z-index:1}
@@ -359,7 +359,7 @@ header.top.tbar .tki b{color:var(--tb-fg)}.subbar .sbs{font-weight:800}.subbar .
 .subbar .sbt{display:inline-flex;align-items:center;gap:5px;color:var(--mut)}.subbar .sbt b{color:var(--ink)}.subbar .disc,.subbar .lgc{width:18px;height:18px;flex:none}
 .foot{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin:28px 0 8px;padding:14px 0 6px;border-top:1px solid var(--line);font-size:12px;color:var(--mut);text-align:center}
 .foot .stamp{margin:0}
-header.top.tbar .prog,header.top.tbar .prog b{color:var(--tb-fg)}header.top.tbar .pbar{background:color-mix(in srgb,var(--tb-fg) 30%,transparent)}header.top.tbar .pbar>i{background:var(--tb-fg)}
+header.top.tbar .prog,header.top.tbar .prog b{color:var(--tb-fg)}header.top.tbar .pbar{background:color-mix(in srgb,var(--tb-fg) 30%,transparent)}header.top.tbar .pbar>i{background:var(--tb-fg)}header.top.tbar .pbar em{color:var(--tb-bg);text-shadow:none;mix-blend-mode:normal}header.top.tbar .pbar{background:color-mix(in srgb,var(--tb-fg) 35%,var(--tb-bg))}
 header.top.tbar .subbar{background:color-mix(in srgb,#000 25%,var(--tb-bg));border-color:var(--tb-bd);color:var(--tb-fg)}header.top.tbar .subbar .sbt,header.top.tbar .subbar .sbt b{color:var(--tb-fg)}header.top.tbar .subbar .sbp{background:var(--tb-bd);color:var(--tb-bg)}
 .pick2{grid-template-columns:52px 52px minmax(0,1fr) 38px 38px!important;gap:6px!important}
 .faces{display:flex;flex-direction:column;gap:4px;height:236px;overflow-y:auto;scrollbar-width:none;padding:1px}
@@ -382,6 +382,36 @@ header.top.tbar .subbar{background:color-mix(in srgb,#000 25%,var(--tb-bg));bord
 .sexr .gbtn{position:static;width:auto;height:auto;min-height:40px;border:0;border-radius:9px;background:transparent;box-shadow:none;font:700 14px Barlow,sans-serif;color:var(--ink);transform:none;display:block;padding:0 4px}.sexr .gbtn[aria-pressed=true]{background:var(--org);color:#fff;transform:none}
 .sexr .rnd{border:0;background:linear-gradient(135deg,#e8590c,#f59f00);color:#fff;border-radius:9px;min-height:40px;font:800 14px Barlow,sans-serif;cursor:pointer}
 .hlpG{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg)}.hlpG summary{font-weight:800;cursor:pointer}.hlpG p{margin:8px 0 0;font-size:14px;line-height:1.45}
+.gidx{display:flex;flex-wrap:wrap;gap:6px;padding:12px;margin-bottom:12px}.gidx b{width:100%;font-size:15px}
+.gidx button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 12px;font:700 13.5px Barlow,sans-serif;cursor:pointer;min-height:38px}
+.gidx button:hover{border-color:var(--org)}
+.gtour{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px;margin-bottom:16px}
+.gsec{scroll-margin-top:160px;margin:0 0 22px}.gsec>h3{font:800 22px/1.2 "Barlow Condensed",sans-serif;margin:6px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--org)}
+.gsec p{margin:0 0 10px;line-height:1.5}
+.gex{border-left:4px solid var(--org);background:var(--org2);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14.5px}.gex b:first-child{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--org)}
+.gpts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 12px}.gpts div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:13px}.gpts b{display:block;font:800 34px/1 "Barlow Condensed",sans-serif;color:var(--org)}
+.gpos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:6px 0 10px}.gpos div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13.5px}.gpos b{display:block;font-size:14.5px}
+.gup{display:inline-block;font-size:13px;color:var(--mut);margin-top:4px}
+@media (max-width:999px){html body nav.tabs .in{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}html body nav.tabs .in::-webkit-scrollbar{display:none}html body nav.tabs a{flex:0 0 auto;min-width:70px;padding-inline:6px;scroll-snap-align:start}}
+.cmpF{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end;margin-bottom:14px}
+.cmpS{display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--tc,var(--org));background:var(--card);border-radius:12px;padding:8px}
+.cmpS label{font-size:12px;font-weight:800;color:var(--mut)}.cmpS select{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Barlow,sans-serif;padding:0 8px}
+.cmpVs,.cmpVs2{font:800 20px "Barlow Condensed",sans-serif;color:var(--org);align-self:center}
+.cmpCards{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin-bottom:14px}
+.pcard{aspect-ratio:5/7;border-radius:16px;padding:6px;background:linear-gradient(150deg,var(--c1),color-mix(in srgb,var(--c1) 55%,#000));box-shadow:0 10px 24px rgba(0,0,0,.28),inset 0 0 0 3px var(--c2);position:relative;overflow:hidden}
+.pcard::before{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);transform:rotate(8deg);pointer-events:none}
+.pcin{height:100%;border:2px solid var(--c2);border-radius:11px;display:flex;flex-direction:column;align-items:center;padding:6px;color:#fff;text-align:center;position:relative}
+.pctop{width:100%;display:flex;justify-content:space-between;align-items:center}.pcpos{font:800 15px "Barlow Condensed",sans-serif;background:var(--c2);color:var(--c1);border-radius:6px;padding:0 6px;min-width:24px}
+.pctop .disc,.pctop .lgc{width:30px;height:30px}
+.pcimg{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}.pcimg .av{width:84px;height:84px;font-size:26px;border:3px solid var(--c2);box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.pcnm{font:800 16px/1.05 "Barlow Condensed",sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.5);margin-top:4px}.pctm{font-size:10.5px;opacity:.9;margin-bottom:4px}
+.pcst{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;width:100%;background:rgba(0,0,0,.28);border-radius:8px;padding:4px 0}.pcst span{font-size:9.5px;opacity:.95}.pcst b{display:block;font:800 17px/1 "Barlow Condensed",sans-serif}
+.cmpTab{padding:12px}.csum{font-size:15px;margin-bottom:8px}.chead{display:flex;justify-content:space-between;font:800 13px Barlow,sans-serif;margin-bottom:4px}
+.crow{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.cval{font:800 17px "Barlow Condensed",sans-serif;color:var(--mut)}.cval.r{text-align:right}.cval.win{color:var(--ink)}.cval.win::after{content:" ✓";color:var(--org);font-size:13px}.cval.r.win::after{content:""}.cval.r.win::before{content:"✓ ";color:var(--org);font-size:13px}
+.clab{font-size:12px;text-align:center;color:var(--mut);margin-bottom:3px}.clab small{font-size:10px}
+.cbar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--line)}.cbar i{display:flex;align-items:center;justify-content:center;min-width:0;transition:width .4s}.cbar em{font:800 10px Barlow,sans-serif;font-style:normal;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.6)}
+@media (min-width:640px){.pcimg .av{width:120px;height:120px}.pcnm{font-size:22px}.crow{grid-template-columns:70px minmax(0,1fr) 70px}}
 .stmode{margin-top:8px}.stmode button{font-size:13px;min-height:38px}.stmode button:disabled{opacity:.55;cursor:wait}
 header.top.tbar{background:var(--tb-bg);color:var(--tb-fg);border-bottom:4px solid var(--tb-bd);box-shadow:inset 0 3px 0 var(--tb-bd);backdrop-filter:none;-webkit-backdrop-filter:none}
 header.top.tbar h1,header.top.tbar .fav{color:var(--tb-fg)}
@@ -493,46 +523,155 @@ header.top.tbar .fav select{background:color-mix(in srgb,#000 35%,var(--tb-bg));
 .gloss span{display:block;font-size:14px;color:var(--mut);line-height:1.35}
 .gh{font-size:20px;font-weight:700;margin:16px 0 8px}
 </style>
+<section class="view" id="v-comp" aria-label="Comparar jogadores">
+  <div class="h2"><h2>⚖️ Comparar jogadores</h2><span id="cmpSrc"></span></div>
+  <div class="cmpF">
+    <div class="cmpS" data-i="0"><label>Jogador 1</label><select class="cmpT" aria-label="Time do jogador 1"></select><select class="cmpP" aria-label="Jogador 1"></select></div>
+    <div class="cmpVs" aria-hidden="true">VS</div>
+    <div class="cmpS" data-i="1"><label>Jogador 2</label><select class="cmpT" aria-label="Time do jogador 2"></select><select class="cmpP" aria-label="Jogador 2"></select></div>
+  </div>
+  <div class="cmpCards" id="cmpCards"></div>
+  <div class="card cmpTab" id="cmpTab"></div>
+  <p class="note" id="cmpNote"></p>
+</section>
 <section class="view" id="v-guia" aria-label="Guia">
-  <div class="h2"><h2>📘 NBA para iniciantes</h2><span>o básico em 1 minuto</span></div>
-  <div class="steps">
-    <div class="card step"><span class="k">30</span><h3>Times na Costa Leste e na Costa Oeste</h3><p>15 de cada lado. Cada time só disputa vaga contra os do seu próprio lado. (Na transmissão você vai ouvir "Conferência Leste" e "Conferência Oeste", os nomes oficiais.)</p></div>
-    <div class="card step"><span class="k">82</span><h3>Jogos na temporada regular</h3><p>De outubro a abril. O que vale na tabela é a porcentagem de vitórias, não pontos como no futebol.</p></div>
-    <div class="card step"><span class="k">1–6</span><h3>Vaga direta nos playoffs</h3><p>Os 6 melhores de cada costa entram direto. Do 7º ao 10º disputam o play-in, uma repescagem por 2 vagas.</p></div>
-    <div class="card step"><span class="k">4×12</span><h3>Quatro quartos de 12 minutos</h3><p>Empatou? Prorrogação de 5 minutos, quantas forem precisas. Não existe empate.</p></div>
-    <div class="card step"><span class="k">16</span><h3>Playoffs em séries de melhor de 7</h3><p>Quem vencer 4 jogos avança. Os campeões do Leste e do Oeste fazem as Finais em junho. Atual campeão: New York Knicks.</p></div>
-  </div>
-  <div class="h2"><h2>🔤 Siglas em inglês e português</h2></div>
-  <p class="note" style="margin:-4px 0 12px">Em sites, apps e transmissões da NBA as siglas aparecem em inglês (em destaque). Ao lado, o equivalente usado neste app.</p>
-  <h3 class="gh">No placar e nas estatísticas</h3>
-  <div class="gloss">
-    <div class="card"><div class="pair"><b>PTS</b><i>PTS</i></div><em>Points</em><span>Pontos. Cesta comum vale 2, de longe vale 3, lance livre vale 1.</span></div>
-    <div class="card"><div class="pair"><b>REB</b><i>REB</i></div><em>Rebounds</em><span>Rebotes: pegar a bola depois de um arremesso errado.</span></div>
-    <div class="card"><div class="pair"><b>AST</b><i>AST</i></div><em>Assists</em><span>Assistências: o passe que vira cesta.</span></div>
-    <div class="card"><div class="pair"><b>STL</b><i>ROB</i></div><em>Steals</em><span>Roubos de bola.</span></div>
-    <div class="card"><div class="pair"><b>BLK</b><i>TOC</i></div><em>Blocks</em><span>Tocos: bloquear o arremesso do rival.</span></div>
-    <div class="card"><div class="pair"><b>3PM</b><i>3PT</i></div><em>3-pointers made</em><span>Bolas de 3 convertidas. 3PA são as tentadas.</span></div>
-    <div class="card"><div class="pair"><b>TO</b><i>ERR</i></div><em>Turnovers</em><span>Erros que entregam a bola ao adversário.</span></div>
-    <div class="card"><div class="pair"><b>FG%</b><i>% arr.</i></div><em>Field goal %</em><span>Aproveitamento nos arremessos de quadra.</span></div>
-    <div class="card"><div class="pair"><b>FT</b><i>LL</i></div><em>Free throws</em><span>Lances livres, cobrados após falta.</span></div>
-    <div class="card"><div class="pair"><b>MIN</b><i>MIN</i></div><em>Minutes</em><span>Minutos que o jogador ficou em quadra.</span></div>
-    <div class="card"><div class="pair"><b>+/-</b><i>+/-</i></div><em>Plus-minus</em><span>Saldo de pontos do time enquanto ele estava em quadra.</span></div>
-    <div class="card"><div class="pair"><b>DD</b><i>Duplo-duplo</i></div><em>Double-double</em><span>10 ou mais em duas estatísticas no mesmo jogo. Em três, é triple-double (TD).</span></div>
-  </div>
-  <h3 class="gh">Na tabela de classificação</h3>
-  <div class="gloss">
-    <div class="card"><div class="pair"><b>W</b><i>V</i></div><em>Wins</em><span>Vitórias.</span></div>
-    <div class="card"><div class="pair"><b>L</b><i>D</i></div><em>Losses</em><span>Derrotas.</span></div>
-    <div class="card"><div class="pair"><b>PCT</b><i>%</i></div><em>Win percentage</em><span>Aproveitamento: vitórias divididas pelo total de jogos.</span></div>
-    <div class="card"><div class="pair"><b>GB</b><i>JA</i></div><em>Games behind</em><span>Jogos atrás do líder da sua costa.</span></div>
-    <div class="card"><div class="pair"><b>STRK W3</b><i>Seq. V3</i></div><em>Streak</em><span>Sequência: 3 vitórias seguidas (L2 = 2 derrotas).</span></div>
-    <div class="card"><div class="pair"><b>L10</b><i>Últ. 10</i></div><em>Last 10</em><span>Campanha nos últimos 10 jogos.</span></div>
-    <div class="card"><div class="pair"><b>HOME / AWAY</b><i>Casa / Fora</i></div><em>Home / Away</em><span>Campanha jogando em casa e fora.</span></div>
-    <div class="card"><div class="pair"><b>PPG</b><i>PPJ</i></div><em>Points per game</em><span>Média de pontos por jogo. OPP PPG é a média sofrida.</span></div>
-    <div class="card"><div class="pair"><b>Q1–Q4</b><i>1º–4º Q</i></div><em>Quarters</em><span>Os quatro quartos de 12 minutos.</span></div>
-    <div class="card"><div class="pair"><b>OT</b><i>Prorr.</i></div><em>Overtime</em><span>Prorrogação de 5 minutos. "Final/OT" = terminou na prorrogação.</span></div>
-  </div>
-  <p class="note">Horários: no verão americano a diferença para Brasília é de 1 hora; de novembro a março, 2 horas (jogo às 19h de Nova York = 21h em Brasília).</p>
+  <div class="h2"><h2>📘 Guia do basquete</h2><span>do zero, com exemplos</span></div>
+  <nav class="gidx card" aria-label="Tópicos do guia">
+    <b>📑 Tópicos</b>
+    <button type="button" data-g="g-jogo">🏀 O jogo em 1 minuto</button>
+    <button type="button" data-g="g-pontos">🎯 Como se marca ponto</button>
+    <button type="button" data-g="g-tempo">⏱️ Tempo e prorrogação</button>
+    <button type="button" data-g="g-faltas">🚫 Faltas e lances livres</button>
+    <button type="button" data-g="g-posicoes">🧍 As 5 posições</button>
+    <button type="button" data-g="g-temporada">📅 Como funciona a temporada</button>
+    <button type="button" data-g="g-tabela">📊 Como ler a tabela</button>
+    <button type="button" data-g="g-stats">📈 Estatísticas e siglas</button>
+    <button type="button" data-g="g-termos">🗣️ Termos da transmissão</button>
+    <button type="button" data-g="g-mercado">🔄 Draft, trocas e contratos</button>
+    <button type="button" data-g="g-horarios">🕒 Horários no Brasil</button>
+    <button type="button" data-g="g-app">📱 Usando o NBA no bolso</button>
+  </nav>
+  <div class="card gtour"><span>Já sabe o básico? Veja onde fica cada coisa no app.</span><button type="button" class="bfbtn pri" data-tour="1">▶️ Ver o tutorial do app</button></div>
+
+  <section class="gsec" id="g-jogo"><h3>🏀 O jogo em 1 minuto</h3>
+    <p>Dois times com <b>5 jogadores em quadra</b> cada tentam colocar a bola na cesta do adversário. Ganha quem fizer mais pontos. No basquete <b>não existe empate</b>.</p>
+    <p>Os times trocam de ataque o tempo todo: quem tem a bola ataca, o outro defende. Por isso os placares são altos, perto de 110 a 120 pontos por time na NBA.</p>
+    <p>Cada time pode trocar de jogador quantas vezes quiser durante o jogo; o elenco tem uns 15 atletas.</p>
+    <div class="gex"><b>Exemplo</b> Celtics 112 × 105 Knicks: os Celtics venceram por 7 pontos de diferença.</div>
+    <a class="gup" href="#v-guia" data-g="v-guia">↑ Voltar aos tópicos</a></section>
+
+  <section class="gsec" id="g-pontos"><h3>🎯 Como se marca ponto</h3>
+    <div class="gpts"><div><b>1</b><span>Lance livre: arremesso sem marcação depois de uma falta.</span></div><div><b>2</b><span>Cesta de dentro da linha de 3 (inclui enterradas e bandejas).</span></div><div><b>3</b><span>Cesta de fora da linha de 3, que fica a 7,24 m da cesta (6,70 m nos cantos).</span></div></div>
+    <p>Se o jogador sofre falta no momento do arremesso e a bola cai, a cesta vale e ele ainda ganha <b>1 lance livre</b> extra: é a jogada de "3 pontos" (2 + 1) ou de "4 pontos" (3 + 1).</p>
+    <div class="gex"><b>Exemplo</b> 8 cestas de 2 (16) + 4 de 3 (12) + 5 lances livres (5) = <b>33 pontos</b>.</div>
+    <a class="gup" href="#v-guia" data-g="v-guia">↑ Voltar aos tópicos</a></section>
+
+  <section class="gsec" id="g-tempo"><h3>⏱️ Tempo, quartos e prorrogação</h3>
+    <p>O jogo tem <b>4 quartos de 12 minutos</b> (48 minutos). O relógio para quando a bola sai, em faltas e pedidos de tempo, por isso uma partida dura umas 2h15.</p>
+    <p>Quem ataca tem <b>24 segundos</b> para arremessar; se não arremessar, perde a bola. Depois do 2º quarto há o intervalo.</p>
+    <p>Terminou empatado? <b>Prorrogação de 5 minutos</b>, quantas vezes for preciso. No app aparece como "Prorr." (em inglês, OT).</p>
+    <div class="gex"><b>Exemplo</b> 1º Q 28–25, 2º Q 30–27, 3º Q 22–30, 4º Q 25–23 → final 105–105 → prorrogação 12–8 → <b>117–113</b>.</div>
+    <a class="gup" href="#v-guia" data-g="v-guia">↑ Voltar aos tópicos</a></section>
+
+  <section class="gsec" id="g-faltas"><h3>🚫 Faltas e lances livres</h3>
+    <p>Contato ilegal (empurrar, segurar, bater no braço de quem arremessa) é falta. Falta em quem estava arremessando vale <b>2 lances livres</b> (3 se era bola de 3).</p>
+    <p>Cada jogador pode fazer até <b>5 faltas</b>; na 6ª ele é excluído do jogo. A partir da 5ª falta do time no mesmo quarto, qualquer falta vira lance livre (o time está "no bônus").</p>
+    <p>Outras violações comuns: <b>andar</b> com a bola sem quicar, <b>dois dribles</b> (parar de quicar e voltar a quicar) e ficar mais de 3 segundos no garrafão atacando.</p>
+    <div class="gex"><b>Exemplo</b> Ele arremessou de 3, sofreu falta e errou: cobra 3 lances livres. Acertou 2? Soma 2 pontos.</div>
+    <a class="gup" href="#v-guia" data-g="v-guia">↑ Voltar aos tópicos</a></section>
+
+  <section class="gsec" id="g-posicoes"><h3>🧍 As 5 posições</h3>
+    <div class="gpos">
+      <div><b>Armador · PG</b><span>Organiza o ataque, conduz a bola e dá passes. Nº 1.</span></div>
+      <div><b>Ala-armador · SG</b><span>Bom arremessador, especialista em pontuar. Nº 2.</span></div>
+      <div><b>Ala · SF</b><span>Faz de tudo um pouco: ataca, defende, pega rebote. Nº 3.</span></div>
+      <div><b>Ala-pivô · PF</b><span>Forte perto da cesta, rebotes e arremesso de média distância. Nº 4.</span></div>
+      <div><b>Pivô · C</b><span>O mais alto: protege a cesta, dá tocos e pega rebotes. Nº 5.</span></div>
+    </div>
+    <p>No app você verá as siglas G (guard, armadores), F (forward, alas) e C (center, pivô) nos elencos.</p>
+    <a class="gup" href="#v-guia" data-g="v-guia">↑ Voltar aos tópicos</a></section>
+
+  <section class="gsec" id="g-temporada"><h3>📅 Como funciona a temporada</h3>
+    <div class="steps">
+      <div class="card step"><span class="k">30</span><h3>Times na Costa Leste e na Costa Oeste</h3><p>15 de cada lado. Cada time só disputa vaga contra os do seu próprio lado. (Na transmissão você vai ouvir "Conferência Leste" e "Conferência Oeste", os nomes oficiais.)</p></div>
+      <div class="card step"><span class="k">82</span><h3>Jogos na temporada regular</h3><p>De outubro a abril. O que vale na tabela é a porcentagem de vitórias, não pontos como no futebol.</p></div>
+      <div class="card step"><span class="k">🏆</span><h3>Copa NBA</h3><p>Torneio dentro da temporada: fase de grupos em novembro e mata-mata em dezembro. Os jogos contam na tabela, menos a final.</p></div>
+      <div class="card step"><span class="k">⭐</span><h3>All-Star</h3><p>Em fevereiro, o jogo festivo com os melhores da temporada, escolhidos por torcida, jogadores e imprensa.</p></div>
+      <div class="card step"><span class="k">1–6</span><h3>Vaga direta nos playoffs</h3><p>Os 6 melhores de cada costa entram direto. Do 7º ao 10º disputam o play-in, uma repescagem por 2 vagas.</p></div>
+      <div class="card step"><span class="k">16</span><h3>Playoffs em séries de melhor de 7</h3><p>Quem vencer 4 jogos avança. Os campeões do Leste e do Oeste fazem as Finais em junho. Atual campeão: New York Knicks.</p></div>
+    </div>
+    <div class="gex"><b>Exemplo</b> Terminou em 8º no Leste? Joga o play-in contra o 7º; quem vence pega a 7ª vaga e quem perde ainda tem outra chance contra o vencedor de 9º × 10º.</div>
+    <a class="gup" href="#v-guia" data-g="v-guia">↑ Voltar aos tópicos</a></section>
+
+  <section class="gsec" id="g-tabela"><h3>📊 Como ler a tabela</h3>
+    <p>A classificação é por <b>aproveitamento</b> (porcentagem de vitórias), não por pontos.</p>
+    <div class="gex"><b>Exemplo de "jogos atrás" (JA)</b> Líder 20V–6D e seu time 17V–9D: (20 − 17 + 9 − 6) ÷ 2 = <b>3 jogos atrás</b>.</div>
+    <div class="gloss">
+      <div class="card"><div class="pair"><b>W</b><i>V</i></div><em>Wins</em><span>Vitórias.</span></div>
+      <div class="card"><div class="pair"><b>L</b><i>D</i></div><em>Losses</em><span>Derrotas.</span></div>
+      <div class="card"><div class="pair"><b>PCT</b><i>%</i></div><em>Win percentage</em><span>Aproveitamento: vitórias divididas pelo total de jogos. 18–8 = 69%.</span></div>
+      <div class="card"><div class="pair"><b>GB</b><i>JA</i></div><em>Games behind</em><span>Jogos atrás do líder da sua costa.</span></div>
+      <div class="card"><div class="pair"><b>STRK W3</b><i>Seq. V3</i></div><em>Streak</em><span>Sequência: 3 vitórias seguidas (L2 = 2 derrotas).</span></div>
+      <div class="card"><div class="pair"><b>L10</b><i>Últ. 10</i></div><em>Last 10</em><span>Campanha nos últimos 10 jogos.</span></div>
+      <div class="card"><div class="pair"><b>HOME / AWAY</b><i>Casa / Fora</i></div><em>Home / Away</em><span>Campanha jogando em casa e fora.</span></div>
+      <div class="card"><div class="pair"><b>PPG</b><i>PPJ</i></div><em>Points per game</em><span>Média de pontos por jogo. OPP PPG é a média sofrida.</span></div>
+      <div class="card"><div class="pair"><b>Q1–Q4</b><i>1º–4º Q</i></div><em>Quarters</em><span>Os quatro quartos de 12 minutos.</span></div>
+      <div class="card"><div class="pair"><b>OT</b><i>Prorr.</i></div><em>Overtime</em><span>Prorrogação de 5 minutos. "Final/OT" = terminou na prorrogação.</span></div>
+    </div>
+    <a class="gup" href="#v-guia" data-g="v-guia">↑ Voltar aos tópicos</a></section>
+
+  <section class="gsec" id="g-stats"><h3>📈 Estatísticas e siglas</h3>
+    <p>Em sites, apps e transmissões as siglas aparecem em inglês (em destaque). Ao lado, o equivalente usado neste app.</p>
+    <div class="gex"><b>Exemplo</b> "28 PTS, 11 REB, 7 AST" = 28 pontos, 11 rebotes e 7 assistências. Como fez 10 ou mais em duas estatísticas, foi um <b>duplo-duplo</b>.</div>
+    <div class="gloss">
+      <div class="card"><div class="pair"><b>PTS</b><i>PTS</i></div><em>Points</em><span>Pontos. Cesta comum vale 2, de longe vale 3, lance livre vale 1.</span></div>
+      <div class="card"><div class="pair"><b>REB</b><i>REB</i></div><em>Rebounds</em><span>Rebotes: pegar a bola depois de um arremesso errado.</span></div>
+      <div class="card"><div class="pair"><b>AST</b><i>AST</i></div><em>Assists</em><span>Assistências: o passe que vira cesta.</span></div>
+      <div class="card"><div class="pair"><b>STL</b><i>ROB</i></div><em>Steals</em><span>Roubos de bola.</span></div>
+      <div class="card"><div class="pair"><b>BLK</b><i>TOC</i></div><em>Blocks</em><span>Tocos: bloquear o arremesso do rival.</span></div>
+      <div class="card"><div class="pair"><b>3PM</b><i>3PT</i></div><em>3-pointers made</em><span>Bolas de 3 convertidas. 3PA são as tentadas.</span></div>
+      <div class="card"><div class="pair"><b>TO</b><i>ERR</i></div><em>Turnovers</em><span>Erros que entregam a bola ao adversário. Quanto menos, melhor.</span></div>
+      <div class="card"><div class="pair"><b>FG%</b><i>% arr.</i></div><em>Field goal %</em><span>Aproveitamento nos arremessos de quadra. 10 de 20 = 50%.</span></div>
+      <div class="card"><div class="pair"><b>FT</b><i>LL</i></div><em>Free throws</em><span>Lances livres, cobrados após falta.</span></div>
+      <div class="card"><div class="pair"><b>MIN</b><i>MIN</i></div><em>Minutes</em><span>Minutos que o jogador ficou em quadra.</span></div>
+      <div class="card"><div class="pair"><b>+/-</b><i>+/-</i></div><em>Plus-minus</em><span>Saldo de pontos do time enquanto ele estava em quadra.</span></div>
+      <div class="card"><div class="pair"><b>DD</b><i>Duplo-duplo</i></div><em>Double-double</em><span>10 ou mais em duas estatísticas no mesmo jogo. Em três, é triple-double (TD).</span></div>
+    </div>
+    <a class="gup" href="#v-guia" data-g="v-guia">↑ Voltar aos tópicos</a></section>
+
+  <section class="gsec" id="g-termos"><h3>🗣️ Termos que você vai ouvir</h3>
+    <div class="gpos">
+      <div><b>Enterrada</b><span>Cravar a bola na cesta com as mãos (dunk).</span></div>
+      <div><b>Bandeja</b><span>Cesta de perto, deixando a bola na tabela (layup).</span></div>
+      <div><b>Alley-oop</b><span>Um jogador lança a bola no alto e o outro pega no ar e enterra.</span></div>
+      <div><b>Garrafão</b><span>A área pintada embaixo da cesta (paint).</span></div>
+      <div><b>Pick and roll</b><span>Um jogador faz um "corta-luz" para o colega com a bola e depois corre para a cesta.</span></div>
+      <div><b>Contra-ataque</b><span>Ataque rápido antes da defesa se arrumar (fast break).</span></div>
+      <div><b>Rebote ofensivo</b><span>O time que errou o arremesso pega a bola de volta.</span></div>
+      <div><b>Buzzer beater</b><span>Cesta no último segundo, junto com a buzina.</span></div>
+      <div><b>Zebra</b><span>Vitória do time que tinha menos chance.</span></div>
+      <div><b>Sexto homem</b><span>O melhor reserva do time.</span></div>
+    </div>
+    <a class="gup" href="#v-guia" data-g="v-guia">↑ Voltar aos tópicos</a></section>
+
+  <section class="gsec" id="g-mercado"><h3>🔄 Draft, trocas e contratos</h3>
+    <p><b>Draft</b> (junho): os times escolhem os melhores jovens jogadores. Os piores da temporada têm mais chance de escolher primeiro, sorteados na "loteria".</p>
+    <p><b>Trocas</b>: os times trocam jogadores e escolhas de draft entre si, até o prazo final de fevereiro.</p>
+    <p><b>Agente livre</b> (free agent): jogador sem contrato, livre para assinar com qualquer time, a partir de julho.</p>
+    <div class="gex"><b>Exemplo</b> "Escolha nº 1 do draft" é o jogador escolhido primeiro, em geral a maior promessa do ano.</div>
+    <a class="gup" href="#v-guia" data-g="v-guia">↑ Voltar aos tópicos</a></section>
+
+  <section class="gsec" id="g-horarios"><h3>🕒 Horários no Brasil</h3>
+    <p>Todos os horários do app já estão em <b>Brasília</b>. No verão americano a diferença para Nova York é de 1 hora; de novembro a março, 2 horas.</p>
+    <div class="gex"><b>Exemplo</b> Jogo às 19h de Nova York = <b>21h em Brasília</b>. Jogos na Costa Oeste costumam começar depois da meia-noite no Brasil.</div>
+    <a class="gup" href="#v-guia" data-g="v-guia">↑ Voltar aos tópicos</a></section>
+
+  <section class="gsec" id="g-app"><h3>📱 Usando o NBA no bolso</h3>
+    <p>Escolha o seu time em <b>⭐ Meu time</b>: o app ganha as cores dele e a esteira do topo passa a mostrar o jogo, a campanha e as novidades do time.</p>
+    <p>Em <b>Jogos</b> toque num jogo para ver o placar por quarto e use o 📺 "Assisti?". Em <b>Tabela</b> toque num time para ver o elenco. Em <b>Comparar</b> escolha dois jogadores e veja quem leva vantagem.</p>
+    <p>No seu jogador (canto superior esquerdo) você monta o boneco, joga o <b>Basketball Friends</b> com os amigos e vê emblemas, níveis e a Ajuda.</p>
+    <div class="bfbtns"><button type="button" class="bfbtn pri" data-tour="1">▶️ Ver o tutorial do app</button></div>
+    <a class="gup" href="#v-guia" data-g="v-guia">↑ Voltar aos tópicos</a></section>
 </section>
 
 <section class="view" id="v-admin" aria-label="Painel administrativo"><div id="adRoot"></div></section>
@@ -555,6 +694,7 @@ nav.tabs a[aria-current=page]{color:var(--org)}
     <a href="#tabela" data-v="tabela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Tabela</a>
     <a href="#lideres" data-v="lideres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 20V10M12 20V4M18 20v-7"/></svg>Líderes</a>
     <a href="#recordes" data-v="recordes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Recordes</a>
+    <a href="#comp" data-v="comp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="9" height="14" rx="2"/><rect x="12.5" y="5" width="9" height="14" rx="2"/><path d="M7 9v6M17 9v6"/></svg>Comparar</a>
     <a href="#guia" data-v="guia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.5"/></svg>Guia</a>
   </div>
 </nav>
@@ -3339,10 +3479,52 @@ async function rostLoad(force){
     const val=(a,c,n)=>{const x=a.categories.find(q=>q.name===c),i=ix(c,n);return x&&i>=0?+x.values[i]||0:0};
     const r1=v=>Math.round(v*10)/10,m={};
     (j.athletes||[]).forEach(a=>{const t=a.athlete.teamShortName||'',k=ESPN_AB[t]||t;if(!T[k])return;const gp=val(a,'general','gamesPlayed');if(!gp)return;
-      (m[k]=m[k]||[]).push({n:a.athlete.displayName,pos:a.athlete.position?a.athlete.position.abbreviation:'',gp,ppg:r1(val(a,'offensive','avgPoints')),pts:val(a,'offensive','points'),rpg:r1(val(a,'general','avgRebounds')),apg:r1(val(a,'offensive','avgAssists'))})});
-    if(Object.keys(m).length>=20){ROST=m;rostAt=Date.now();rostLive=true;const d=new Date();rostHora=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');if(stOpen.size)table()}
+      (m[k]=m[k]||[]).push({n:a.athlete.displayName,pos:a.athlete.position?a.athlete.position.abbreviation:'',gp,ppg:r1(val(a,'offensive','avgPoints')),pts:val(a,'offensive','points'),rpg:r1(val(a,'general','avgRebounds')),apg:r1(val(a,'offensive','avgAssists')),
+        mpg:r1(val(a,'general','avgMinutes')),spg:r1(val(a,'defensive','avgSteals')),bpg:r1(val(a,'defensive','avgBlocks')),tov:r1(val(a,'offensive','avgTurnovers')),fg:r1(val(a,'offensive','fieldGoalPct')),tp:r1(val(a,'offensive','threePointFieldGoalPct')),ft:r1(val(a,'offensive','freeThrowPct')),tpm:r1(val(a,'offensive','avgThreePointFieldGoalsMade')),dd:val(a,'general','doubleDouble'),td:val(a,'general','tripleDouble')})});
+    if(Object.keys(m).length>=20){ROST=m;rostAt=Date.now();rostLive=true;const d=new Date();rostHora=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');if(stOpen.size)table();if($('#v-comp').classList.contains('on'))cmpUI()}
   }catch(e){}finally{rostBusy=false}
 }
+// ===== Comparar jogadores: filtros Time → Jogador, cartas nas cores do time e barras de comparação =====
+let CMP=[null,null];
+const cmpList=k=>((rostGet()||{})[k]||[]).slice().sort((a,b)=>b.ppg-a.ppg);
+const cmpFind=c=>c?cmpList(c.k).find(p=>p.n===c.n)||cmpList(c.k)[0]:null;
+const cmpKey=n=>'cp_'+String(n||'').normalize('NFD').replace(/[^a-z0-9]/gi,'').toLowerCase().slice(0,24);
+function cmpInit(){
+  const R=rostGet()||{};if(CMP[0]&&CMP[1])return cmpUI();
+  const k0=fav&&R[fav]?fav:(R.BOS?'BOS':Object.keys(R)[0]);if(!k0)return cmpUI();const p0=cmpList(k0)[0];CMP[0]={k:k0,n:p0?p0.n:''};
+  let best=null;Object.keys(R).forEach(k=>{if(k===k0)return;const p=cmpList(k)[0];if(p&&(!best||p.ppg>best.p.ppg))best={k,p}});
+  CMP[1]=best?{k:best.k,n:best.p.n}:{k:k0,n:(cmpList(k0)[1]||{}).n||''};cmpUI();
+}
+const CMPS=[['ppg','Pontos por jogo'],['rpg','Rebotes por jogo'],['apg','Assistências por jogo'],['spg','Roubos de bola por jogo'],['bpg','Tocos por jogo'],['tpm','Bolas de 3 por jogo'],['fg','Arremessos (FG%)','%'],['tp','Bola de 3 (3P%)','%'],['ft','Lance livre (LL%)','%'],['mpg','Minutos por jogo'],['tov','Erros por jogo','',1],['gp','Jogos'],['pts','Pontos na temporada'],['dd','Duplos-duplos'],['td','Triplos-duplos'],['share','% dos pontos do time','%']];
+function cmpCard(p,k,i){
+  const n=accName?accName(p.n):p.n,c1=T[k][1],c2=TRIM[k]||'#fff',pos={G:'Armador',F:'Ala',C:'Pivô',PG:'Armador',SG:'Ala-armador',SF:'Ala',PF:'Ala-pivô'}[p.pos]||p.pos||'';
+  return '<div class="pcard" style="--c1:'+c1+';--c2:'+c2+'"><div class="pcin"><div class="pctop"><span class="pcpos" title="'+esc(pos)+'">'+esc(p.pos||'')+'</span>'+disc(k)+'</div><div class="pcimg">'+face(n,k)+'</div><div class="pcnm">'+esc(n)+'</div><div class="pctm">'+esc(T[k][0])+(pos?' · '+esc(pos):'')+'</div><div class="pcst"><span><b>'+p.ppg.toFixed(1).replace('.',',')+'</b>PTS</span><span><b>'+(+p.rpg||0).toFixed(1).replace('.',',')+'</b>REB</span><span><b>'+(+p.apg||0).toFixed(1).replace('.',',')+'</b>AST</span></div></div></div>';
+}
+function cmpUI(){
+  const root=$('#v-comp');if(!root)return;const R=rostGet()||{},teams=Object.keys(T).filter(k=>R[k]).sort((a,b)=>T[a][0].localeCompare(T[b][0]));
+  if(!CMP[0]||!CMP[1]){if(teams.length)return cmpInit();$('#cmpTab').innerHTML='<p class="note">Elenco ainda não disponível.</p>';return}
+  root.querySelectorAll('.cmpS').forEach(box=>{const i=+box.dataset.i,c=CMP[i],ts=box.querySelector('.cmpT'),ps=box.querySelector('.cmpP');
+    ts.innerHTML=teams.map(k=>'<option value="'+k+'"'+(k===c.k?' selected':'')+'>'+esc(T[k][0])+'</option>').join('');
+    const L=cmpList(c.k);if(!L.some(p=>p.n===c.n)&&L[0])c.n=L[0].n;
+    ps.innerHTML=L.map(p=>'<option value="'+esc(p.n)+'"'+(p.n===c.n?' selected':'')+'>'+esc(accName?accName(p.n):p.n)+' · '+p.ppg.toFixed(1).replace('.',',')+' pts</option>').join('');
+    box.style.setProperty('--tc',T[c.k][1])});
+  const A=cmpFind(CMP[0]),B=cmpFind(CMP[1]);if(!A||!B){$('#cmpCards').innerHTML='';$('#cmpTab').innerHTML='<p class="note">Escolha dois jogadores.</p>';return}
+  const kA=CMP[0].k,kB=CMP[1].k,teamPts=k=>cmpList(k).reduce((a,p)=>a+(+p.pts||0),0);
+  const vA=x=>x==='share'?(teamPts(kA)?Math.round(A.pts/teamPts(kA)*1000)/10:undefined):A[x],vB=x=>x==='share'?(teamPts(kB)?Math.round(B.pts/teamPts(kB)*1000)/10:undefined):B[x];
+  $('#cmpCards').innerHTML=cmpCard(A,kA,0)+'<div class="cmpVs2">VS</div>'+cmpCard(B,kB,1);
+  let wa=0,wb=0,rows='';const f=(v,u)=>(Number.isInteger(v)?String(v):(+v).toFixed(1)).replace('.',',')+(u||'');
+  CMPS.forEach(([x,lb,u,low])=>{const a=vA(x),b=vB(x);if(a==null||b==null||isNaN(a)||isNaN(b)||(a===0&&b===0&&!['gp','pts','dd','td'].includes(x)))return;
+    const sum=(+a)+(+b),pa=sum?Math.round(a/sum*100):50,pb=100-pa,better=a===b?0:(low?(a<b?1:2):(a>b?1:2));if(better===1)wa++;else if(better===2)wb++;
+    rows+='<div class="crow"><div class="cval'+(better===1?' win':'')+'">'+f(a,u)+'</div><div class="cmid"><div class="clab">'+lb+(low?' <small>(menos é melhor)</small>':'')+'</div><div class="cbar"><i style="width:'+pa+'%;background:'+T[kA][1]+'"><em>'+pa+'%</em></i><i style="width:'+pb+'%;background:'+T[kB][1]+'"><em>'+pb+'%</em></i></div></div><div class="cval r'+(better===2?' win':'')+'">'+f(b,u)+'</div></div>'});
+  const nA=accName?accName(A.n):A.n,nB=accName?accName(B.n):B.n,tot=wa+wb;
+  $('#cmpTab').innerHTML='<div class="csum">'+(wa===wb?'⚖️ Empate: '+wa+' a '+wb:'🏆 <b>'+esc(wa>wb?nA:nB)+'</b> leva vantagem em '+Math.max(wa,wb)+' de '+tot+' estatísticas')+'</div><div class="chead"><span style="color:'+T[kA][1]+'">'+esc(nA)+'</span><span style="color:'+T[kB][1]+'">'+esc(nB)+'</span></div>'+rows;
+  $('#cmpNote').textContent='As porcentagens nas barras mostram a fatia de cada jogador na soma dos dois. '+(rostLive?'Dados da ESPN, atualizados às '+rostHora+'.':'Dados de '+ELENCO.data+'. No site, roubos, tocos, aproveitamentos e minutos também aparecem.');
+  $('#cmpSrc').textContent=rostLive?'ESPN · '+rostHora:'dados de '+ELENCO.data;
+}
+$('#v-comp').addEventListener('change',e=>{const box=e.target.closest('.cmpS');if(!box)return;const i=+box.dataset.i;
+  if(e.target.classList.contains('cmpT')){const k=e.target.value,L=cmpList(k);CMP[i]={k,n:L[0]?L[0].n:''}}else CMP[i].n=e.target.value;
+  cmpUI();expHit('a_comp');cmpTry()});
+function cmpTry(){const A=cmpFind(CMP[0]),B=cmpFind(CMP[1]),add=[A,B].filter(Boolean).map(p=>cmpKey(p.n)).filter(k=>!EXP[k]);if(!add.length)return;add.forEach(k=>EXP[k]=Date.now());try{localStorage.setItem('nba-exp',JSON.stringify(EXP))}catch(e){}bfMemo={};expSync()}
 function rosterHTML(k){
   const L=(rostGet()[k]||[]).slice();
   if(!L.length)return '<p class="note">Elenco ainda não disponível.</p>';
@@ -3420,13 +3602,15 @@ function favSel(){
 
 function route(){
   const v=(location.hash||'#jogos').slice(1);
-  const ok=['jogos','lances','rodadas','tabela','lideres','recordes','copa','guia'].includes(v)||(v==='admin'&&IS_ADMIN)?v:'jogos';
+  const ok=['jogos','lances','rodadas','tabela','lideres','recordes','comp','copa','guia'].includes(v)||(v==='admin'&&IS_ADMIN)?v:'jogos';
   const nv=ok==='copa'?'rodadas':ok;
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
   document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   window.scrollTo(0,0);
   if(ok==='rodadas')chart();
   if(ok==='admin'&&!$('#adEm'))adPanel();
+  if(ok==='comp'){cmpInit();rostLoad()}
+  {const a=document.querySelector('nav.tabs a[data-v="'+nv+'"]'),inr=document.querySelector('nav.tabs .in');if(a&&inr&&inr.scrollWidth>inr.clientWidth+4){const l=a.offsetLeft-inr.clientWidth/2+a.clientWidth/2;inr.scrollTo({left:Math.max(0,l),behavior:'smooth'})}}
   if(ok!=='admin'){expHit('v_'+nv);helpScreen('v_'+nv)}
 }
 
@@ -3483,13 +3667,13 @@ const EXPF=[['v_jogos','Abrir a tela Jogos'],['v_lances','Abrir a tela Lances'],
  ['a_fav','Escolher o Meu time'],['a_tema','Trocar o visual'],['a_som','Ajustar o som da torcida'],['a_notif','Ativar as notificações'],['a_jogo','Abrir um jogo'],['a_assisti','Usar o "Assisti?"'],['a_dia','Ver outro dia da semana'],
  ['a_costa','Trocar de costa na Tabela'],['a_elenco','Abrir o elenco de um time'],['a_stmode','Usar Abrir todos ou Recolher todos'],['a_lider','Trocar a estatística dos Líderes'],['a_recorde','Trocar o tipo de recorde'],['a_video','Filtrar os Lances'],['a_rodada','Ver outra rodada'],['a_grafico','Ver o gráfico de outro time'],
  ['j_nome','Pôr nome na camisa'],['j_num','Escolher o número'],['j_pele','Escolher o tom de pele'],['j_cabelo','Escolher o penteado'],['j_cor','Escolher a cor do cabelo'],['j_sexo','Escolher o sexo do jogador'],['j_vista','Girar o jogador'],['j_rosto','Escolher a expressão do rosto'],['j_tenis','Escolher o tênis'],['j_bola','Escolher a bola'],['j_aleatorio','Usar o jogador aleatório'],
- ['b_grupo','Criar ou entrar num grupo'],['b_palpite','Fazer um palpite'],['b_convite','Compartilhar um convite'],['a_prog','Tocar no seu progresso, no topo'],['g_tour','Fazer o guia de boas-vindas']];
+ ['b_grupo','Criar ou entrar num grupo'],['b_palpite','Fazer um palpite'],['b_convite','Compartilhar um convite'],['a_prog','Tocar no seu progresso, no topo'],['v_comp','Abrir a tela Comparar'],['a_guia','Usar o índice do Guia'],['a_comp','Comparar dois jogadores'],['g_tour','Fazer o guia de boas-vindas']];
 const EXPK=new Map(EXPF);const expPts=k=>k==='g_tour'?20:5;
-const tryK=k=>/^(ts|bs)_[a-z0-9]+$/.test(k);
+const tryK=k=>/^(ts|bs|cp)_[a-z0-9]+$/.test(k);
 const expCount=(X,p)=>Object.keys(X||{}).filter(k=>EXPK.has(k)&&(!p||k.startsWith(p))).length;
 // Emblemas com níveis (até 8): Bronze, Prata, Ouro, Platina, Diamante, Rubi, Esmeralda e Lenda. Os de dias seguidos vão até 365.
 const BDG=[['cesta','🏀','Cesta certa','Vencedores certos nos palpites',[1,10,50,100,250,500,1000]],['buzzer','⏱️','Buzzer Beater','Acertos em jogos decididos por até 3 pontos ou na prorrogação',[1,5,15,30,60,100]],['zebra','🦓','Caçador de Zebras','Acertos contra a estatística (time com menos chance)',[3,10,25,50,100,200]],['quente','🔥','Mão Quente','Vencedores certos em sequência',[5,10,15,20,30,40]],['perfeito','💯','Jogo Perfeito','Dias perfeitos com 5 jogos ou mais',[1,3,10,20,40,80]],['ferro','🛡️','Homem de Ferro','Dias seguidos com palpite',[7,30,60,100,180,270,365]],['rei','👑','Rei da Rodada','1º lugar do dia num grupo com 3 ou mais',[1,10,30,60,100,200]],['dinastia','🏆','Dinastia','Vezes em 1º lugar do dia 3 dias seguidos no mesmo grupo',[1,3,5,10,20]],['fiel','❤️','Torcedor Fiel','Vitórias do Meu time acertadas',[5,20,50,82,120,164]],['anfitriao','🤝','Anfitrião','Amigos que entraram pelo seu convite',[1,5,15,30,50]],['convidado','🎟️','Chegou de convite','Entrou num grupo pelo convite de um amigo',[1]],['maratona','📺','Maratonista','Jogos que você assistiu',[5,25,82,150,250,365,500,1000]],['pipoca','🍿','Sequência de pipoca','Dias seguidos assistindo jogos',[3,7,30,60,100,180,365]],['coruja','🦉','Coruja','Jogos assistidos que começam depois da meia-noite',[1,5,15,30,60,100]],['sofa','🛋️','Torcedor de sofá','Jogos do Meu time assistidos',[5,20,50,82,120,164]]];
-BDG.push(['colecao','👟','Colecionador de tênis','Modelos de tênis diferentes que o seu jogador já usou',[3,10,20,30]],['bolas','🏀','Dono da bola','Bolas diferentes que o seu jogador já usou',[3,7,10,14]]);
+BDG.push(['colecao','👟','Colecionador de tênis','Modelos de tênis diferentes que o seu jogador já usou',[3,10,20,30]],['bolas','🏀','Dono da bola','Bolas diferentes que o seu jogador já usou',[3,7,10,14]],['olheiro','🔎','Olheiro','Jogadores diferentes que você já comparou',[2,10,25,50,100,200]]);
 BDG.push(['explorador','🧭','Explorador','Telas e opções usadas pela primeira vez',[10,20,30,EXPF.length]],['estilista','🎨','Estilista','Itens do Meu jogador personalizados',[2,5,8,EXPF.filter(f=>f[0].startsWith('j_')).length]],['aluno','🎓','Aluno aplicado','Fez o guia de boas-vindas',[1]]);
 // Colecionador de emblemas: soma dos níveis conquistados em todos os outros emblemas
 {const tot=BDG.reduce((a,b)=>a+b[4].length,0);BDG.push(['emblemas','🎖️','Colecionador de emblemas','Níveis conquistados somando todos os emblemas',[5,15,30,50,70,90,tot]])}
@@ -3497,7 +3681,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.16.9';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.16.10';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // ===== Dados guardados no repositório (data/nba.json), atualizados sozinhos pela GitHub Action =====
 let GH=null;
 async function ghData(){
@@ -3601,7 +3785,7 @@ function badges(uid){
   let rei=0,din=0;
   (((BF.players[uid]||{}).groups)||[]).forEach(gid=>{let r3=0;allDates().filter(d=>d<=META.dia).forEach(d=>{const gs=roundGames(d);if(!gs.length||!gs.every(g=>g.res))return;const rows=rankRows(gid,d,'d').filter(r=>r.made);if(rows.length<3)return;const me=rows.find(r=>r.u===uid);if(me&&me.rank===1&&me.pts>0){rei++;r3++;if(r3===3)din++}else r3=0})});
   const host=Object.keys(BF.players).filter(u=>u!==uid&&Object.values(BF.players[u].by||{}).includes(uid)).length;
-  const V={cesta:hits,buzzer:buzz,zebra:zeb,quente:hot,perfeito:perf,ferro:career(uid).best,rei,dinastia:din,fiel,anfitriao:host,convidado:Object.keys((BF.players[uid]||{}).by||{}).length?1:0,maratona:career(uid).wN,pipoca:career(uid).wBest,coruja:career(uid).wNight,sofa:career(uid).wFav,explorador:expCount(career(uid).X),colecao:Object.keys(career(uid).X).filter(k=>k.startsWith('ts_')).length,bolas:Object.keys(career(uid).X).filter(k=>k.startsWith('bs_')).length,estilista:expCount(career(uid).X,'j_'),aluno:career(uid).X.g_tour?1:0};
+  const V={cesta:hits,buzzer:buzz,zebra:zeb,quente:hot,perfeito:perf,ferro:career(uid).best,rei,dinastia:din,fiel,anfitriao:host,convidado:Object.keys((BF.players[uid]||{}).by||{}).length?1:0,maratona:career(uid).wN,pipoca:career(uid).wBest,coruja:career(uid).wNight,sofa:career(uid).wFav,explorador:expCount(career(uid).X),colecao:Object.keys(career(uid).X).filter(k=>k.startsWith('ts_')).length,bolas:Object.keys(career(uid).X).filter(k=>k.startsWith('bs_')).length,olheiro:Object.keys(career(uid).X).filter(k=>k.startsWith('cp_')).length,estilista:expCount(career(uid).X,'j_'),aluno:career(uid).X.g_tour?1:0};
   const L=BDG.filter(b=>b[0]!=='emblemas').map(([id,ic,nm,ds,th])=>{const v=V[id]||0;let t=0;th.forEach(x=>{if(v>=x)t++});return {id,ic,nm,ds,v,t,n:th.length,th,next:th[t],prev:t?th[t-1]:0}});
   const sum=L.reduce((a,b)=>a+b.t,0),E=BDG.find(b=>b[0]==='emblemas');let et=0;E[4].forEach(x=>{if(sum>=x)et++});
   L.push({id:'emblemas',ic:E[1],nm:E[2],ds:E[3],v:sum,t:et,n:E[4].length,th:E[4],next:E[4][et],prev:et?E[4][et-1]:0});
@@ -3665,7 +3849,7 @@ function myProg(){
 }
 function progUI(){
   try{const el=$('#prog');if(!el)return;const p=myProg();
-    el.innerHTML='<span class="plv" title="'+p.xp+' XP'+(p.nx?' · faltam '+(p.nx-p.xp)+' XP para o próximo nível':'')+'"><b>⭐ Nv '+p.lv+'</b> '+esc(p.name)+'<i class="pbar"><i style="width:'+p.pct+'%"></i></i></span><span title="'+(p.me?'Dias seguidos com palpite':'Dias seguidos assistindo jogos')+'">🔥 '+p.streak+' '+(p.streak===1?'dia':'dias')+'</span><span title="Jogos assistidos">📺 '+p.wN+'</span>';
+    el.innerHTML='<span class="plv" title="'+p.xp+' XP'+(p.nx?' · faltam '+(p.nx-p.xp)+' XP para o próximo nível':'')+'"><b>⭐ Nv '+p.lv+'</b> '+esc(p.name)+'<i class="pbar"><i style="width:'+p.pct+'%"></i><em>'+p.pct+'%</em></i></span><span title="'+(p.me?'Dias seguidos com palpite':'Dias seguidos assistindo jogos')+'">🔥 '+p.streak+' '+(p.streak===1?'dia':'dias')+'</span><span title="Jogos assistidos">📺 '+p.wN+'</span>';
     el.setAttribute('aria-label','Nível '+p.lv+', '+p.name+', '+p.xp+' XP. '+p.streak+' dias seguidos. '+p.wN+' jogos assistidos. Toque para ver os níveis.')}catch(e){}
 }
 function seasonPhase(d){return d<'2026-10-21'?'Pré-temporada':d<='2027-04-12'?'Temporada regular':d<='2027-04-17'?'Play-in':d<='2027-06-25'?'Playoffs':'Fora de temporada'}
@@ -4043,7 +4227,8 @@ const GUIDE={
  v_tabela:[['#bE','🧭 Costa Leste e Costa Oeste','Cada time disputa vaga só contra os do próprio lado. Troque de costa aqui.'],['#stMode','📂 Como abrir os times','Um por vez fecha o time anterior ao abrir outro; Abrir todos mostra o elenco de todos; Recolher todos fecha tudo.'],['#st','👆 Toque num time','Abre o elenco: jogadores, jogos, pontos, rebotes e assistências. Toque no título de uma coluna para ordenar.']],
  v_lideres:[['#cats','📊 Estatística','Escolha pontos, rebotes, assistências e outras.'],['#lead','🏆 Os melhores da temporada','Lista dos líderes da estatística escolhida, com os desenhos dos jogadores.']],
  v_recordes:[['#rcats','📜 Tipo de recorde','Escolha o tipo de pontuação.'],['#rscope','🔎 Onde vale','Troque entre os recordes disponíveis.']],
- v_guia:[['#v-guia .steps','📘 NBA para iniciantes','O básico do basquete e o significado das siglas em inglês que aparecem no app (W, L, PCT, GB…).']],
+ v_guia:[['.gidx','📑 Tópicos','Toque num tópico para ir direto à explicação: regras, pontos, faltas, posições, temporada, tabela, estatísticas, termos e mais, sempre com exemplos.'],['.gtour','▶️ Tutorial do app','Já sabe o básico? Veja onde fica cada coisa no app.']],
+ v_comp:[['.cmpF','⚖️ Escolha os jogadores','Para cada lado, primeiro o time e depois o jogador.'],['#cmpCards','🃏 Cartas','Cada jogador vira uma carta colecionável nas cores do time dele.'],['#cmpTab','📊 Comparativo','Números de cada um e barras com a fatia de cada jogador. O destaque mostra quem leva vantagem. Cada jogador novo comparado conta para o emblema 🔎 Olheiro.']],
  m_ct:[['#ctNav','⚙️ Sua conta','Visual (claro, escuro ou automático), Avisos, Emblemas (cada um com até 8 níveis, mais o Colecionador de emblemas), Níveis e itens e Ajuda, onde você liga ou desliga estas dicas.']],
  m_me:[['#pname','✍️ Nome na camisa','Até 12 letras.'],['#wheel','🔢 Número','A roleta mostra só os números disponíveis no seu time. Trocou? Ele faz joinha.'],['#faces','😊 Rosto','10 expressões, cada uma com a sua reação: feliz pula, triste abaixa a cabeça, bravo cruza os braços, determinado bate bola…'],['#sw','🎨 Tom de pele','Escolha um dos 6 tons.'],['#shoeW','👟 Tênis','Arraste para escolher. No 🎲 Aleatório diário ele troca de tênis todo dia, sem repetir o do dia anterior.'],['#ballW','🏀 Bola','Com uma bola escolhida, o jogador segura e usa a bola nas reações e na comemoração.'],['#rndBtn','🎲 Aleatório','Sorteia tudo de uma vez.'],['#hcats','💇 Penteado','Escolha o cabelo. A cor fica na roleta ao lado do número.']],
  m_bf:[['#tabBF','🤝 Basketball Friends','Crie um grupo ou entre com um convite e palpite em quem vence cada jogo antes de começar. Acertar contra a estatística dá bônus.']]
@@ -4052,7 +4237,7 @@ function tourWelcome(force){
   if(TOUR)return;
   const st=[[null,'Bem-vindo ao NBA no bolso! 🏀','Em menos de 1 minuto eu mostro onde fica cada coisa. Dá para pular quando quiser.'],
    ['#fav','⭐ Meu time','Escolha o seu time do coração. As cores dele aparecem no app e os jogos dele ganham destaque.'],
-   ['nav.tabs','📱 As telas do app','Jogos, Lances (vídeos oficiais), Rodadas, Tabela, Líderes, Recordes e Guia, que explica o basquete do zero.'],
+   ['nav.tabs','📱 As telas do app','Jogos, Lances (vídeos oficiais), Rodadas, Tabela, Líderes, Recordes, Comparar (jogador × jogador) e Guia, que explica o basquete do zero. No celular, arraste a barra para ver todas.'],
    ['#wk','📅 Dias da semana','Toque num dia para ver os jogos dele.'],
    ['#today','🏀 Jogos','Toque num jogo para ver o placar por quarto. A TV com pipoca marca "Assisti?" e dá XP.'],
    ['#skinBtn','🧑 Seu jogador e sua conta','Monte o seu jogador, mude o visual, veja avisos, emblemas e níveis e jogue o Basketball Friends com os amigos.'],
@@ -4074,7 +4259,8 @@ function tourRun(steps,opt){
 function tourShow(){
   const T_=TOUR;if(!T_)return;const s=T_.S[T_.i],sp=T_.o.querySelector('.tsp'),c=T_.o.querySelector('.tcard'),last=T_.i===T_.S.length-1,el=s[0]&&document.querySelector(s[0]);
   let bt='';
-  if(s[3]==='fim')bt='<button type="button" class="bfbtn pri" data-tg="on">✅ Ligar dicas em cada tela</button><button type="button" class="bfbtn" data-tg="off">Agora não</button>';
+  if(s[3]==='ask')bt='<button type="button" class="bfbtn pri" data-tg="yes">✅ Sim, sei o básico</button><button type="button" class="bfbtn" data-tg="no">📘 Não, quero aprender</button>';
+  else if(s[3]==='fim')bt='<button type="button" class="bfbtn pri" data-tg="on">✅ Ligar dicas em cada tela</button><button type="button" class="bfbtn" data-tg="off">Agora não</button>';
   else bt=(T_.i?'<button type="button" class="bfbtn" data-tg="prev">Voltar</button>':'')+'<button type="button" class="bfbtn pri" data-tg="next">'+(last?'Entendi':'Próximo')+'</button>';
   c.innerHTML='<div class="tct"><span>'+(T_.S.length>1?(T_.i+1)+' de '+T_.S.length:'Dica')+'</span><button type="button" class="tx" data-tg="skip" aria-label="Fechar o guia">'+(T_.kind==='welcome'&&s[3]!=='fim'?'Pular':'✕')+'</button></div><h4>'+s[1]+'</h4><p>'+s[2]+'</p><div class="tnav">'+bt+'</div>'+(T_.kind==='screen'?'<button type="button" class="toff" data-tg="hoff">Desligar as dicas em cada tela</button>':'');
   if(el&&!el.closest('header.top,nav.tabs')){
@@ -4083,7 +4269,7 @@ function tourShow(){
     else el.scrollIntoView({block:'center',behavior:'instant'});
   }
   tourPos();requestAnimationFrame(tourPos);setTimeout(tourPos,320);
-  const f=c.querySelector('[data-tg=next],[data-tg=on]');if(f)f.focus({preventScroll:true});
+  const f=c.querySelector('[data-tg=next],[data-tg=on],[data-tg=yes]');if(f)f.focus({preventScroll:true});
 }
 function tourPos(){
   const T_=TOUR;if(!T_)return;const s=T_.S[T_.i],sp=T_.o.querySelector('.tsp'),c=T_.o.querySelector('.tcard'),el=s[0]&&document.querySelector(s[0]);
@@ -4104,6 +4290,9 @@ document.addEventListener('click',e=>{
   if(!TOUR)return;const b=e.target.closest('.tour [data-tg]');if(!b)return;e.preventDefault();e.stopPropagation();const a=b.dataset.tg;
   if(a==='next'){if(TOUR.i<TOUR.S.length-1){TOUR.i++;tourShow()}else tourEnd(true)}
   else if(a==='prev'){if(TOUR.i>0){TOUR.i--;tourShow()}}
+  else if(a==='yes'||a==='no'){const T_=TOUR;TOUR=null;T_.o.remove();try{localStorage.setItem('nba-basic',a==='yes'?'sim':'nao')}catch(x){}
+    if(a==='yes')setTimeout(()=>tourWelcome(),250);
+    else{location.hash='guia';setTimeout(()=>toast('📘 Comece pelos tópicos do Guia<small style="display:block;font-size:15px">Quando quiser, o tutorial do app fica no topo do Guia</small>','#e8590c',{ms:4200}),400)}}
   else if(a==='skip')tourEnd(false);
   else if(a==='on')tourEnd(true,true);
   else if(a==='off')tourEnd(true,false);
@@ -4118,7 +4307,8 @@ function tourMaybe(){
   const gateOn=WEB&&!$('#gate').hidden,sheet=!$('#sheet').hidden,waitPrefs=WEB&&FBU&&FBOK&&!PREFOK&&tourTry<8;
   if(gateOn||sheet||waitPrefs||(document.querySelector('.fx')&&tourTry<6)){if(tourTry<200)setTimeout(tourMaybe,1500);return}
   if(location.hash&&!['#jogos',''].includes(location.hash))location.hash='jogos';
-  tourWelcome();
+  let ans='';try{ans=localStorage.getItem('nba-basic')||''}catch(e){}
+  if(ans)tourWelcome();else tourRun([[null,'🏀 Bem-vindo ao NBA no bolso!','Você sabe o básico do basquete?<br><small>Se não souber, começamos pelo Guia, que explica tudo do zero. Se souber, mostramos onde fica cada coisa no app.</small>','ask']],{kind:'ask'});
 }
 // Ganchos das primeiras vezes
 $('#fav').addEventListener('change',()=>{if(fav)expHit('a_fav')});
@@ -4146,6 +4336,9 @@ $('#hcats').addEventListener('click',e=>{if(e.target.closest('[data-h]'))expHit(
 document.querySelectorAll('.gbtn').forEach(b=>b.addEventListener('click',()=>expHit('j_sexo')));
 $('#vsel').addEventListener('click',e=>{if(e.target.closest('[data-v]'))expHit('j_vista')});$('#pv').addEventListener('click',()=>expHit('j_vista'));
 $('#tabBF').addEventListener('click',e=>{const b=e.target.closest('[data-act]'),a=b&&b.dataset.act;if(a==='w')expHit('b_palpite');else if(a==='create'||a==='join')expHit('b_grupo');else if(a==='copy'||a==='share')expHit('b_convite');else if(e.target.closest('a[href^="https://wa.me"]'))expHit('b_convite')});
+$('#v-guia').addEventListener('click',e=>{const t=e.target.closest('[data-tour]');if(t){e.preventDefault();location.hash='jogos';setTimeout(()=>tourWelcome(true),450);return}
+  const g=e.target.closest('[data-g]');if(!g)return;e.preventDefault();const el=document.getElementById(g.dataset.g);if(!el)return;
+  const hh=(document.querySelector('header.top')||{}).offsetHeight||0;window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-hh-10),behavior:RM?'auto':'smooth'});if(g.dataset.g!=='v-guia')expHit('a_guia')});
 $('#tabCt').addEventListener('click',e=>{const b=e.target.closest('[data-n],[data-th],[data-csec],[data-hl],[data-tour]');if(!b)return;if(b.dataset.hl){helpSet(b.dataset.hl==='1');return}if(b.dataset.tour){$('#sheet').hidden=true;document.body.style.overflow='';if(location.hash&&location.hash!=='#jogos')location.hash='jogos';setTimeout(()=>tourWelcome(true),350);return}if(b.dataset.n==='perm')expHit('a_notif');if(b.dataset.csec){ctSec=b.dataset.csec;ctSecUI();return}if(b.dataset.th){theme=b.dataset.th;try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme();savePrefs()}else if(b.dataset.n==='perm')Notification.requestPermission().then(()=>ntfUI())});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&WEB){if(Date.now()-liveAt>25000)livePoll();if(Date.now()-syncAt>5*60000)espnSync(Date.now()-syncAt>20*60000)}});
 acctUI();if(WEB){try{GUEST=localStorage.getItem('nba-guest')==='1';ACCH=localStorage.getItem('nba-acc')==='1'}catch(e){}gateRender();fbStart();pwaInit();livePoll();ghData().finally(()=>espnSync(true));setInterval(()=>espnSync(false),5*60000);setInterval(()=>espnSync(true),20*60000)}

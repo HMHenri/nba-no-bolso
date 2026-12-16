@@ -2,6 +2,46 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.16.10
+
+**Barra de nível**
+- A porcentagem completada aparece dentro da própria barra, no topo.
+
+**Guia refeito**
+- Índice de tópicos no começo da tela: tocar num tópico rola a página até a explicação, e cada tópico tem "↑ Voltar aos tópicos".
+- 12 tópicos, quase todos com exemplo prático:
+  - o jogo em 1 minuto;
+  - como se marca ponto;
+  - tempo e prorrogação;
+  - faltas e lances livres;
+  - as 5 posições;
+  - como funciona a temporada (Copa NBA, All-Star, play-in, playoffs);
+  - como ler a tabela (com o cálculo de jogos atrás);
+  - estatísticas e siglas;
+  - termos da transmissão;
+  - draft, trocas e contratos;
+  - horários no Brasil;
+  - usando o NBA no bolso.
+- Botão "▶️ Ver o tutorial do app" no topo e no fim do Guia.
+
+**Primeiro acesso**
+- Quem é novo vê a pergunta "Você sabe o básico do basquete?":
+  - **Sim** abre o tutorial do app;
+  - **Não** leva para o Guia; o tutorial fica no topo do Guia e aparece na próxima visita.
+- A resposta fica no aparelho (`nba-basic`).
+
+**Nova aba Comparar (entre Recordes e Guia)**
+- No celular, a barra de abas rola para o lado, e a aba aberta fica sempre visível.
+- Filtros em cascata Time → Jogador para cada lado. Por padrão, compara o cestinha do Meu time com o maior cestinha de outro time.
+- Cartas colecionáveis nas cores de cada time, com desenho do jogador, posição, logo e PTS/REB/AST.
+- Comparativo com números, barras nas cores dos times e a porcentagem de cada um.
+  - Estatísticas: pontos, rebotes, assistências, roubos, tocos, bolas de 3, FG%, 3P%, LL%, minutos, erros (menos é melhor), jogos, pontos na temporada, duplos e triplos-duplos e % dos pontos do time.
+  - Mostra quem leva vantagem em mais estatísticas.
+  - No site, a ESPN agora também traz roubos, tocos, aproveitamentos, minutos, erros e duplos/triplos-duplos. No link do Claude aparecem os números guardados.
+- Novo emblema **🔎 Olheiro**: jogadores diferentes comparados (2/10/25/50/100/200).
+- Novos itens nas primeiras vezes: abrir a tela Comparar, comparar dois jogadores e usar o índice do Guia.
+- Ajuda, guias de tela e tutorial atualizados.
+
 ## 2026.12.16.9
 
 **Correções na esteira do Meu time**
