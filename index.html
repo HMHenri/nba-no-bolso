@@ -69,7 +69,7 @@ button,select{font:inherit;color:inherit}
       <section class="ctS" data-sec="niveis" hidden><div id="ctLvl"></div></section>
       <section class="ctS" data-sec="ajuda" hidden><h4>🧭 Ajuda</h4><div class="swl">Dicas em cada tela</div><div class="seg3 two" id="hlpSeg" role="group" aria-label="Dicas em cada tela"><button type="button" data-hl="1">✅ Ligadas</button><button type="button" data-hl="0">Desligadas</button></div><p class="note">Ligadas: toda vez que você abrir uma tela (Jogos, Tabela, Meu jogador…), aparece um guia rápido mostrando o que dá para fazer nela.</p><div class="bfbtns"><button type="button" class="bfbtn" data-tour="1">▶️ Ver o guia de boas-vindas de novo</button></div>
       <details class="hlpG"><summary>📖 O que tem em cada tela</summary>
-      <p><b>Topo</b> · ⭐ nível com a barra até o próximo, 🔥 dias seguidos e 📺 jogos assistidos (toque para ver os níveis). Embaixo, a temporada fica fixa à esquerda e uma esteira mostra o Meu time no dia escolhido em Jogos (hoje, por padrão): jogo ou resultado, chance de vitória, ginásio e TV, último e próximo jogo, campanha, sequência, casa e fora, pontos e cestinhas. Toque na esteira para pausar. ⭐ Meu time pinta o app nas cores do time.</p>
+      <p><b>Topo</b> · ⭐ nível com a barra até o próximo, 🔥 dias seguidos e 📺 jogos assistidos (toque para ver os níveis). Embaixo, a temporada fica fixa à esquerda e uma esteira mostra o Meu time no dia escolhido em Jogos (hoje, por padrão): jogo ou resultado, chance de vitória, ginásio e TV, último e próximo jogo, campanha, sequência, casa e fora, pontos e cestinhas. Toque na esteira para pausar e toque de novo para continuar. Ela fica girando as mesmas informações e só troca quando surge algo novo do dia (no fim da volta) ou quando você escolhe outro dia. ⭐ Meu time pinta o app nas cores do time.</p>
       <p><b>Jogos</b> · dias da semana, jogos de hoje (toque para o placar por quarto; antes do jogo, a chance de vitória), 📺 "Assisti?" (vale XP) e resultados de ontem.</p>
       <p><b>Lances</b> · vídeos oficiais, com filtros. <b>Rodadas</b> · resultados, cestinhas e gráfico de um time. <b>Tabela</b> · Costa Leste e Oeste; toque num time para o elenco; Um por vez, Abrir todos e Recolher todos. <b>Líderes</b> e <b>Recordes</b> · escolha a estatística. <b>Guia</b> · o básico do basquete e as siglas.</p>
       <p><b>Meu jogador</b> · nome, número (joinha), cor do cabelo (olha para cima), rosto com 10 expressões (cada uma com a sua reação), pele (dois joinhas), 👟 30 tênis e 🏀 14 bolas (arraste; 🎲 Aleatório diário troca todo dia sem repetir), Frente/Costas/Lado, sexo, 🎲 Aleatório, penteado e som da torcida. Vitória e derrota usam o seu visual, o tênis e a bola.</p>
@@ -349,7 +349,9 @@ section.view.on{display:block}
 .subbar{overflow:hidden;padding:5px 0 5px 10px}.sbfix{display:inline-flex;align-items:center;gap:6px;padding-right:8px;position:relative;z-index:1}
 .subbar .tk{flex:1 1 auto;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 18px),transparent);cursor:pointer}
 .tkt{display:inline-flex;white-space:nowrap;will-change:transform;animation:tkmove var(--tkd,40s) linear infinite}
-.tk:hover .tkt,.tk.pause .tkt{animation-play-state:paused}
+.tk.pause .tkt{animation-play-state:paused}
+@media (hover:hover) and (pointer:fine){.tk:hover .tkt{animation-play-state:paused}}
+.subbar .tk{position:relative}.tk.pause::after{content:"⏸";position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:12px;background:var(--card);border-radius:6px;padding:0 3px}.tke{margin:0 14px;opacity:.75}
 .tkb{display:inline-flex;align-items:center}.tki{display:inline-flex;align-items:center;gap:4px}.tki b{color:var(--ink)}.tks{opacity:.5;margin:0 10px}
 @keyframes tkmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.tkt{animation:none}.subbar .tk{overflow-x:auto}}
@@ -3495,7 +3497,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.16.8';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.16.9';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // ===== Dados guardados no repositório (data/nba.json), atualizados sozinhos pela GitHub Action =====
 let GH=null;
 async function ghData(){
@@ -3698,21 +3700,30 @@ function tkItems(k,d){
     I.push('🏠 Em casa '+r[5]+' · ✈️ Fora '+r[6]);
     I.push('🎯 Faz '+String(r[7]).replace('.',',')+' e sofre '+String(r[8]).replace('.',',')+' pontos por jogo')}
   try{const R=(rostGet()||{})[k];if(R&&R.length){const b=[...R].sort((x,y)=>y.ppg-x.ppg)[0];I.push('🏆 Cestinha da temporada: '+esc(accName?accName(b.n):b.n)+', '+String(b.ppg).replace('.',',')+' pontos por jogo')}}catch(e){}
-  return I;
+  return I.filter((t,i)=>I.indexOf(t)===i);
 }
-let tkLast='';
+let tkLast='',tkView='',tkPend=null;
 function subbarUI(){
   const el=$('#subbar');if(!el)return;const d=typeof wsel==='string'&&wsel?wsel:META.dia,ph=seasonPhase(d).replace('Temporada regular','Fase regular');
   const I=fav&&T[fav]?tkItems(fav,d):['⭐ Escolha o seu time em <b>Meu time</b> para ver aqui o jogo, a campanha e as novidades dele','📅 <b>'+tkDay(d)+'</b>: '+((d===META.dia?TODAY.length:(typeof WEEK!=='undefined'?WEEK:[]).filter(g=>g[0]===d).length+GAMES.filter(g=>g[0]===d).length))+' jogos','🏀 '+GAMES.length.toLocaleString('pt-BR')+' de 1.230 jogos da temporada disputados'];
-  const body=I.map(t=>'<span class="tki">'+t+'</span>').join('<span class="tks">•</span>')+'<span class="tks">•</span>';
-  const key=(fav||'')+'|'+d+'|'+body;
-  if(!el.querySelector('.tk')){el.innerHTML='<span class="sbfix"><span class="sbs" title="Temporada 2026-27">🏀 2026-27</span><span class="sbp"></span></span><div class="tk" role="marquee" aria-label="Informações do Meu time"><div class="tkt"></div></div>';
-    const tk=el.querySelector('.tk');tk.addEventListener('click',()=>tk.classList.toggle('pause'))}
+  const body=I.map(t=>'<span class="tki">'+t+'</span>').join('<span class="tks">•</span>')+'<span class="tke" aria-hidden="true">🏀</span>';
+  const view=(fav||'')+'|'+d,key=view+'|'+body;
+  if(!el.querySelector('.tk')){el.innerHTML='<span class="sbfix"><span class="sbs" title="Temporada 2026-27">🏀 2026-27</span><span class="sbp"></span></span><div class="tk" role="marquee" aria-label="Informações do Meu time" title="Toque para pausar ou continuar"><div class="tkt"></div></div>';
+    const tk=el.querySelector('.tk'),tr=el.querySelector('.tkt');
+    tk.addEventListener('click',e=>{e.preventDefault();tk.classList.toggle('pause')});
+    // conteúdo novo do mesmo dia entra só no fim da volta, sem fazer a esteira recomeçar no meio
+    tr.addEventListener('animationiteration',()=>{if(tkPend){const p=tkPend;tkPend=null;tkApply(p.body,p.label,0)}});
+  }
   el.querySelector('.sbp').textContent=ph;
-  if(key===tkLast)return;tkLast=key;
-  const tk=el.querySelector('.tk'),tr=el.querySelector('.tkt');tr.innerHTML='<span class="tkb">'+body+'</span><span class="tkb" aria-hidden="true">'+body+'</span>';
-  tk.setAttribute('aria-label',(fav&&T[fav]?T[fav][0]+': ':'')+I.map(t=>t.replace(/<[^>]+>/g,'').replace(/[.]+$/,'')).join('. '));
-  requestAnimationFrame(()=>{const w=tr.firstChild.getBoundingClientRect().width;tr.style.setProperty('--tkd',Math.max(12,w/42).toFixed(1)+'s');tr.style.animation='none';void tr.offsetWidth;tr.style.animation=''});
+  const label=(fav&&T[fav]?T[fav][0]+': ':'')+I.map(t=>t.replace(/<[^>]+>/g,'').replace(/[.]+$/,'')).join('. ');
+  if(key===tkLast){tkPend=null;return}tkLast=key;
+  if(view!==tkView||RM||!el.querySelector('.tkb')){tkView=view;tkPend=null;tkApply(body,label,1)}else tkPend={body,label};
+}
+function tkApply(body,label,restart){
+  const el=$('#subbar'),tk=el.querySelector('.tk'),tr=el.querySelector('.tkt');
+  tr.innerHTML='<span class="tkb">'+body+'</span><span class="tkb" aria-hidden="true">'+body+'</span>';tk.setAttribute('aria-label',label);
+  const w=tr.firstChild.getBoundingClientRect().width;if(w)tr.style.setProperty('--tkd',Math.max(12,w/42).toFixed(1)+'s');
+  if(restart){tr.style.animation='none';void tr.offsetWidth;tr.style.animation=''}
 }
 function myGroups(){return (((BF.players[BF.uid]||{}).groups)||[]).filter(g=>BF.groups[g])}
 function createGroup(){

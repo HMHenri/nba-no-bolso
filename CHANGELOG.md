@@ -2,6 +2,13 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.16.9
+
+**Correções na esteira do Meu time**
+- Pausar e continuar com toques seguidos sempre funciona. No celular, o toque deixava a esteira presa em "pausada", porque o efeito de passar o mouse em cima continuava ativo. Agora esse efeito só existe no computador, e aparece um ⏸ enquanto está pausada.
+- A esteira não recomeça mais do início a cada atualização de dados. Ela fica girando as mesmas informações. Quando chega algo novo do dia (placar, cestinha, dados da ESPN), a troca acontece no fim da volta. Ao escolher outro dia ou outro time, a troca é na hora.
+- Itens repetidos são removidos, e um 🏀 marca o fim de cada volta.
+
 ## 2026.12.16.8
 
 **Sub-barra da temporada com esteira do Meu time**
