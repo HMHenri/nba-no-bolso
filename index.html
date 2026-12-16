@@ -61,11 +61,14 @@ button,select{font:inherit;color:inherit}
   <div class="sheetIn card">
     <div class="shHead"><div class="mtabs three" role="tablist" aria-label="Menu do jogador"><button type="button" role="tab" id="tbCt" aria-selected="true" aria-controls="tabCt">⚙️ Conta</button><button type="button" role="tab" id="tbMe" aria-selected="false" aria-controls="tabMe">Meu jogador</button><button type="button" role="tab" id="tbBF" aria-selected="false" aria-controls="tabBF">Basketball Friends</button><button type="button" role="tab" id="tbAd" aria-selected="false" aria-controls="tabAd" hidden>🔑 Acessos</button></div><button type="button" class="shX" id="sheetClose" aria-label="Fechar">✕</button></div>
     <div id="tabCt" role="tabpanel" aria-labelledby="tbCt" hidden>
-      <section class="ctS"><h4>👤 Conta</h4><div id="ctAcc"></div><div class="bfbtns"><button type="button" class="bfbtn" id="acct" hidden></button></div></section>
-      <section class="ctS"><h4>🎨 Visual</h4><div class="seg3" id="thSeg" role="group" aria-label="Visual do app"><button type="button" data-th="auto">🌓 Automático</button><button type="button" data-th="light">☀️ Claro</button><button type="button" data-th="dark">🌙 Escuro</button></div></section>
-      <section class="ctS"><h4>🔔 Avisos <small id="bellN"></small></h4><div id="ntfPerm"></div><div id="ntfList"></div></section>
-      <section class="ctS" id="ctInst" hidden><h4>📲 Instalar app</h4><p class="note" style="margin:0 0 8px">Coloque o NBA no bolso na tela inicial do celular ou do computador, como um aplicativo.</p><button type="button" class="bfbtn pri" id="instBtn">Instalar app</button></section>
-      <section class="ctS" id="ctAdm" hidden><h4>🔑 Administração</h4><p class="note" style="margin:0 0 8px">Libere os e-mails que podem entrar e mande os convites.</p><button type="button" class="bfbtn" id="adBtn">Abrir painel administrativo</button></section>
+      <div class="cats ctNav" id="ctNav" role="group" aria-label="Seções da conta"><button type="button" data-csec="conta">👤 Conta</button><button type="button" data-csec="visual">🎨 Visual</button><button type="button" data-csec="avisos">🔔 Avisos<i id="bellN"></i></button><button type="button" data-csec="emblemas">🏅 Emblemas</button><button type="button" data-csec="niveis">⭐ Níveis e itens</button><button type="button" data-csec="app" id="ctNavApp" hidden>📲 Instalar app</button><button type="button" data-csec="admin" id="ctNavAdm" hidden>🔑 Administração</button></div>
+      <section class="ctS" data-sec="conta"><h4>👤 Conta</h4><div id="ctAcc"></div><div class="bfbtns"><button type="button" class="bfbtn" id="acct" hidden></button></div></section>
+      <section class="ctS" data-sec="visual" hidden><h4>🎨 Visual</h4><div class="seg3" id="thSeg" role="group" aria-label="Visual do app"><button type="button" data-th="auto">🌓 Automático</button><button type="button" data-th="light">☀️ Claro</button><button type="button" data-th="dark">🌙 Escuro</button></div><p class="note">Automático segue o modo do seu celular ou computador. A escolha vale para este aparelho.</p></section>
+      <section class="ctS" data-sec="avisos" hidden><h4>🔔 Avisos</h4><div id="ntfPerm"></div><div id="ntfList"></div></section>
+      <section class="ctS" data-sec="emblemas" hidden><div id="ctBdg"></div></section>
+      <section class="ctS" data-sec="niveis" hidden><div id="ctLvl"></div></section>
+      <section class="ctS" data-sec="app" id="ctInst" hidden><h4>📲 Instalar app</h4><p class="note" style="margin:0 0 8px">Coloque o NBA no bolso na tela inicial do celular ou do computador, como um aplicativo.</p><button type="button" class="bfbtn pri" id="instBtn">Instalar app</button></section>
+      <section class="ctS" data-sec="admin" id="ctAdm" hidden><h4>🔑 Administração</h4><p class="note" style="margin:0 0 8px">Libere os e-mails que podem entrar e mande os convites.</p><button type="button" class="bfbtn" id="adBtn">Abrir painel administrativo</button></section>
     </div>
     <div id="tabMe" role="tabpanel" aria-labelledby="tbMe" hidden>
     <h3 id="sheetT">👤 Seu jogador</h3>
@@ -532,12 +535,23 @@ nav.tabs a[aria-current=page]{color:var(--org)}
 .rbar{height:5px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:5px;max-width:220px}
 .rbar b{display:block;height:100%;background:var(--org)}
 .bfrk .bfr{padding-top:18px}
-.zav{position:relative;display:inline-block;line-height:0}
-.zb{position:absolute;left:50%;top:-16px;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 5px;font-size:12px;line-height:16px;white-space:nowrap;z-index:1;box-shadow:0 2px 6px rgba(0,0,0,.12)}
-.zbtn{border:0;background:none;font-size:17px;cursor:pointer;padding:0 4px;min-height:28px;vertical-align:-2px}
-.zpick{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 2px}
-.zpick button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:21px;cursor:pointer}
 .mr{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bfrk .bfr{padding-top:10px;grid-template-columns:26px 40px minmax(0,1fr) auto auto}
+.bfr .pk{grid-column:3/-1}
+.bfr .ac{font:800 22px/1 "Barlow Condensed",sans-serif;text-align:center;color:var(--pos);min-width:46px}
+.bfr .ac small,.bfr .v small.mu,.bfr .v small:only-child{display:block;font:700 11px Barlow,sans-serif;color:var(--mut);margin-top:2px;text-align:center}
+.ctNav{flex-wrap:wrap;overflow:visible;margin-bottom:6px}
+.ctNav button{min-height:40px;padding:0 12px;position:relative}
+.ctNav i{position:absolute;top:-6px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--west);color:#fff;font:800 11px/18px Barlow,sans-serif;font-style:normal;text-align:center}
+.ctNav i:empty{display:none}
+#tabCt .ctS{border-bottom:0;padding-top:6px}
+.wp{margin-top:10px}
+.wpl{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font:800 16px/1.1 "Barlow Condensed",sans-serif}
+.wpl span{color:light-dark(var(--tc),color-mix(in oklab,var(--tc) 45%,white))}
+.wpl small{font:600 11px Barlow,sans-serif;color:var(--mut)}
+.wpb{display:flex;height:8px;border-radius:6px;overflow:hidden;margin-top:4px;background:var(--line);gap:2px}
+.wpb b{display:block;height:100%}
+.wpn{font-size:12px;color:var(--mut);margin-top:3px}
 .tvb.arm{border-color:var(--west);color:var(--west);background:transparent}
 .tvb.shake{animation:shk .45s}
 @keyframes shk{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
@@ -765,20 +779,20 @@ const T={ATL:['Atlanta Hawks','#e03a3e'],BOS:['Boston Celtics','#007a33'],BKN:['
 // [time, V, D, %, JA, casa, fora, pontos feitos, pontos sofridos, sequência, últimos 10]
 // DADOS-INICIO
 // META: carimbo e rótulos de data. dia = data (AAAA-MM-DD, Brasília) dos jogos de "hoje"; ontemDia = data (AAAA-MM-DD, EUA) da rodada de "ontem".
-const META={stamp:'Dados de terça-feira, 15/12/2026, 20:41 (Brasília)',dia:'2026-12-15',ontemDia:'2026-12-14',hoje:'ter, 15/12',ontem:'seg, 14/12',tabela:'após a rodada de 14/12',lideres:'média por jogo, até 13/12',nota:'Placares coletados às 20:41 (Brasília): os 2 jogos de hoje ainda não começaram (o primeiro é às 22:00). Toque num jogo para ver detalhes e os pontos de cada quarto.'};
+const META={stamp:'Dados de quarta-feira, 16/12/2026, 02:42 (Brasília)',dia:'2026-12-15',ontemDia:'2026-12-14',hoje:'ter, 15/12',ontem:'seg, 14/12',tabela:'após os jogos de 15/12 (sem DEN × POR)',lideres:'média por jogo, até 14/12',nota:'Placares coletados às 02:42 (Brasília): os Spurs venceram os Cavaliers por 117 a 113; os Nuggets venciam os Trail Blazers por 62 a 51 no 3º quarto. Toque num jogo para ver detalhes e os pontos de cada quarto.'};
 
 // EAST/WEST: [sigla, V, D, '%', 'JA', 'casa', 'fora', pontos feitos, pontos sofridos, 'W3'/'L2' sequência, 'últimos 10'], em ordem de classificação.
 // TODAY: {t:'HH:MM' (Brasília), d?:'AAAA-MM-DD' se diferente de META.dia, a:visitante, h:mandante, arena, tv, info, snap?:{a,h,txt} parcial ao vivo, fin?:{a,h} placar final, q?:[[pontos por quarto do visitante até agora],[do mandante]]}
 // YDAY: {a,h,as,hs, q:[[4 quartos do visitante],[4 do mandante]] ou null, top:['Jogador (SIG): x pts', ...], info}. Link de lances: G12[sigla do visitante].
 // VIDS: {tag:'ontem'|'copa'|'semana', k:tipo, big:texto grande, t:[siglas] ou [], ti, d, dur?, dt:'DD/MM', src:'NBA.com'|'CBS Sports'|'ESPN', u:URL oficial verificada}
 // LEAD: categoria -> {u, en (sigla em inglês), tot?, l:[[nome, sigla, valor] x5]}
-const EAST=[['BOS',18,8,'.692','-','8-2','10-6',112.3,102.8,'W6','7-3'],['MIA',17,8,'.680','0.5','10-3','7-5',119.0,116.5,'W3','8-2'],['PHI',18,9,'.667','0.5','10-5','8-4',111.3,112.3,'L4','4-6'],['ATL',15,10,'.600','2.5','6-5','9-5',114.1,112.2,'L1','6-4'],['DET',15,10,'.600','2.5','6-6','9-4',110.7,106.3,'L2','5-5'],['ORL',13,11,'.542','4','2-7','11-4',109.3,108.8,'W2','7-3'],['NYK',14,12,'.538','4','7-6','7-6',109.3,106.3,'W1','4-6'],['TOR',10,15,'.400','7.5','5-7','5-8',112.7,111.9,'L2','5-5'],['CLE',10,15,'.400','7.5','7-7','3-8',114.9,117.9,'L3','2-8'],['CHI',10,15,'.400','7.5','5-9','5-6',114.5,119.9,'L1','6-4'],['IND',10,15,'.400','7.5','5-6','5-8',113.3,114.1,'W1','5-5'],['BKN',9,16,'.360','8.5','2-8','7-8',110.9,116.4,'W1','6-4'],['WAS',9,17,'.346','9','4-8','5-9',108.9,115.8,'L2','4-6'],['CHA',7,17,'.292','10','5-8','2-9',102.7,109.5,'W2','3-7'],['MIL',5,22,'.185','13.5','4-10','1-12',110.0,120.6,'L4','4-6']];
-const WEST=[['SAS',21,5,'.808','-','11-3','10-2',117.2,106.7,'W4','8-2'],['LAL',19,6,'.760','1.5','9-3','10-3',117.2,111.7,'W1','6-4'],['MIN',20,7,'.741','1.5','10-4','10-3',116.0,107.2,'W2','8-2'],['HOU',19,7,'.731','2','13-2','6-5',117.8,109.7,'L2','7-3'],['MEM',18,9,'.667','3.5','7-6','11-3',116.3,109.0,'W2','6-4'],['POR',15,10,'.600','5.5','7-5','8-5',114.0,110.6,'L3','5-5'],['DAL',14,10,'.583','6','9-5','5-5',113.0,111.6,'W2','7-3'],['DEN',13,10,'.565','6.5','5-4','7-6',115.3,116.1,'W1','5-5'],['GSW',14,11,'.560','6.5','10-2','4-9',113.4,113.0,'L1','6-4'],['OKC',13,12,'.520','7.5','7-4','6-8',113.2,110.7,'W2','4-6'],['PHX',11,14,'.440','9.5','7-8','4-6',112.6,114.7,'W1','3-7'],['NOP',8,19,'.296','13.5','4-10','4-9',114.3,120.0,'L1','3-7'],['UTA',7,20,'.259','14.5','3-12','4-8',110.6,115.9,'L2','4-6'],['LAC',5,19,'.208','15','4-7','1-12',109.3,115.3,'L4','1-9'],['SAC',3,21,'.125','17','2-13','1-8',106.3,118.6,'L1','2-8']];
+const EAST=[['BOS',18,8,'.692','-','8-2','10-6',112.3,102.8,'W6','7-3'],['MIA',17,8,'.680','0.5','10-3','7-5',119.0,116.5,'W3','8-2'],['PHI',18,9,'.667','0.5','10-5','8-4',111.3,112.3,'L4','4-6'],['ATL',15,10,'.600','2.5','6-5','9-5',114.1,112.2,'L1','6-4'],['DET',15,10,'.600','2.5','6-6','9-4',110.7,106.3,'L2','5-5'],['ORL',13,11,'.542','4','2-7','11-4',109.3,108.8,'W2','7-3'],['NYK',14,12,'.538','4','7-6','7-6',109.3,106.3,'W1','4-6'],['TOR',10,15,'.400','7.5','5-7','5-8',112.7,111.9,'L2','5-5'],['CHI',10,15,'.400','7.5','5-9','5-6',114.5,119.9,'L1','6-4'],['IND',10,15,'.400','7.5','5-6','5-8',113.3,114.1,'W1','5-5'],['CLE',10,16,'.385','8','7-8','3-8',114.8,117.9,'L4','2-8'],['BKN',9,16,'.360','8.5','2-8','7-8',110.9,116.4,'W1','6-4'],['WAS',9,17,'.346','9','4-8','5-9',108.9,115.8,'L2','4-6'],['CHA',7,17,'.292','10','5-8','2-9',102.7,109.5,'W2','3-7'],['MIL',5,22,'.185','13.5','4-10','1-12',110.0,120.6,'L4','4-6']];
+const WEST=[['SAS',22,5,'.815','-','11-3','11-2',117.2,107.0,'W5','8-2'],['LAL',19,6,'.760','2','9-3','10-3',117.2,111.7,'W1','6-4'],['MIN',20,7,'.741','2','10-4','10-3',116.0,107.2,'W2','8-2'],['HOU',19,7,'.731','2.5','13-2','6-5',117.8,109.7,'L2','7-3'],['MEM',18,9,'.667','4','7-6','11-3',116.3,109.0,'W2','6-4'],['POR',15,10,'.600','6','7-5','8-5',114.0,110.6,'L3','5-5'],['DAL',14,10,'.583','6.5','9-5','5-5',113.0,111.6,'W2','7-3'],['DEN',13,10,'.565','7','5-4','7-6',115.3,116.1,'W1','5-5'],['GSW',14,11,'.560','7','10-2','4-9',113.4,113.0,'L1','6-4'],['OKC',13,12,'.520','8','7-4','6-8',113.2,110.7,'W2','4-6'],['PHX',11,14,'.440','10','7-8','4-6',112.6,114.7,'W1','3-7'],['NOP',8,19,'.296','14','4-10','4-9',114.3,120.0,'L1','3-7'],['UTA',7,20,'.259','15','3-12','4-8',110.6,115.9,'L2','4-6'],['LAC',5,19,'.208','15.5','4-7','1-12',109.3,115.3,'L4','1-9'],['SAC',3,21,'.125','17.5','2-13','1-8',106.3,118.6,'L1','2-8']];
 
 
 const TODAY=[
- {t:'22:00',a:'SAS',h:'CLE',arena:'Rocket Arena, Cleveland',tv:'NBC / Peacock (EUA)',info:'Os Spurs, líderes do Oeste e vice-campeões da Copa NBA, visitam os Cavaliers, que perderam os últimos 3 jogos. De\'Aaron Fox, machucado, está fora pelos Spurs.'},
- {t:'01:00',d:'2026-12-16',a:'DEN',h:'POR',arena:'Moda Center, Portland',tv:'NBC (EUA)',info:'Os Nuggets (13-10) visitam os Trail Blazers (15-10), que tentam encerrar uma sequência de 3 derrotas. O jogo começa depois da meia-noite em Brasília.'}
+ {t:'22:00',a:'SAS',h:'CLE',arena:'Rocket Arena, Cleveland',tv:'NBC / Peacock (EUA)',info:'Victor Wembanyama fez 39 pontos, 19 deles no último quarto, e os Spurs venceram a 5ª seguida. Stephon Castle teve 23 pontos e 14 assistências; James Harden fez 24 pelos Cavaliers, que perderam a 4ª seguida.',fin:{a:117,h:113},q:[[34,31,24,28],[34,25,28,26]]},
+ {t:'01:00',d:'2026-12-16',a:'DEN',h:'POR',arena:'Moda Center, Portland',tv:'NBC (EUA)',info:'Os Nuggets (13-10) visitam os Trail Blazers (15-10), que tentam encerrar uma sequência de 3 derrotas. O jogo começa depois da meia-noite em Brasília.',snap:{a:62,h:51,txt:'3º quarto, 9:45'},q:[[24,32,6],[26,19,6]]}
 ];
 
 const YDAY=[
@@ -815,11 +829,11 @@ const VIDS=[
 
 const LEAD={
  'Pontos':{u:'PTS',en:'PTS',l:[['Luka Dončić','LAL',35.9],['Victor Wembanyama','SAS',32.2],['Shai Gilgeous-Alexander','OKC',31.3],['Scottie Barnes','TOR',28.7],['Giannis Antetokounmpo','MIA',27.9]]},
- 'Rebotes':{u:'REB',en:'REB',l:[['Karl-Anthony Towns','NYK',13.2],['Domantas Sabonis','SAC',12.9],['Giannis Antetokounmpo','MIA',12.6],['Victor Wembanyama','SAS',12.4],['Donovan Clingan','POR',11.2]]},
- 'Assistências':{u:'AST',en:'AST',l:[['Josh Giddey','CHI',9.0],['Nikola Jokić','DEN',8.9],['Trae Young','WAS',8.9],['Davion Mitchell','MIA',8.6],['Luka Dončić','LAL',7.9]]},
- 'Roubos':{u:'ROB',en:'STL',l:[['Dyson Daniels','ATL',2.9],['Matisse Thybulle','LAL',2.2],['Cooper Flagg','DAL',2.1],['Paul George','BOS',1.9],['Luka Dončić','LAL',1.9]]},
- 'Tocos':{u:'TOC',en:'BLK',l:[['Victor Wembanyama','SAS',3.7],['Myles Turner','MIL',2.3],['Donovan Clingan','POR',2.1],['Walker Kessler','LAL',2.0],['Aday Mara','OKC',1.6]]},
- 'Bolas de 3':{u:'3PT',en:'3PM',tot:1,l:[['Luka Dončić','LAL',96],['Desmond Bane','ORL',91],['Klay Thompson','MIA',83],['Michael Porter Jr.','NOP',77],['Nickeil Alexander-Walker','ATL',75]]}
+ 'Rebotes':{u:'REB',en:'REB',l:[['Karl-Anthony Towns','NYK',13.2],['Domantas Sabonis','SAC',12.9],['Giannis Antetokounmpo','MIA',12.7],['Victor Wembanyama','SAS',12.4],['Donovan Clingan','POR',11.2]]},
+ 'Assistências':{u:'AST',en:'AST',l:[['Nikola Jokić','DEN',8.9],['Josh Giddey','CHI',8.9],['Davion Mitchell','MIA',8.8],['Trae Young','WAS',8.8],['Luka Dončić','LAL',7.9]]},
+ 'Roubos':{u:'ROB',en:'STL',l:[['Dyson Daniels','ATL',2.8],['Matisse Thybulle','LAL',2.3],['Cooper Flagg','DAL',2.1],['Luka Dončić','LAL',1.9],['Paul George','BOS',1.9]]},
+ 'Tocos':{u:'TOC',en:'BLK',l:[['Victor Wembanyama','SAS',3.7],['Walker Kessler','LAL',2.1],['Donovan Clingan','POR',2.1],['Aday Mara','OKC',1.6],['Daniel Gafford','DAL',1.6]]},
+ 'Bolas de 3':{u:'3PT',en:'3PM',tot:1,l:[['Luka Dončić','LAL',96],['Desmond Bane','ORL',95],['Klay Thompson','MIA',87],['Michael Porter Jr.','NOP',80],['Nickeil Alexander-Walker','ATL',78]]}
 };
 
 // DADOS-FIM
@@ -1207,6 +1221,7 @@ const GAMES=[
 ['2026-12-14','MIN',119,'UTA',115],
 ['2026-12-14','ATL',106,'PHX',124],
 ['2026-12-14','NOP',103,'LAL',111],
+['2026-12-15','SAS',117,'CLE',113],
 ];
 // JOGOS-FIM
 
@@ -1332,12 +1347,13 @@ function status(g){
 }
 
 function today(){
+  probMemo=null;
   if(!TODAY.length){$('#today').innerHTML='<div class="card" style="padding:16px">Sem jogos hoje.</div>';return}
   $('#today').innerHTML=TODAY.map((g,i)=>{
     const me=fav&&(g.a===fav||g.h===fav)?' me':'';
     const s=g.fin||g.snap;
     const row=(k,v,lo)=>teamLine(k,v,v==null?'':g.fin?(lo?' lo':' win'):(lo?' lo':''));
-    return `<div class="card g${me}" role="button" tabindex="0" data-i="t${i}"><div class="gl">${row(g.a,s&&s.a,s&&s.a<s.h)}${row(g.h,s&&s.h,s&&s.h<s.a)}</div>
+    return `<div class="card g${me}" role="button" tabindex="0" data-i="t${i}"><div class="gl">${row(g.a,s&&s.a,s&&s.a<s.h)}${row(g.h,s&&s.h,s&&s.h<s.a)}</div>${started(g)||g.fin||g.snap?'':probHTML(g.a,g.h)}
     <div class="meta"><span>${g.t} (Brasília)${g.fin?'':g.snap?' · parcial: '+g.snap.txt:''}</span><span class="mr">${started(g)?tvBtn(META.dia,g.a+'-'+g.h):''}${status(g)}</span></div>
     <div class="det">${qtab(g.q,g.a,g.h,s&&s.a,s&&s.h)||(started(g)&&!g.fin?'<p class="qhint">Os pontos de cada quarto aparecem na próxima atualização.</p>':'')}<p style="margin:0 0 6px">${g.info}</p><div class="rec">Ginásio: ${g.arena}<br>TV: ${g.tv}</div></div></div>`;
   }).join('');
@@ -1372,6 +1388,19 @@ function watchToggle(btn){
   if(cloud){const P=BF.picks[BF.uid]||{};BF.picks[BF.uid]=Object.assign({},P,{w:Object.assign({},P.w,{[d]:Object.assign({},(P.w||{})[d],{[k]:v})})});writePick(d,{w:{[d]:{[k]:v}}});bfMemo={}}
   btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on);btn.innerHTML=tvInner(on);
   if(on){popcorn(btn);if(!cloud&&!watchTold){watchTold=1;toast('🍿 Marcado como assistido<small>Entre no Basketball Friends para ganhar XP e emblemas assistindo aos jogos.</small>','#3a3a3c')}}
+}
+// ===== Chance de vitória (só jogos que ainda vão começar): saldo dos últimos 10 jogos e da temporada + mando de quadra =====
+let probMemo=null;
+function teamForm(k){
+  if(!probMemo)probMemo={};if(probMemo[k])return probMemo[k];
+  const L=GAMES.filter(g=>g[1]===k||g[3]===k).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0).map(g=>g[3]===k?g[4]-g[2]:g[2]-g[4]);
+  const last=L.slice(-10),avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
+  return probMemo[k]={net:.6*avg(last)+.4*avg(L),n:last.length,w:last.filter(x=>x>0).length};
+}
+function winProb(a,h){const A=teamForm(a),H=teamForm(h),m=H.net-A.net+2.5;return Math.round(Math.min(.97,Math.max(.03,1/(1+Math.exp(-m/7))))*100)}
+function probHTML(a,h){
+  if(!T[a]||!T[h])return '';const ph=winProb(a,h),pa=100-ph,A=teamForm(a),H=teamForm(h);
+  return '<div class="wp" title="Estimativa com o saldo de pontos dos últimos 10 jogos e da temporada, mais a vantagem de jogar em casa"><div class="wpl"><span style="--tc:'+tcol(a)+'">'+esc(short(a))+' '+pa+'%</span><span style="--tc:'+tcol(h)+'">'+ph+'% '+esc(short(h))+'</span></div><div class="wpb" aria-hidden="true"><b style="width:'+pa+'%;background:'+tcol(a)+'"></b><b style="width:'+ph+'%;background:'+tcol(h)+'"></b></div><div class="wpn">Chance de vitória · últimos 10 jogos: '+esc(short(a))+' '+A.w+'-'+(A.n-A.w)+' · '+esc(short(h))+' '+H.w+'-'+(H.n-H.w)+'</div></div>';
 }
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const WD=['dom','seg','ter','qua','qui','sex','sáb'];
@@ -1513,7 +1542,7 @@ function week(){
   const lab=WDF[new Date(wsel+'T12:00:00').getDay()]+', '+fd(wsel);
   let h=`<div class="h2"><h2>${wsel<META.dia?'✅ Resultados':'🗓️ Programação'}</h2><span>${lab}</span></div>`;
   if(past.length)h+='<div class="games">'+past.map(g=>{const aw=g[2]>g[4];return `<div class="card g${me(g)}"><div class="gl">${teamLine(g[1],g[2],aw?' win':' lo')}${teamLine(g[3],g[4],aw?' lo':' win')}</div><div class="meta"><span>${g[5]?(g[5]==='OT'?'Com prorrogação':'Com '+g[5].replace('OT',' prorrogações')):'Tempo normal'}</span><span class="mr">${tvBtn(wsel,g[1]+'-'+g[3])}<span class="chip fin">Final</span></span></div></div>`}).join('')+'</div>';
-  else if(fut.length)h+='<div class="games">'+fut.map(g=>`<div class="card g${me(g)}"><div class="gl">${teamLine(g[2],null,'')}${teamLine(g[3],null,'')}</div><div class="meta"><span>${g[4]?'Começa depois da meia-noite (Brasília)':'Horário de Brasília'}</span><span class="chip">🕒 ${g[1]}</span></div></div>`).join('')+'</div>';
+  else if(fut.length)h+='<div class="games">'+fut.map(g=>`<div class="card g${me(g)}"><div class="gl">${teamLine(g[2],null,'')}${teamLine(g[3],null,'')}</div>${probHTML(g[2],g[3])}<div class="meta"><span>${g[4]?'Começa depois da meia-noite (Brasília)':'Horário de Brasília'}</span><span class="chip">🕒 ${g[1]}</span></div></div>`).join('')+'</div>';
   else h+=`<div class="card" style="padding:16px">${wsel<META.dia?'Sem jogos neste dia.':'Sem jogos programados neste dia.'}</div>`;
   $('#wkDay').innerHTML=h;
 }
@@ -1747,7 +1776,7 @@ function bub(x,lines,cx,cy,k,win,al,o){
   x.restore();
 }
 // ===== Som da torcida (gerado na hora, sem arquivo de áudio) =====
-let AC=null,som=true,somMode='1';try{const v=localStorage.getItem('nba-som');somMode=v==='0'||v==='first'?v:'1';som=somMode!=='0'}catch(e){}
+let AC=null,som=true,somMode='1',somDone=false,somHid=0;try{const v=localStorage.getItem('nba-som');somMode=v==='0'||v==='first'?v:'1';som=somMode!=='0'}catch(e){}
 function actx(){
   if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{AC=new C()}catch(e){return null}}
   if(AC.state==='suspended')AC.resume().catch(()=>{});return AC;
@@ -1755,7 +1784,7 @@ function actx(){
 ['pointerdown','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{if(som)actx()},{capture:true,passive:true}));
 function crowd(win,force){
   if(!som)return;
-  if(!force&&somMode==='first'){try{if(sessionStorage.getItem('nba-som-done'))return;sessionStorage.setItem('nba-som-done','1')}catch(e){}}const a=actx();if(!a)return;
+  if(!force&&somMode==='first'){if(somDone)return;somDone=true}const a=actx();if(!a)return;
   if(a.state==='running')return cheer(a,win);
   const t0=performance.now();a.resume().then(()=>{if(a.state==='running'&&performance.now()-t0<700)cheer(a,win)}).catch(()=>{});
 }
@@ -1784,7 +1813,7 @@ function cheer(a,win){
   const ng=a.createGain();ng.gain.value=win?.22:.16;n.connect(nf);nf.connect(ng);ng.connect(env);n.start(t);n.stop(t+D+.1);
   setTimeout(()=>{try{out.disconnect()}catch(e){}},(D+.5)*1000);
 }
-function somUI(){document.querySelectorAll('#somSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===somMode));const n=$('#somNote');if(n)n.textContent=somMode==='first'?'Toca só na primeira comemoração de cada visita. Fechou o app, volta a tocar.':somMode==='1'?'Toca sempre que o seu time aparecer com vitória ou derrota, inclusive ao trocar de dia.':'Sem som. As animações continuam.'}
+function somUI(){document.querySelectorAll('#somSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===somMode));const n=$('#somNote');if(n)n.textContent=somMode==='first'?'Toca só na primeira comemoração de cada visita. Fechou o app ou ficou 10 minutos fora, volta a tocar.':somMode==='1'?'Toca sempre que o seu time aparecer com vitória ou derrota, inclusive ao trocar de dia.':'Sem som. As animações continuam.'}
 function fireworks(r){
   if(fxOn)return;
   toast(r.demo?`🏀 Prévia da comemoração<small>${fav&&T[fav]?'Uniforme do '+esc(T[fav][0]):'Escolha seu time em ⭐ Meu time para ver o uniforme dele'}</small>`:`🎉 Vitória do ${esc(T[fav][0])}!<small>${r.mine} × ${r.opp} contra ${esc(T[r.o][0])}</small>`,fav&&T[fav]?tcol(fav):'#e8590c');
@@ -2003,8 +2032,18 @@ function ctRender(){
   if(!WEB)a.innerHTML='<p class="note" style="margin:0 0 6px">Aqui você usa o NBA no bolso dentro do Claude, com a sua conta do Claude. Para entrar com Google e usar no celular e no computador, abra o site <a href="'+SITE_URL+'" target="_blank" rel="noopener">'+SITE_URL.replace('https://','')+'</a>.</p>';
   else if(FBU&&FBOK)a.innerHTML='<p class="ctAcc"><b>'+esc(FBU.displayName||'Conta Google')+'</b>'+esc(FBU.email||'')+'</p><p class="note" style="margin:0 0 6px">Seu jogador, o Meu time e os palpites ficam salvos nesta conta e aparecem no celular e no computador.</p>';
   else a.innerHTML='<p class="note" style="margin:0 0 6px">Você está no modo convidado: suas escolhas ficam só neste aparelho e o Basketball Friends fica fechado. Entre com uma conta Google liberada pelo administrador para usar tudo.</p>';
-  acctUI();instUI();applyTheme();$('#ctAdm').hidden=!IS_ADMIN;
-  ntfOpen=true;ntfUI();NTF.forEach(x=>x.u=0);ntfSave();bfDot();
+  acctUI();applyTheme();$('#ctNavAdm').hidden=!IS_ADMIN;instUI();ctSecUI();
+}
+let ctSec='conta';
+function ctSecUI(){
+  if((ctSec==='admin'&&!IS_ADMIN))ctSec='conta';
+  document.querySelectorAll('#ctNav [data-csec]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.csec===ctSec));
+  document.querySelectorAll('#tabCt section[data-sec]').forEach(s=>s.hidden=s.dataset.sec!==ctSec);
+  ntfOpen=ctSec==='avisos';
+  if(ntfOpen){ntfUI();NTF.forEach(x=>x.u=0);ntfSave();bfDot()}
+  const inBF=BF.ok&&BF.uid&&BF.players[BF.uid],noBF='<p class="note">'+(WEB&&!(FBU&&FBOK)?'Entre com uma conta Google liberada e participe do Basketball Friends para ganhar emblemas e subir de nível.':'Entre num grupo do Basketball Friends para ganhar emblemas e subir de nível.')+'</p>';
+  if(ctSec==='emblemas'){bfMemo={};$('#ctBdg').innerHTML=inBF?badgesHTML():'<h4>🏅 Emblemas</h4>'+noBF}
+  if(ctSec==='niveis'){bfMemo={};$('#ctLvl').innerHTML=inBF?levelsHTML():'<h4>⭐ Níveis e itens</h4>'+noBF}
 }
 // ===== Instalar como app (só no site): manifesto, ícones e service worker ficam no repositório =====
 let instEvt=null;
@@ -2019,7 +2058,7 @@ function pwaInit(){
   addEventListener('appinstalled',()=>{instEvt=null;instUI()});
   instUI();
 }
-function instUI(){const s=$('#ctInst');if(s)s.hidden=!WEB||isStandalone()||!(instEvt||isIOS)}
+function instUI(){const s=$('#ctNavApp');if(s)s.hidden=!WEB||isStandalone()||!(instEvt||isIOS);if(s&&s.hidden&&ctSec==='app'){ctSec='conta';ctSecUI()}}
 function instOpen(){
   if(instEvt){instEvt.prompt();instEvt.userChoice.finally(()=>{instEvt=null;instUI()});return}
   $('#instBody').innerHTML=isIOS?'<p class="note" style="font-size:15px">No iPhone ou iPad, pelo Safari:</p><ol><li>Toque em <b>Compartilhar</b> (o quadrado com a seta para cima).</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>. O ícone 🏀 aparece junto dos seus apps.</li></ol>':'<p class="note" style="font-size:15px">No Chrome ou Edge, abra o menu ⋮ e escolha <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b> no celular).</p>';
@@ -2203,10 +2242,6 @@ function bfCheck(){
     });
     NSEEN[key]=cur;
   });
-  let ZS=null;try{ZS=JSON.parse(localStorage.getItem('nba-zoa-seen')||'null')}catch(e){}
-  const zfirst=!ZS;ZS=ZS||{};
-  Object.keys(BF.players).forEach(f=>{if(f===me)return;const z=((BF.players[f]||{}).zoa||{})[me];if(!z||!ZOA.includes(z.e))return;const t=+z.t||0;if(t>(ZS[f]||0)){if(!zfirst&&Date.now()-t<2*864e5)ntfPush(z.e+' '+((BF.players[f]||{}).nick||'Alguém')+' te zoou','Mandou '+z.e+' ('+ZOAN[z.e]+') no Basketball Friends.');ZS[f]=t}});
-  try{localStorage.setItem('nba-zoa-seen',JSON.stringify(ZS))}catch(e){}
   Object.keys(NSEEN).forEach(k=>{if(!k.endsWith('|'+d))delete NSEEN[k]});
   ntfSave();
 }
@@ -2250,7 +2285,7 @@ function asGuest(){try{localStorage.setItem('nba-guest','1')}catch(e){}GUEST=tru
 // ===== Acessos (só o administrador): e-mails liberados ficam na coleção "allowed" =====
 let ADL={},adArm='';
 function adSetup(){
-  if(!IS_ADMIN||!FB)return;const ca=$('#ctAdm');if(ca)ca.hidden=false;if(location.hash==='#admin')route();
+  if(!IS_ADMIN||!FB)return;const ca=$('#ctNavAdm');if(ca)ca.hidden=false;if(location.hash==='#admin')route();
   FB.fs.collection('allowed').onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data()||{});ADL=o;adList()},()=>adNote('Não deu para carregar a lista de acessos.'));
 }
 function adNote(t){const m=$('#adMsg');if(m){m.textContent=t;m.hidden=!t}}
@@ -2423,7 +2458,7 @@ labels();
 $('#rcats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){rcat=b.dataset.c;recs()}});
 $('#rscope').addEventListener('click',e=>{const b=e.target.closest('button');if(b){rsc=b.dataset.s;recs()}});
 recs();
-$('#wk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){wsel=b.dataset.d;week();if(wsel===META.dia||wsel===addD(META.dia,-1))celebrate(wsel)}});
+$('#wk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){wsel=b.dataset.d;week();if(wsel<=META.dia)celebrate(wsel)}});
 $('#skinBtn').addEventListener('click',()=>{$('#sheet').hidden=false;swatches();saveNote();$('#pname').value=jname;bfTab(BF.tab)});
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.id==='sheetClose')$('#sheet').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').hidden=true});
@@ -2443,7 +2478,8 @@ $('#wheel').addEventListener('click',e=>{const d=e.target.closest('[data-n]');if
 $('#wheel').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();$('#wheel').scrollBy({top:e.key==='ArrowDown'?IH:-IH,behavior:RM?'auto':'smooth'})}});
 function genUI(){document.querySelectorAll('.gbtn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===gen))}
 document.querySelectorAll('.gbtn').forEach(b=>b.addEventListener('click',()=>{if(gen===b.dataset.g)return;gen=b.dataset.g;if(hair==='curto'||hair==='comprido'){hair=gen==='f'?'comprido':'curto';hcatsUI()}genUI();skinIcon();preview();savePrefs()}));
-$('#somSeg').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;somMode=b.dataset.s;som=somMode!=='0';try{localStorage.setItem('nba-som',somMode);sessionStorage.removeItem('nba-som-done')}catch(x){}somUI();if(som)crowd(1,true)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)somHid=Date.now();else if(somHid&&Date.now()-somHid>10*60000)somDone=false});
+$('#somSeg').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;somMode=b.dataset.s;som=somMode!=='0';try{localStorage.setItem('nba-som',somMode)}catch(x){}somDone=false;somUI();if(som)crowd(1,true)});
 // ===== Basketball Friends: palpites entre amigos, pontos, níveis e emblemas =====
 const BF_URL=WEB?SITE_URL:'https://claude.ai/artifact/LArjKUdfMEo2GBbkY3aJkW';
 const LVL=[[0,'Calouro','Seu jogador com nome e número na camisa'],[100,'Reserva','Camisa do Meu time'],[250,'Rotação','Munhequeiras nas cores do time'],[500,'Sexto Homem','Tênis coloridos e meião'],[900,'Titular','Moldura prata no avatar'],[1500,'Capitão','Braçadeira de capitão'],[2400,'All-Star','Estrela All-Star na camisa e no avatar'],[3600,'All-NBA','Moldura dourada e quadra no fundo'],[5200,'MVP','Holofote no seu jogador'],[7500,'Hall da Fama','Moldura de ouro brilhante e selo HOF']];
@@ -2626,13 +2662,7 @@ function copyInvite(){const t=inviteText(BF.gsel),ok=()=>{BF.msg='Convite copiad
   try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}}
 function shareInvite(){try{navigator.share({text:inviteText(BF.gsel)}).catch(()=>{})}catch(e){}}
 
-// ===== Zoeira no ranking e barra de preenchimento =====
-const ZOA=['🏆','👑','🐐','🔥','👍','👎','😂','🤡','🧱','🍿','😴','🥶','💸','🫡'];
-const ZOAN={'🏆':'troféu','👑':'rei da rodada','🐐':'o melhor de todos','🔥':'pegando fogo','👍':'joia','👎':'joia para baixo','😂':'risada','🤡':'palhaço','🧱':'tijolada, errou feio','🍿':'só assistindo','😴':'dormiu no ponto','🥶':'gelou','💸':'apostou e perdeu','🫡':'respeito'};
-function zoaFor(u){const out=[],now=Date.now();Object.keys(BF.players).forEach(f=>{if(f===u)return;const z=((BF.players[f]||{}).zoa||{})[u];if(z&&ZOA.includes(z.e)&&now-(+z.t||0)<2*864e5)out.push({f,e:z.e,t:+z.t})});return out.sort((a,b)=>b.t-a.t)}
-function zoaHTML(u){const z=zoaFor(u).slice(0,3);return z.length?'<span class="zb" title="'+esc(z.map(x=>((BF.players[x.f]||{}).nick||'Alguém')+': '+ZOAN[x.e]).join(' · '))+'">'+z.map(x=>x.e).join('')+'</span>':''}
-function zoaPick(u){return '<div class="zpick" role="group" aria-label="Escolha um emoji para zoar">'+ZOA.map(e=>'<button type="button" data-act="zsend" data-u="'+esc(u)+'" data-e="'+e+'" title="'+ZOAN[e]+'" aria-label="'+ZOAN[e]+'">'+e+'</button>').join('')+'</div>'}
-function sendZoa(u,e){if(!ZOA.includes(e)||!canSave())return;if(!BF.players[BF.uid]){BF.msg='Entre num grupo para zoar os amigos.';return}savePlayer({zoa:{[u]:{e,t:Date.now(),d:META.dia}}});BF.zoa='';BF.msg=e+' enviado para '+((BF.players[u]||{}).nick||'seu amigo')+'!'}
+// ===== Barra de preenchimento do ranking =====
 function fillStats(u,d,per){
   let days=per==='d'?[d]:per==='w'?weekOf(d):allDates().filter(x=>x<=d);
   if(per==='t'){const f=[...career(u).played].sort()[0];days=f?days.filter(x=>x>=f):[]}
@@ -2653,6 +2683,7 @@ function bfRender(){
   const lv=me?career(BF.uid).lv:1,cr=me?isKing(BF.uid):false;
   if(lv!==bfLv||cr!==bfCrown){bfLv=lv;bfCrown=cr;if(!$('#sheet').hidden&&BF.tab==='me')preview()}
   bfDot();tvSync();
+  if(BF.tab==='ct'&&!$('#sheet').hidden&&(ctSec==='emblemas'||ctSec==='niveis'))ctSecUI();
   const el=$('#tabBF');if(!el||$('#sheet').hidden||BF.tab!=='bf')return;
   const ae=document.activeElement;if(ae&&el.contains(ae)&&ae.matches('input,textarea')&&!BF.force){BF.pend=true;return}
   BF.pend=false;BF.force=false;
@@ -2672,7 +2703,7 @@ function rulesHTML(){return `<details><summary>Como funciona</summary><ul class=
 <li>XP = seus pontos + 5 por dia jogado + bônus de sequência (3º dia +10, 7º dia +25 e +50 a cada 15 dias). O XP define o nível e os itens do seu jogador.</li>
 <li>Assistiu a um jogo? Toque na TV 📺 no cartão do jogo: +3 XP por jogo e bônus por dias seguidos assistindo (3º dia +10, 7º dia +25, +50 a cada 15). Isso não muda o ranking dos palpites.</li>
 <li>Convite: quem convida e quem entra pelo convite ganham +25 XP e um emblema.</li>
-<li>Toque no 😜 ao lado do nome de um amigo no ranking para mandar um emoji de zoeira. Ele aparece acima do avatar dele por 2 dias.</li>
+<li>No ranking, a coluna <b>acertos</b> mostra quantos vencedores a pessoa acertou no período escolhido.</li>
 <li>Os placares entram quando o app é atualizado, algumas vezes por dia; a pontuação pode demorar um pouco depois do fim do jogo.</li>
 <li>Só vale a resenha: não há dinheiro, compra nem prêmio.</li></ul></details>`}
 function joinFormHTML(first){
@@ -2737,7 +2768,7 @@ function rankHTML(gid){
       const open=gs.some(g=>!locked(g));stt=ph==='closed'?(o.made?'Dia fechado':'Sem palpite'):ph==='live'?(o.made?'Ao vivo':open?'Falta palpitar':'Sem palpite'):(o.made?'Palpite feito':'Falta palpitar')}
     const dv=vr[o.u]?vr[o.u]-o.rank:0,vtxt=per==='d'&&ph==='live'?(dv>0?`<small class="up">▲${dv}</small>`:dv<0?`<small class="dn">▼${-dv}</small>`:'<small class="mu">–</small>'):'';
     const medal=o.rank===1&&o.pts>0?'🥇':o.rank===2&&o.pts>0?'🥈':o.rank===3&&o.pts>0?'🥉':o.rank;
-    return `<div class="bfr${mine?' me':''}"><span class="n">${medal}</span><span class="zav">${zoaHTML(o.u)}${bust(pl,c.lv,kg.includes(o.u),40)}</span><div class="who">${esc(pl.nick||'Jogador')}${mine?' <span class="bfst">você</span>':' <button type="button" class="zbtn" data-act="zoa" data-u="'+esc(o.u)+'" aria-label="Zoar '+esc(pl.nick||'amigo')+'" aria-expanded="'+(BF.zoa===o.u)+'">😜</button>'}<small>nível ${c.lv} · ${o.made}/${o.poss} palpites · 🔥 ${c.streak}${stt?' · '+stt:''}</small><div class="rbar" aria-hidden="true"><b style="width:${fillPct(o.u,d,per)}%"></b></div></div><span class="v">${o.pts}${vtxt}</span>${pk?`<div class="pk">${pk}</div>`:''}${BF.zoa===o.u&&!mine?zoaPick(o.u):''}</div>`}).join('')+'</div>';
+    return `<div class="bfr${mine?' me':''}"><span class="n">${medal}</span>${bust(pl,c.lv,kg.includes(o.u),40)}<div class="who">${esc(pl.nick||'Jogador')}${mine?' <span class="bfst">você</span>':''}<small>nível ${c.lv} · ${o.made}/${o.poss} palpites · 🔥 ${c.streak}${stt?' · '+stt:''}</small><div class="rbar" aria-hidden="true"><b style="width:${fillPct(o.u,d,per)}%"></b></div></div><span class="ac" title="Vencedores certos">${o.right}<small>acertos</small></span><span class="v">${o.pts}${vtxt||'<small>pontos</small>'}</span>${pk?`<div class="pk">${pk}</div>`:''}</div>`}).join('')+'</div>';
   return h+'<p class="note">Desempate: mais vencedores certos, depois mais margens certas, depois quem fechou o palpite mais cedo. Verde acertou, vermelho errou, borda dourada é a Ficha de Ouro.</p>';
 }
 function badgesHTML(){return `<h4>Emblemas</h4><div class="bfbg">${badges(BF.uid).map(b=>`<div class="${b.t?'t'+b.t:'off'}"><b>${b.ic} ${b.nm}</b>${b.t?(TIERN[b.t]||'Conquistado'):'Bloqueado'}${b.next?` · ${b.v}/${b.next}`:''}<br><span class="mu">${b.ds}</span></div>`).join('')}</div>`}
@@ -2745,16 +2776,17 @@ function levelsHTML(){const lv=career(BF.uid).lv;return `<h4>Níveis e itens <sm
 function bfHTML(){
   let h='<h3>🤝 Basketball Friends</h3><p class="note" style="margin:2px 0 8px">Palpite nos jogos da NBA antes de começarem, ganhe pontos e suba no ranking dos amigos. Sem dinheiro: vale só a resenha.</p>';
   if(BF.msg)h+=`<p class="bfmsg" role="status">${esc(BF.msg)}</p>`;
-  if(!BF.ok)return h+`<div class="card bfcard">${BF.fail?(WEB?'O Basketball Friends é para quem entra com uma conta Google liberada pelo administrador. No modo convidado ele fica fechado.<div class="bfbtns"><button type="button" class="bfbtn pri" data-act="login">Entrar com Google</button></div>':'O Basketball Friends precisa da sua conta do Claude. Entre na sua conta e abra o app de novo para jogar.'):BF.slow?'Os dados do grupo ainda não chegaram. Confira a conexão.':'Carregando…'}</div>`+rulesHTML()+closeB;
+  h+=rulesHTML();
+  if(!BF.ok)return h+`<div class="card bfcard">${BF.fail?(WEB?'O Basketball Friends é para quem entra com uma conta Google liberada pelo administrador. No modo convidado ele fica fechado.<div class="bfbtns"><button type="button" class="bfbtn pri" data-act="login">Entrar com Google</button></div>':'O Basketball Friends precisa da sua conta do Claude. Entre na sua conta e abra o app de novo para jogar.'):BF.slow?'Os dados do grupo ainda não chegaram. Confira a conexão.':'Carregando…'}</div>`+closeB;
   if(BF.ro)h+=`<p class="bfmsg">${esc(BF.ro)}</p>`;
   const me=BF.players[BF.uid];
-  if(!me)return h+'<h4>Comece aqui</h4>'+joinFormHTML(true)+rulesHTML()+closeB;
+  if(!me)return h+'<h4>Comece aqui</h4>'+joinFormHTML(true)+closeB;
   const mg=myGroups();
   if(!mg.includes(BF.gsel))BF.gsel=mg[0]||'';
-  h+=headHTML();
-  if(!BF.gsel)return h+'<h4>Entre num grupo</h4>'+joinFormHTML(false)+rulesHTML()+closeB;
-  h+=groupHTML(BF.gsel)+cartelaHTML()+rankHTML(BF.gsel)+badgesHTML()+levelsHTML()+rulesHTML();
   h+=`<details><summary>Seu apelido e grupos</summary><label class="swl" for="bfNick2" style="display:block;margin-top:8px">Apelido no ranking</label><input id="bfNick2" class="bfin" maxlength="16" autocomplete="off" value="${esc(me.nick||'')}"><div class="bfbtns"><button type="button" class="bfbtn" data-act="nick">Salvar apelido</button><button type="button" class="bfbtn" data-act="leave">Sair do grupo</button></div><p class="note">Seu jogador no ranking usa a cor de pele, o número e o Meu time que você escolheu em Meu jogador.</p></details>`;
+  h+=headHTML();
+  if(!BF.gsel)return h+'<h4>Entre num grupo</h4>'+joinFormHTML(false)+closeB;
+  h+=groupHTML(BF.gsel)+rankHTML(BF.gsel)+cartelaHTML();
   return h+closeB;
 }
 function bfTab(t){
@@ -2791,8 +2823,6 @@ $('#tabBF').addEventListener('click',e=>{
   if(a==='w'){const t=b.dataset.t,cur=myRound(d).g&&myRound(d).g[k];if(cur&&cur.w===t)return;const o=k.split('-').find(x=>x!==t);savePick(d,k,{w:t,z:(PCT[t]||0)<(PCT[o]||0)?1:0})}
   else if(a==='m'){const cur=(myRound(d).g||{})[k]||{};savePick(d,k,{m:cur.m===+b.dataset.v?0:+b.dataset.v})}
   else if(a==='gold')saveGold(d,k);
-  else if(a==='zoa')BF.zoa=BF.zoa===b.dataset.u?'':b.dataset.u;
-  else if(a==='zsend')sendZoa(b.dataset.u,b.dataset.e);
   else if(a==='cd')BF.cd=d;
   else if(a==='rd')BF.rd=d;
   else if(a==='per')BF.per=b.dataset.v;
@@ -2823,7 +2853,7 @@ document.addEventListener('click',e=>{
   e.preventDefault();location.href=u.href;
 });
 $('#instDlg').addEventListener('click',e=>{if(e.target.id==='instDlg'||e.target.closest('[data-i=close]'))$('#instDlg').hidden=true});
-$('#tabCt').addEventListener('click',e=>{const b=e.target.closest('[data-n],[data-th]');if(!b)return;if(b.dataset.th){theme=b.dataset.th;try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme()}else if(b.dataset.n==='perm')Notification.requestPermission().then(()=>ntfUI())});
+$('#tabCt').addEventListener('click',e=>{const b=e.target.closest('[data-n],[data-th],[data-csec]');if(!b)return;if(b.dataset.csec){ctSec=b.dataset.csec;ctSecUI();return}if(b.dataset.th){theme=b.dataset.th;try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme()}else if(b.dataset.n==='perm')Notification.requestPermission().then(()=>ntfUI())});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&WEB){if(Date.now()-liveAt>25000)livePoll();if(Date.now()-syncAt>5*60000)espnSync(Date.now()-syncAt>20*60000)}});
 acctUI();if(WEB){try{GUEST=localStorage.getItem('nba-guest')==='1';ACCH=localStorage.getItem('nba-acc')==='1'}catch(e){}gateRender();fbStart();pwaInit();livePoll();espnSync(true);setInterval(()=>espnSync(false),5*60000);setInterval(()=>espnSync(true),20*60000)}
 document.querySelectorAll('.thBtn').forEach(b=>b.addEventListener('click',()=>{theme=theme==='auto'?'light':theme==='light'?'dark':'auto';try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme()}));applyTheme();
