@@ -1,6 +1,6 @@
 # NBA no bolso — Documentação técnica
 
-Versão do app: **2026.12.16.12** · Atualizado em 16/12/2026
+Versão do app: **2026.12.16.13** · Atualizado em 16/12/2026
 
 Este documento explica como o NBA no bolso funciona e como montar tudo do zero, à mão ou com outra IA, **sem depender do Claude**. O histórico de versões fica em [`CHANGELOG.md`](../CHANGELOG.md).
 
@@ -195,6 +195,13 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
 - Barra superior no visual Automático com Meu time: `topBar()` põe a classe `tbar` no `header.top` com `--tb-bg` (cor do time, `T`), `--tb-bd` (cor secundária, `TRIM`) e `--tb-fg` (branco ou preto pelo contraste, `hexLum`); também troca a `meta theme-color`.
 - **Jogador (desde 2026.12.16.5)**: o desenho é feito no canvas em unidades fixas (`drawFig` para frente e costas, `drawPlayer` para o lado, usado nas animações), com `hairDraw(x, vista, camada, estilo, cor)` para os 11 cabelos e `drawFace` para as 10 expressões. As expressões são caminhos SVG (`FACEP`, `FACES_SIDE`), usados no canvas via `Path2D` e nos ícones via `faceSVG`/`headSVG` (avatar do topo `skinIcon`, ranking `bust`). Tênis e bolas são sprites: `img/tenis.webp` (30 linhas de 72 px; colunas frente 64 px, lado 128 px com o bico para a direita, costas 64 px) e `img/bolas.webp` (14 × 80 px), desenhados por `drawShoe`/`drawBall`. Listas `TENIS` e `BOLAS`. Aleatório diário: `dayPick(tipo, n)` percorre os dias desde 01/12/2026 com a semente `SEED` e nunca repete o dia anterior. Reações da prévia: `pvReact(tipo)` + `reactPose(tipo, u, ms)`; com "reduzir movimento" não animam. Recorte das imagens: `tools/recortar_tenis_bolas.py`.
 - Tênis de lado: `shoeSide(x, idx, tornozeloX, tornozeloY, ângulo)`; a perna é desenhada só até o tornozelo (12 unidades abaixo do joelho) e o tênis é posicionado com o tornozelo a 30% do calcanhar. Bola: raio 17 (igual à cabeça) na vista de frente; nas animações, `max(aro×0,95; 36×escala)`.
+- Cartas (`#v-cartas`, rota `#cartas`):
+  - Constantes: `RAR` [id, nome, partes, cor], `BOXES` (preço, nº de partes, chances, mínimo garantido), `MIS` (missões), `DUPC`/`DONEC` (moedas por repetida e por carta completa), `COIN_LV`=50, `COIN_EXP`=10.
+  - `cardPool()` ordena os jogadores de `rostGet()` pela média de pontos e define a raridade.
+  - `openBox(tipo)` sorteia com `rollR()`/`drawFrag()`, atualiza `CARDS` {f: chave → {n partes, r raridade, k time, nm nome, s estatísticas}, spent, bonus, daily, mc missões resgatadas, opened} e chama `boxAnim()` (sprite `img/caixa.webp` com 5 quadros, `data-f` 0–4).
+  - Saldo = `coinsEarned().total − CARDS.spent`.
+  - Missões: `todayMis()` (sorteio por dia com `SEED`), `dayAct(ação)` registra ações do dia (`nba-dayact`), `misClaim()`.
+  - Nuvem: `cardsInit()` lê e grava `data/users/<id>/cartas` (junta pegando o maior de cada contador). Emblema `cartas` = `cardsDone()`.
 - Comparar (`#v-comp`, rota `#comp`): `CMP=[{k,n},{k,n}]`, `cmpInit()`, `cmpUI()`, `cmpCard()`, lista `CMPS` [campo, rótulo, unidade, menos-é-melhor]. Os dados vêm de `rostGet()`: no site, `rostLoad()` da ESPN guarda também `mpg, spg, bpg, tov, fg, tp, ft, tpm, dd, td`; o bloco `ELENCO` só tem `gp, ppg, pts, rpg, apg`, e as linhas sem dado nos dois jogadores são escondidas. Jogadores comparados ficam como `cp_<nome>` (emblema `olheiro`). Cada carta fica num `.pcw`; o vencedor (mais estatísticas ganhas) recebe a classe `king` e a coroa `.pcrown`. As cartas ficam sobre `img/quadra.webp`, com largura `clamp(116px,36vw,172px)`. **Regra: texto sobre cor de time sempre usa `fgOn(cor)` (branco em cor escura, preto em cor clara).**
 - Guia: índice `.gidx` com `data-g` apontando para cada `section.gsec`; a rolagem desconta a altura do topo. Pergunta inicial: em `tourMaybe()`, sem `nba-basic` abre um passo `ask` (Sim → `tourWelcome()`, Não → `#guia`).
 - Barra de abas no celular: abaixo de 1000 px vira faixa com rolagem horizontal (`nav.tabs .in` em flex), e `route()` centraliza a aba aberta.

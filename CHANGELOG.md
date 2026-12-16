@@ -2,6 +2,42 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.16.13
+
+**Nova aba Cartas (entre Jogos e Lances)**
+- Caixas de presente com partes das cartas dos jogadores, usando as mesmas cartas do Comparar. A animação da caixa usa as imagens enviadas pelo usuário (`img/caixa.webp`: caixa parada + 4 quadros): treme, a tampa sobe, voa e saem os confetes.
+- Todos os jogadores da liga (cerca de 500) têm carta.
+- **Raridades**, pela média de pontos na temporada:
+  - Lendária: os 2% melhores;
+  - Épica: até 10%;
+  - Rara: até 30%;
+  - Comum: o resto, incluindo quem tem menos de 3 jogos.
+  - A raridade fica guardada na 1ª parte recebida.
+- **Partes para completar uma carta:** Comum 3, Rara 4, Épica 5, Lendária 6. As partes que faltam ficam cobertas na carta.
+- **Caixas:**
+  - 🎁 Diária: grátis, 1 por dia, 3 partes.
+  - 📦 Comum: 100 moedas, 3 partes.
+  - 💎 Rara: 250 moedas, 5 partes, garante 1 Rara ou melhor.
+  - 👑 Lendária: 600 moedas, 8 partes, garante 1 Épica ou melhor.
+- **Chances por parte:**
+  - diária e comum: 65% Comum, 25% Rara, 8% Épica, 2% Lendária;
+  - rara: 50/33/13/4;
+  - lendária: 35/35/22/8.
+  - Cartas já começadas têm mais chance de sair, e 1 em cada 5 sorteios tenta o Meu time.
+- **Moedas 🪙:**
+  - 50 por nível de emblema;
+  - 10 por primeira vez;
+  - missões diárias: 15 a 40;
+  - carta completa: Comum 20, Rara 50, Épica 120, Lendária 300;
+  - parte repetida de carta já completa: 5, 12, 30 ou 75.
+  - O saldo é calculado e explicado em "Regras".
+- **Missões de hoje:** 3 por dia, que trocam à meia-noite de Brasília. Sempre "abrir a caixa diária", mais 2 sorteadas entre: 3 palpites, assistir um jogo, comparar jogadores, abrir um elenco, abrir um jogo, ler o Guia, abrir Lances e trocar tênis ou bola. Quando cumprida, aparece o botão Resgatar.
+- **Álbum** com filtros (Minhas, Em andamento, Completas, Todas; raridade; time), 48 cartas por vez.
+- Salvo no aparelho (`nba-cards`, `nba-dayact`) e na conta (`data/users/<id>/cartas`), juntando os dados dos aparelhos.
+- Novo emblema **🃏 Colecionador de cartas** (1/5/15/30/60/100/200 cartas completas).
+- Novas primeiras vezes: abrir a tela Cartas, abrir uma caixa e resgatar uma missão.
+- Ajuda, guias de tela e tutorial atualizados.
+
 ## 2026.12.16.12
 
 **Comparar: coroa para o vencedor**

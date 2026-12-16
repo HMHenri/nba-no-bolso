@@ -71,11 +71,12 @@ button,select{font:inherit;color:inherit}
       <details class="hlpG"><summary>📖 O que tem em cada tela</summary>
       <p><b>Topo</b> · ⭐ nível com a barra até o próximo, 🔥 dias seguidos e 📺 jogos assistidos (toque para ver os níveis). Embaixo, a temporada fica fixa à esquerda e uma esteira mostra o Meu time no dia escolhido em Jogos (hoje, por padrão): jogo ou resultado, chance de vitória, ginásio e TV, último e próximo jogo, campanha, sequência, casa e fora, pontos e cestinhas. Toque na esteira para pausar e toque de novo para continuar. Ela fica girando as mesmas informações e só troca quando surge algo novo do dia (no fim da volta) ou quando você escolhe outro dia. ⭐ Meu time pinta o app nas cores do time.</p>
       <p><b>Jogos</b> · dias da semana, jogos de hoje (toque para o placar por quarto; antes do jogo, a chance de vitória), 📺 "Assisti?" (vale XP) e resultados de ontem.</p>
+      <p><b>Cartas</b> · abra a 🎁 caixa diária (grátis) e as caixas da loja para ganhar partes das cartas dos jogadores; complete cartas Comuns (3 partes), Raras (4), Épicas (5) e Lendárias (6). Moedas 🪙 vêm dos níveis de emblema (50 cada), das primeiras vezes (10), das missões diárias e das cartas completas. Emblema 🃏 Colecionador de cartas.</p>
       <p><b>Lances</b> · vídeos oficiais, com filtros. <b>Rodadas</b> · resultados, cestinhas e gráfico de um time. <b>Tabela</b> · Costa Leste e Oeste; toque num time para o elenco; Um por vez, Abrir todos e Recolher todos. <b>Líderes</b> e <b>Recordes</b> · escolha a estatística. <b>Comparar</b> · escolha time e jogador dos dois lados; cartas nas cores dos times, barras com quem leva vantagem em cada estatística e 👑 coroa para o vencedor da comparação. <b>Guia</b> · índice de tópicos no topo, com regras, pontos, faltas, posições, temporada, tabela, estatísticas, termos, draft e horários, sempre com exemplos. No celular, arraste a barra de abas para ver todas.</p>
       <p><b>Meu jogador</b> · nome, número (joinha), cor do cabelo (olha para cima), rosto com 10 expressões (cada uma com a sua reação), pele (dois joinhas), 👟 30 tênis e 🏀 14 bolas (arraste; 🎲 Aleatório diário troca todo dia sem repetir), Frente/Costas/Lado, sexo, 🎲 Aleatório, penteado e som da torcida. Vitória e derrota usam o seu visual, o tênis e a bola.</p>
       <p><b>Basketball Friends</b> · grupos e convites, palpites antes do jogo, Ficha de Ouro e bônus contra a estatística, ranking por dia, semana e temporada.</p>
       <p><b>Conta</b> · Visual (Automático, Claro, Escuro), Avisos, 🏅 Emblemas, ⭐ Níveis e itens, 🧭 Ajuda e Instalar app.</p>
-      <p><b>Emblemas</b> · cada um sobe de nível conforme você completa: Bronze, Prata, Ouro, Platina, Diamante, Rubi, Esmeralda e Lenda (os de dias seguidos vão até 365 dias). Entre eles 👟 Colecionador de tênis, 🏀 Dono da bola, 🔎 Olheiro (jogadores comparados) e 🎖️ Colecionador de emblemas, que soma os níveis de todos.</p>
+      <p><b>Emblemas</b> · cada um sobe de nível conforme você completa: Bronze, Prata, Ouro, Platina, Diamante, Rubi, Esmeralda e Lenda (os de dias seguidos vão até 365 dias). Entre eles 👟 Colecionador de tênis, 🏀 Dono da bola, 🔎 Olheiro (jogadores comparados), 🃏 Colecionador de cartas e 🎖️ Colecionador de emblemas. Cada nível de emblema também vale 50 moedas na tela Cartas, que soma os níveis de todos.</p>
       <p><b>Rodapé</b> · hora da última atualização da ESPN; todos os horários são de Brasília.</p>
       </details><div id="expBox"></div></section>
       <section class="ctS" data-sec="app" id="ctInst" hidden><h4>📲 Instalar app</h4><p class="note" style="margin:0 0 8px">Coloque o NBA no bolso na tela inicial do celular ou do computador, como um aplicativo.</p><button type="button" class="bfbtn pri" id="instBtn">Instalar app</button></section>
@@ -198,6 +199,7 @@ section.view.on{display:block}
 .src b{color:var(--org)}
 .court{position:absolute;inset:0;opacity:.18}
 </style>
+<section class="view" id="v-cartas" aria-label="Cartas"></section>
 <section class="view" id="v-lances" aria-label="Lances">
   <div class="h2"><h2>🎬 Lances em vídeo</h2><span>mais recentes primeiro</span></div>
   <div class="cats" id="vf" role="group" aria-label="Filtro de vídeos"></div>
@@ -420,6 +422,35 @@ header.top.tbar .subbar{background:color-mix(in srgb,#000 25%,var(--tb-bg));bord
 .cbar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--line)}.cbar i{display:flex;align-items:center;justify-content:center;min-width:0;transition:width .4s}.cbar em{font:800 10px Barlow,sans-serif;font-style:normal;color:inherit}
 .chead .cnm{display:inline-block;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 9px;border-radius:999px;border:2px solid;font-size:12.5px}
 @media (min-width:640px){.cmpCards{padding:26px 10px}.crow{grid-template-columns:70px minmax(0,1fr) 70px}}
+.boxim{width:150px;height:150px;background:url("img/caixa.webp") no-repeat;background-size:500% 100%;flex:none}
+.boxim[data-f="0"]{background-position:0 0}.boxim[data-f="1"]{background-position:25% 0}.boxim[data-f="2"]{background-position:50% 0}.boxim[data-f="3"]{background-position:75% 0}.boxim[data-f="4"]{background-position:100% 0}
+.boxim.small{width:92px;height:92px}
+.cdHead{display:flex;gap:14px;align-items:center;padding:12px;margin-bottom:12px}.cdCoins{display:flex;flex-direction:column;align-items:center;background:linear-gradient(135deg,#f5c242,#e8590c);color:#fff;border-radius:14px;padding:8px 14px;min-width:86px}.cdCoins b{font:800 24px/1 "Barlow Condensed",sans-serif}.cdCoins span{font-size:11px}
+.cdProg{flex:1;min-width:0;font-size:13px}.cdBar{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin:5px 0}.cdBar i{display:block;height:100%;background:var(--org)}
+.cdRars{display:flex;flex-wrap:wrap;gap:4px}.cdRars span{font-size:11px;border:1.5px solid var(--rc);border-radius:999px;padding:0 7px;color:var(--ink)}
+.cdDaily{display:flex;gap:12px;align-items:center;padding:12px;margin-bottom:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--org) 14%,var(--card)),var(--card))}.cdDaily b{display:block;font-size:17px}.cdDaily span{display:block;font-size:13px;color:var(--mut);margin:2px 0 8px}
+.cdShop h3,.cdMis h3,.cdAlbH h3{font:800 20px "Barlow Condensed",sans-serif;margin:4px 0 8px}
+.cdBoxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}.cdBox{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 6px;gap:3px}.cdBox b{font-size:13.5px}.cdBox span{font-size:11px;color:var(--mut);min-height:28px}.cdBox .boxim.small{width:74px;height:74px}
+.cdBox.brara{border-color:#3b82f6}.cdBox.blendaria{border-color:#f5c242;box-shadow:0 0 0 2px rgba(245,194,66,.25)}
+.cdMis{padding:12px;margin-bottom:12px}.msr{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.msr.cl{opacity:.65}.msi{font-size:20px}.mst{font-size:14px}.msc{font:800 14px Barlow,sans-serif;color:var(--org);white-space:nowrap}.msok{font-size:12px;color:var(--mut)}.msr .bfbtn{min-height:36px;padding:4px 10px;font-size:13px}
+.cdRules{padding:10px 12px;margin-bottom:12px}.cdRules summary{font-weight:800;cursor:pointer}.cdRules p{font-size:13.5px;line-height:1.45;margin:8px 0 0}
+.cdAlbH{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.cdFil{display:flex;gap:6px;flex-wrap:wrap}.cdFil select{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px Barlow,sans-serif;padding:0 6px;max-width:44vw}
+.cdAlb{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin:10px 0}
+.rc{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px}.rcl{font:800 10.5px Barlow,sans-serif;color:#fff;background:var(--rc);border-radius:999px;padding:1px 8px;white-space:nowrap}.rc.r3 .rcl,.rc.r0 .rcl{color:#111}
+.rc .pcw{position:relative;width:110px;height:154px;border-radius:12px;box-shadow:0 0 0 2px var(--rc)}.rc .pcard{position:absolute;left:0;top:0;width:172px;transform:scale(.64);transform-origin:top left}
+.rc.done .pcw{box-shadow:0 0 0 3px var(--rc),0 0 14px 2px color-mix(in srgb,var(--rc) 55%,transparent)}
+.pcs{position:absolute;inset:0;border-radius:12px;overflow:hidden;pointer-events:none}.pcs i{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center}.pcs i.miss{background:repeating-linear-gradient(135deg,rgba(25,25,30,.94) 0 8px,rgba(45,45,52,.94) 8px 16px);border-bottom:1px dashed rgba(255,255,255,.25)}.pcs i.miss b{color:rgba(255,255,255,.55);font:800 18px "Barlow Condensed",sans-serif}
+.pcs i.new{animation:pnew 1.2s ease-out both}@keyframes pnew{0%{background:rgba(255,236,150,.95)}100%{background:transparent}}
+.lockc .lq{font:800 54px "Barlow Condensed",sans-serif;color:rgba(255,255,255,.35)}
+.boxov{position:fixed;inset:0;z-index:9990;background:radial-gradient(circle at 50% 28%,rgba(232,89,12,.5),rgba(232,89,12,0) 55%),rgba(8,8,12,.95);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:max(24px,env(safe-area-inset-top)) 12px 24px;overflow-y:auto}
+.boxov .boxim{width:220px;height:220px;margin-top:4vh}.boxov .boxim[data-f="1"]{animation:bxsh .16s linear infinite}.boxov.bxopen .boxim{animation:bxpop .45s ease-out}
+.boxok[hidden]{display:none!important}
+@keyframes bxsh{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg) translateX(-3px)}75%{transform:rotate(4deg) translateX(3px)}}@keyframes bxpop{0%{transform:scale(.9)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.boxttl{color:#fff;font:800 22px "Barlow Condensed",sans-serif;margin:4px 0 10px;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.boxres{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:640px}.boxit{display:flex;flex-direction:column;align-items:center;gap:4px;animation:bxin .5s cubic-bezier(.2,1.4,.4,1) both}.boxmsg{color:#fff;font:700 12.5px Barlow,sans-serif;text-align:center;max-width:120px}
+@keyframes bxin{from{opacity:0;transform:translateY(30px) rotateY(90deg) scale(.6)}to{opacity:1;transform:none}}
+.boxok{margin-top:16px}
+@media (prefers-reduced-motion:reduce){.boxov .boxim,.boxit,.pcs i.new{animation:none!important}}
 .stmode{margin-top:8px}.stmode button{font-size:13px;min-height:38px}.stmode button:disabled{opacity:.55;cursor:wait}
 header.top.tbar{background:var(--tb-bg);color:var(--tb-fg);border-bottom:4px solid var(--tb-bd);box-shadow:inset 0 3px 0 var(--tb-bd);backdrop-filter:none;-webkit-backdrop-filter:none}
 header.top.tbar h1,header.top.tbar .fav{color:var(--tb-fg)}
@@ -697,6 +728,7 @@ nav.tabs a[aria-current=page]{color:var(--org)}
 <nav class="tabs" aria-label="Seções">
   <div class="in">
     <a href="#jogos" data-v="jogos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8"/></svg>Jogos</a>
+    <a href="#cartas" data-v="cartas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M2.5 9h19M12 9v11.5M12 9c-2-4-6.5-4-6.5-1.5S9.5 9 12 9zm0 0c2-4 6.5-4 6.5-1.5S14.5 9 12 9z"/></svg>Cartas</a>
     <a href="#lances" data-v="lances"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>Lances</a>
     <a href="#rodadas" data-v="rodadas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Rodadas</a>
     <a href="#tabela" data-v="tabela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Tabela</a>
@@ -2520,9 +2552,9 @@ const HWQ=new WeakMap();
 function hwCenter(w,sel,smooth){const b=w.querySelector(sel);if(!b)return;HWQ.set(w,performance.now()+(smooth?700:250));w.scrollTo({left:b.offsetLeft-w.clientWidth/2+b.clientWidth/2,behavior:smooth&&!RM?'smooth':'auto'})}
 function hwPick(w){const mid=w.scrollLeft+w.clientWidth/2;let best=null,d=1e9;w.querySelectorAll('button').forEach(b=>{const c=b.offsetLeft+b.clientWidth/2,dd=Math.abs(c-mid);if(dd<d){d=dd;best=b}});return best}
 function setShoe(k,fromScroll){if(!okShoe(k)||k===shoe)return;shoe=k;try{localStorage.setItem('nba-shoe',k)}catch(e){}
-  $('#shoeW').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.shoe===k));lookLabels();savePrefs();expHit('j_tenis');lookTry();pvReact('shoe');if(!fromScroll)hwCenter($('#shoeW'),'[data-shoe="'+k+'"]',1)}
+  $('#shoeW').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.shoe===k));lookLabels();savePrefs();expHit('j_tenis');dayAct('visual');lookTry();pvReact('shoe');if(!fromScroll)hwCenter($('#shoeW'),'[data-shoe="'+k+'"]',1)}
 function setBall(k,fromScroll){if(!okBall(k)||k===ball)return;ball=k;try{localStorage.setItem('nba-ball',k)}catch(e){}
-  $('#ballW').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.ball===k));lookLabels();savePrefs();expHit('j_bola');lookTry();pvReact(k==='nenhuma'?'hair':'ball');if(!fromScroll)hwCenter($('#ballW'),'[data-ball="'+k+'"]',1)}
+  $('#ballW').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.ball===k));lookLabels();savePrefs();expHit('j_bola');dayAct('visual');lookTry();pvReact(k==='nenhuma'?'hair':'ball');if(!fromScroll)hwCenter($('#ballW'),'[data-ball="'+k+'"]',1)}
 function hwInit(id,attr,set){
   const w=$(id);let t=0;
   w.addEventListener('click',e=>{const b=e.target.closest('['+attr+']');if(b)set(b.getAttribute(attr))});
@@ -3535,8 +3567,132 @@ function cmpUI(){
 }
 $('#v-comp').addEventListener('change',e=>{const box=e.target.closest('.cmpS');if(!box)return;const i=+box.dataset.i;
   if(e.target.classList.contains('cmpT')){const k=e.target.value,L=cmpList(k);CMP[i]={k,n:L[0]?L[0].n:''}}else CMP[i].n=e.target.value;
-  cmpUI();expHit('a_comp');cmpTry()});
+  cmpUI();expHit('a_comp');dayAct('comparar');cmpTry()});
 function cmpTry(){const A=cmpFind(CMP[0]),B=cmpFind(CMP[1]),add=[A,B].filter(Boolean).map(p=>cmpKey(p.n)).filter(k=>!EXP[k]);if(!add.length)return;add.forEach(k=>EXP[k]=Date.now());try{localStorage.setItem('nba-exp',JSON.stringify(EXP))}catch(e){}bfMemo={};expSync()}
+// ===== Cartas: caixas de presente com partes das cartas dos jogadores, raridades, moedas, missões e álbum =====
+// Raridade pela média de pontos na temporada: top 2% Lendária, até 10% Épica, até 30% Rara, o resto Comum.
+// Cada carta tem partes (Comum 3, Rara 4, Épica 5, Lendária 6). A raridade fica guardada na 1ª parte recebida.
+const RAR=[['comum','Comum',3,'#9aa4ae'],['rara','Rara',4,'#3b82f6'],['epica','Épica',5,'#a855f7'],['lendaria','Lendária',6,'#f5c242']];
+const DUPC=[5,12,30,75],DONEC=[20,50,120,300],COIN_LV=50,COIN_EXP=10;
+const BOXES={diaria:{nm:'Caixa diária',ic:'🎁',n:3,odds:[65,25,8,2],min:0,price:0},comum:{nm:'Caixa comum',ic:'📦',n:3,odds:[65,25,8,2],min:0,price:100},rara:{nm:'Caixa rara',ic:'💎',n:5,odds:[50,33,13,4],min:1,price:250},lendaria:{nm:'Caixa lendária',ic:'👑',n:8,odds:[35,35,22,8],min:2,price:600}};
+const MIS={m_caixa:['🎁','Abra a caixa diária',20],m_palpite:['🤝','Faça 3 palpites no Basketball Friends',40],m_assisti:['📺','Marque um jogo como assistido',30],m_comparar:['⚖️','Compare dois jogadores',20],m_elenco:['📋','Abra o elenco de um time na Tabela',20],m_jogo:['🏀','Abra os detalhes de um jogo',15],m_guia:['📘','Leia um tópico do Guia',15],m_lances:['🎬','Abra a tela Lances',15],m_visual:['👟','Troque o tênis ou a bola do seu jogador',15]};
+let CARDS={f:{},spent:0,bonus:0,daily:'',mc:{},opened:0};
+try{const v=JSON.parse(localStorage.getItem('nba-cards')||'null');if(v&&v.f)CARDS=Object.assign(CARDS,v)}catch(e){}
+let DAY={d:'',a:{}};try{const v=JSON.parse(localStorage.getItem('nba-dayact')||'null');if(v&&v.d)DAY=v}catch(e){}
+let CDB=null,cdT=0,cdShow='minhas',cdRar='all',cdTeam='all',cdLim=48,POOLM=null,POOLR=null;
+const cardKey=n=>'c_'+String(n||'').normalize('NFD').replace(/[^a-z0-9]/gi,'').toLowerCase().slice(0,28);
+const needOf=r=>RAR[r][2];
+function dayAct(k){const d=todayBR();if(DAY.d!==d)DAY={d,a:{}};if(DAY.a[k])return;DAY.a[k]=1;try{localStorage.setItem('nba-dayact',JSON.stringify(DAY))}catch(e){}if($('#v-cartas')&&$('#v-cartas').classList.contains('on'))cardsUI()}
+function cardPool(){
+  const R=rostGet()||{};if(POOLR===R&&POOLM)return POOLM;const L=[];
+  Object.keys(R).forEach(k=>(R[k]||[]).forEach(p=>{if(p&&p.n&&p.gp>=1)L.push({k,p,key:cardKey(p.n)})}));
+  L.sort((a,b)=>(b.p.gp>=3)-(a.p.gp>=3)||b.p.ppg-a.p.ppg);const n=L.length;
+  L.forEach((x,i)=>{x.r=x.p.gp<3?0:i<Math.ceil(n*.02)?3:i<Math.ceil(n*.10)?2:i<Math.ceil(n*.30)?1:0});
+  POOLR=R;return POOLM=L;
+}
+const cardDone=c=>c&&c.n>=needOf(c.r);
+const cardsDone=()=>Object.values(CARDS.f).filter(cardDone).length;
+function coinsEarned(){
+  let lv=0;try{if(BF.ok&&BF.uid&&BF.players[BF.uid])lv=badges(BF.uid).filter(b=>b.id!=='emblemas').reduce((a,b)=>a+b.t,0)}catch(e){}
+  let ex=0;try{ex=expCount(EXP)}catch(e){}
+  return {lv,ex,emb:lv*COIN_LV,exp:ex*COIN_EXP,bonus:CARDS.bonus,total:lv*COIN_LV+ex*COIN_EXP+CARDS.bonus};
+}
+const coins=()=>Math.max(0,coinsEarned().total-CARDS.spent);
+function cardsSave(){
+  const lim=addD(todayBR(),-8);Object.keys(CARDS.mc).forEach(k=>{if(k.slice(0,10)<lim)delete CARDS.mc[k]});
+  try{localStorage.setItem('nba-cards',JSON.stringify(CARDS))}catch(e){}
+  clearTimeout(cdT);cdT=setTimeout(()=>{if(CDB)CDB.set(JSON.parse(JSON.stringify(CARDS))).catch(()=>{})},900);
+}
+function cardsMerge(d){
+  if(!d||!d.f)return;Object.keys(d.f).forEach(k=>{const a=CARDS.f[k],b=d.f[k];if(!a||(b&&b.n>a.n))CARDS.f[k]=b});
+  CARDS.spent=Math.max(CARDS.spent||0,d.spent||0);CARDS.bonus=Math.max(CARDS.bonus||0,d.bonus||0);CARDS.opened=Math.max(CARDS.opened||0,d.opened||0);
+  if((d.daily||'')>(CARDS.daily||''))CARDS.daily=d.daily;Object.assign(CARDS.mc,d.mc||{});
+}
+async function cardsInit(){
+  try{const A=await useAcct();if(!A)return;const id=await A.user.id();if(!id)return;const ref=A.db.doc('data/users/'+id+'/cartas');
+    const sn=await ref.get();CDB=ref;if(sn.exists)cardsMerge(sn.data());cardsSave();if($('#v-cartas').classList.contains('on'))cardsUI()}catch(e){}
+}
+function rollR(odds){let x=Math.random()*100;for(let i=0;i<4;i++){if((x-=odds[i])<0)return i}return 0}
+function drawFrag(pool,r){
+  const st=CARDS.f,cand=pool.filter(x=>x.r===r);if(!cand.length)return null;
+  let list=cand.filter(x=>!cardDone(st[x.key]));if(!list.length)list=cand;
+  const started=list.filter(x=>st[x.key]);if(started.length&&Math.random()<.35)list=started;
+  if(fav){const mine=list.filter(x=>x.k===fav);if(mine.length&&Math.random()<.2)list=mine}
+  return list[Math.floor(Math.random()*list.length)];
+}
+function boxOk(t){const B=BOXES[t];if(!B)return false;if(t==='diaria')return CARDS.daily!==todayBR();return coins()>=B.price}
+function openBox(t){
+  if(!boxOk(t)){toast(t==='diaria'?'🎁 A caixa diária volta amanhã':'🪙 Moedas insuficientes','#3a3a3c',{ms:2400});return}
+  const B=BOXES[t],pool=cardPool();if(!pool.length){toast('Cartas ainda carregando, tente de novo','#3a3a3c');return}
+  const res=[];
+  for(let i=0;i<B.n;i++){let r=rollR(B.odds);if(i===B.n-1&&B.min&&!res.some(x=>x.r>=B.min))r=Math.max(r,B.min);let e=drawFrag(pool,r);let g=r;while(!e&&g>0)e=drawFrag(pool,--g);if(e)res.push({e,r:e.r})}
+  const out=res.map(({e})=>{
+    const c=CARDS.f[e.key];
+    if(cardDone(c)){CARDS.bonus+=DUPC[c.r];return {e,c,dup:1,coin:DUPC[c.r]}}
+    if(!c)CARDS.f[e.key]={n:1,r:e.r,k:e.k,nm:e.p.n,s:{pos:e.p.pos||'',ppg:+e.p.ppg||0,rpg:+e.p.rpg||0,apg:+e.p.apg||0}};else c.n++;
+    const cc=CARDS.f[e.key],isNew=cc.n===1,done=cardDone(cc);if(done)CARDS.bonus+=DONEC[cc.r];
+    return {e,c:cc,isNew,done,coin:done?DONEC[cc.r]:0};
+  });
+  if(t==='diaria')CARDS.daily=todayBR();else CARDS.spent+=B.price;CARDS.opened=(CARDS.opened||0)+1;
+  cardsSave();expHit('a_caixa');bfMemo={};
+  boxAnim(B,out);
+}
+// carta com as partes: as que faltam ficam cobertas
+function cardHTML(c,opt){
+  opt=opt||{};const r=c.r,N=needOf(r),k=T[c.k]?c.k:'BOS',p={n:c.nm,pos:(c.s||{}).pos||'',ppg:(c.s||{}).ppg||0,rpg:(c.s||{}).rpg||0,apg:(c.s||{}).apg||0};
+  let bands='';for(let i=0;i<N;i++)bands+='<i class="'+(i<c.n?'got':'miss')+(opt.newIdx===i?' new':'')+'" style="top:'+(i*100/N)+'%;height:'+(100/N)+'%">'+(i<c.n?'':'<b>?</b>')+'</i>';
+  return '<div class="rc r'+r+(cardDone(c)?' done':'')+'" style="--rc:'+RAR[r][3]+'"><span class="rcl">'+RAR[r][1]+' · '+Math.min(c.n,N)+'/'+N+'</span><div class="pcw">'+cmpCard(p,k,0)+'<div class="pcs">'+bands+'</div></div></div>';
+}
+function lockedHTML(x){return '<div class="rc r'+x.r+' lock" style="--rc:'+RAR[x.r][3]+'"><span class="rcl">'+RAR[x.r][1]+' · 0/'+needOf(x.r)+'</span><div class="pcw"><div class="pcard lockc" style="--c1:#3a3a3c;--c2:#6b6b70;--fg:#fff"><div class="pcin"><div class="pctop"><span class="pcpos">?</span>'+disc(x.k)+'</div><div class="pcimg"><span class="lq">?</span></div><div class="pcnm">'+esc(accName?accName(x.p.n):x.p.n)+'</div><div class="pctm">'+esc(T[x.k][0])+'</div></div></div></div></div>'}
+function boxAnim(B,out){
+  document.querySelectorAll('.boxov').forEach(x=>x.remove());
+  const o=document.createElement('div');o.className='boxov';o.setAttribute('role','dialog');o.setAttribute('aria-label','Abrindo '+B.nm);
+  o.innerHTML='<div class="boxst"><div class="boxim" data-f="1"></div></div><div class="boxttl">'+B.ic+' '+B.nm+'</div><div class="boxres"></div><button type="button" class="bfbtn pri boxok" hidden>Guardar no álbum</button>';
+  document.body.appendChild(o);const im=o.querySelector('.boxim'),rs=o.querySelector('.boxres'),ok=o.querySelector('.boxok');
+  const done=()=>{o.remove();cardsUI()};ok.addEventListener('click',done);o.addEventListener('keydown',e=>{if(e.key==='Escape')done()});
+  const show=()=>{rs.innerHTML=out.map((x,i)=>{const msg=x.dup?'Repetida → +'+x.coin+' 🪙':x.done?'✅ Carta completa! +'+x.coin+' 🪙':x.isNew?'✨ Carta nova!':'+1 parte';
+      return '<div class="boxit" style="animation-delay:'+(RM?0:i*.22)+'s">'+cardHTML(x.c,{newIdx:x.dup?-1:x.c.n-1})+'<span class="boxmsg">'+msg+'</span></div>'}).join('');
+    ok.hidden=false;ok.focus();try{crowd(1,true)}catch(e){}};
+  if(RM){im.dataset.f='4';show();return}
+  setTimeout(()=>{im.dataset.f='2'},900);setTimeout(()=>{im.dataset.f='3'},1300);setTimeout(()=>{im.dataset.f='4';o.classList.add('bxopen')},1750);setTimeout(show,2050);
+}
+function todayMis(){
+  const d=todayBR(),bf=BF.ok&&BF.uid&&BF.players[BF.uid],pool=Object.keys(MIS).filter(k=>k!=='m_caixa'&&(k!=='m_palpite'||bf));
+  const a=hstr(SEED+'mis'+d)%pool.length;let b=hstr(d+'mx'+SEED)%(pool.length-1);if(b>=a)b++;return ['m_caixa',pool[a],pool[b]];
+}
+function misDone(k){
+  const d=todayBR();if(k==='m_caixa')return CARDS.daily===d;
+  if(k==='m_palpite'){const r=(((BF.picks||{})[BF.uid]||{}).r||{})[META.dia];return !!(r&&r.g&&Object.keys(r.g).length>=3)}
+  return DAY.d===d&&!!DAY.a[k.slice(2)];
+}
+function misClaim(k){const d=todayBR(),id=d+':'+k;if(CARDS.mc[id]||!misDone(k))return;CARDS.mc[id]=1;CARDS.bonus+=MIS[k][2];cardsSave();expHit('a_missao');toast('🪙 +'+MIS[k][2]+' moedas<small style="display:block;font-size:15px">'+esc(MIS[k][1])+'</small>','#e8590c',{ms:2200});cardsUI()}
+function nextMidnight(){const n=new Date(),s=n.toLocaleString('en-US',{timeZone:'America/Sao_Paulo',hour12:false,hour:'2-digit',minute:'2-digit'}).split(':');const h=23-(+s[0]%24),m=59-(+s[1]);return h+'h'+String(m).padStart(2,'0')}
+function cardsUI(){
+  const root=$('#v-cartas');if(!root)return;const pool=cardPool(),C=coinsEarned(),bal=Math.max(0,C.total-CARDS.spent),done=cardsDone(),tot=pool.length;
+  const byR=[0,1,2,3].map(r=>[pool.filter(x=>x.r===r).length,Object.values(CARDS.f).filter(c=>c.r===r&&cardDone(c)).length]);
+  const daily=boxOk('diaria'),d=todayBR();
+  let h='<div class="cdHead card"><div class="cdCoins"><b>🪙 '+bal.toLocaleString('pt-BR')+'</b><span>moedas</span></div><div class="cdProg"><b>'+done+' de '+tot+'</b> cartas completas<div class="cdBar"><i style="width:'+(tot?Math.round(done/tot*100):0)+'%"></i></div><div class="cdRars">'+RAR.map((x,r)=>'<span style="--rc:'+x[3]+'">'+x[1]+' '+byR[r][1]+'/'+byR[r][0]+'</span>').join('')+'</div></div></div>';
+  h+='<div class="cdDaily card"><div class="boxim small" data-f="'+(daily?0:4)+'"></div><div><b>🎁 Caixa diária</b><span>'+(daily?'Grátis: 3 partes de cartas. Abra uma por dia.':'Você já abriu hoje. Volta em '+nextMidnight()+'.')+'</span><button type="button" class="bfbtn pri" data-box="diaria"'+(daily?'':' disabled')+'>'+(daily?'Abrir caixa diária':'Aberta hoje')+'</button></div></div>';
+  h+='<div class="cdShop"><h3>🛒 Loja de caixas</h3><div class="cdBoxes">'+['comum','rara','lendaria'].map(t=>{const B=BOXES[t];return '<div class="card cdBox b'+t+'"><div class="boxim small" data-f="0"></div><b>'+B.ic+' '+B.nm+'</b><span>'+B.n+' partes'+(B.min?' · garante 1 '+RAR[B.min][1]+' ou melhor':'')+'</span><button type="button" class="bfbtn'+(bal>=B.price?' pri':'')+'" data-box="'+t+'"'+(bal>=B.price?'':' disabled')+'>🪙 '+B.price+'</button></div>'}).join('')+'</div></div>';
+  h+='<div class="cdMis card"><h3>🎯 Missões de hoje</h3>'+todayMis().map(k=>{const m=MIS[k],ok=misDone(k),cl=!!CARDS.mc[d+':'+k];return '<div class="msr'+(cl?' cl':'')+'"><span class="msi">'+m[0]+'</span><span class="mst">'+esc(m[1])+'</span><span class="msc">+'+m[2]+' 🪙</span>'+(cl?'<span class="msok">✓ Resgatada</span>':'<button type="button" class="bfbtn'+(ok?' pri':'')+'" data-mis="'+k+'"'+(ok?'':' disabled')+'>'+(ok?'Resgatar':'A fazer')+'</button>')+'</div>'}).join('')+'<p class="note">As missões trocam todo dia à meia-noite (Brasília).</p></div>';
+  h+='<details class="card cdRules"><summary>📜 Regras: raridades, partes e moedas</summary>'+
+   '<p><b>Raridade</b> pela média de pontos na temporada: os 2% melhores são <b style="color:'+RAR[3][3]+'">Lendária</b>, até 10% <b style="color:'+RAR[2][3]+'">Épica</b>, até 30% <b style="color:'+RAR[1][3]+'">Rara</b> e o resto <b>Comum</b>. Jogadores com menos de 3 jogos são Comuns.</p>'+
+   '<p><b>Partes para completar</b>: Comum 3, Rara 4, Épica 5, Lendária 6. Cada caixa sorteia partes; quem já está começada tem mais chance de sair, e 1 em cada 5 sorteios tenta o seu Meu time.</p>'+
+   '<p><b>Chances por parte</b>: caixa diária e comum 65% Comum, 25% Rara, 8% Épica, 2% Lendária · rara 50/33/13/4 · lendária 35/35/22/8.</p>'+
+   '<p><b>Moedas 🪙</b>: cada nível de emblema = '+COIN_LV+' · cada primeira vez = '+COIN_EXP+' · missões diárias 15 a 40 · carta completa = Comum '+DONEC[0]+', Rara '+DONEC[1]+', Épica '+DONEC[2]+', Lendária '+DONEC[3]+' · parte repetida de carta já completa = '+DUPC.join(' / ')+'.</p>'+
+   '<p><b>Suas moedas</b>: emblemas '+C.emb+' ('+C.lv+' níveis) + primeiras vezes '+C.exp+' ('+C.ex+') + missões e cartas '+C.bonus+' − gastas '+CARDS.spent+' = <b>'+bal+'</b>.</p></details>';
+  const teams=Object.keys(T).sort((a,b)=>T[a][0].localeCompare(T[b][0]));
+  h+='<div class="cdAlbH"><h3>🃏 Álbum</h3><div class="cdFil"><select data-f="show" aria-label="Mostrar"><option value="minhas">Minhas cartas</option><option value="andamento">Em andamento</option><option value="completas">Completas</option><option value="todas">Todas</option></select><select data-f="rar" aria-label="Raridade"><option value="all">Todas as raridades</option>'+RAR.map((x,r)=>'<option value="'+r+'">'+x[1]+'</option>').join('')+'</select><select data-f="team" aria-label="Time"><option value="all">Todos os times</option>'+teams.map(k=>'<option value="'+k+'">'+esc(T[k][0])+'</option>').join('')+'</select></div></div>';
+  let L;const own=Object.keys(CARDS.f).map(key=>Object.assign({key},CARDS.f[key]));
+  if(cdShow==='todas')L=pool.map(x=>CARDS.f[x.key]?Object.assign({key:x.key},CARDS.f[x.key]):{lock:x,r:x.r,k:x.k,key:x.key,nm:x.p.n});
+  else L=own.filter(c=>cdShow==='minhas'||(cdShow==='completas'?cardDone(c):!cardDone(c)));
+  L=L.filter(c=>(cdRar==='all'||String(c.r)===cdRar)&&(cdTeam==='all'||c.k===cdTeam)).sort((a,b)=>(b.r-a.r)||((cardDone(b)?1:0)-(cardDone(a)?1:0))||String(a.nm).localeCompare(String(b.nm)));
+  h+='<div class="cdAlb" id="cdAlb">'+(L.length?L.slice(0,cdLim).map(c=>c.lock?lockedHTML(c.lock):cardHTML(c)).join(''):'<p class="note">'+(own.length?'Nenhuma carta com esse filtro.':'Seu álbum está vazio. Abra a caixa diária para ganhar as primeiras partes!')+'</p>')+'</div>'+(L.length>cdLim?'<div class="bfbtns"><button type="button" class="bfbtn" data-more="1">Ver mais ('+(L.length-cdLim)+')</button></div>':'');
+  root.innerHTML='<div class="h2"><h2>🎁 Cartas</h2><span>'+(CARDS.opened||0)+' caixas abertas</span></div>'+h;
+  root.querySelector('[data-f=show]').value=cdShow;root.querySelector('[data-f=rar]').value=cdRar;root.querySelector('[data-f=team]').value=cdTeam;
+}
+$('#v-cartas').addEventListener('click',e=>{const b=e.target.closest('[data-box],[data-mis],[data-more]');if(!b)return;if(b.dataset.box)openBox(b.dataset.box);else if(b.dataset.mis)misClaim(b.dataset.mis);else{cdLim+=48;cardsUI()}});
+$('#v-cartas').addEventListener('change',e=>{const s=e.target.closest('[data-f]');if(!s)return;const f=s.dataset.f;if(f==='show')cdShow=s.value;else if(f==='rar')cdRar=s.value;else cdTeam=s.value;cdLim=48;cardsUI()});
 function rosterHTML(k){
   const L=(rostGet()[k]||[]).slice();
   if(!L.length)return '<p class="note">Elenco ainda não disponível.</p>';
@@ -3614,7 +3770,7 @@ function favSel(){
 
 function route(){
   const v=(location.hash||'#jogos').slice(1);
-  const ok=['jogos','lances','rodadas','tabela','lideres','recordes','comp','copa','guia'].includes(v)||(v==='admin'&&IS_ADMIN)?v:'jogos';
+  const ok=['jogos','cartas','lances','rodadas','tabela','lideres','recordes','comp','copa','guia'].includes(v)||(v==='admin'&&IS_ADMIN)?v:'jogos';
   const nv=ok==='copa'?'rodadas':ok;
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
   document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -3622,6 +3778,7 @@ function route(){
   if(ok==='rodadas')chart();
   if(ok==='admin'&&!$('#adEm'))adPanel();
   if(ok==='comp'){cmpInit();rostLoad()}
+  if(ok==='cartas')cardsUI();if(nv==='lances')dayAct('lances');
   {const a=document.querySelector('nav.tabs a[data-v="'+nv+'"]'),inr=document.querySelector('nav.tabs .in');if(a&&inr&&inr.scrollWidth>inr.clientWidth+4){const l=a.offsetLeft-inr.clientWidth/2+a.clientWidth/2;inr.scrollTo({left:Math.max(0,l),behavior:'smooth'})}}
   if(ok!=='admin'){expHit('v_'+nv);helpScreen('v_'+nv)}
 }
@@ -3679,13 +3836,13 @@ const EXPF=[['v_jogos','Abrir a tela Jogos'],['v_lances','Abrir a tela Lances'],
  ['a_fav','Escolher o Meu time'],['a_tema','Trocar o visual'],['a_som','Ajustar o som da torcida'],['a_notif','Ativar as notificações'],['a_jogo','Abrir um jogo'],['a_assisti','Usar o "Assisti?"'],['a_dia','Ver outro dia da semana'],
  ['a_costa','Trocar de costa na Tabela'],['a_elenco','Abrir o elenco de um time'],['a_stmode','Usar Abrir todos ou Recolher todos'],['a_lider','Trocar a estatística dos Líderes'],['a_recorde','Trocar o tipo de recorde'],['a_video','Filtrar os Lances'],['a_rodada','Ver outra rodada'],['a_grafico','Ver o gráfico de outro time'],
  ['j_nome','Pôr nome na camisa'],['j_num','Escolher o número'],['j_pele','Escolher o tom de pele'],['j_cabelo','Escolher o penteado'],['j_cor','Escolher a cor do cabelo'],['j_sexo','Escolher o sexo do jogador'],['j_vista','Girar o jogador'],['j_rosto','Escolher a expressão do rosto'],['j_tenis','Escolher o tênis'],['j_bola','Escolher a bola'],['j_aleatorio','Usar o jogador aleatório'],
- ['b_grupo','Criar ou entrar num grupo'],['b_palpite','Fazer um palpite'],['b_convite','Compartilhar um convite'],['a_prog','Tocar no seu progresso, no topo'],['v_comp','Abrir a tela Comparar'],['a_guia','Usar o índice do Guia'],['a_comp','Comparar dois jogadores'],['g_tour','Fazer o guia de boas-vindas']];
+ ['b_grupo','Criar ou entrar num grupo'],['b_palpite','Fazer um palpite'],['b_convite','Compartilhar um convite'],['a_prog','Tocar no seu progresso, no topo'],['v_cartas','Abrir a tela Cartas'],['a_caixa','Abrir uma caixa de presente'],['a_missao','Resgatar uma missão'],['v_comp','Abrir a tela Comparar'],['a_guia','Usar o índice do Guia'],['a_comp','Comparar dois jogadores'],['g_tour','Fazer o guia de boas-vindas']];
 const EXPK=new Map(EXPF);const expPts=k=>k==='g_tour'?20:5;
 const tryK=k=>/^(ts|bs|cp)_[a-z0-9]+$/.test(k);
 const expCount=(X,p)=>Object.keys(X||{}).filter(k=>EXPK.has(k)&&(!p||k.startsWith(p))).length;
 // Emblemas com níveis (até 8): Bronze, Prata, Ouro, Platina, Diamante, Rubi, Esmeralda e Lenda. Os de dias seguidos vão até 365.
 const BDG=[['cesta','🏀','Cesta certa','Vencedores certos nos palpites',[1,10,50,100,250,500,1000]],['buzzer','⏱️','Buzzer Beater','Acertos em jogos decididos por até 3 pontos ou na prorrogação',[1,5,15,30,60,100]],['zebra','🦓','Caçador de Zebras','Acertos contra a estatística (time com menos chance)',[3,10,25,50,100,200]],['quente','🔥','Mão Quente','Vencedores certos em sequência',[5,10,15,20,30,40]],['perfeito','💯','Jogo Perfeito','Dias perfeitos com 5 jogos ou mais',[1,3,10,20,40,80]],['ferro','🛡️','Homem de Ferro','Dias seguidos com palpite',[7,30,60,100,180,270,365]],['rei','👑','Rei da Rodada','1º lugar do dia num grupo com 3 ou mais',[1,10,30,60,100,200]],['dinastia','🏆','Dinastia','Vezes em 1º lugar do dia 3 dias seguidos no mesmo grupo',[1,3,5,10,20]],['fiel','❤️','Torcedor Fiel','Vitórias do Meu time acertadas',[5,20,50,82,120,164]],['anfitriao','🤝','Anfitrião','Amigos que entraram pelo seu convite',[1,5,15,30,50]],['convidado','🎟️','Chegou de convite','Entrou num grupo pelo convite de um amigo',[1]],['maratona','📺','Maratonista','Jogos que você assistiu',[5,25,82,150,250,365,500,1000]],['pipoca','🍿','Sequência de pipoca','Dias seguidos assistindo jogos',[3,7,30,60,100,180,365]],['coruja','🦉','Coruja','Jogos assistidos que começam depois da meia-noite',[1,5,15,30,60,100]],['sofa','🛋️','Torcedor de sofá','Jogos do Meu time assistidos',[5,20,50,82,120,164]]];
-BDG.push(['colecao','👟','Colecionador de tênis','Modelos de tênis diferentes que o seu jogador já usou',[3,10,20,30]],['bolas','🏀','Dono da bola','Bolas diferentes que o seu jogador já usou',[3,7,10,14]],['olheiro','🔎','Olheiro','Jogadores diferentes que você já comparou',[2,10,25,50,100,200]]);
+BDG.push(['colecao','👟','Colecionador de tênis','Modelos de tênis diferentes que o seu jogador já usou',[3,10,20,30]],['bolas','🏀','Dono da bola','Bolas diferentes que o seu jogador já usou',[3,7,10,14]],['olheiro','🔎','Olheiro','Jogadores diferentes que você já comparou',[2,10,25,50,100,200]],['cartas','🃏','Colecionador de cartas','Cartas de jogadores completas no álbum',[1,5,15,30,60,100,200]]);
 BDG.push(['explorador','🧭','Explorador','Telas e opções usadas pela primeira vez',[10,20,30,EXPF.length]],['estilista','🎨','Estilista','Itens do Meu jogador personalizados',[2,5,8,EXPF.filter(f=>f[0].startsWith('j_')).length]],['aluno','🎓','Aluno aplicado','Fez o guia de boas-vindas',[1]]);
 // Colecionador de emblemas: soma dos níveis conquistados em todos os outros emblemas
 {const tot=BDG.reduce((a,b)=>a+b[4].length,0);BDG.push(['emblemas','🎖️','Colecionador de emblemas','Níveis conquistados somando todos os emblemas',[5,15,30,50,70,90,tot]])}
@@ -3693,7 +3850,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.16.12';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.16.13';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // ===== Dados guardados no repositório (data/nba.json), atualizados sozinhos pela GitHub Action =====
 let GH=null;
 async function ghData(){
@@ -3797,7 +3954,7 @@ function badges(uid){
   let rei=0,din=0;
   (((BF.players[uid]||{}).groups)||[]).forEach(gid=>{let r3=0;allDates().filter(d=>d<=META.dia).forEach(d=>{const gs=roundGames(d);if(!gs.length||!gs.every(g=>g.res))return;const rows=rankRows(gid,d,'d').filter(r=>r.made);if(rows.length<3)return;const me=rows.find(r=>r.u===uid);if(me&&me.rank===1&&me.pts>0){rei++;r3++;if(r3===3)din++}else r3=0})});
   const host=Object.keys(BF.players).filter(u=>u!==uid&&Object.values(BF.players[u].by||{}).includes(uid)).length;
-  const V={cesta:hits,buzzer:buzz,zebra:zeb,quente:hot,perfeito:perf,ferro:career(uid).best,rei,dinastia:din,fiel,anfitriao:host,convidado:Object.keys((BF.players[uid]||{}).by||{}).length?1:0,maratona:career(uid).wN,pipoca:career(uid).wBest,coruja:career(uid).wNight,sofa:career(uid).wFav,explorador:expCount(career(uid).X),colecao:Object.keys(career(uid).X).filter(k=>k.startsWith('ts_')).length,bolas:Object.keys(career(uid).X).filter(k=>k.startsWith('bs_')).length,olheiro:Object.keys(career(uid).X).filter(k=>k.startsWith('cp_')).length,estilista:expCount(career(uid).X,'j_'),aluno:career(uid).X.g_tour?1:0};
+  const V={cesta:hits,buzzer:buzz,zebra:zeb,quente:hot,perfeito:perf,ferro:career(uid).best,rei,dinastia:din,fiel,anfitriao:host,convidado:Object.keys((BF.players[uid]||{}).by||{}).length?1:0,maratona:career(uid).wN,pipoca:career(uid).wBest,coruja:career(uid).wNight,sofa:career(uid).wFav,explorador:expCount(career(uid).X),colecao:Object.keys(career(uid).X).filter(k=>k.startsWith('ts_')).length,bolas:Object.keys(career(uid).X).filter(k=>k.startsWith('bs_')).length,olheiro:Object.keys(career(uid).X).filter(k=>k.startsWith('cp_')).length,cartas:uid===BF.uid?cardsDone():0,estilista:expCount(career(uid).X,'j_'),aluno:career(uid).X.g_tour?1:0};
   const L=BDG.filter(b=>b[0]!=='emblemas').map(([id,ic,nm,ds,th])=>{const v=V[id]||0;let t=0;th.forEach(x=>{if(v>=x)t++});return {id,ic,nm,ds,v,t,n:th.length,th,next:th[t],prev:t?th[t-1]:0}});
   const sum=L.reduce((a,b)=>a+b.t,0),E=BDG.find(b=>b[0]==='emblemas');let et=0;E[4].forEach(x=>{if(sum>=x)et++});
   L.push({id:'emblemas',ic:E[1],nm:E[2],ds:E[3],v:sum,t:et,n:E[4].length,th:E[4],next:E[4][et],prev:et?E[4][et-1]:0});
@@ -4240,6 +4397,7 @@ const GUIDE={
  v_lideres:[['#cats','📊 Estatística','Escolha pontos, rebotes, assistências e outras.'],['#lead','🏆 Os melhores da temporada','Lista dos líderes da estatística escolhida, com os desenhos dos jogadores.']],
  v_recordes:[['#rcats','📜 Tipo de recorde','Escolha o tipo de pontuação.'],['#rscope','🔎 Onde vale','Troque entre os recordes disponíveis.']],
  v_guia:[['.gidx','📑 Tópicos','Toque num tópico para ir direto à explicação: regras, pontos, faltas, posições, temporada, tabela, estatísticas, termos e mais, sempre com exemplos.'],['.gtour','▶️ Tutorial do app','Já sabe o básico? Veja onde fica cada coisa no app.']],
+ v_cartas:[['.cdHead','🪙 Moedas e coleção','Suas moedas e quantas cartas você já completou em cada raridade.'],['.cdDaily','🎁 Caixa diária','Grátis, uma por dia: 3 partes de cartas de jogadores.'],['.cdShop','🛒 Loja','Troque moedas por caixas comum, rara ou lendária. As melhores garantem cartas mais raras.'],['.cdMis','🎯 Missões','3 por dia. Fez? Toque em Resgatar para ganhar moedas.'],['.cdAlbH','🃏 Álbum','Todas as suas cartas. As partes que faltam ficam cobertas; filtre por raridade, time ou situação.']],
  v_comp:[['.cmpF','⚖️ Escolha os jogadores','Para cada lado, primeiro o time e depois o jogador.'],['#cmpCards','🃏 Cartas','Cada jogador vira uma carta colecionável nas cores do time dele.'],['#cmpTab','📊 Comparativo','Números de cada um e barras com a fatia de cada jogador. Quem vence mais estatísticas ganha a 👑 coroa na carta. Cada jogador novo comparado conta para o emblema 🔎 Olheiro.']],
  m_ct:[['#ctNav','⚙️ Sua conta','Visual (claro, escuro ou automático), Avisos, Emblemas (cada um com até 8 níveis, mais o Colecionador de emblemas), Níveis e itens e Ajuda, onde você liga ou desliga estas dicas.']],
  m_me:[['#pname','✍️ Nome na camisa','Até 12 letras.'],['#wheel','🔢 Número','A roleta mostra só os números disponíveis no seu time. Trocou? Ele faz joinha.'],['#faces','😊 Rosto','10 expressões, cada uma com a sua reação: feliz pula, triste abaixa a cabeça, bravo cruza os braços, determinado bate bola…'],['#sw','🎨 Tom de pele','Escolha um dos 6 tons.'],['#shoeW','👟 Tênis','Arraste para escolher. No 🎲 Aleatório diário ele troca de tênis todo dia, sem repetir o do dia anterior.'],['#ballW','🏀 Bola','Com uma bola escolhida, o jogador segura e usa a bola nas reações e na comemoração.'],['#rndBtn','🎲 Aleatório','Sorteia tudo de uma vez.'],['#hcats','💇 Penteado','Escolha o cabelo. A cor fica na roleta ao lado do número.']],
@@ -4249,7 +4407,7 @@ function tourWelcome(force){
   if(TOUR)return;
   const st=[[null,'Bem-vindo ao NBA no bolso! 🏀','Em menos de 1 minuto eu mostro onde fica cada coisa. Dá para pular quando quiser.'],
    ['#fav','⭐ Meu time','Escolha o seu time do coração. As cores dele aparecem no app e os jogos dele ganham destaque.'],
-   ['nav.tabs','📱 As telas do app','Jogos, Lances (vídeos oficiais), Rodadas, Tabela, Líderes, Recordes, Comparar (jogador × jogador) e Guia, que explica o basquete do zero. No celular, arraste a barra para ver todas.'],
+   ['nav.tabs','📱 As telas do app','Jogos, Cartas (caixas de presente com cartas dos jogadores), Lances (vídeos oficiais), Rodadas, Tabela, Líderes, Recordes, Comparar (jogador × jogador) e Guia, que explica o basquete do zero. No celular, arraste a barra para ver todas.'],
    ['#wk','📅 Dias da semana','Toque num dia para ver os jogos dele.'],
    ['#today','🏀 Jogos','Toque num jogo para ver o placar por quarto. A TV com pipoca marca "Assisti?" e dá XP.'],
    ['#skinBtn','🧑 Seu jogador e sua conta','Monte o seu jogador, mude o visual, veja avisos, emblemas e níveis e jogue o Basketball Friends com os amigos.'],
@@ -4327,13 +4485,13 @@ $('#fav').addEventListener('change',()=>{if(fav)expHit('a_fav')});
 $('#thSeg').addEventListener('click',e=>{if(e.target.closest('[data-th]'))expHit('a_tema')});
 document.querySelectorAll('.thBtn').forEach(b=>b.addEventListener('click',()=>expHit('a_tema')));
 $('#somSeg').addEventListener('click',e=>{if(e.target.closest('[data-s]'))expHit('a_som')});
-['#today','#yday'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.closest('.tvb'))expHit('a_assisti');else if(e.target.closest('.g'))expHit('a_jogo')}));
-$('#wkDay').addEventListener('click',e=>{if(e.target.closest('.tvb')){expHit('a_assisti');setTimeout(progUI,80)}});
+['#today','#yday'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.closest('.tvb')){expHit('a_assisti');dayAct('assisti')}else if(e.target.closest('.g')){expHit('a_jogo');dayAct('jogo')}}));
+$('#wkDay').addEventListener('click',e=>{if(e.target.closest('.tvb')){expHit('a_assisti');dayAct('assisti');setTimeout(progUI,80)}else if(e.target.closest('.g'))dayAct('jogo')});
 $('#today').addEventListener('click',e=>{if(e.target.closest('.tvb'))setTimeout(progUI,80)});$('#yday').addEventListener('click',e=>{if(e.target.closest('.tvb'))setTimeout(progUI,80)});
 $('#prog').addEventListener('click',()=>{expHit('a_prog');$('#skinBtn').click();setTimeout(()=>{bfTab('ct');ctSec='niveis';ctSecUI()},30)});$('#prog').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#prog').click()}});
 $('#wk').addEventListener('click',e=>{if(e.target.closest('button')){expHit('a_dia');setTimeout(subbarUI,30)}});
 $('#bW').addEventListener('click',()=>expHit('a_costa'));$('#bE').addEventListener('click',()=>{if(conf==='E')expHit('a_costa')});
-$('#st').addEventListener('click',e=>{if(!e.target.closest('[data-rs]')&&e.target.closest('tr.r'))expHit('a_elenco')});
+$('#st').addEventListener('click',e=>{if(!e.target.closest('[data-rs]')&&e.target.closest('tr.r')){expHit('a_elenco');dayAct('elenco')}});
 $('#stMode').addEventListener('click',e=>{const b=e.target.closest('[data-sm]');if(b&&b.dataset.sm!=='um')expHit('a_stmode')});
 $('#cats').addEventListener('click',e=>{if(e.target.closest('button'))expHit('a_lider')});
 $('#rcats').addEventListener('click',e=>{if(e.target.closest('button'))expHit('a_recorde')});
@@ -4350,12 +4508,12 @@ $('#vsel').addEventListener('click',e=>{if(e.target.closest('[data-v]'))expHit('
 $('#tabBF').addEventListener('click',e=>{const b=e.target.closest('[data-act]'),a=b&&b.dataset.act;if(a==='w')expHit('b_palpite');else if(a==='create'||a==='join')expHit('b_grupo');else if(a==='copy'||a==='share')expHit('b_convite');else if(e.target.closest('a[href^="https://wa.me"]'))expHit('b_convite')});
 $('#v-guia').addEventListener('click',e=>{const t=e.target.closest('[data-tour]');if(t){e.preventDefault();location.hash='jogos';setTimeout(()=>tourWelcome(true),450);return}
   const g=e.target.closest('[data-g]');if(!g)return;e.preventDefault();const el=document.getElementById(g.dataset.g);if(!el)return;
-  const hh=(document.querySelector('header.top')||{}).offsetHeight||0;window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-hh-10),behavior:RM?'auto':'smooth'});if(g.dataset.g!=='v-guia')expHit('a_guia')});
+  const hh=(document.querySelector('header.top')||{}).offsetHeight||0;window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-hh-10),behavior:RM?'auto':'smooth'});if(g.dataset.g!=='v-guia'){expHit('a_guia');dayAct('guia')}});
 $('#tabCt').addEventListener('click',e=>{const b=e.target.closest('[data-n],[data-th],[data-csec],[data-hl],[data-tour]');if(!b)return;if(b.dataset.hl){helpSet(b.dataset.hl==='1');return}if(b.dataset.tour){$('#sheet').hidden=true;document.body.style.overflow='';if(location.hash&&location.hash!=='#jogos')location.hash='jogos';setTimeout(()=>tourWelcome(true),350);return}if(b.dataset.n==='perm')expHit('a_notif');if(b.dataset.csec){ctSec=b.dataset.csec;ctSecUI();return}if(b.dataset.th){theme=b.dataset.th;try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme();savePrefs()}else if(b.dataset.n==='perm')Notification.requestPermission().then(()=>ntfUI())});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&WEB){if(Date.now()-liveAt>25000)livePoll();if(Date.now()-syncAt>5*60000)espnSync(Date.now()-syncAt>20*60000)}});
 acctUI();if(WEB){try{GUEST=localStorage.getItem('nba-guest')==='1';ACCH=localStorage.getItem('nba-acc')==='1'}catch(e){}gateRender();fbStart();pwaInit();livePoll();ghData().finally(()=>espnSync(true));setInterval(()=>espnSync(false),5*60000);setInterval(()=>espnSync(true),20*60000)}
 document.querySelectorAll('.thBtn').forEach(b=>b.addEventListener('click',()=>{theme=theme==='auto'?'light':theme==='light'?'dark':'auto';try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme();savePrefs()}));applyTheme();
-genUI();somUI();favSel();fixNum();tmSel();skinIcon();subbarUI();progUI();today();week();prefsInit();bfInit();yday();table();leaders();feed();cestJ();rounds();route();
+genUI();somUI();favSel();fixNum();tmSel();skinIcon();subbarUI();progUI();today();week();prefsInit();cardsInit();bfInit();yday();table();leaders();feed();cestJ();rounds();route();
 setTimeout(()=>{if($('#v-jogos').classList.contains('on'))celebrate(META.dia,1)},700);
 setTimeout(()=>{expBackfill();lookTry()},1200);setTimeout(tourMaybe,2600);
 if(fav){const inW=WEST.some(r=>r[0]===fav);if(inW){conf='W';table()}}
