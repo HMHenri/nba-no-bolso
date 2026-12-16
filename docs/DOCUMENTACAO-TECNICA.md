@@ -1,6 +1,6 @@
 # NBA no bolso — Documentação técnica
 
-Versão do app: **2026.12.16.4** · Atualizado em 16/12/2026
+Versão do app: **2026.12.16.5** · Atualizado em 16/12/2026
 
 Este documento explica como o NBA no bolso funciona e como montar tudo do zero, à mão ou com outra IA, **sem depender do Claude**. O histórico de versões fica em [`CHANGELOG.md`](../CHANGELOG.md).
 
@@ -163,7 +163,7 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
 | Caminho | Quem lê / escreve | Conteúdo |
 |---|---|---|
 | `allowed/{email}` | administradores; cada pessoa lê o próprio | `by`, `at`, `role` (`user` ou `admin`), `roleBy`, `roleAt` |
-| `data/users/{uid}/prefs` | só a própria pessoa | Meu jogador, Meu time, visual e ajuda: `fav, skin, name, num, sex, hair, hcol, theme, help, tour` |
+| `data/users/{uid}/prefs` | só a própria pessoa | Meu jogador, Meu time, visual e ajuda: `fav, skin, name, num, sex, hair, hcol, theme, help, tour, face, shoe, ball, seed` |
 | `players/{uid}` | liberados leem; dono escreve | Basketball Friends: `nick, skin, sex, team, num, groups, by, hair, hcol, since` |
 | `picks/{uid}` | liberados leem; dono escreve | Palpites `r.<data>.g.<VIS-MAN> = {w, m, z, zp, t, l}`, `r.<data>.gold`, jogos assistidos `w.<data>.<VIS-MAN>`, primeiras vezes `x.<chave> = hora` |
 | `groups/{gid}` | liberados leem; dono administra | `name, owner, created, codes` |
@@ -193,6 +193,8 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
 
 - Tema claro/escuro/automático: guardado no aparelho (`nba-theme`, aplicado por um script no `<head>`) e na conta (`prefs.theme`). Com login, a mudança chega aos outros aparelhos na hora (`onSnapshot` do documento de preferências e nova leitura ao voltar para o app; `prefTheme()`).
 - Barra superior no visual Automático com Meu time: `topBar()` põe a classe `tbar` no `header.top` com `--tb-bg` (cor do time, `T`), `--tb-bd` (cor secundária, `TRIM`) e `--tb-fg` (branco ou preto pelo contraste, `hexLum`); também troca a `meta theme-color`.
+- **Jogador (desde 2026.12.16.5)**: o desenho é feito no canvas em unidades fixas (`drawFig` para frente e costas, `drawPlayer` para o lado, usado nas animações), com `hairDraw(x, vista, camada, estilo, cor)` para os 11 cabelos e `drawFace` para as 10 expressões. As expressões são caminhos SVG (`FACEP`, `FACES_SIDE`), usados no canvas via `Path2D` e nos ícones via `faceSVG`/`headSVG` (avatar do topo `skinIcon`, ranking `bust`). Tênis e bolas são sprites: `img/tenis.webp` (30 linhas de 72 px; colunas frente 64 px, lado 128 px com o bico para a direita, costas 64 px) e `img/bolas.webp` (14 × 80 px), desenhados por `drawShoe`/`drawBall`. Listas `TENIS` e `BOLAS`. Aleatório diário: `dayPick(tipo, n)` percorre os dias desde 01/12/2026 com a semente `SEED` e nunca repete o dia anterior. Reações da prévia: `pvReact(tipo)` + `reactPose(tipo, u, ms)`; com "reduzir movimento" não animam. Recorte das imagens: `tools/recortar_tenis_bolas.py`.
+- Topo: `progUI()` (nível, dias seguidos, jogos assistidos; usa `career()` no Basketball Friends e, sem ele, as primeiras vezes e os jogos assistidos do aparelho), `subbarUI()` (fase da temporada por data e campanha do Meu time). O `#stamp` da ESPN fica no rodapé `.foot`.
 - Primeiras vezes: catálogo `EXPF` (41 itens, chaves `v_` telas, `m_` abas do menu, `c_` seções da Conta, `a_` opções, `j_` Meu jogador, `b_` Basketball Friends, `g_tour` guia). `expHit(chave)` grava em `EXP` (localStorage `nba-exp`) e mostra o aviso; `expSync()` junta com `picks/<id>.x` (Basketball Friends). `expBackfill()` marca sem aviso o que já estava configurado ou usado (preferências, jogos assistidos, grupo, palpites, convites) e `expFlush()` mostra um aviso só com o total; roda ao abrir, quando as preferências chegam e em `bfRender()`. `career()` soma 5 XP por item (20 no `g_tour`); `badges()` tem `explorador`, `estilista` e `aluno`.
 - Guia: motor `tourRun(passos,opções)` (destaque com sombra, cartão com Voltar/Próximo/Pular, Esc fecha), `tourWelcome()` no primeiro acesso (`tourMaybe()` espera a tela de entrada e as preferências), `GUIDE[tela]` com as dicas por tela e `helpScreen()` chamado em `route()` e `bfTab()` quando `HELP` está ligado. Preferências `prefs.help` e `prefs.tour` (e `nba-help`, `nba-tour` no aparelho). Seção Conta › 🧭 Ajuda (`helpUI()`).
 - Tabela: opções `☝️ Um por vez`, `📂 Abrir todos` e `📁 Recolher todos` (`stSetMode`, `stMode`, travadas por `stBusy` durante 450 ms).

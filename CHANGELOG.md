@@ -2,6 +2,35 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.16.5
+
+**Novo jogador (desenho refeito)**
+- Personagem redesenhado no estilo chapado das imagens de referência: cabeça redonda com faixa, regata e short com friso, munhequeiras, nas 3 vistas (frente, costas e lado).
+- Os 11 cabelos refeitos nas 3 vistas: careca, raspado, curto, moicano, black power, cacheado, tranças, dreads, comprido, rabo de cavalo e coque.
+- **10 expressões de rosto**: feliz, animado, rindo, confiante, determinado, neutro, surpreso, bravo, triste e cansado.
+- **30 tênis** (recortados das 8 imagens enviadas, de frente, de lado e de costas, em `img/tenis.webp`) e **14 bolas** (`img/bolas.webp`).
+
+**Meu jogador**
+- O jogador aparece **de frente** por padrão, e no cartão do Grupo também. A ordem dos botões passou a ser Frente, Costas e Lado.
+- Coluna **Rosto** ao lado da Pele.
+- Botão **🎲 Aleatório** ao lado de Masculino/Feminino: sorteia tudo de uma vez.
+- Listas de **Tênis** e de **Bola**: arrasta para o lado e o item do meio é o escolhido, como nas roletas de Número e Cabelo. As duas têm **🎲 Aleatório diário**, que troca o modelo todo dia sem repetir o do dia anterior. A bola também tem a opção "Sem bola".
+- **Reações**:
+  - trocar o número: joinha com uma mão;
+  - trocar a cor do cabelo: olha para cima;
+  - trocar a pele: joinha com as duas mãos;
+  - trocar o rosto, cada expressão com a sua animação: feliz pula, triste abaixa a cabeça, bravo cruza os braços, determinado bate bola, surpreso pula com os braços para cima, animado acena, rindo balança com as mãos na barriga, confiante gira a bola no dedo, cansado põe as mãos na cintura e sua, neutro acena com a cabeça;
+  - trocar o tênis: levanta o pé; trocar a bola: joga a bola para cima e pega.
+- Com uma bola escolhida, o jogador segura a bola parado e a usa nas reações (acima da cabeça no pulo, presa embaixo do braço quando está bravo, quicando quando está determinado, caindo quando está triste).
+- Vitória e derrota usam o cabelo, o tênis e a bola escolhidos: a bola do arremesso e a dos fogos é a escolhida. O rosto fica animado na vitória e triste na derrota.
+- Rosto, tênis, bola e a semente do sorteio diário ficam na conta (`prefs.face`, `prefs.shoe`, `prefs.ball`, `prefs.seed`). O rosto também vai para `players/<id>.face` e aparece no avatar do ranking.
+- Novos itens das primeiras vezes: escolher a expressão, o tênis, a bola e usar o aleatório. Emblema Estilista: 2, 5 ou 10 itens. O nível Sexto Homem agora dá "Meião alto nas cores do time", já que o tênis está livre para todos.
+
+**Topo e rodapé**
+- Abaixo do título aparecem o nível (com a barra até o próximo), os dias seguidos e os jogos assistidos. Tocar ali abre Conta › Níveis.
+- Sub-barra fixa da temporada abaixo do topo: "🏀 2026-27", a fase (pré-temporada, fase regular, play-in, playoffs) e a campanha do Meu time (V–D e jogos de 82).
+- Rodapé no fim das páginas com a hora da atualização da ESPN e o aviso "Todos os horários são de Brasília".
+
 ## 2026.12.16.4
 
 **O que já estava feito conta como feito**
