@@ -2,6 +2,23 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.16.6
+
+**Correções**
+- Tênis de lado: a perna agora termina no tornozelo, dentro do tênis, e o tênis gira em volta do tornozelo. Antes ele ficava acima do pé, principalmente correndo e pulando.
+- Bola maior, do tamanho da cabeça, na prévia, nas reações e nas animações de vitória e derrota. A prévia ganhou espaço para a bola no pulo.
+
+**Tênis e bolas em Ajuda, Níveis e Emblemas**
+- Emblemas novos:
+  - **👟 Colecionador de tênis**: 3, 10 ou 30 modelos usados;
+  - **🏀 Dono da bola**: 3, 7 ou 14 bolas usadas.
+  - Conta cada modelo escolhido e também o sorteado pelo aleatório diário de cada dia. Fica no aparelho e na conta (`picks/<id>.x.ts_*` e `bs_*`).
+- Níveis: aviso de que cabelos, rostos, tênis e bolas ficam liberados desde o nível 1, e de que usar modelos diferentes vale os emblemas novos.
+- Conta › 🧭 Ajuda:
+  - mostra a coleção ("N de 30 tênis · N de 14 bolas");
+  - ganhou o "📖 O que tem em cada tela": topo, jogos, lances, rodadas, tabela, líderes, recordes, guia, Meu jogador (rosto, tênis, bola, aleatório, aleatório diário e reações), Basketball Friends, Conta e rodapé.
+- Primeiras vezes: novo item "Tocar no seu progresso, no topo".
+
 ## 2026.12.16.5
 
 **Novo jogador (desenho refeito)**
