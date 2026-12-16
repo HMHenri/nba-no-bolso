@@ -310,6 +310,19 @@ section.view.on{display:block}
 .st .w{color:var(--pos);font-weight:700}.st .l{color:var(--west);font-weight:700}
 .st tr.x td{display:none;text-align:start;font-size:14px;color:var(--mut);background:var(--bg)}
 .st tr.x.on td{display:table-cell}
+.st tr.x.on .rost{margin-top:10px}
+.st tr.x.on .rost .rtop{margin:0 0 8px;color:var(--ink)}
+.st tr.x.on .rsc{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.st tr.x.on .rost table{width:100%;border-collapse:collapse;font-size:13px}
+.st tr.x.on .rost th,.st tr.x.on .rost td{display:table-cell;background:none;padding:6px 5px;text-align:center;color:inherit;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.st tr.x.on .rost td{color:var(--ink)}
+.st tr.x.on .rost tr:last-child td{border-bottom:0}
+.st tr.x.on .rost th:first-child,.st tr.x.on .rost td:first-child{text-align:start;white-space:normal}
+.st .rost th button{border:0;background:none;font:700 12px Barlow,sans-serif;color:var(--mut);cursor:pointer;padding:4px 2px;min-height:28px}
+.st .rost th button[aria-pressed="true"]{color:var(--org)}
+.st .rost .rn{display:flex;align-items:center;gap:8px;font-weight:600;line-height:1.15}
+.st .rost .rn small{display:block;font-weight:500;color:var(--mut);font-size:11px}
+.st .rost .av{width:30px;height:30px;font-size:11px;flex:none}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
 </style>
@@ -325,6 +338,7 @@ section.view.on{display:block}
   <div class="legend">
     <span><i style="background:var(--pos)"></i>1º–6º: vaga direta nos playoffs</span>
     <span><i style="background:var(--org)"></i>7º–10º: play-in (repescagem)</span>
+    <span>👆 Toque num time para ver o elenco e os números de cada jogador</span>
   </div>
   <p class="note">V = vitórias (W) · D = derrotas (L) · JA = jogos atrás do líder (GB) · Seq. = sequência atual (STRK; V3 = 3 vitórias seguidas, em inglês W3). Toque num time para ver mais números.</p>
 </section>
@@ -2416,6 +2430,537 @@ function yday(){
 }
 
 let conf='E';
+// ELENCO-INICIO (jogadores que já entraram em quadra: nome|time|posição|jogos|pontos por jogo|pontos na temporada|rebotes por jogo|assistências por jogo)
+const ELENCO={data:'16/12/2026',txt:`
+Luka Doncic|LAL|G|21|35.9|753|6.8|7.9
+Victor Wembanyama|SAS|F|25|32.4|811|12.4|3.2
+Shai Gilgeous-Alexander|OKC|G|24|31.3|752|4.2|5.2
+Scottie Barnes|TOR|F|19|28.7|546|6.9|5.7
+Giannis Antetokounmpo|MIA|F|23|27.9|641|12.7|5.4
+Jayson Tatum|BOS|F|23|26.7|615|7.2|6.9
+Cooper Flagg|DAL|F|23|25.7|590|6.6|7.2
+Jamal Murray|DEN|G|23|25.6|589|4.3|5.1
+Darius Acuff Jr.|SAC|G|24|25.5|613|3.7|6.8
+Donovan Mitchell|CLE|G|25|25.5|638|4.5|5.2
+Jalen Brunson|NYK|G|26|25.3|657|3|5.9
+Austin Reaves|LAL|G|19|24.8|472|3.7|4.9
+Devin Booker|PHX|G|25|24.8|620|2.6|5
+Franz Wagner|ORL|F|23|24.7|568|6.7|7.7
+Anthony Davis|WAS|F|23|24.5|563|10.9|2.5
+Tyrese Maxey|PHI|G|26|24.3|631|3.3|5.3
+Nikola Jokic|DEN|C|24|24.1|578|10.4|8.8
+Deni Avdija|POR|F|24|24.1|578|7.1|6.2
+Zion Williamson|NOP|F|24|23.2|556|5.7|3.1
+Julius Randle|BKN|F|25|22.7|567|6.3|4.4
+Pascal Siakam|IND|F|24|22.4|538|5.6|3.5
+Alperen Sengun|HOU|C|23|22.4|515|9|7.5
+Ty Jerome|MEM|G|19|21.9|416|3.4|4.8
+Kevin Durant|HOU|F|26|21.7|564|5.2|4
+Karl-Anthony Towns|NYK|C|24|21.5|515|13.2|4
+Tyler Herro|MIL|G|25|21.2|529|4.1|4.7
+Keyonte George|UTA|G|26|21|546|3.8|6.7
+Michael Porter Jr.|NOP|F|24|20.3|488|6.8|1.8
+Zach LaVine|SAC|G|17|20.3|345|4|2.6
+Nickeil Alexander-Walker|ATL|G|25|20.3|507|3.3|2.8
+Kyrie Irving|DAL|G|19|20.2|383|3.7|5
+Darius Garland|LAC|G|24|20.1|483|2.1|6.8
+Jalen Johnson|ATL|F|21|19.7|413|8.9|6.2
+Joel Embiid|PHI|C|20|19.6|392|9.1|4.5
+Brandon Miller|CHA|F|22|19.5|430|4.4|2.8
+Bam Adebayo|MIA|C|25|19.2|480|8.6|3.6
+Yaxel Lendeborg|GSW|F|25|19.2|480|7.6|4
+James Harden|CLE|G|24|18.9|454|4.6|6.5
+Dylan Harper|SAS|G|20|18.9|378|4.9|4.3
+Desmond Bane|ORL|G|23|18.8|432|3.6|3
+Ayo Dosunmu|MIN|G|27|18.2|492|4.1|3.6
+Paul George|BOS|F|21|18.2|382|5.1|4
+LaMelo Ball|MIN|G|20|17.9|358|4.4|5.8
+Coby White|CHA|G|17|17.9|304|2.6|4.5
+Stephon Castle|SAS|G|26|17.8|462|5.6|6.7
+LeBron James|PHI|F|21|17.5|368|6.4|6.4
+Trae Young|WAS|G|26|17.5|455|2.6|8.8
+Amen Thompson|HOU|G|25|17.4|436|7.2|3.2
+Ajay Mitchell|OKC|G|23|17.4|401|3.6|3.9
+Dillon Brooks|PHX|F|25|17.4|434|3.5|2.4
+Kyshawn George|WAS|F|26|17.3|451|5|4.5
+Jaden McDaniels|MIN|F|26|17.3|450|6.7|4
+Naz Reid|CHA|C|24|17.1|411|8.5|2.3
+Cedric Coward|MEM|F|26|17.1|444|8|3.5
+AJ Dybantsa|WAS|F|22|17|374|7.5|3
+Immanuel Quickley|TOR|G|22|16.9|372|4|7.3
+OG Anunoby|NYK|F|20|16.5|329|5.6|2.2
+Brandin Podziemski|GSW|G|23|16.3|376|4.9|3.9
+Davion Mitchell|MIA|G|25|15.7|393|2.4|8.8
+Matas Buzelis|CHI|F|25|15.7|393|4.9|1.9
+Darryn Peterson|UTA|G|27|15.6|422|4|3.9
+Duncan Robinson|DET|F|18|15.6|280|1.9|2.1
+Jabari Smith Jr.|HOU|F|26|15.5|404|6.3|2
+Jeremiah Fears|NOP|G|27|15.3|414|4.5|5.4
+Daniss Jenkins|DET|G|25|15|376|3.4|4.4
+De'Andre Hunter|SAC|F|22|15|329|4.5|2.1
+Jaime Jaquez Jr.|MIL|F|24|14.8|354|5|3
+Miles Bridges|PHX|F|25|14.6|365|6.9|3
+Jared McCain|OKC|G|25|14.6|364|3|1.6
+Tristan da Silva|ORL|F|22|14.5|318|3.7|1.6
+Rui Hachimura|LAC|F|21|14.4|302|6.3|1.7
+Klay Thompson|MIA|G|24|14.4|345|1.9|2.3
+Onyeka Okongwu|ATL|F|25|14.3|357|7.9|2.6
+Grayson Allen|CHA|G|20|14.3|285|3.2|3
+Mikel Brown Jr.|BKN|G|21|14.2|299|2.1|4
+Saddiq Bey|NOP|F|27|14.2|384|4.4|2.6
+Aaron Wiggins|ATL|G|25|14.2|354|3.4|2.2
+Ace Bailey|UTA|G|27|14.1|380|5.7|1.9
+Anthony Black|ORL|G|20|14.1|281|5.2|5.4
+Jonathan Kuminga|MIN|F|26|14|365|5.5|2.7
+P.J. Washington|DAL|F|22|14|308|6.7|1.2
+Domantas Sabonis|SAC|F|23|13.9|319|12.9|4.8
+Jrue Holiday|POR|G|22|13.8|304|3.8|4.5
+Payton Pritchard|BOS|G|24|13.7|329|2.9|4.2
+Terrence Shannon Jr.|MIN|G|22|13.6|300|3|3
+Derrick White|BOS|G|25|13.6|340|3.1|5.1
+Andrew Nembhard|IND|G|21|13.5|284|2.4|7.4
+VJ Edgecombe|PHI|G|26|13.3|346|5.7|4.6
+Cam Spencer|MEM|G|27|13.3|358|3.2|5.8
+Christian Braun|DEN|G|23|13.2|304|4.5|2.6
+Jalen Green|NOP|G|24|13.2|317|3.6|3
+Brook Lopez|LAC|C|24|13.2|316|5.2|1.8
+Bones Hyland|MIN|G|27|12.9|349|2.3|3.4
+Jalen Smith|CHI|F|22|12.9|283|7.6|2.4
+Walker Kessler|LAL|C|24|12.8|308|11.1|2
+Toumani Camara|POR|F|26|12.8|333|4.3|1.6
+Jarrett Allen|CLE|C|23|12.8|294|8.4|1.7
+Kelly Oubre Jr.|IND|G|23|12.7|293|3.7|1.1
+Kyle Kuzma|MIL|F|23|12.7|293|5|2.3
+De'Aaron Fox|SAS|G|22|12.7|280|4|5.8
+Quentin Grimes|LAL|G|23|12.7|292|3|3
+Fred VanVleet|HOU|G|21|12.5|263|2.6|5.9
+John Collins|DET|F|25|12.2|306|5.2|0.8
+Cameron Johnson|DEN|F|21|12.2|257|3.3|2.5
+Derik Queen|NOP|C|27|12.2|330|7.1|2.1
+Wendell Carter Jr.|ORL|C|24|12.2|292|8.8|1.5
+Brice Sensabaugh|UTA|F|27|12.1|327|3.7|1.8
+Aaron Nesmith|IND|G|22|12.1|266|3.7|2.4
+Jordan Poole|BKN|G|21|12|253|1.7|2.8
+Devin Vassell|SAS|G|25|12|301|3.8|2.9
+Meleek Thomas|CLE|G|21|12|252|2.6|1.8
+Brayden Burries|MIL|G|27|12|324|5.6|2.7
+Tre Jones|CHI|G|25|11.9|298|2.4|4.3
+Ivica Zubac|IND|C|20|11.9|237|10.3|2
+Scoot Henderson|POR|G|26|11.8|308|2.7|2
+Ryan Rollins|MIL|G|25|11.5|287|4.2|4.1
+Landry Shamet|NYK|G|26|11.4|296|2.3|1.9
+Donovan Clingan|POR|C|26|11.3|295|11.1|2.2
+Paul Reed|DET|F|21|11.3|237|6.9|2.1
+Ausar Thompson|DET|G|24|11.1|267|8.3|5.6
+Mikal Bridges|NYK|G|26|11.1|289|3.7|2.8
+Ja'Kobe Walter|TOR|G|25|11.1|277|3.8|2
+Obi Toppin|IND|F|22|11|242|4|1.5
+Peyton Watson|CLE|G|22|11|242|4.3|2.2
+Keaton Wagler|LAC|G|24|11|264|3.3|2.5
+Derrick Jones Jr.|LAC|F|23|11|252|4.5|1.2
+Brandon Williams|GSW|G|18|10.9|197|2.1|2.1
+Neemias Queta|BOS|C|24|10.8|259|7.3|2
+Buddy Hield|CHI|G|23|10.7|247|3.1|1.9
+Josh Giddey|CHI|G|23|10.7|247|6.3|8.9
+Pelle Larsson|MIA|G|21|10.7|225|3|3.1
+Aday Mara|OKC|C|20|10.7|213|8|2
+Kel'el Ware|MIL|C|27|10.6|287|7.7|1.2
+Isaiah Stewart|MEM|C|21|10.6|223|4.3|0.7
+Jaylen Wells|MEM|F|27|10.6|286|3.3|1.3
+Egor Demin|BKN|G|19|10.6|201|2.1|3
+Moussa Diabate|CHA|F|21|10.5|221|10.7|2.3
+Collin Gillespie|PHX|G|25|10.4|261|3.3|3.9
+DeMar DeRozan|DEN|G|22|10.4|229|2.1|2.2
+Alex Sarr|WAS|C|25|10.3|258|6|1.6
+Tari Eason|HOU|F|26|10.3|268|5.8|1.6
+Julian Champagnie|SAS|F|27|10.3|278|4.5|1.6
+Daniel Gafford|DAL|F|24|10.3|246|6|2
+Collin Sexton|LAL|G|24|10.2|244|1.9|2.3
+Jakob Poeltl|TOR|C|23|10.1|232|7.5|1.8
+Jaxson Hayes|UTA|C|23|10|231|6.5|1.7
+Aaron Gordon|DEN|F|23|10|230|4.9|2.4
+De'Anthony Melton|GSW|G|24|10|240|3.8|3.2
+Collin Murray-Boyles|TOR|F|20|10|200|5.1|1.6
+Jamison Battle|TOR|F|25|9.8|244|3|0.5
+Kevin Huerter|DET|G|24|9.8|234|3.1|3
+Anfernee Simons|PHI|G|27|9.7|263|1.6|1.1
+Naji Marshall|DAL|F|21|9.6|202|2.5|3.1
+Luguentz Dort|ATL|G|23|9.6|221|3|1.3
+Charles Bassey|GSW|C|23|9.6|221|6.6|1
+Danny Wolf|BKN|F|20|9.6|191|5.7|2.2
+Precious Achiuwa|SAC|F|21|9.5|199|5.5|1.1
+Dyson Daniels|ATL|G|25|9.4|234|8.2|5.7
+Alex Caruso|OKC|G|19|9.1|173|3.6|2.9
+Quenton Jackson|IND|G|21|9.1|191|3.2|2.6
+Corey Kispert|ATL|F|18|9.1|163|2.8|1
+Day'Ron Sharpe|BKN|C|25|9|225|7.8|3.9
+Zach Edey|MEM|C|21|9|189|7.1|1
+Reed Sheppard|HOU|G|23|8.9|205|1.7|2.4
+Ziaire Williams|LAL|F|22|8.9|195|2.6|1.5
+Rudy Gobert|MIN|C|25|8.8|220|10.2|2
+Bennett Stirtz|OKC|G|25|8.8|220|1.7|1.4
+Javon Small|MEM|G|19|8.8|167|2.9|4.5
+Zaccharie Risacher|DAL|F|24|8.8|210|4.5|1.1
+Sandro Mamukelashvili|LAL|F|25|8.7|218|4.1|1.4
+Andrew Wiggins|MIA|F|25|8.7|217|2.8|1.5
+Noah Clowney|BKN|F|25|8.6|216|4|1.3
+Ryan Conwell|MIA|G|23|8.5|195|2|1.4
+Kenrich Williams|OKC|G|25|8.4|211|4.2|1.4
+Tre Johnson|WAS|G|24|8.4|202|1.7|0.8
+Taylor Hendricks|MEM|F|22|8.4|185|3.6|0.8
+Keldon Johnson|SAS|F|25|8.3|208|5.2|2.2
+Kasparas Jakucionis|MIL|G|19|8.3|157|2.4|3.1
+Sam Hauser|BOS|F|26|8.2|213|2.9|1.3
+Sam Merrill|CLE|G|20|8.2|163|2.7|2
+Jamal Shead|TOR|G|25|8|200|1.8|5.9
+Gui Santos|GSW|F|22|8|176|3.7|2
+Sidy Cissoko|POR|G|26|7.9|206|3.9|1.9
+Myles Turner|MIL|C|19|7.9|150|6.4|2.5
+Kingston Flemings|ATL|G|21|7.9|165|2.9|5
+Mario Hezonja|CLE|F|23|7.8|180|5.1|1.6
+Isaiah Hartenstein|OKC|C|24|7.8|187|11.1|3.5
+Isaiah Jackson|LAC|F|23|7.8|179|4.7|1.5
+Isaac Okoro|CHI|F|25|7.8|194|2.9|1.8
+Josh Hart|NYK|G|21|7.7|162|6.5|4.6
+Jordan Goodwin|PHX|G|21|7.7|162|4.4|2.6
+Bobby Portis|MIA|F|25|7.6|190|5.6|1.1
+Khaman Maluach|PHX|C|25|7.6|190|6.3|0.9
+Malik Monk|SAC|G|20|7.6|151|1.2|3.2
+Max Strus|LAC|G|18|7.5|135|4.2|3
+Tyrese Proctor|CLE|G|25|7.4|185|2.6|2.1
+Luke Kennard|PHX|G|21|7.3|153|1.7|1.5
+Matisse Thybulle|LAL|G|25|7.3|182|2.5|1
+Walter Clayton Jr.|DAL|G|23|7.3|167|2.3|2.8
+Svi Mykhailiuk|UTA|G|22|7.2|159|2.3|1.6
+Trey Lyles|MIN|F|27|7.1|193|4.7|1.1
+Nate Ament|MIL|F|25|7|176|3.2|0.6
+Javonte Green|DET|G|22|7|153|2.9|0.4
+Jay Huff|IND|C|20|7|139|2.7|0.7
+Baylor Scheierman|BOS|G|26|6.8|177|4.1|1.6
+Christian Anderson|CHA|G|23|6.7|155|1.8|2.3
+Miles McBride|NYK|G|21|6.7|140|1.8|1
+Marcus Smart|HOU|G|20|6.7|133|2.7|2.9
+Georges Niang|GSW|F|25|6.6|166|2.6|1.3
+Jake LaRavia|LAL|F|24|6.6|158|4.5|2
+Bilal Coulibaly|WAS|G|25|6.5|162|3.7|0.8
+Gradey Dick|LAC|G|17|6.5|110|2.7|0.7
+Caleb Martin|DAL|F|17|6.4|109|3.4|2.8
+Morez Johnson Jr.|DAL|F|23|6.4|147|4.7|1.5
+AJ Green|MIL|G|26|6.4|166|1.4|1.2
+Kris Dunn|LAC|G|24|6.4|153|3.9|3.7
+Kobe Sanders|LAC|G|23|6.3|146|2.3|1.7
+Max Christie|DAL|G|21|6.3|133|2.4|0.9
+Allen Graves|TOR|F|25|6.3|158|3.7|0.8
+Kentavious Caldwell-Pope|PHI|G|27|6.3|169|2.5|1.5
+Patrick Williams|CHI|F|18|6.2|112|2.7|1.4
+Ronald Holland II|DET|F|22|6.1|134|3.6|1.7
+Marvin Bagley III|DEN|F|24|6.1|146|3.5|0.5
+Herbert Jones|NOP|F|25|6|149|2.9|1.6
+Noa Essengue|CHI|F|24|6|143|3|0.7
+Trevon Brazile|DEN|F|24|5.9|142|4.4|0.3
+Oso Ighodaro|PHX|F|23|5.8|134|4.9|3
+Will Richard|GSW|G|22|5.7|126|2.3|1.2
+Jabari Walker|PHI|F|23|5.7|131|4.3|0.8
+Luka Garza|BOS|C|25|5.6|140|2.6|1.2
+Karlo Matkovic|NOP|F|20|5.6|112|3.5|0.8
+Goga Bitadze|ORL|C|22|5.4|118|5.4|1
+Robert Williams III|POR|C|20|5.4|107|6.4|0.9
+Jarace Walker|IND|F|20|5.4|107|4.5|1.7
+Jordan Walsh|BOS|G|24|5.3|128|3|0.4
+Emanuel Sharp|SAC|G|24|5.3|128|1.3|0.8
+Joan Beringer|MIN|F|25|5.3|132|6.2|0.6
+Olivier-Maxence Prosper|MEM|F|19|5.3|100|2.2|0.5
+Zuby Ejiofor|ATL|F|19|5.2|99|3.5|1.2
+Mitchell Robinson|BOS|C|19|5.1|97|6.1|0.7
+Alijah Martin|TOR|G|23|5|114|1.9|0.8
+Royce O'Neale|CHA|F|18|4.9|89|3.1|0.7
+Bogdan Bogdanovic|HOU|G|23|4.9|113|1.3|1.1
+Tidjane Salaun|CHA|F|20|4.9|98|3|0.2
+Harrison Barnes|SAS|F|24|4.8|114|1.3|0.9
+Sion James|CHA|G|24|4.7|113|3.5|2.4
+Jevon Carter|ORL|G|19|4.6|87|1.1|1.5
+Kyle Filipowski|UTA|F|19|4.6|87|3.4|0.9
+Gary Payton II|GSW|G|22|4.5|100|2|0.8
+Jalen Slawson|IND|F|22|4.5|98|3.3|1.3
+Larry Nance Jr.|IND|F|23|4.4|102|2.5|0.6
+Jase Richardson|ORL|G|17|4.4|75|1.3|1.6
+Josh Green|UTA|G|20|4.4|88|1.8|1
+Draymond Green|GSW|F|20|4.4|87|4.8|6
+Ryan Kalkbrenner|CHA|C|23|4.3|99|4.7|1.4
+Kris Murray|MEM|F|23|4.3|98|2.9|1.4
+Keon Ellis|BKN|G|24|4.2|101|1.8|1.5
+Ryan Dunn|PHX|F|25|4.2|105|3.8|1.1
+Hugo Gonzalez|BOS|G|26|4.2|108|2.9|0.8
+Bub Carrington|WAS|G|20|4.1|82|1.3|1.6
+Jamal Cain|ORL|F|19|4.1|77|2.3|0.3
+Al Horford|GSW|C|22|4|89|3.8|1.9
+Baba Miller|LAC|F|19|4|76|1.8|0.7
+Carter Bryant|SAS|F|26|3.9|102|2.2|0.9
+Tyler Kolek|NYK|G|21|3.9|81|1.8|3.7
+Nikola Vucevic|ORL|C|21|3.8|80|3.6|1.1
+Leaky Black|SAC|F|20|3.8|76|2.9|1.5
+Luke Kornet|SAS|C|25|3.8|94|3.6|1.2
+Will Riley|WAS|G|23|3.7|85|1.1|0.5
+Josh Okogie|UTA|G|26|3.6|93|2.4|1.1
+Andre Drummond|NYK|C|21|3.6|75|6.9|0.9
+Deandre Ayton|WAS|C|22|3.5|77|3.9|0.6
+Labaron Philon Jr.|PHI|G|20|3.5|70|0.8|0.9
+Myron Gardner|MIA|F|18|3.2|57|2.2|0.7
+Nique Clifford|OKC|G|22|3|66|1.9|0.6
+Jordan McLaughlin|SAS|G|19|2.9|55|1.5|1.5
+Adem Bona|PHI|C|19|2.9|55|4.5|0.7
+Tyus Jones|DEN|G|19|1.9|36|0.6|1.8
+Jarred Vanderbilt|LAL|F|19|1.5|29|3.3|0.8
+Anthony Edwards|MIN|G|4|33.3|133|4.8|3.5
+Stephen Curry|GSW|G|14|29.4|412|3.4|3.8
+Paolo Banchero|ORL|F|2|24.5|49|6.5|7.5
+Cade Cunningham|DET|G|15|24.2|363|5.1|8.3
+Jaylen Brown|PHI|G|16|21.4|342|6|3.4
+Norman Powell|CHI|G|15|21.3|319|2.7|2.3
+Damian Lillard|POR|G|18|20.9|376|3.2|4.2
+Tyrese Haliburton|IND|G|7|20.9|146|3.6|8
+RJ Barrett|TOR|F|16|20.3|325|5.9|4.3
+Kawhi Leonard|TOR|F|2|19.5|39|7.5|1.5
+Caleb Wilson|CHI|F|10|18.9|189|6.2|1.9
+Brandon Ingram|LAC|F|8|18.8|150|5.5|5.3
+Lauri Markkanen|UTA|F|11|17.8|196|6.2|1.6
+Ja Morant|POR|G|11|17.5|192|2.9|4.6
+Trey Murphy III|BKN|F|17|16.9|288|4.7|2.8
+Cameron Boozer|MEM|F|16|16.6|265|9.2|5.3
+Evan Mobley|CLE|C|15|16.1|242|7.5|3.5
+Jaren Jackson Jr.|UTA|F|5|15.6|78|4.8|2
+CJ McCollum|ATL|G|14|14.5|203|3.1|3.9
+Isaiah Joe|DET|G|15|14.2|213|2.5|3
+Jalen Williams|OKC|G|3|13.7|41|4.7|3.3
+Jalen Duren|DET|C|2|13|26|7.5|2
+Nolan Traore|BKN|G|14|12.9|180|1.6|2.7
+Dejounte Murray|PHX|G|12|12.7|152|4.3|3.9
+Chet Holmgren|OKC|C|3|12|36|9.3|1.3
+Keegan Murray|SAC|F|16|11.4|183|4.9|1.6
+Julian Strawther|DEN|G|8|11|88|3.3|2.3
+Jerami Grant|MEM|F|17|10.8|184|1.8|1.8
+Kevin Porter Jr.|ORL|G|5|10.6|53|4|2
+Jalen Suggs|ORL|G|16|10.5|168|5.6|4.6
+Dominick Barlow|PHI|F|9|9.7|87|5|0.7
+Moritz Wagner|BKN|C|17|9.5|161|3.1|1.5
+Maxime Raynaud|SAC|C|4|9.3|37|3.3|3.5
+Dennis Schroder|CHA|G|13|8.8|115|2.8|4.1
+Tobias Harris|SAS|F|2|8.5|17|5|1.5
+Cam Thomas|UTA|G|6|8.5|51|1.7|2.2
+Nic Claxton|CHI|C|15|8.3|124|4.4|1.3
+Grant Williams|CHA|F|11|7.6|84|2.6|0.8
+Jusuf Nurkic|UTA|C|8|7.5|60|8.6|7.5
+Thomas Bryant|CLE|C|17|7.5|127|4.1|0.6
+Jock Landale|ATL|C|12|7.4|89|4.6|1.4
+T.J. McConnell|IND|G|12|7.3|88|2.1|4.2
+Mo Bamba|UTA|C|18|7.3|132|5.9|0.9
+Jordan Hawkins|CHI|G|15|7.3|109|1.4|1.1
+Justin Champagnie|WAS|F|4|7.3|29|7.5|1.3
+Jaylon Tyson|CLE|G|16|7.1|113|3.3|2.1
+Scotty Pippen Jr.|MEM|G|8|6.9|55|1.9|2
+Bryce McGowens|NOP|G|14|6.9|96|1.5|1
+GG Jackson|MEM|F|12|6.7|80|3|1
+Isaiah Collier|UTA|G|18|6.5|117|3|4.1
+Pete Nance|MIL|F|10|6.4|64|2.7|1.8
+Cason Wallace|OKC|G|3|6.3|19|2.7|1.3
+Santi Aldama|DAL|F|15|6.2|93|3.1|0.9
+Jaron Pierre Jr.|NOP|G|7|6.1|43|2.4|0.1
+LJ Cryer|GSW|G|16|6.1|97|0.4|1.6
+Cormac Ryan|MIL|G|1|6|6|2|1
+Zyon Pullin|MIN|G|12|6|72|1.4|1.4
+Jaylin Sellers|CHI|G|8|6|48|0.8|1.9
+Cam Whitmore|DEN|F|3|6|18|1.3|0.3
+Ousmane Dieng|MIL|F|17|5.6|95|2.4|2.7
+Trendon Watford|NOP|F|14|5.6|78|3.7|1.3
+Sergio de Larrea|DAL|F|4|5.3|21|2|1.3
+Yves Missi|NOP|C|15|5.2|78|8.4|1.2
+Mike Conley|BOS|G|11|5.2|57|1.2|2.2
+Bennedict Mathurin|NOP|G|13|5.1|66|1.6|1.1
+Leonard Miller|CHI|F|14|5.1|71|3.1|1.1
+Nikola Jovic|MIA|F|16|5|80|2.8|2
+Jordan Clarkson|NYK|G|13|4.9|64|1.5|0.4
+Ebuka Okorie|DET|G|8|4.9|39|0.5|0.8
+Dean Wade|PHI|F|15|4.7|70|4.4|1.7
+Jaylen Clark|MIN|G|12|4.5|54|2.1|0.8
+Jayson Kent|POR|G|15|4.5|67|1.8|0.3
+Bryce Hopkins|DEN|F|9|4.4|40|2|0.3
+Chris Youngblood|POR|G|10|4.4|44|1.2|0.7
+Marcus Sasser|DAL|G|14|4.4|61|1|1.4
+Simone Fontecchio|MIA|F|13|4.3|56|1.7|0.6
+Gabe Vincent|SAC|G|7|4.3|30|0.9|1.4
+Ryan Nembhard|DEN|G|11|4.3|47|1|2.5
+Jose Alvarado|NYK|G|18|4.2|76|1.1|1.8
+Steven Adams|HOU|C|10|4.2|42|5.3|1
+Braden Smith|IND|G|16|4.2|67|1.5|3.1
+RayJ Dennis|ATL|G|6|4.2|25|1.8|2
+DeAndre Jordan|NOP|C|7|4.1|29|5.3|0.7
+Gary Trent Jr.|MIL|G|10|4.1|41|0.8|0.3
+Tim Hardaway Jr.|MIA|G|13|4.1|53|1.2|0.7
+Graham Ike|GSW|F|15|3.9|58|2.1|0.9
+Chaney Johnson|BKN|F|17|3.8|65|2.2|0.8
+Hannes Steinbach|CHA|F|8|3.8|30|4.4|0.6
+Dailyn Swain|CHI|G|7|3.7|26|1.1|1.1
+Norchad Omier|CLE|C|10|3.7|37|5|1.2
+Zach Collins|CHI|F|14|3.6|51|2.3|1.1
+Khris Middleton|WAS|F|18|3.6|65|2.1|1.1
+Asa Newell|ATL|F|5|3.6|18|2.6|1
+Ja'Kobi Gillespie|SAS|G|7|3.6|25|0.7|1.1
+Kobe Brown|IND|G|9|3.6|32|1.6|0.8
+Quinten Post|MEM|C|17|3.5|59|2.1|0.3
+Elijah Harkless|DET|G|11|3.5|38|1.4|2.7
+Spencer Jones|DEN|F|11|3.5|38|2.3|0.6
+Pacome Dadiet|NYK|F|12|3.4|41|0.9|0.7
+Dylan Cardwell|SAC|C|16|3.4|54|4.5|0.8
+Malachi Smith|TOR|G|6|3.3|20|1|0.8
+James Wiseman|NYK|C|15|3.3|50|3.6|0.3
+Chaz Lanier|DET|G|14|3.3|46|0.6|0.2
+Trayce Jackson-Davis|TOR|F|15|3.3|49|2.9|0.5
+Yanic Konan Niederhauser|LAC|C|5|3.2|16|2.8|0.4
+Micah Peavy|OKC|G|18|3.2|57|3.6|0.5
+Daeqwon Plowden|SAC|G|16|3.1|50|1|0.3
+Mohamed Diawara|NYK|F|16|3.1|50|1.9|1.1
+Jaylin Williams|OKC|F|10|3|30|3.5|1.4
+Ben Sheppard|IND|G|1|3|3|1|0
+Kon Knueppel|CHA|G|1|3|3|0|0
+Jonathan Mogbo|SAC|F|5|3|15|2.2|0.8
+Riley Minix|CLE|F|4|3|12|2|0
+Ben Saraf|BKN|G|2|3|6|1.5|1
+Ron Harper Jr.|BOS|G|16|2.9|47|0.6|0.3
+Tolu Smith|DET|F|15|2.9|44|3.5|0.6
+Josh Dix|OKC|G|11|2.9|32|1.6|0.9
+Yang Hansen|POR|C|11|2.9|32|2.3|0.8
+Justin Edwards|PHI|F|14|2.9|40|1|0.1
+Nick Martinelli|LAC|F|6|2.8|17|1.3|0.3
+Liam McNeeley|CHA|G|10|2.8|28|1.3|0.5
+Grant Nelson|BKN|F|9|2.8|25|3.3|2
+Zack Austin|CLE|G|4|2.8|11|0|0.3
+Vit Krejci|POR|G|7|2.7|19|1.6|1.1
+Micah Potter|POR|C|17|2.6|45|2.5|0.6
+Koa Peat|PHX|F|14|2.6|37|0.7|0.1
+Duop Reath|PHX|C|8|2.6|21|1.3|0
+Cameron Carr|LAL|G|8|2.6|21|0.8|0.1
+Chris Cenac Jr.|BOS|F|10|2.6|26|2.6|0.4
+Oscar Tshiebwe|HOU|C|12|2.6|31|3|0.8
+Carson Cooper|LAL|C|4|2.5|10|2.8|1.8
+Josh Minott|BKN|F|15|2.5|37|1.1|0.3
+Caris LeVert|MIL|G|10|2.4|24|1.3|0.9
+Rayan Rupert|PHI|G|5|2.4|12|2.6|0.6
+Nikola Topic|OKC|G|5|2.4|12|1|1
+John Tonje|POR|F|8|2.4|19|1.1|0.5
+Tristan Enaruna|CLE|F|3|2.3|7|1.7|0.3
+Clint Capela|HOU|C|10|2.3|23|3.8|1.3
+Dru Smith|MIA|G|11|2.2|24|1.2|1.4
+Jamaree Bouyea|PHX|G|12|2.2|26|0.4|1.2
+Dalton Knecht|NYK|F|6|2.2|13|1.2|0.3
+Zeke Nnaji|DEN|F|7|2.1|15|0.4|0.1
+Tarris Reed Jr.|SAS|C|16|2.1|33|3.3|0.3
+Taurean Prince|DET|F|3|2|6|0.7|0.3
+Tony Bradley|UTA|C|9|2|18|3.3|0.2
+Malik Dia|NOP|F|2|2|4|0.5|0.5
+Drake Powell|BKN|G|5|2|10|0.8|1.2
+Tobe Awaka|CHI|F|4|2|8|5.3|0.8
+Branden Carlson|POR|C|18|1.9|35|2|0.3
+Isaiah Crawford|HOU|F|16|1.9|31|0.9|0.3
+Bruce Thornton|HOU|G|14|1.9|27|0.1|0
+Nick Richards|MIA|C|9|1.9|17|0.8|0.2
+Jett Howard|DAL|G|8|1.9|15|0.1|0.1
+Tacko Fall|PHI|C|11|1.8|20|1.7|0.1
+Colin Castleton|ORL|C|5|1.8|9|1|0.4
+Brooks Barnhizer|OKC|F|15|1.8|27|1.4|0.6
+Johni Broome|MIN|F|4|1.8|7|2.3|0
+Felix Okpara|WAS|F|4|1.8|7|0.5|0
+Kevon Looney|LAL|F|7|1.7|12|2.6|0.1
+Craig Porter Jr.|CLE|G|16|1.7|27|2.1|1.6
+Jalen Pickett|LAC|G|6|1.7|10|0.7|0.8
+Nate Bittle|TOR|C|3|1.7|5|0.3|0.3
+Tyler Nickel|NYK|F|3|1.7|5|0|0
+Jaden Bradley|TOR|G|11|1.6|18|0.5|0.8
+Kyle Anderson|TOR|F|12|1.5|18|1.3|1.5
+Adou Thiero|LAL|F|10|1.5|15|1.5|0.7
+Cam Christie|LAC|G|9|1.4|13|0.3|0.2
+Alex Morales|ORL|G|12|1.4|17|1.8|0.6
+Jaden Hardy|LAL|G|8|1.4|11|0.5|0.5
+Tobi Lawal|DAL|F|8|1.4|11|1.1|0.4
+Alpha Diallo|DEN|F|9|1.3|12|0.9|0.4
+Caleb Love|PHI|G|6|1.3|8|0.5|0.3
+Karim Lopez|MEM|F|7|1.3|9|0.9|0
+Terance Mann|NOP|G|12|1.2|14|0.8|0.8
+Bronny James|LAL|G|7|1.1|8|0|0
+Rasheer Fleming|PHX|F|10|1.1|11|0.8|0.1
+Moussa Cisse|DAL|C|14|1.1|15|0.6|0.1
+Mason Plumlee|SAC|C|2|1|2|1|0.5
+Anthony Gill|WAS|F|8|1|8|0.8|0.1
+Jericho Sims|MIL|C|15|1|15|1.6|0.4
+Dalen Terry|OKC|G|2|1|2|3|0.5
+Lawson Lovering|MEM|C|7|1|7|1.4|0.3
+Julian Reese|NOP|F|6|1|6|1|0.2
+Blake Wesley|LAC|G|2|1|2|2|0
+Chris Manon|LAL|G|2|1|2|0.5|0
+Tyler Bilodeau|BKN|F|3|1|3|1.3|0
+Dillon Mitchell|BOS|F|2|1|2|0|0.5
+John Ukomadu|WAS|F|1|1|1|1|0
+AJ Johnson|NOP|G|7|1|7|0.4|0.6
+Tre Mann|WAS|G|13|0.9|12|0.3|0.5
+Jahmai Mashack|MEM|G|16|0.9|14|1.6|1.2
+David Jones Garcia|SAS|F|7|0.9|6|0.4|0
+Malevy Leons|GSW|F|13|0.8|11|1.2|0.2
+Alex Karaban|SAC|F|9|0.8|7|1.2|0.3
+Isaac Jones|DET|C|8|0.8|6|0.9|0.1
+Dorian Finney-Smith|ATL|F|7|0.7|5|0.7|0.3
+Pat Spencer|PHX|G|7|0.7|5|0.7|0.7
+Jae'Sean Tate|HOU|F|13|0.7|9|0.8|0.3
+Tre Donaldson|MIA|G|3|0.7|2|0|0
+Bogoljub Markovic|MIL|F|3|0.7|2|1|0.3
+DaRon Holmes II|DEN|F|6|0.5|3|0.2|0.3
+Khalifa Diop|CLE|C|2|0.5|1|0.5|0
+Isaiah Evans|MIN|F|9|0.4|4|0.2|0.2
+Cody Williams|MIN|F|14|0.1|2|0.4|0.1
+Drew Timme|PHX|F|1|0|0|0|0
+Jalen Wilson|ATL|F|1|0|0|0|0
+Keshad Johnson|MIA|F|3|0|0|1.3|0
+Reece Beekman|WAS|G|1|0|0|0|0
+Devin Carter|BOS|G|3|0|0|2|1.3
+Harrison Ingram|UTA|F|1|0|0|0|0
+Jaden Akins|NYK|G|2|0|0|0|0
+Kobe Bufkin|UTA|G|1|0|0|0|0
+Jonas Aidoo|UTA|C|1|0|0|1|0
+PJ Hall|CHA|C|2|0|0|1|1.5
+Amari Williams|BOS|F|1|0|0|0|0
+Joshua Jefferson|BKN|F|1|0|0|0|0
+Maliq Brown|SAS|F|2|0|0|0|0.5
+Ernest Udeh Jr.|CLE|C|1|0|0|1|0
+Rocco Zikarsky|MIN|C|1|0|0|1|0
+`};
+// ELENCO-FIM
+// ===== Elenco de cada time na Tabela (no site, atualizado pela ESPN) =====
+let ROST=null,rostAt=0,rostLive=false,rostBusy=false,rostHora='',rsort='p';const stOpen=new Set();
+const POSN={G:'Armador',F:'Ala',C:'Pivô'};
+function rostParse(t){const m={};t.trim().split('\n').forEach(l=>{const[n,k,pos,gp,ppg,pts,rpg,apg]=l.split('|');if(!k)return;(m[k]=m[k]||[]).push({n,pos,gp:+gp,ppg:+ppg,pts:+pts,rpg:+rpg,apg:+apg})});return m}
+function rostGet(){if(!ROST)ROST=rostParse(ELENCO.txt);return ROST}
+let ACCN=null;
+function accName(n){if(!ACCN){ACCN={};const add=x=>{if(x&&!ACCN[fnorm(x)])ACCN[fnorm(x)]=x};FACE_ORD.forEach(add);Object.values(LEAD).forEach(c=>c.l.forEach(p=>add(p[0])));Object.values(CEST).forEach(c=>(c.l||[]).forEach(p=>add(p[0])))}return ACCN[fnorm(n)]||n}
+async function rostLoad(force){
+  if(!WEB||rostBusy||(!force&&Date.now()-rostAt<20*60000))return;rostBusy=true;
+  try{
+    const j=await fetch('https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/statistics/byathlete?region=us&lang=en&contentorigin=espn&isqualified=false&page=1&limit=1000&sort=offensive.avgPoints:desc').then(r=>{if(!r.ok)throw 0;return r.json()});
+    const ix=(c,n)=>{const x=j.categories.find(q=>q.name===c);return x?x.names.indexOf(n):-1};
+    const val=(a,c,n)=>{const x=a.categories.find(q=>q.name===c),i=ix(c,n);return x&&i>=0?+x.values[i]||0:0};
+    const r1=v=>Math.round(v*10)/10,m={};
+    (j.athletes||[]).forEach(a=>{const t=a.athlete.teamShortName||'',k=ESPN_AB[t]||t;if(!T[k])return;const gp=val(a,'general','gamesPlayed');if(!gp)return;
+      (m[k]=m[k]||[]).push({n:a.athlete.displayName,pos:a.athlete.position?a.athlete.position.abbreviation:'',gp,ppg:r1(val(a,'offensive','avgPoints')),pts:val(a,'offensive','points'),rpg:r1(val(a,'general','avgRebounds')),apg:r1(val(a,'offensive','avgAssists'))})});
+    if(Object.keys(m).length>=20){ROST=m;rostAt=Date.now();rostLive=true;const d=new Date();rostHora=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');if(stOpen.size)table()}
+  }catch(e){}finally{rostBusy=false}
+}
+function rosterHTML(k){
+  const L=(rostGet()[k]||[]).slice();
+  if(!L.length)return '<p class="note">Elenco ainda não disponível.</p>';
+  const key={j:'gp',p:'ppg',t:'pts',r:'rpg',a:'apg'}[rsort]||'ppg';
+  L.sort((a,b)=>b[key]-a[key]||b.pts-a.pts);
+  const top=L.reduce((a,b)=>b.pts>a.pts?b:a);
+  const th=(c,l,t)=>`<th><button type="button" data-rs="${c}" aria-pressed="${rsort===c}" title="${t}">${l}</button></th>`;
+  return `<div class="rost"><p class="rtop">🏀 Cestinha do time na temporada: <b>${esc(accName(top.n))}</b>, ${top.pts} pontos em ${top.gp} jogos.</p><div class="rsc"><table><thead><tr><th>Jogador</th>${th('j','J','Jogos')}${th('p','PTS','Pontos por jogo')}${th('t','Total','Pontos na temporada')}${th('r','REB','Rebotes por jogo')}${th('a','AST','Assistências por jogo')}</tr></thead><tbody>${L.map(p=>{const n=accName(p.n);return `<tr><td><span class="rn">${face(n,k)}<span>${esc(n)}<small>${POSN[p.pos]||esc(p.pos)}</small></span></span></td><td>${p.gp}</td><td><b>${p.ppg.toFixed(1)}</b></td><td>${p.pts}</td><td>${p.rpg.toFixed(1)}</td><td>${p.apg.toFixed(1)}</td></tr>`}).join('')}</tbody></table></div><p class="note">Jogadores que já entraram em quadra na temporada. Toque no título de uma coluna para ordenar. J = jogos, PTS = pontos por jogo, Total = pontos na temporada, REB = rebotes e AST = assistências por jogo. ${rostLive?'Atualizado pela ESPN às '+rostHora+'.':'Dados de '+ELENCO.data+(WEB?'.':'; no site o elenco se atualiza sozinho pela ESPN.')}</p></div>`;
+}
+function stToggle(k){if(stOpen.has(k))stOpen.delete(k);else{stOpen.add(k);rostLoad()}table()}
 function table(){
   const rows=conf==='E'?EAST:WEST;
   $('#stTitle').textContent='Costa '+(conf==='E'?'Leste':'Oeste');
@@ -2423,8 +2968,8 @@ function table(){
   $('#st tbody').innerHTML=rows.map((r,i)=>{
     const z=i<6?'z1':i<10?'z2':'';const cut=i===5||i===9?' cut':'';const me=r[0]===fav?' me':'';
     const sq=r[9][0]==='W'?'<span class="w">V'+r[9].slice(1)+'</span>':'<span class="l">D'+r[9].slice(1)+'</span>';
-    return `<tr class="r ${z}${cut}${me}" data-k="${r[0]}" tabindex="0"><td class="p">${i+1}</td><td><span class="tn" style="--tc:${tcol(r[0])}">${disc(r[0])}<span class="tnn">${short(r[0])}</span></span></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[4]}</td><td>${sq}</td></tr>
-    <tr class="x" id="x-${r[0]}"><td colspan="6">${T[r[0]][0]} · aproveitamento ${r[3]} · em casa ${r[5]} · fora ${r[6]} · faz ${r[7]} e sofre ${r[8]} pontos por jogo · últimos 10: ${r[10]}</td></tr>`;
+    return `<tr class="r ${z}${cut}${me}" data-k="${r[0]}" tabindex="0" aria-expanded="${stOpen.has(r[0])}"><td class="p">${i+1}</td><td><span class="tn" style="--tc:${tcol(r[0])}">${disc(r[0])}<span class="tnn">${short(r[0])}</span></span></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[4]}</td><td>${sq}</td></tr>
+    <tr class="x${stOpen.has(r[0])?' on':''}" id="x-${r[0]}"><td colspan="6">${T[r[0]][0]} · aproveitamento ${r[3]} · em casa ${r[5]} · fora ${r[6]} · faz ${r[7]} e sofre ${r[8]} pontos por jogo · últimos 10: ${r[10]}${stOpen.has(r[0])?rosterHTML(r[0]):''}</td></tr>`;
   }).join('');
 }
 
@@ -2478,8 +3023,8 @@ function route(){
 const toggle=e=>{const tv=e.target.closest('.tvb');if(tv){e.stopPropagation();watchToggle(tv);return}const g=e.target.closest('.g');if(g)g.classList.toggle('open')};
 $('#wkDay').addEventListener('click',e=>{const tv=e.target.closest('.tvb');if(tv)watchToggle(tv)});
 ['#today','#yday'].forEach(id=>{const el=$(id);el.addEventListener('click',toggle);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(e)}})});
-$('#st').addEventListener('click',e=>{const r=e.target.closest('tr.r');if(r)$('#x-'+r.dataset.k).classList.toggle('on')});
-$('#st').addEventListener('keydown',e=>{const r=e.target.closest('tr.r');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('#x-'+r.dataset.k).classList.toggle('on')}});
+$('#st').addEventListener('click',e=>{const s=e.target.closest('[data-rs]');if(s){rsort=s.dataset.rs;table();return}const r=e.target.closest('tr.r');if(r)stToggle(r.dataset.k)});
+$('#st').addEventListener('keydown',e=>{const r=e.target.closest('tr.r');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();stToggle(r.dataset.k)}});
 $('#bE').addEventListener('click',()=>{conf='E';table()});
 $('#bW').addEventListener('click',()=>{conf='W';table()});
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;leaders()}});
