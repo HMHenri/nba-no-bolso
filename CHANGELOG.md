@@ -2,6 +2,22 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.16.15
+
+**Comparar › Pontos totais: "Todos os jogadores existentes?"**
+- Com **Pontos totais** escolhido, aparece a pergunta **🏛️ Todos os jogadores existentes?** (Sim / Não), guardada no aparelho (`nba-cmpa`).
+- **Sim:** a lista do time traz todos que já jogaram pela franquia desde 1946-47, inclusive quando ela tinha outro nome ou cidade (ex.: Minneapolis Lakers → Lakers, Seattle → Thunder).
+  - A lista vai do maior para o menor em pontos na carreira, com os anos e o número de temporadas.
+  - No topo da lista fica um campo de busca pelo nome, fixo acima da área de rolagem. Enter escolhe o primeiro resultado, as setas navegam e Esc fecha.
+  - Jogadores dos elencos atuais aparecem como "elenco atual" e usam a ESPN com a temporada ao vivo.
+  - A carta de uma lenda usa as cores do time escolhido e mostra os totais da carreira.
+  - Números que a NBA não registrava nos primeiros anos ganham * (minutos até 1951-52; roubos e tocos até 1973-74). Bolas de 3 não aparecem para quem parou antes de 1979-80.
+- **Não:** só o elenco atual do time, como antes.
+- **Dados:** novo arquivo `data/todos-jogadores.json` (4.964 jogadores, 548 KB, cerca de 210 KB comprimido), montado por `scripts/todos-jogadores.mjs` a partir dos dados da Basketball-Reference do repositório público `sumitrodatta/bball-reference-datasets` (`Data/Player Totals.csv`, só NBA e BAA). A Action diária "Atualizar histórico dos jogadores" ganhou esse passo. No link do Claude, o arquivo foi enviado junto.
+- Novo emblema **🏛️ Arqueólogo**: jogadores fora dos elencos atuais comparados, de 1 a 200 (chaves `ha_<id>`).
+- Nova primeira vez: ver todos os jogadores da história.
+- Guia da tela e Ajuda atualizados.
+
 ## 2026.12.16.14
 
 **Comparar: novos filtros**

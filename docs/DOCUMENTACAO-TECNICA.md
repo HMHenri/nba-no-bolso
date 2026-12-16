@@ -1,6 +1,6 @@
 # NBA no bolso — Documentação técnica
 
-Versão do app: **2026.12.16.14** · Atualizado em 16/12/2026
+Versão do app: **2026.12.16.15** · Atualizado em 16/12/2026
 
 Este documento explica como o NBA no bolso funciona e como montar tudo do zero, à mão ou com outra IA, **sem depender do Claude**. O histórico de versões fica em [`CHANGELOG.md`](../CHANGELOG.md).
 
@@ -205,6 +205,15 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
   - formato `{v, temporada, campos, p:{<nome sem acento/espaço, minúsculo>:{id, n, s:[[ano, times, jogos, minutos, pontos, rebotes, assistencias, roubos, tocos, erros, cestas, tentativas, cestas3, tentativas3, lances, tentativasLL, duplosDuplos, triplosDuplos], ...]}}, atualizado}`;
   - totais da temporada regular; temporada com troca de time usa a linha de soma da ESPN, e `times` = 'HOU/PHI'.
   - No artifact, o arquivo é enviado à mão a cada versão (a tarefa de hora em hora não atualiza esse arquivo).
+- Comparar, "Todos os jogadores existentes?" (desde 2026.12.16.15):
+  - `CMPA` ('sim'/'nao', aparelho `nba-cmpa`); `ALLM()` = Pontos totais + Sim (classe `#v-comp.all`).
+  - `todLoad()` lê `data/todos-jogadores.json`; `allList(k)` junta quem jogou pela franquia `k` com o elenco atual (quem está num elenco hoje vira `cur`); `allPick(i)` resolve a escolha (`CMP[i].h` = id da Basketball-Reference, ou `c_<nome>`); `allDisp(i,it)` monta a carta e a tabela.
+  - Lista com busca: `.cmpDD` (`.ddBtn`, `.ddPan` com `.ddQ` fixo no topo e `.ddList` rolável), funções `ddOpen`/`ddFill`/`ddPick`/`ddClose`. A busca compara o nome sem acentos e sem espaços.
+  - Emblema `arqueologo` = chaves `ha_<id>` em `picks/<id>.x`.
+- `data/todos-jogadores.json` (`scripts/todos-jogadores.mjs`, passo da Action `historico.yml`):
+  - formato `{v, ate, fonte, campos, p:{<id Basketball-Reference>:[nome, posição, times (siglas atuais, 'CHI/WAS'), primeira, última, temporadas, jogos, minutos, pontos, rebotes, assistências, roubos, tocos, erros, cestas, tentativas, cestas3, tentativas3, lances, tentativasLL, triplosDuplos, incompletos]}, atualizado}`;
+  - `incompletos`: bits 1 minutos, 2 roubos, 4 tocos, 8 erros;
+  - siglas antigas → franquia atual no mapa `FRANQ`; times extintos e a ABA ficam de fora.
 - Missões, "A fazer": `MISGO` (missão → [tela ou @bf/@me, seletor a destacar, dica]) e `misGo(k)` (classe `.cdflash`).
 - Cartas (`#v-cartas`, rota `#cartas`):
   - Constantes: `RAR` [id, nome, partes, cor], `BOXES` (preço, nº de partes, chances, mínimo garantido), `MIS` (missões), `DUPC`/`DONEC` (moedas por repetida e por carta completa), `COIN_LV`=50, `COIN_EXP`=10.

@@ -1,7 +1,8 @@
 name: Atualizar histórico dos jogadores
 
 # Busca na ESPN as estatísticas de todas as temporadas dos jogadores atuais
-# e grava em data/historico.json (usado na tela Comparar). Não depende do Claude.
+# e grava em data/historico.json; e monta data/todos-jogadores.json (todos os jogadores desde 1946-47,
+# dados da Basketball-Reference em github.com/sumitrodatta/bball-reference-datasets). Usados na tela Comparar. Não depende do Claude.
 on:
   schedule:
     - cron: '37 9 * * *'   # uma vez por dia (09:37 UTC = 06:37 de Brasília)
@@ -25,6 +26,8 @@ jobs:
           node-version: 20
       - name: Coletar histórico na ESPN
         run: node scripts/historico.mjs
+      - name: Montar a lista de todos os jogadores da história
+        run: node scripts/todos-jogadores.mjs
       - name: Gravar no repositório (só se mudou)
         run: |
           git config user.name "github-actions[bot]"
