@@ -2,6 +2,34 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.16.14
+
+**Comparar: novos filtros**
+- **Tipo de comparação** no topo da tela:
+  - 📅 *Comparação da temporada*: médias por jogo de uma temporada;
+  - Σ *Pontos totais*: soma de todas as temporadas regulares na NBA, com a temporada atual ao vivo. Mostra pontos, jogos, temporadas, média na carreira, rebotes, assistências, roubos, tocos, bolas de 3, lances livres, minutos, duplos e triplos-duplos e aproveitamentos.
+  - A escolha fica guardada no aparelho (`nba-cmpm`).
+- **Temporada X vs. Temporada Y:** cada jogador tem o próprio seletor de temporada, com o time daquele ano (por exemplo "2024-25 · DAL → LAL"), para comparar anos diferentes.
+  - A carta mostra a temporada e usa as cores do time daquele ano.
+  - "% dos pontos do time" só aparece na temporada atual.
+- **De onde vem o histórico:** novo arquivo `data/historico.json` (cerca de 500 jogadores e 2.900 temporadas, 212 KB), criado por uma nova GitHub Action diária ("Atualizar histórico dos jogadores", `scripts/historico.mjs`, 06h37 de Brasília) a partir da ESPN, sem o Claude.
+  - No site, quem não estiver no arquivo é buscado na hora na ESPN.
+  - No link do Claude, o arquivo foi enviado junto; as temporadas passadas não mudam, e a atual vem do elenco.
+- Novo emblema **📜 Historiador**: temporadas passadas de jogadores comparadas, de 1 a 200.
+- Novas primeiras vezes: comparar outra temporada, usar Pontos totais e ir direto para uma missão.
+
+**Missões diárias: atalho "A fazer"**
+- O botão "A fazer ›" leva direto para a tela da missão, destaca onde tocar e mostra uma dica:
+  - caixa diária: rola até a caixa;
+  - palpites: abre o Basketball Friends;
+  - assistir e abrir um jogo: Jogos;
+  - comparar: Comparar;
+  - elenco: Tabela;
+  - Guia: Guia;
+  - Lances: Lances;
+  - tênis ou bola: Meu jogador.
+- Quando a missão está cumprida, o botão vira "Resgatar", como antes.
+
 ## 2026.12.16.13
 
 **Nova aba Cartas (entre Jogos e Lances)**
