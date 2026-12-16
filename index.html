@@ -62,7 +62,7 @@ button,select{font:inherit;color:inherit}
     <div class="shHead"><div class="mtabs three" role="tablist" aria-label="Menu do jogador"><button type="button" role="tab" id="tbCt" aria-selected="true" aria-controls="tabCt">⚙️ Conta</button><button type="button" role="tab" id="tbMe" aria-selected="false" aria-controls="tabMe">Meu jogador</button><button type="button" role="tab" id="tbBF" aria-selected="false" aria-controls="tabBF">Basketball Friends</button><button type="button" role="tab" id="tbAd" aria-selected="false" aria-controls="tabAd" hidden>🔑 Acessos</button></div><button type="button" class="shX" id="sheetClose" aria-label="Fechar">✕</button></div>
     <div id="tabCt" role="tabpanel" aria-labelledby="tbCt" hidden>
       <div class="cats ctNav" id="ctNav" role="group" aria-label="Seções da conta"><button type="button" data-csec="conta">👤 Conta</button><button type="button" data-csec="visual">🎨 Visual</button><button type="button" data-csec="avisos">🔔 Avisos<i id="bellN"></i></button><button type="button" data-csec="emblemas">🏅 Emblemas</button><button type="button" data-csec="niveis">⭐ Níveis e itens</button><button type="button" data-csec="app" id="ctNavApp" hidden>📲 Instalar app</button><button type="button" data-csec="admin" id="ctNavAdm" hidden>🔑 Administração</button></div>
-      <section class="ctS" data-sec="conta"><h4>👤 Conta</h4><div id="ctAcc"></div><div class="bfbtns"><button type="button" class="bfbtn" id="acct" hidden></button></div></section>
+      <section class="ctS" data-sec="conta"><h4>👤 Conta</h4><div id="ctAcc"></div><div class="bfbtns"><button type="button" class="bfbtn" id="acct" hidden></button></div><p class="note appver">NBA no bolso · versão <b id="appVer"></b> · <a href="https://github.com/HMHenri/nba-no-bolso/blob/main/CHANGELOG.md" target="_blank" rel="noopener">o que mudou</a></p></section>
       <section class="ctS" data-sec="visual" hidden><h4>🎨 Visual</h4><div class="seg3" id="thSeg" role="group" aria-label="Visual do app"><button type="button" data-th="auto">🌓 Automático</button><button type="button" data-th="light">☀️ Claro</button><button type="button" data-th="dark">🌙 Escuro</button></div><p class="note">Automático segue o modo do seu celular ou computador. A escolha vale para este aparelho.</p></section>
       <section class="ctS" data-sec="avisos" hidden><h4>🔔 Avisos</h4><div id="ntfPerm"></div><div id="ntfList"></div></section>
       <section class="ctS" data-sec="emblemas" hidden><div id="ctBdg"></div></section>
@@ -310,6 +310,8 @@ section.view.on{display:block}
 .st .w{color:var(--pos);font-weight:700}.st .l{color:var(--west);font-weight:700}
 .st tr.x td{display:none;text-align:start;font-size:14px;color:var(--mut);background:var(--bg)}
 .st tr.x.on td{display:table-cell}
+.adrole{display:inline-flex;gap:4px;margin-top:6px;flex-wrap:wrap;width:auto}.adrole button{min-height:32px;padding:0 10px;border:0;border-radius:9px;background:transparent;font:700 13px Barlow,sans-serif;color:var(--ink);cursor:pointer}.adrole button[aria-pressed=true]{background:var(--org);color:#fff}
+.appver{margin-top:14px}
 .st tr.x.on .rost{margin-top:10px}
 .st tr.x.on .rost .rtop{margin:0 0 8px;color:var(--ink)}
 .st tr.x.on .rsc{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
@@ -673,6 +675,15 @@ nav.tabs a[aria-current=page] svg{background:var(--org2)}
 .somB{margin-top:14px;min-height:44px;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:700 15px Barlow,sans-serif;padding:8px 14px;text-align:left;cursor:pointer}
 .fxt small{display:block;font:500 14px/1.3 Barlow,sans-serif;opacity:.92;margin-top:3px}
 .fxt.out{opacity:0;transition:opacity .5s}
+.fxt.shk{animation:fxin .35s ease-out,fxshk .6s .35s ease-in-out}
+@keyframes fxshk{0%,100%{transform:translateX(-50%)}15%{transform:translateX(calc(-50% - 12px)) rotate(-1.5deg)}30%{transform:translateX(calc(-50% + 11px)) rotate(1.5deg)}45%{transform:translateX(calc(-50% - 8px)) rotate(-1deg)}60%{transform:translateX(calc(-50% + 6px))}75%{transform:translateX(calc(-50% - 3px))}}
+/* Meu time: uma "cobra" laranja (40% do contorno) que corre em volta do bloco sem parar */
+@property --snk{syntax:'<angle>';inherits:false;initial-value:0deg}
+.g.me,.vid.me,.rg.me{position:relative;box-shadow:none;border-color:color-mix(in oklab,var(--org) 22%,var(--line))}
+.g.me::after,.vid.me::after,.rg.me::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2.5px;pointer-events:none;background:conic-gradient(from var(--snk),transparent 0deg 216deg,color-mix(in oklab,var(--org) 15%,transparent) 222deg,var(--org) 352deg,color-mix(in oklab,var(--org) 70%,white) 358deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:snk 3.2s linear infinite;z-index:1}
+.rg.me{border-radius:10px}
+@keyframes snk{to{--snk:360deg}}
+@media (prefers-reduced-motion:reduce){.g.me::after,.vid.me::after,.rg.me::after{animation:none;background:var(--org)}}
 @keyframes fxin{from{opacity:0;transform:translate(-50%,-14px)}}
 .mtabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px;margin:0 0 14px}
 .mtabs button{border:0;background:transparent;border-radius:10px;min-height:44px;font:700 16px "Barlow Condensed",sans-serif;cursor:pointer;color:var(--ink)}
@@ -1453,7 +1464,7 @@ function watchToggle(btn){
   if(was&&btn.dataset.arm!=='1'){btn.dataset.arm='1';btn.classList.add('arm');btn.innerHTML=tvSvg(true)+'<span>Desmarcar?</span>';clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.dataset.arm='';btn.classList.remove('arm');btn.innerHTML=tvInner(isWatched(d,k))},3500);return}
   btn.dataset.arm='';btn.classList.remove('arm');clearTimeout(btn._t);
   if(!was){const t=tipOf(d,k);if(t){const clash=watchedOn(d).filter(x=>x!==k).find(x=>{const u=tipOf(d,x);return u&&Math.abs(u-t)<150*60000});
-    if(clash){const ab=clash.split('-');toast('📺 Um jogo de cada vez<small>Você já marcou '+esc(short(ab[0]))+' × '+esc(short(ab[1]))+', que passou no mesmo horário. Não dá para assistir a dois jogos ao mesmo tempo.</small>','#3a3a3c');btn.classList.add('shake');setTimeout(()=>btn.classList.remove('shake'),500);return}}}
+    if(clash){const ab=clash.split('-');toast('📺 Um jogo de cada vez<small>Você já marcou '+esc(short(ab[0]))+' × '+esc(short(ab[1]))+', que passou no mesmo horário. Não dá para assistir a dois jogos ao mesmo tempo.</small>','#3a3a3c',{shake:true,ms:3000});btn.classList.add('shake');setTimeout(()=>btn.classList.remove('shake'),500);return}}}
   const on=!was,v=on?(nightGame(d,k)?2:1):null,cloud=wCloud()&&!BF.ro;
   WLOC[d]=WLOC[d]||{};if(on)WLOC[d][k]=v;else delete WLOC[d][k];try{localStorage.setItem('nba-watch',JSON.stringify(WLOC))}catch(e){}
   if(cloud){const P=BF.picks[BF.uid]||{};BF.picks[BF.uid]=Object.assign({},P,{w:Object.assign({},P.w,{[d]:Object.assign({},(P.w||{})[d],{[k]:v})})});writePick(d,{w:{[d]:{[k]:v}}});bfMemo={}}
@@ -1644,12 +1655,13 @@ function ballImg(sz){
   const o=document.createElement('canvas');o.width=o.height=sz*2;const x=o.getContext('2d');
   x.font=(sz*1.5)+'px serif';x.textAlign='center';x.textBaseline='middle';x.fillText('🏀',sz,sz*1.08);return o;
 }
-function toast(html,col){
+function toast(html,col,opt){opt=opt||{};
   document.querySelectorAll('.fxt').forEach(t=>t.remove());
   const t=document.createElement('div');t.className='fxt';t.style.background=col;t.innerHTML=html;
   if(fav&&T[fav]){const p=tcol(fav),tr=TRIM[fav]||'#fff',win=col===p;t.style.setProperty('--b1',win?tr:p);t.style.setProperty('--b2',win?p:tr)}
+  if(opt.shake)t.classList.add('shk');
   t.addEventListener('click',()=>t.remove());document.body.appendChild(t);
-  setTimeout(()=>t.classList.add('out'),3800);setTimeout(()=>t.remove(),4400);
+  const ms=opt.ms||3800;setTimeout(()=>t.classList.add('out'),ms);setTimeout(()=>t.remove(),ms+600);
 }
 function fireworksOld(r){
   if(fxOn)return;
@@ -2063,7 +2075,7 @@ function drawBack(x,cx,gy,s,front){
 const FB_CFG={apiKey:'AIzaSyBGiXQpLWvlqjZyJKjQvGl5hHP7XTBnA1g',authDomain:'nba-no-bolso.firebaseapp.com',projectId:'nba-no-bolso',storageBucket:'nba-no-bolso.firebasestorage.app',messagingSenderId:'483079117436',appId:'1:483079117436:web:9cd21796bfaffc6339c7f9'};
 const WEB=/(^|\.)github\.io$/.test(location.hostname)||location.hostname==='localhost'||location.hostname==='127.0.0.1';
 const SITE_URL='https://hmhenri.github.io/nba-no-bolso/';
-let FB=null,FBU=null,fbP=null,outArm=0,FBOK=false,IS_ADMIN=false,GUEST=false,ACCH=false;
+let FB=null,FBU=null,fbP=null,outArm=0,FBOK=false,IS_ADMIN=false,IS_SUPER=false,MY_ROLE='',GUEST=false,ACCH=false;
 const ADMIN='hmchenrique23@gmail.com';
 const loadJs=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 function fbStart(){
@@ -2073,7 +2085,7 @@ function fbStart(){
     if(!firebase.apps.length)firebase.initializeApp(FB_CFG);
     const f={auth:firebase.auth(),fs:firebase.firestore()};
     try{await f.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)}catch(e){}
-    await new Promise(ok=>{let first=true;f.auth.onAuthStateChanged(async u=>{if(first){first=false;FB=f;FBU=u;FBOK=u?await checkAccess(f,u):false;IS_ADMIN=FBOK&&String(u.email||'').toLowerCase()===ADMIN;if(FBOK){try{localStorage.removeItem('nba-guest');localStorage.setItem('nba-acc','1')}catch(e){}GUEST=false}else{try{localStorage.removeItem('nba-acc')}catch(e){}}acctUI();gateRender();adSetup();ok()}else if((u&&u.uid)!==(FBU&&FBU.uid))location.reload()})});
+    await new Promise(ok=>{let first=true;f.auth.onAuthStateChanged(async u=>{if(first){first=false;FB=f;FBU=u;FBOK=u?await checkAccess(f,u):false;IS_SUPER=FBOK&&String(u.email||'').toLowerCase()===ADMIN;IS_ADMIN=FBOK&&(IS_SUPER||MY_ROLE==='admin');if(FBOK){try{localStorage.removeItem('nba-guest');localStorage.setItem('nba-acc','1')}catch(e){}GUEST=false}else{try{localStorage.removeItem('nba-acc')}catch(e){}}acctUI();gateRender();adSetup();ok()}else if((u&&u.uid)!==(FBU&&FBU.uid))location.reload()})});
     return f;
   })().catch(()=>{acctUI('Login indisponível. Confira a conexão.');gateRender('Não deu para carregar o login. Confira a conexão ou entre como convidado.');return null});
   return fbP;
@@ -2164,7 +2176,7 @@ async function espnDay(d){
         q:[(A.linescores||[]).map(l=>+l.value||0),(H.linescores||[]).map(l=>+l.value||0)],
         venue:c.venue?(c.venue.fullName+(c.venue.address&&c.venue.address.city?', '+c.venue.address.city:'')):'',tv:(c.broadcasts||[]).flatMap(b=>b.names||[]).join(' / '),
         LA:lead(A),LH:lead(H),url:/^\d+$/.test(String(ev.id))?'https://www.espn.com/nba/game/_/gameId/'+ev.id:'',
-        reg:!ev.season||ev.season.type===2,cup:(c.notes||[]).some(n=>/cup/i.test(n.headline||'')&&/(final|championship)/i.test(n.headline||''))};
+        reg:!ev.season||ev.season.type===2,cup:(c.notes||[]).some(n=>/cup/i.test(n.headline||'')&&/championship|(^|\W)final(\W|$)/i.test(n.headline||''))};
     }).filter(Boolean);
   }catch(e){return null}
 }
@@ -2338,8 +2350,8 @@ function applyTheme(){
 new MutationObserver(()=>{if(thLock)return;thHost=document.documentElement.getAttribute('data-theme');if(theme!=='auto'&&thHost!==theme)applyTheme()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 // ===== Tela de entrada (só no site): Google com e-mail liberado, ou convidado =====
 async function checkAccess(f,u){
-  const em=String(u.email||'').toLowerCase();if(!em)return false;if(em===ADMIN)return true;
-  try{return (await f.fs.doc('allowed/'+em).get()).exists}catch(e){return false}
+  const em=String(u.email||'').toLowerCase();if(!em)return false;if(em===ADMIN){MY_ROLE='super';return true}
+  try{const d=await f.fs.doc('allowed/'+em).get();if(!d.exists)return false;MY_ROLE=((d.data()||{}).role==='admin')?'admin':'user';return true}catch(e){return false}
 }
 function gateRender(msg){
   const g=$('#gate');if(!g)return;
@@ -2366,13 +2378,23 @@ function adPanelOld(){
 }
 function adPanel(){
   const r=$('#adRoot');if(!r)return;
-  r.innerHTML='<div class="h2"><h2>🔑 Painel administrativo</h2><span>só para '+esc(ADMIN)+'</span></div><p class="note" style="margin-top:-4px">Libere o e-mail Google de quem pode entrar no NBA no bolso e mande o convite. Quem não está na lista só entra como convidado.</p><p class="bfmsg" id="adMsg" role="status" hidden></p><div class="card adc"><h3>Liberar e convidar</h3><label class="swl" for="adEm" style="display:block;margin-top:10px">E-mail Google da pessoa</label><input id="adEm" class="bfin" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="amigo@gmail.com" enterkeyhint="send"><div class="bfbtns"><button type="button" class="bfbtn pri" data-ad="add">Liberar e convidar</button></div><div id="adInvite" hidden></div></div><div class="h2"><h2>Com acesso</h2><span id="adCount"></span></div><div class="card bfrk" id="adList"></div><p class="note">Remover tira o acesso a partir da próxima vez que a pessoa abrir o app. O jogador e os palpites dela continuam guardados. Você sempre tem acesso.</p>';
+  r.innerHTML='<div class="h2"><h2>🔑 Painel administrativo</h2><span>só para administradores</span></div><p class="note" style="margin-top:-4px">Libere o e-mail Google de quem pode entrar no NBA no bolso, escolha o perfil e mande o convite. <b>Usuário</b> usa o app; <b>Administrador</b> também abre este painel e libera ou remove acessos. Quem não está na lista só entra como convidado.</p><p class="bfmsg" id="adMsg" role="status" hidden></p><div class="card adc"><h3>Liberar e convidar</h3><label class="swl" for="adEm" style="display:block;margin-top:10px">E-mail Google da pessoa</label><input id="adEm" class="bfin" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="amigo@gmail.com" enterkeyhint="send"><div class="swl" style="margin-top:10px">Perfil</div><div class="seg2 adrole" id="adNewRole" role="group" aria-label="Perfil do novo acesso"><button type="button" data-nr="user" aria-pressed="true">👤 Usuário</button><button type="button" data-nr="admin" aria-pressed="false">🔑 Administrador</button></div><div class="bfbtns"><button type="button" class="bfbtn pri" data-ad="add">Liberar e convidar</button></div><div id="adInvite" hidden></div></div><div class="h2"><h2>Com acesso</h2><span id="adCount"></span></div><div class="card bfrk" id="adList"></div><p class="note">Mudar o perfil ou remover vale a partir da próxima vez que a pessoa abrir o app. O jogador e os palpites dela continuam guardados. O super administrador ('+esc(ADMIN)+') sempre tem acesso e não pode ser removido.</p>';
   adList();
 }
 function adList(){
-  const el=$('#adList');if(!el)return;const L=Object.keys(ADL).sort();
-  $('#adCount').textContent=L.length+(L.length===1?' e-mail':' e-mails');
-  el.innerHTML=L.length?L.map(e=>'<div class="adr"><span>'+esc(e)+'<small>'+(ADL[e].at?'liberado em '+esc(new Date(ADL[e].at).toLocaleDateString('pt-BR')):'')+'</small></span><span class="adbs"><button type="button" class="bfbtn" data-ad="inv" data-e="'+esc(e)+'">Convite</button><button type="button" class="bfbtn" data-ad="del" data-e="'+esc(e)+'">'+(adArm===e?'Confirmar':'Remover')+'</button></span></div>').join(''):'<p class="note" style="margin:10px 0">Ninguém além de você por enquanto.</p>';
+  const el=$('#adList');if(!el)return;const L=Object.keys(ADL).filter(e=>e!==ADMIN).sort((a,b)=>((ADL[b].role==='admin')-(ADL[a].role==='admin'))||a.localeCompare(b));
+  const me=String((FBU&&FBU.email)||'').toLowerCase(),nAdm=L.filter(e=>ADL[e].role==='admin').length;
+  $('#adCount').textContent=(L.length+1)+' com acesso · '+(nAdm+1)+(nAdm?' administradores':' administrador');
+  const row=(e,role,fixed)=>'<div class="adr"><span>'+esc(e)+(e===me?' <span class="bfst">você</span>':'')+'<small>'+(fixed?'Super administrador · sempre tem acesso':(ADL[e].at?'liberado em '+esc(new Date(ADL[e].at).toLocaleDateString('pt-BR')):'')+(ADL[e].roleBy?' · perfil por '+esc(ADL[e].roleBy):''))+'</small>'
+    +(fixed?'':'<span class="seg2 adrole" role="group" aria-label="Perfil de '+esc(e)+'"><button type="button" data-ad="role" data-r="user" data-e="'+esc(e)+'" aria-pressed="'+(role!=='admin')+'">👤 Usuário</button><button type="button" data-ad="role" data-r="admin" data-e="'+esc(e)+'" aria-pressed="'+(role==='admin')+'">🔑 Administrador</button></span>')+'</span>'
+    +'<span class="adbs">'+(fixed?'<span class="bfst">🔒 fixo</span>':'<button type="button" class="bfbtn" data-ad="inv" data-e="'+esc(e)+'">Convite</button>'+(e===me?'':'<button type="button" class="bfbtn" data-ad="del" data-e="'+esc(e)+'">'+(adArm===e?'Confirmar':'Remover')+'</button>'))+'</span></div>';
+  el.innerHTML=row(ADMIN,'super',true)+L.map(e=>row(e,ADL[e].role,false)).join('');
+}
+let adNewRole='user';
+function adRole(em,r){
+  if(!IS_ADMIN||em===ADMIN||!ADL[em]||(ADL[em].role||'user')===r)return;
+  const me=String((FBU&&FBU.email)||'').toLowerCase();if(em===me&&r!=='admin'){adNote('Você não pode tirar o seu próprio perfil de administrador. Peça para outro administrador.');return}
+  FB.fs.doc('allowed/'+em).set({role:r,roleBy:FBU.email||'',roleAt:Date.now()},{merge:true}).then(()=>adNote(em+' agora é '+(r==='admin'?'administrador.':'usuário.'))).catch(()=>adNote('Não deu para mudar o perfil. Confira a conexão e tente de novo.'));
 }
 const invText=em=>'🏀 Você foi convidado para o NBA no bolso, o app para acompanhar a NBA em português e no horário de Brasília, com palpites entre amigos.\n\n1) Abra: '+SITE_URL+'\n2) Toque em "Entrar com Google" e use a conta '+em+'\n\nTe vejo no ranking do Basketball Friends!';
 function adInv(em){
@@ -2388,9 +2410,11 @@ function adAdd(){
   const i=$('#adEm'),em=((i&&i.value)||'').trim().toLowerCase();
   if(!/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(em)){adNote('Digite um e-mail válido, por exemplo amigo@gmail.com.');return}
   if(em===ADMIN||ADL[em]){adNote(em+' já tem acesso. O convite está logo abaixo, se quiser mandar de novo.');adInv(em);return}
-  FB.fs.doc('allowed/'+em).set({by:FBU.email||'',at:Date.now()}).then(()=>{i.value='';adNote('Pronto: '+em+' já pode entrar. Agora mande o convite.');adInv(em)}).catch(()=>adNote('Não deu para salvar. Confira a conexão e tente de novo.'));
+  const r=adNewRole==='admin'?'admin':'user';
+  FB.fs.doc('allowed/'+em).set({by:FBU.email||'',at:Date.now(),role:r}).then(()=>{i.value='';adNote('Pronto: '+em+' já pode entrar como '+(r==='admin'?'administrador':'usuário')+'. Agora mande o convite.');adInv(em)}).catch(()=>adNote('Não deu para salvar. Confira a conexão e tente de novo.'));
 }
 function adDel(em){
+  if(em===ADMIN)return;
   if(adArm!==em){adArm=em;adList();setTimeout(()=>{if(adArm===em){adArm='';adList()}},4000);return}
   adArm='';FB.fs.doc('allowed/'+em).delete().then(()=>adNote('Acesso de '+em+' removido.')).catch(()=>adNote('Não deu para remover. Tente de novo.'));
 }
@@ -3089,6 +3113,28 @@ const BDG=[['cesta','🏀','Primeira Cesta','Primeiro vencedor certo',[1]],['buz
 const TIERN=['','Bronze','Prata','Ouro'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
+const APP_VER='2026.12.16';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+// ===== Dados guardados no repositório (data/nba.json), atualizados sozinhos pela GitHub Action =====
+let GH=null;
+async function ghData(){
+  if(!WEB)return;
+  try{
+    const j=await fetch('data/nba.json?t='+Math.floor(Date.now()/300000),{cache:'no-store'}).then(r=>r.ok?r.json():null);
+    if(!j||j.v!==1)return;GH=j;let ch=false;
+    (j.games||[]).forEach(g=>{if(!Array.isArray(g)||!T[g[1]]||!T[g[3]])return;if(!GAMES.some(x=>x[0]===g[0]&&x[1]===g[1]&&x[3]===g[3])){GAMES.push(g);GRES[g[0]+':'+g[1]+'-'+g[3]]={a:g[2],h:g[4],ot:!!g[5]};ch=true}});
+    if(ch){GAMES.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);const nd=[...new Set(GAMES.map(g=>g[0]))].sort().reverse();DAYS.splice(0,DAYS.length,...nd)}
+    Object.entries(j.cest||{}).forEach(([d,v])=>{if(v&&v.l&&v.l.length&&(!CEST[d]||(CEST[d].p&&!v.p)))CEST[d]=v});
+    if(!syncAt){
+      ['east','west'].forEach(k=>{const A=k==='east'?EAST:WEST;if(Array.isArray(j[k])&&j[k].length===15&&j[k].every(r=>T[r[0]]))A.splice(0,A.length,...j[k])});
+      [...EAST,...WEST].forEach(r=>{REC[r[0]]=r[1]+'-'+r[2];if(typeof PCT!=='undefined')PCT[r[0]]=parseFloat(r[3])||0});
+      if(j.lead)Object.keys(j.lead).forEach(c=>{if(LEAD[c]&&Array.isArray(j.lead[c])&&j.lead[c].length>=3)LEAD[c].l=j.lead[c]});
+      if(Array.isArray(j.week)&&j.week.length&&j.week[j.week.length-1][0]>=META.dia)WEEK.splice(0,WEEK.length,...j.week);
+    }
+    if(j.elenco&&!rostLive){ROST=rostParse(j.elenco);if(j.atualizado)ELENCO.data=j.atualizado}
+    probMemo=null;labels();today();yday();table();leaders();cestJ();week();rounds();
+    if(typeof bfMemo!=='undefined'){bfMemo={};bfRender()}
+  }catch(e){}
+}
 const GRES={};GAMES.forEach(g=>{GRES[g[0]+':'+g[1]+'-'+g[3]]={a:g[2],h:g[4],ot:!!g[5]}});
 let bfLv=1,bfCrown=false,bfMemo={},bustN=0;
 const BF={db:null,uid:null,ok:false,fail:false,ro:'',msg:'',ld:{players:0,picks:0,groups:0},players:{},picks:{},groups:{},gsel:'',cd:'',rd:'',per:'d',tab:'ct',inv:null,addg:false,code:'',leave:false,pend:false,hasP:false,hasK:false,wq:Promise.resolve()};
@@ -3419,7 +3465,7 @@ $('#tbMe').addEventListener('click',()=>bfTab('me'));
 $('#tbBF').addEventListener('click',()=>bfTab('bf'));
 $('#tbCt').addEventListener('click',()=>bfTab('ct'));
 $('#tbAd').addEventListener('click',()=>bfTab('ad'));
-$('#adRoot').addEventListener('click',e=>{const b=e.target.closest('[data-ad]');if(!b)return;const a=b.dataset.ad;if(a==='add')adAdd();else if(a==='del')adDel(b.dataset.e);else if(a==='inv')adInv(b.dataset.e);else if(a==='copy')adCopy()});
+$('#adRoot').addEventListener('click',e=>{const nr=e.target.closest('[data-nr]');if(nr){adNewRole=nr.dataset.nr;document.querySelectorAll('#adNewRole [data-nr]').forEach(x=>x.setAttribute('aria-pressed',x===nr));return}const b=e.target.closest('[data-ad]');if(!b)return;const a=b.dataset.ad;if(a==='role'){adRole(b.dataset.e,b.dataset.r);return}if(a==='add')adAdd();else if(a==='del')adDel(b.dataset.e);else if(a==='inv')adInv(b.dataset.e);else if(a==='copy')adCopy()});
 $('#adRoot').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='adEm'){e.preventDefault();adAdd()}});
 $('#adBtn').addEventListener('click',()=>{$('#sheet').hidden=true;if(location.hash==='#admin')route();else location.hash='admin'});
 $('#tabBF').addEventListener('click',e=>{
@@ -3461,7 +3507,7 @@ document.addEventListener('click',e=>{
 $('#instDlg').addEventListener('click',e=>{if(e.target.id==='instDlg'||e.target.closest('[data-i=close]'))$('#instDlg').hidden=true});
 $('#tabCt').addEventListener('click',e=>{const b=e.target.closest('[data-n],[data-th],[data-csec]');if(!b)return;if(b.dataset.csec){ctSec=b.dataset.csec;ctSecUI();return}if(b.dataset.th){theme=b.dataset.th;try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme()}else if(b.dataset.n==='perm')Notification.requestPermission().then(()=>ntfUI())});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&WEB){if(Date.now()-liveAt>25000)livePoll();if(Date.now()-syncAt>5*60000)espnSync(Date.now()-syncAt>20*60000)}});
-acctUI();if(WEB){try{GUEST=localStorage.getItem('nba-guest')==='1';ACCH=localStorage.getItem('nba-acc')==='1'}catch(e){}gateRender();fbStart();pwaInit();livePoll();espnSync(true);setInterval(()=>espnSync(false),5*60000);setInterval(()=>espnSync(true),20*60000)}
+acctUI();if(WEB){try{GUEST=localStorage.getItem('nba-guest')==='1';ACCH=localStorage.getItem('nba-acc')==='1'}catch(e){}gateRender();fbStart();pwaInit();livePoll();ghData().finally(()=>espnSync(true));setInterval(()=>espnSync(false),5*60000);setInterval(()=>espnSync(true),20*60000)}
 document.querySelectorAll('.thBtn').forEach(b=>b.addEventListener('click',()=>{theme=theme==='auto'?'light':theme==='light'?'dark':'auto';try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme()}));applyTheme();
 genUI();somUI();favSel();fixNum();tmSel();skinIcon();today();week();prefsInit();bfInit();yday();table();leaders();feed();cestJ();rounds();route();
 setTimeout(()=>{if($('#v-jogos').classList.contains('on'))celebrate(META.dia,1)},700);

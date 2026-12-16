@@ -1,0 +1,225 @@
+# NBA no bolso — Documentação técnica
+
+Versão do app: **2026.12.16** · Atualizado em 16/12/2026
+
+Este documento explica como o NBA no bolso funciona e como montar tudo do zero, à mão ou com outra IA, **sem depender do Claude**. O histórico de versões fica em [`CHANGELOG.md`](../CHANGELOG.md).
+
+---
+
+## 1. Visão geral
+
+App pessoal (PWA) em português do Brasil para acompanhar a NBA: jogos e placar ao vivo, tabela com elencos, líderes, recordes, vídeos e um jogo de palpites entre amigos (Basketball Friends). Tudo no horário de Brasília.
+
+| Peça | Onde fica | Para quê |
+|---|---|---|
+| Site | GitHub Pages: https://hmhenri.github.io/nba-no-bolso/ | O app em si: um único `index.html` com HTML, CSS e JavaScript |
+| Código | GitHub: `HMHenri/nba-no-bolso` (branch `main`) | Versões, histórico e arquivos estáticos |
+| Login e dados dos usuários | Firebase (projeto `nba-no-bolso`, plano gratuito Spark) | Login Google (Authentication) e banco Firestore |
+| Estatísticas da NBA | `data/nba.json` no repositório, atualizado pela GitHub Action | Jogos da temporada, cestinhas, classificação, líderes, agenda e elencos |
+| Placar ao vivo | ESPN (API pública), direto do navegador de quem usa | Placar a cada 30 s com jogo rolando |
+| Imagens | `img/jogadores.webp` (rostos) e logos embutidas no `index.html` | Desenhos dos jogadores e logos dos times |
+| Cópia no Claude (opcional) | Artifact do Claude (`9b3df9b6-a86e-4045-991d-79faaf4826a7`) | Versão espelho; tarefas agendadas do Claude escrevem textos em português e vídeos |
+
+```
+           ┌─────────────── navegador de quem usa ───────────────┐
+           │  index.html (GitHub Pages)                          │
+ ESPN ◄────┤  • placar ao vivo / classificação / líderes / elenco │
+ (grátis)  │  • lê data/nba.json (mesmo site)                    │
+           │  • login Google + Firestore (Firebase)              │
+           └──────────────────────────────────────────────────────┘
+                 ▲ data/nba.json                     ▲ index.html
+ GitHub Action ──┘ (de hora em hora, ESPN)           │
+ Tarefa do Claude (opcional) ────────────────────────┘ (textos, vídeos, recordes)
+```
+
+**O app funciona sem o Claude.** Sem ele, continuam funcionando: login, Basketball Friends, placar ao vivo, tabela, elencos, líderes, agenda, cestinhas, chance de vitória e as imagens. Deixam de ser atualizados só os textos em português escritos à mão (frases "info" dos jogos), a lista de vídeos e os recordes de carreira dos jogadores em atividade.
+
+---
+
+## 2. Estrutura do repositório
+
+```
+index.html                      o app inteiro (HTML + CSS + JS + dados embutidos)
+manifest.webmanifest            PWA (nome, ícones, cores)
+sw.js                           service worker (busca sempre a versão nova; cópia só sem internet)
+icons/                          ícones do app (192, 512, maskable 512, apple-touch 180, favicon 48)
+img/jogadores.webp              rostos desenhados dos jogadores (grade 23×22, 80 px por rosto)
+data/nba.json                   estatísticas gravadas pela GitHub Action
+scripts/nba-dados.mjs           coleta na ESPN (funções puras, sem dependências)
+scripts/atualizar-dados.mjs     roda a coleta e grava data/nba.json só se algo mudou
+.github/workflows/atualizar-dados.yml   agenda da coleta (de hora em hora) e botão manual
+firestore.rules                 cópia das regras de segurança do Firestore
+assets/                         grades de imagens em PNG (referência para editar)
+tools/                          scripts Python que recortaram logos e rostos das imagens
+docs/DOCUMENTACAO-TECNICA.md    este documento
+CHANGELOG.md                    versões e mudanças
+README.md                       resumo
+```
+
+---
+
+## 3. Como montar tudo do zero
+
+### 3.1 GitHub e site
+
+1. Crie um repositório público (ex.: `nba-no-bolso`) e envie todos os arquivos acima.
+2. Em **Settings › Pages**: *Source* = "Deploy from a branch", branch `main`, pasta `/ (root)`. O site fica em `https://<usuário>.github.io/<repositório>/`.
+3. Se o endereço mudar, troque a constante `SITE_URL` no `index.html` (usada no convite) e o domínio autorizado no Firebase (passo 3.2.4).
+
+### 3.2 Firebase (login e banco)
+
+1. Em https://console.firebase.google.com crie um projeto (plano gratuito Spark).
+2. **Authentication › Sign-in method**: ative **Google**.
+3. **Firestore Database**: crie o banco no modo produção (região usada: `southamerica-east1`, São Paulo).
+4. **Authentication › Settings › Authorized domains**: adicione o domínio do site (ex.: `hmhenri.github.io`).
+5. **Firestore › Regras**: cole o conteúdo de [`firestore.rules`](../firestore.rules) e publique. Troque `hmchenrique23@gmail.com` pelo e-mail do novo super administrador (aparece 3 vezes).
+6. **Configurações do projeto › Seus apps › Web**: registre um app web e copie a configuração para a constante `FB_CFG` no `index.html`. Essa configuração é pública por natureza; a proteção está nas regras.
+7. No `index.html`, troque `const ADMIN='hmchenrique23@gmail.com'` pelo e-mail do super administrador.
+
+### 3.3 Atualização automática dos dados (GitHub Action)
+
+1. O arquivo `.github/workflows/atualizar-dados.yml` já agenda a coleta de hora em hora (minuto 23, UTC). Não precisa de chave nem de segredo.
+2. Em **Settings › Actions › General › Workflow permissions**, deixe **Read and write permissions** (o workflow também pede `contents: write`).
+3. Para rodar na hora: aba **Actions › Atualizar dados da NBA › Run workflow**.
+4. Na troca de temporada, ajuste `temporadaInicio` e `temporada` (padrões em `scripts/nba-dados.mjs`, ou apague `data/nba.json` para recomeçar).
+5. O GitHub desativa agendamentos de repositórios sem atividade por 60 dias; os próprios commits de dados contam como atividade. Se for desativado, reative na aba Actions.
+
+### 3.4 Rodar no computador
+
+Qualquer servidor estático serve. Na pasta do projeto: `python -m http.server 8000` e abra `http://localhost:8000/`. Em `localhost` o app se comporta como o site (Firebase e ESPN). Para coletar dados à mão: `node scripts/atualizar-dados.mjs` (Node 20+).
+
+---
+
+## 4. Como o app funciona por dentro
+
+### 4.1 Uma página, dois lugares
+
+O mesmo `index.html` roda no GitHub Pages e no artifact do Claude. Ele descobre onde está pelo endereço:
+
+- `WEB = github.io | localhost | 127.0.0.1` → usa Firebase (SDK compat 10.14.1 de `gstatic.com`), ESPN e `data/nba.json`.
+- Fora disso (artifact do Claude) → usa o banco do Claude (`claude.use('db')`, `claude.use('user')`); a ESPN é bloqueada lá. A troca fica em `useAcct()`.
+
+O artifact guarda uma linha extra no começo e `</body></html>` no fim (envoltório do Claude), retirados na cópia para o GitHub.
+
+### 4.2 Dados embutidos no `index.html`
+
+No último `<script>`, entre comentários marcadores:
+
+| Bloco | Marcadores | Conteúdo |
+|---|---|---|
+| A | `// DADOS-INICIO` … `// DADOS-FIM` | `META`, `EAST`, `WEST`, `TODAY`, `YDAY`, `G12`, `VIDS`, `LEAD` |
+| B | `// JOGOS-INICIO` … `// JOGOS-FIM` | `GAMES`: `['AAAA-MM-DD', 'VIS', pts, 'MAN', pts, 'OT'?]` |
+| C | `// CESTINHAS-INICIO` … `// CESTINHAS-FIM` | `CEST[data] = {p?:1, l:[[nome,'TIME','ADV',pts,reb,ast],...]}` |
+| D | `// RECORDES-INICIO` … `// RECORDES-FIM` | `RECS`: recordes históricos |
+| E | `// SEMANA-INICIO` … `// SEMANA-FIM` | `WEEK`: `['AAAA-MM-DD','HH:MM','VIS','MAN',1?]` (1 = passa da meia-noite em Brasília) |
+| F | `// ELENCO-INICIO` … `// ELENCO-FIM` | `ELENCO.txt`: `nome|time|pos|J|PTS|total|REB|AST` por linha |
+
+Siglas dos times (sempre estas): `ATL BOS BKN CHA CHI CLE DAL DEN DET GSW HOU IND LAC LAL MEM MIA MIL MIN NOP NYK OKC ORL PHI PHX POR SAC SAS TOR UTA WAS`. A ESPN usa outras em alguns casos (`GS, NY, SA, NO, UTAH, WSH`), convertidas por `ESPN_AB`.
+
+### 4.3 Ordem de atualização no site
+
+1. Ao abrir: usa os dados embutidos.
+2. `ghData()` lê `data/nba.json` e junta: jogos que faltam em `GAMES`, cestinhas completas em `CEST`, e (se a ESPN ainda não respondeu) classificação, líderes, agenda e elencos.
+3. `espnSync(true)` busca na ESPN placares da semana, classificação e líderes; repete a cada 5 min (parcial) e 20 min (completa). Na virada do dia monta `TODAY` e `YDAY` sozinho (antes das 10h de Brasília vale a rodada da noite anterior).
+4. `livePoll()` atualiza o placar ao vivo a cada 30 s durante os jogos.
+5. `rostLoad()` busca o elenco com números ao abrir um time na Tabela (no máximo a cada 20 min).
+
+### 4.4 `data/nba.json` (gravado pela Action)
+
+```json
+{
+  "v": 1, "rev": 2, "temporada": "2026-27", "temporadaInicio": "2026-10-20",
+  "games": [["2026-10-20","BOS",113,"DET",121], ...],
+  "cest": {"2026-12-15": {"l": [["Victor Wembanyama","SAS","CLE",39,12,1], ...], "n": 2}},
+  "east": [["BOS",18,8,".692","-","8-2","10-6",112.3,102.8,"W6","7-3"], ...],
+  "west": [...],
+  "lead": {"Pontos": [["Luka Doncic","LAL",35.9], ...], "Rebotes": [...], ...},
+  "week": [["2026-12-16","21:00","WAS","BOS"], ...],
+  "elenco": "Luka Doncic|LAL|G|21|35.9|753|6.8|7.9\n...",
+  "atualizadoEm": "2026-12-16T18:23:00.000Z", "atualizado": "16/12/2026, 15:23"
+}
+```
+
+Regras da coleta (`scripts/nba-dados.mjs`):
+
+- Jogos: só temporada regular encerrada. **A final da Copa NBA não conta**; quartas e semifinais contam.
+- Busca a partir de 3 dias antes do último jogo guardado; uma vez por dia (09h UTC) relê a temporada inteira para corrigir falhas.
+- Cestinhas: top 10 de cada um dos últimos dias, pelo box score de cada jogo (`summary?event=`); guarda 14 dias.
+- Só grava se algo além do carimbo de hora mudou (evita commits vazios).
+
+Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem aviso):
+
+| Dado | Endereço |
+|---|---|
+| Placar do dia | `https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=AAAAMMDD` |
+| Box score | `https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=ID` |
+| Classificação | `https://site.api.espn.com/apis/v2/sports/basketball/nba/standings` |
+| Líderes e elenco | `https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/statistics/byathlete?...&limit=1000` |
+| Elenco do time | `https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{id}/roster` |
+
+### 4.5 Firestore (o que fica no banco)
+
+| Caminho | Quem lê / escreve | Conteúdo |
+|---|---|---|
+| `allowed/{email}` | administradores; cada pessoa lê o próprio | `by`, `at`, `role` (`user` ou `admin`), `roleBy`, `roleAt` |
+| `data/users/{uid}/prefs` | só a própria pessoa | Meu jogador e Meu time: `fav, skin, name, num, sex, hair, hcol` |
+| `players/{uid}` | liberados leem; dono escreve | Basketball Friends: `nick, skin, sex, team, num, groups, by, hair, hcol, since` |
+| `picks/{uid}` | liberados leem; dono escreve | Palpites `r.<data>.g.<VIS-MAN> = {w, m, z, zp, t, l}`, `r.<data>.gold`, jogos assistidos `w.<data>.<VIS-MAN>` |
+| `groups/{gid}` | liberados leem; dono administra | `name, owner, created, codes` |
+
+**Perfis de acesso** (painel `#admin`, aba Conta › Administração):
+
+- **Super administrador** (`ADMIN` no código, fixo nas regras): sempre entra, não pode ser removido nem rebaixado.
+- **Administrador** (`role: 'admin'`): abre o painel, libera, remove e muda perfis; não remove a si mesmo nem tira o próprio perfil de administrador.
+- **Usuário** (`role: 'user'` ou sem `role`): usa o app.
+- Quem não está na lista entra só como convidado (dados só no aparelho, sem Basketball Friends).
+
+### 4.6 Imagens
+
+- **Logos dos times**: grade WebP 6×5 em base64 na variável CSS `--logos` (ordem alfabética das siglas, `LOGO_ORD`).
+- **Rostos dos jogadores**: arquivo `img/jogadores.webp`, grade `FACE_COLS`×`FACE_ROWS` (23×22), 80 px por rosto, na ordem de `FACE_ORD`. O nome é comparado sem acento e sem pontuação (`fnorm`). Quem não tem desenho aparece com as iniciais.
+- Para acrescentar rostos: recorte com `tools/recortar_elencos.py` (cartões detectados por `tools/detectar_cartoes.py`), adicione os nomes no fim de `FACE_ORD`, gere a grade de novo e ajuste `FACE_COLS`, `FACE_ROWS` e o `background-size` das classes `.av.ph` e `.phi`.
+- Por que no GitHub e não no Firebase Storage: o Storage exige o plano pago (Blaze) em projetos novos; o GitHub Pages serve arquivos estáticos de graça, com cache e histórico de versões.
+
+### 4.7 Regras do jogo (Basketball Friends)
+
+- Vencedor certo 10; margem certa +5; Ficha de Ouro dobra o jogo; palpite em todos os jogos do dia +5; todos certos num dia com 3+ jogos +20.
+- Contra a estatística: acertar o time com menos chance (o % da tela de Jogos, guardado no palpite como `zp`): 40–49% = +5, 25–39% = +10, abaixo de 25% = +15. Palpites antigos sem `zp` seguem a regra antiga (pior campanha, +5).
+- Chance de vitória (`winProb`): saldo de pontos = 60% últimos 10 jogos + 40% temporada; mandante +2,5; chance = 1/(1+e^(−diferença/7)), limitada a 3%–97%.
+- XP, níveis, itens e emblemas são calculados no próprio app a partir de `GAMES`, `TODAY` e dos palpites.
+
+### 4.8 Visual e comportamento
+
+- Tema claro/escuro/automático (`nba-theme` no aparelho), aplicado por um script no `<head>`.
+- Meu time: os blocos do time ganham uma linha laranja que corre em volta (40% do contorno, `@property --snk` + `conic-gradient` + máscara). Com "reduzir movimento" o contorno fica parado.
+- Alertas (`toast(html, cor, {shake, ms})`): o aviso "Um jogo de cada vez" treme e fica 3 s.
+- Logos giram como moeda ao abrir e ao rolar (`coinSpin`).
+
+---
+
+## 5. Tarefas do Claude (opcionais)
+
+Enquanto o Claude estiver em uso, duas tarefas agendadas complementam o app:
+
+- **Atualizar NBA no bolso** (de hora em hora, 14h40–2h40 de Brasília): escreve textos em português, vídeos oficiais e recordes no artifact e copia o `index.html` para o GitHub.
+- **Conferir logos e astros** (dia 1 de cada mês): avisa se algum time trocou de logo ou se há jogador sem desenho.
+
+Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action continua mantendo os dados.
+
+---
+
+## 6. Versões e publicação
+
+- A versão aparece em Conta (constante `APP_VER`, formato `AAAA.MM.DD`) e cada versão ganha uma etiqueta (*tag*) no Git (`vAAAA.MM.DD`).
+- Toda mudança de código: atualizar `APP_VER`, `CHANGELOG.md`, este documento e fazer o commit com mensagem em português.
+- Commits automáticos: "Dados automáticos (ESPN): …" (GitHub Action) e "Atualiza dados: …" (tarefa do Claude). Eles não mudam a versão.
+
+## 7. Problemas comuns
+
+| Sintoma | O que fazer |
+|---|---|
+| "Permita pop-ups" ao entrar | Liberar pop-ups para o site; o login é por janela |
+| Login não funciona num endereço novo | Adicionar o domínio em Firebase › Authentication › Authorized domains |
+| Dados parados | Aba Actions: ver se "Atualizar dados da NBA" está rodando; rodar à mão |
+| ESPN mudou o formato | Ajustar `scripts/nba-dados.mjs` e as funções `espnDay`, `espnStandings`, `espnLeaders`, `rostLoad` no `index.html` |
+| Rosto errado num jogador | Conferir a ordem de `FACE_ORD` contra a grade `img/jogadores.webp` |
