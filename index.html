@@ -69,7 +69,7 @@ button,select{font:inherit;color:inherit}
       <section class="ctS" data-sec="niveis" hidden><div id="ctLvl"></div></section>
       <section class="ctS" data-sec="ajuda" hidden><h4>🧭 Ajuda</h4><div class="swl">Dicas em cada tela</div><div class="seg3 two" id="hlpSeg" role="group" aria-label="Dicas em cada tela"><button type="button" data-hl="1">✅ Ligadas</button><button type="button" data-hl="0">Desligadas</button></div><p class="note">Ligadas: toda vez que você abrir uma tela (Jogos, Tabela, Meu jogador…), aparece um guia rápido mostrando o que dá para fazer nela.</p><div class="bfbtns"><button type="button" class="bfbtn" data-tour="1">▶️ Ver o guia de boas-vindas de novo</button></div>
       <details class="hlpG"><summary>📖 O que tem em cada tela</summary>
-      <p><b>Topo</b> · ⭐ nível com a barra até o próximo, 🔥 dias seguidos e 📺 jogos assistidos (toque para ver os níveis). Embaixo, a temporada: fase e campanha do Meu time. ⭐ Meu time pinta o app nas cores do time.</p>
+      <p><b>Topo</b> · ⭐ nível com a barra até o próximo, 🔥 dias seguidos e 📺 jogos assistidos (toque para ver os níveis). Embaixo, a temporada fica fixa à esquerda e uma esteira mostra o Meu time no dia escolhido em Jogos (hoje, por padrão): jogo ou resultado, chance de vitória, ginásio e TV, último e próximo jogo, campanha, sequência, casa e fora, pontos e cestinhas. Toque na esteira para pausar. ⭐ Meu time pinta o app nas cores do time.</p>
       <p><b>Jogos</b> · dias da semana, jogos de hoje (toque para o placar por quarto; antes do jogo, a chance de vitória), 📺 "Assisti?" (vale XP) e resultados de ontem.</p>
       <p><b>Lances</b> · vídeos oficiais, com filtros. <b>Rodadas</b> · resultados, cestinhas e gráfico de um time. <b>Tabela</b> · Costa Leste e Oeste; toque num time para o elenco; Um por vez, Abrir todos e Recolher todos. <b>Líderes</b> e <b>Recordes</b> · escolha a estatística. <b>Guia</b> · o básico do basquete e as siglas.</p>
       <p><b>Meu jogador</b> · nome, número (joinha), cor do cabelo (olha para cima), rosto com 10 expressões (cada uma com a sua reação), pele (dois joinhas), 👟 30 tênis e 🏀 14 bolas (arraste; 🎲 Aleatório diário troca todo dia sem repetir), Frente/Costas/Lado, sexo, 🎲 Aleatório, penteado e som da torcida. Vitória e derrota usam o seu visual, o tênis e a bola.</p>
@@ -345,7 +345,15 @@ section.view.on{display:block}
 .prog .plv{display:inline-flex;align-items:center;gap:5px}.prog b{color:var(--ink);font-weight:800}
 .pbar{display:inline-block;width:46px;height:6px;border-radius:4px;background:var(--line);overflow:hidden;vertical-align:middle}.pbar>i{display:block;height:100%;background:var(--org);border-radius:4px}
 .subbar{display:flex;align-items:center;gap:8px;margin-top:8px;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--org) 12%,var(--card));border:1px solid color-mix(in srgb,var(--org) 35%,var(--line));font-size:12.5px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
-.subbar::-webkit-scrollbar{display:none}.subbar>*{flex:none}.subbar .sbs{font-weight:800}.subbar .sbp{background:var(--org);color:#fff;border-radius:999px;padding:1px 9px;font-weight:700}
+.subbar::-webkit-scrollbar{display:none}.subbar>*{flex:none}
+.subbar{overflow:hidden;padding:5px 0 5px 10px}.sbfix{display:inline-flex;align-items:center;gap:6px;padding-right:8px;position:relative;z-index:1}
+.subbar .tk{flex:1 1 auto;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 18px),transparent);cursor:pointer}
+.tkt{display:inline-flex;white-space:nowrap;will-change:transform;animation:tkmove var(--tkd,40s) linear infinite}
+.tk:hover .tkt,.tk.pause .tkt{animation-play-state:paused}
+.tkb{display:inline-flex;align-items:center}.tki{display:inline-flex;align-items:center;gap:4px}.tki b{color:var(--ink)}.tks{opacity:.5;margin:0 10px}
+@keyframes tkmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tkt{animation:none}.subbar .tk{overflow-x:auto}}
+header.top.tbar .tki b{color:var(--tb-fg)}.subbar .sbs{font-weight:800}.subbar .sbp{background:var(--org);color:#fff;border-radius:999px;padding:1px 9px;font-weight:700}
 .subbar .sbt{display:inline-flex;align-items:center;gap:5px;color:var(--mut)}.subbar .sbt b{color:var(--ink)}.subbar .disc,.subbar .lgc{width:18px;height:18px;flex:none}
 .foot{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin:28px 0 8px;padding:14px 0 6px;border-top:1px solid var(--line);font-size:12px;color:var(--mut);text-align:center}
 .foot .stamp{margin:0}
@@ -1500,7 +1508,7 @@ function status(g){
 }
 
 function today(){
-  probMemo=null;
+  probMemo=null;setTimeout(()=>{try{subbarUI()}catch(e){}},0);
   if(!TODAY.length){$('#today').innerHTML='<div class="card" style="padding:16px">Sem jogos hoje.</div>';return}
   $('#today').innerHTML=TODAY.map((g,i)=>{
     const me=fav&&(g.a===fav||g.h===fav)?' me':'';
@@ -3487,7 +3495,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.16.7';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.16.8';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // ===== Dados guardados no repositório (data/nba.json), atualizados sozinhos pela GitHub Action =====
 let GH=null;
 async function ghData(){
@@ -3659,12 +3667,52 @@ function progUI(){
     el.setAttribute('aria-label','Nível '+p.lv+', '+p.name+', '+p.xp+' XP. '+p.streak+' dias seguidos. '+p.wN+' jogos assistidos. Toque para ver os níveis.')}catch(e){}
 }
 function seasonPhase(d){return d<'2026-10-21'?'Pré-temporada':d<='2027-04-12'?'Temporada regular':d<='2027-04-17'?'Play-in':d<='2027-06-25'?'Playoffs':'Fora de temporada'}
+// Sub-barra: temporada fixa à esquerda + esteira com o Meu time no dia escolhido (por padrão, hoje)
+function tkDay(d){return d===META.dia?'Hoje':d===addD(META.dia,1)?'Amanhã':d===addD(META.dia,-1)?'Ontem':WDL[new Date(d+'T12:00:00').getDay()].toLowerCase()+', '+fd(d)}
+function favGames(k){
+  const L=[];GAMES.forEach(g=>{if(g[1]===k||g[3]===k)L.push({d:g[0],a:g[1],h:g[3],as:g[2],hs:g[4],ot:g[5],fin:1})});
+  TODAY.forEach(g=>{if(g.a===k||g.h===k){const o={d:META.dia,a:g.a,h:g.h,t:g.t,arena:g.arena,tv:g.tv,info:g.info,live:!!g.snap&&!g.fin,snap:g.snap};if(g.fin){o.fin=1;o.as=g.fin.a;o.hs=g.fin.h}if(!L.some(x=>x.d===o.d&&x.a===o.a))L.push(o);else Object.assign(L.find(x=>x.d===o.d&&x.a===o.a),{t:g.t,arena:g.arena,tv:g.tv,info:g.info})}});
+  (typeof WEEK!=='undefined'?WEEK:[]).forEach(g=>{if((g[2]===k||g[3]===k)&&!L.some(x=>x.d===g[0]&&x.a===g[2]))L.push({d:g[0],t:g[1],a:g[2],h:g[3],mid:g[4]})});
+  return L.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0);
+}
+function tkItems(k,d){
+  const I=[],nm=k=>esc(short(k)),opp=g=>g.a===k?g.h:g.a,home=g=>g.h===k,G=favGames(k),r=[...EAST,...WEST].find(x=>x[0]===k);
+  const res=g=>{const my=home(g)?g.hs:g.as,ot=home(g)?g.as:g.hs,w=my>ot;return (w?'✅ Vitória ':'❌ Derrota ')+my+'–'+ot+(w?' sobre os ':' para os ')+nm(opp(g))+(g.ot?' (prorrogação)':'')};
+  const when=g=>(g.d===d?'':tkDay(g.d)+' · ')+(g.t?g.t:'')+(g.mid?' (depois da meia-noite)':'');
+  I.push('📅 <b>'+tkDay(d)+'</b>');
+  const g=G.find(x=>x.d===d);
+  if(g){
+    if(g.fin)I.push(res(g));
+    else if(g.live&&g.snap){const my=home(g)?g.snap.h:g.snap.a,ot=home(g)?g.snap.a:g.snap.h;I.push('🔴 Ao vivo: '+esc(short(k))+' '+my+' × '+ot+' '+nm(opp(g))+(g.snap.txt?' · '+esc(g.snap.txt):''))}
+    else{I.push('🏀 '+(home(g)?'Em casa contra os ':'Fora contra os ')+nm(opp(g))+(g.t?' às '+g.t:'')+(g.mid?' (depois da meia-noite)':''));
+      try{const p=winProb(g.a,g.h),mine=home(g)?p:100-p;I.push('📈 Chance de vitória: <b>'+mine+'%</b>')}catch(e){}}
+    if(g.arena)I.push('🏟️ '+esc(g.arena)+(g.tv?' · 📺 '+esc(g.tv):''));
+    if(g.info)I.push('📝 '+esc(g.info));
+    const c=CEST[d]&&CEST[d].l?CEST[d].l.find(x=>x[1]===k):null;if(c)I.push('⭐ Cestinha do jogo: '+esc(c[0])+', '+c[3]+' pts'+(c[4]!=null?', '+c[4]+' reb':'')+(c[5]!=null?', '+c[5]+' ast':''));
+  }else I.push('😴 Sem jogo dos '+nm(k)+' neste dia');
+  const nx=G.find(x=>x.d>d&&!x.fin);if(nx)I.push('⏭️ Próximo jogo: '+when(nx)+(home(nx)?' em casa contra os ':' fora contra os ')+nm(opp(nx)));
+  const ls=[...G].reverse().find(x=>x.d<d&&x.fin);if(ls)I.push('⏮️ Último jogo ('+fd(ls.d)+'): '+res(ls).replace(/^. /,''));
+  if(r){const conf=EAST.some(x=>x[0]===k)?EAST:WEST,pos=conf.findIndex(x=>x[0]===k)+1;
+    I.push('📊 Campanha atual: '+r[1]+'V–'+r[2]+'D · '+pos+'º na Costa '+(conf===EAST?'Leste':'Oeste')+' · '+(r[1]+r[2])+' de 82 jogos');
+    const sq=/^([WL])(\d+)$/.exec(r[9]||'');if(sq)I.push((sq[1]==='W'?'🔥 ':'🧊 ')+sq[2]+(sq[1]==='W'?(sq[2]==='1'?' vitória':' vitórias seguidas'):(sq[2]==='1'?' derrota':' derrotas seguidas'))+' · últimos 10: '+r[10]);
+    I.push('🏠 Em casa '+r[5]+' · ✈️ Fora '+r[6]);
+    I.push('🎯 Faz '+String(r[7]).replace('.',',')+' e sofre '+String(r[8]).replace('.',',')+' pontos por jogo')}
+  try{const R=(rostGet()||{})[k];if(R&&R.length){const b=[...R].sort((x,y)=>y.ppg-x.ppg)[0];I.push('🏆 Cestinha da temporada: '+esc(accName?accName(b.n):b.n)+', '+String(b.ppg).replace('.',',')+' pontos por jogo')}}catch(e){}
+  return I;
+}
+let tkLast='';
 function subbarUI(){
-  const el=$('#subbar');if(!el)return;const d=todayBR(),ph=seasonPhase(d);let det='';
-  const r=fav&&T[fav]?[...EAST,...WEST].find(x=>x[0]===fav):null;
-  if(r)det='<span class="sbt" title="'+esc(T[fav][0])+': '+r[1]+' vitórias e '+r[2]+' derrotas, '+(r[1]+r[2])+' de 82 jogos">'+disc(fav)+'<b>'+r[1]+'V–'+r[2]+'D</b> · '+(r[1]+r[2])+'/82</span>';
-  else det='<span class="sbt">'+GAMES.length.toLocaleString('pt-BR')+' de 1.230 jogos</span>';
-  el.innerHTML='<span class="sbs" title="Temporada 2026-27">🏀 2026-27</span><span class="sbp">'+ph.replace('Temporada regular','Fase regular')+'</span>'+det;
+  const el=$('#subbar');if(!el)return;const d=typeof wsel==='string'&&wsel?wsel:META.dia,ph=seasonPhase(d).replace('Temporada regular','Fase regular');
+  const I=fav&&T[fav]?tkItems(fav,d):['⭐ Escolha o seu time em <b>Meu time</b> para ver aqui o jogo, a campanha e as novidades dele','📅 <b>'+tkDay(d)+'</b>: '+((d===META.dia?TODAY.length:(typeof WEEK!=='undefined'?WEEK:[]).filter(g=>g[0]===d).length+GAMES.filter(g=>g[0]===d).length))+' jogos','🏀 '+GAMES.length.toLocaleString('pt-BR')+' de 1.230 jogos da temporada disputados'];
+  const body=I.map(t=>'<span class="tki">'+t+'</span>').join('<span class="tks">•</span>')+'<span class="tks">•</span>';
+  const key=(fav||'')+'|'+d+'|'+body;
+  if(!el.querySelector('.tk')){el.innerHTML='<span class="sbfix"><span class="sbs" title="Temporada 2026-27">🏀 2026-27</span><span class="sbp"></span></span><div class="tk" role="marquee" aria-label="Informações do Meu time"><div class="tkt"></div></div>';
+    const tk=el.querySelector('.tk');tk.addEventListener('click',()=>tk.classList.toggle('pause'))}
+  el.querySelector('.sbp').textContent=ph;
+  if(key===tkLast)return;tkLast=key;
+  const tk=el.querySelector('.tk'),tr=el.querySelector('.tkt');tr.innerHTML='<span class="tkb">'+body+'</span><span class="tkb" aria-hidden="true">'+body+'</span>';
+  tk.setAttribute('aria-label',(fav&&T[fav]?T[fav][0]+': ':'')+I.map(t=>t.replace(/<[^>]+>/g,'').replace(/[.]+$/,'')).join('. '));
+  requestAnimationFrame(()=>{const w=tr.firstChild.getBoundingClientRect().width;tr.style.setProperty('--tkd',Math.max(12,w/42).toFixed(1)+'s');tr.style.animation='none';void tr.offsetWidth;tr.style.animation=''});
 }
 function myGroups(){return (((BF.players[BF.uid]||{}).groups)||[]).filter(g=>BF.groups[g])}
 function createGroup(){
@@ -3978,7 +4026,7 @@ function helpUI(){
 }
 function helpSet(on){HELP=!!on;try{localStorage.setItem('nba-help',HELP?'1':'0')}catch(e){}helpUI();savePrefs();if(!on&&TOUR&&TOUR.kind==='screen')tourEnd()}
 const GUIDE={
- v_jogos:[['#wk','📅 Dias da semana','Toque num dia para ver os jogos dele. Em dias que já passaram, se o Meu time jogou, rola a comemoração.'],['#today','🏀 Jogos de hoje','Toque num jogo para abrir o placar por quarto. Antes de começar, aparece a chance de vitória de cada time. A TV com pipoca marca "Assisti?" e dá XP.'],['#yday','✅ Resultados de ontem','Placar final e os cestinhas de cada jogo.']],
+ v_jogos:[['#wk','📅 Dias da semana','Toque num dia para ver os jogos dele. A esteira do topo passa a mostrar o Meu time nesse dia. Em dias que já passaram, se o Meu time jogou, rola a comemoração.'],['#today','🏀 Jogos de hoje','Toque num jogo para abrir o placar por quarto. Antes de começar, aparece a chance de vitória de cada time. A TV com pipoca marca "Assisti?" e dá XP.'],['#yday','✅ Resultados de ontem','Placar final e os cestinhas de cada jogo.']],
  v_lances:[['#vf','🎬 Filtros','Escolha que tipo de vídeo quer ver.'],['#feed','📺 Vídeos oficiais','Só vídeos da NBA e dos canais oficiais dos times. Toque para assistir.']],
  v_rodadas:[['#days','🗓️ Rodadas','Escolha a rodada para ver os resultados.'],['#rlist','📋 Resultados','Todos os jogos da rodada escolhida.'],['#rcest','🔥 Cestinhas','Quem mais fez pontos na rodada.'],['#tm','📈 Gráfico do time','Escolha um time para ver os pontos dele em cada jogo da temporada.']],
  v_tabela:[['#bE','🧭 Costa Leste e Costa Oeste','Cada time disputa vaga só contra os do próprio lado. Troque de costa aqui.'],['#stMode','📂 Como abrir os times','Um por vez fecha o time anterior ao abrir outro; Abrir todos mostra o elenco de todos; Recolher todos fecha tudo.'],['#st','👆 Toque num time','Abre o elenco: jogadores, jogos, pontos, rebotes e assistências. Toque no título de uma coluna para ordenar.']],
@@ -3997,7 +4045,7 @@ function tourWelcome(force){
    ['#wk','📅 Dias da semana','Toque num dia para ver os jogos dele.'],
    ['#today','🏀 Jogos','Toque num jogo para ver o placar por quarto. A TV com pipoca marca "Assisti?" e dá XP.'],
    ['#skinBtn','🧑 Seu jogador e sua conta','Monte o seu jogador, mude o visual, veja avisos, emblemas e níveis e jogue o Basketball Friends com os amigos.'],
-   ['#prog','⭐ Seu progresso','Nível, dias seguidos e jogos assistidos. Toque para ver os níveis e os itens que o seu jogador ganha.'],['#subbar','🏀 Temporada','Em que fase a temporada está e a campanha do Meu time.'],
+   ['#prog','⭐ Seu progresso','Nível, dias seguidos e jogos assistidos. Toque para ver os níveis e os itens que o seu jogador ganha.'],['#subbar','🏀 Temporada e Meu time','À esquerda, a temporada e a fase. Ao lado passa uma esteira com o jogo do Meu time no dia escolhido (hoje, se você não escolher outro), chance de vitória, ginásio e TV, último e próximo jogo, campanha e cestinha. Toque para pausar.'],
    [null,'🧭 Explore e ganhe XP','A primeira vez que você usa cada tela ou opção vale +5 XP e conta para o emblema Explorador. Este guia vale +20 XP.<br><br><b>Quer um guia rápido toda vez que abrir uma tela?</b> Você pode mudar isso depois em Conta › 🧭 Ajuda.','fim']];
   tourRun(st,{kind:'welcome',onEnd:done=>{TOURD=true;try{localStorage.setItem('nba-tour','1')}catch(e){}if(done)expHit('g_tour');savePrefs();helpUI()}});
 }
@@ -4070,7 +4118,7 @@ $('#somSeg').addEventListener('click',e=>{if(e.target.closest('[data-s]'))expHit
 $('#wkDay').addEventListener('click',e=>{if(e.target.closest('.tvb')){expHit('a_assisti');setTimeout(progUI,80)}});
 $('#today').addEventListener('click',e=>{if(e.target.closest('.tvb'))setTimeout(progUI,80)});$('#yday').addEventListener('click',e=>{if(e.target.closest('.tvb'))setTimeout(progUI,80)});
 $('#prog').addEventListener('click',()=>{expHit('a_prog');$('#skinBtn').click();setTimeout(()=>{bfTab('ct');ctSec='niveis';ctSecUI()},30)});$('#prog').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#prog').click()}});
-$('#wk').addEventListener('click',e=>{if(e.target.closest('button'))expHit('a_dia')});
+$('#wk').addEventListener('click',e=>{if(e.target.closest('button')){expHit('a_dia');setTimeout(subbarUI,30)}});
 $('#bW').addEventListener('click',()=>expHit('a_costa'));$('#bE').addEventListener('click',()=>{if(conf==='E')expHit('a_costa')});
 $('#st').addEventListener('click',e=>{if(!e.target.closest('[data-rs]')&&e.target.closest('tr.r'))expHit('a_elenco')});
 $('#stMode').addEventListener('click',e=>{const b=e.target.closest('[data-sm]');if(b&&b.dataset.sm!=='um')expHit('a_stmode')});

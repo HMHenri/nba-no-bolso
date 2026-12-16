@@ -2,6 +2,27 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.16.8
+
+**Sub-barra da temporada com esteira do Meu time**
+- A temporada e a fase ficam fixas à esquerda.
+- Ao lado passa uma esteira contínua, a cerca de 42 pixels por segundo para dar para ler, com o Meu time no dia escolhido em Jogos (por padrão, hoje). Os itens:
+  - dia;
+  - jogo (em casa ou fora, horário), resultado ou placar ao vivo;
+  - chance de vitória;
+  - ginásio e TV;
+  - resumo do jogo;
+  - cestinha do jogo;
+  - próximo jogo e último jogo;
+  - campanha atual e posição na Costa;
+  - sequência e últimos 10;
+  - casa e fora;
+  - pontos feitos e sofridos;
+  - cestinha da temporada.
+- Tocar num dia da semana troca a esteira para aquele dia; tocar na esteira pausa e continua. Com "reduzir movimento", a esteira fica parada e dá para arrastar.
+- Sem Meu time, a esteira convida a escolher um time e mostra quantos jogos há no dia.
+- Ajuda e guias explicam a esteira.
+
 ## 2026.12.16.7
 
 **Emblemas com níveis**
