@@ -1,0 +1,35 @@
+name: Registrar versão
+
+# Quando a versão do app (APP_VER no index.html) muda, cria a etiqueta vAAAA.MM.DD
+# e uma Release com as notas da seção correspondente do CHANGELOG.md.
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'CHANGELOG.md']
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  versao:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Criar etiqueta e Release se a versão for nova
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(grep -o "const APP_VER='[0-9.]*'" index.html | head -1 | sed "s/.*'\(.*\)'/\1/")
+          if [ -z "$VER" ]; then echo "APP_VER não encontrado"; exit 0; fi
+          TAG="v$VER"
+          if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then echo "$TAG já existe"; exit 0; fi
+          awk -v v="## $VER" 'index($0,v)==1{f=1;next} /^## /{if(f)exit} f' CHANGELOG.md > notas.md
+          [ -s notas.md ] || echo "Versão $VER" > notas.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$TAG" -m "Versão $VER"
+          git push origin "$TAG"
+          gh release create "$TAG" --title "NBA no bolso $VER" --notes-file notas.md --latest

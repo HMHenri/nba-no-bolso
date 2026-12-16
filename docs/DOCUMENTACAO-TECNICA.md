@@ -48,6 +48,7 @@ data/nba.json                   estatísticas gravadas pela GitHub Action
 scripts/nba-dados.mjs           coleta na ESPN (funções puras, sem dependências)
 scripts/atualizar-dados.mjs     roda a coleta e grava data/nba.json só se algo mudou
 .github/workflows/atualizar-dados.yml   agenda da coleta (de hora em hora) e botão manual
+.github/workflows/versao.yml            cria etiqueta e Release quando APP_VER muda
 firestore.rules                 cópia das regras de segurança do Firestore
 assets/                         grades de imagens em PNG (referência para editar)
 tools/                          scripts Python que recortaram logos e rostos das imagens
@@ -210,7 +211,7 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 
 ## 6. Versões e publicação
 
-- A versão aparece em Conta (constante `APP_VER`, formato `AAAA.MM.DD`) e cada versão ganha uma etiqueta (*tag*) no Git (`vAAAA.MM.DD`).
+- A versão aparece em Conta (constante `APP_VER`, formato `AAAA.MM.DD`). Quando ela muda, o workflow `.github/workflows/versao.yml` cria sozinho a etiqueta (*tag*) `vAAAA.MM.DD` e uma *Release* no GitHub com as notas daquela versão tiradas do `CHANGELOG.md`.
 - Toda mudança de código: atualizar `APP_VER`, `CHANGELOG.md`, este documento e fazer o commit com mensagem em português.
 - Commits automáticos: "Dados automáticos (ESPN): …" (GitHub Action) e "Atualiza dados: …" (tarefa do Claude). Eles não mudam a versão.
 
