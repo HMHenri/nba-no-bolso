@@ -2,6 +2,13 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.16.4
+
+**O que já estava feito conta como feito**
+- Ao abrir o app, o que a pessoa já tinha configurado ou usado antes das "primeiras vezes" existirem é marcado automaticamente e soma XP e emblemas: Meu time escolhido, visual diferente de Automático, notificações ativadas, nome, número, tom de pele, sexo, penteado e cor do cabelo diferentes do padrão, som da torcida ajustado, "Abrir todos" na Tabela, jogos marcados como assistidos e, no Basketball Friends, estar num grupo, ter feito palpite e ter amigos que entraram pelo seu convite (com as abas do menu correspondentes).
+- Um único aviso resume: "✅ N itens que você já usava foram marcados · +X XP", com o emblema conquistado, se houver. Se o guia de boas-vindas estiver aberto, o aviso aparece depois dele.
+- Roda de novo quando as preferências da conta e os dados do Basketball Friends chegam (`expBackfill`), e o resultado vai para a conta como os outros itens.
+
 ## 2026.12.16.3
 
 **Primeiras vezes valem XP e emblemas**

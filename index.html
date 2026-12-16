@@ -2499,7 +2499,7 @@ async function prefsInit(){
       if(SKINS.includes(d.skin)&&d.skin!==skin){skin=d.skin;try{localStorage.setItem('nba-skin',skin)}catch(e){}skinIcon();swatches();preview()}
       if(typeof d.fav==='string'&&d.fav!==fav&&(d.fav===''||T[d.fav])){$('#fav').value=d.fav;$('#fav').dispatchEvent(new Event('change'))}}
     else if(!(snap.metadata&&snap.metadata.fromCache)&&(fav||skin!==SKINS[1]||jname||jnum!=='7'||gen!=='m'||theme!=='auto'||HELP||TOURD))savePrefs();
-    PREFOK=true;
+    PREFOK=true;expBackfill();
     saveNote();
     // Visual em tempo real: mudou em outro aparelho, muda aqui também
     try{if(ref.onSnapshot)ref.onSnapshot(s=>{if(s&&s.exists&&!(s.metadata&&s.metadata.hasPendingWrites)){const x=s.data()||{};prefTheme(x.theme);prefHelp(x)}})}catch(e){}
@@ -3196,7 +3196,7 @@ BDG.push(['explorador','🧭','Explorador','Telas e opções usadas pela primeir
 const TIERN=['','Bronze','Prata','Ouro'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.16.3';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.16.4';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // ===== Dados guardados no repositório (data/nba.json), atualizados sozinhos pela GitHub Action =====
 let GH=null;
 async function ghData(){
@@ -3415,7 +3415,7 @@ function bfDot(){
   b.classList.toggle('dot',on);b.setAttribute('aria-label',on?'Personalizar o seu jogador. Há jogos sem palpite no Basketball Friends':'Personalizar o seu jogador');
 }
 function bfRender(){
-  expSync();
+  expSync();if(expBackfill())expSync();
   bfMemo={};bustN=0;
   const me=BF.ok&&BF.uid&&BF.players[BF.uid];
   const lv=me?career(BF.uid).lv:1,cr=me?isKing(BF.uid):false;
@@ -3619,6 +3619,42 @@ function expSync(){
   BF.picks[BF.uid]=Object.assign({},P,{x:Object.assign({},C,miss)});
   try{const r=writePick(null,{x:miss});if(r&&r.catch)r.catch(()=>{})}catch(e){}
 }
+// O que a pessoa já tinha configurado ou usado antes das "primeiras vezes" existirem conta como feito (sem aviso um a um)
+let expPend=[];
+function expBackfill(){
+  const add=[],m=k=>{if(EXPK.has(k)&&!EXP[k]){EXP[k]=Date.now();add.push(k)}};
+  if(fav)m('a_fav');
+  if(theme!=='auto'){m('a_tema');m('c_visual');m('m_ct')}
+  try{if('Notification' in window&&Notification.permission==='granted'){m('a_notif');m('c_avisos');m('m_ct')}}catch(e){}
+  if(jname)m('j_nome');if(jnum!=='7')m('j_num');if(skin!==SKINS[1])m('j_pele');if(gen==='f')m('j_sexo');
+  if(hair!==(gen==='f'?'comprido':'curto'))m('j_cabelo');if(hcol!==HCOLS[0][0])m('j_cor');
+  if(somMode!=='1')m('a_som');
+  if(add.some(k=>k.startsWith('j_'))||add.includes('a_som')||Object.keys(EXP).some(k=>k.startsWith('j_'))){m('m_me');m('m_ct')}
+  if(stMode==='todos'){m('a_stmode');m('a_elenco');m('v_tabela')}
+  if(Object.keys(WLOC||{}).some(d=>Object.keys(WLOC[d]||{}).length))m('a_assisti');
+  const me=BF.ok&&BF.uid&&BF.players[BF.uid];
+  if(me){
+    m('m_bf');m('m_ct');if((me.groups||[]).length)m('b_grupo');
+    const P=BF.picks[BF.uid]||{};
+    if(Object.keys(P.r||{}).some(d=>Object.keys((P.r[d]||{}).g||{}).length))m('b_palpite');
+    if(Object.keys(P.w||{}).some(d=>Object.values(P.w[d]||{}).some(Boolean)))m('a_assisti');
+    if(Object.keys(BF.players).some(u=>u!==BF.uid&&Object.values((BF.players[u]||{}).by||{}).includes(BF.uid)))m('b_convite');
+  }
+  if(!add.length)return 0;
+  try{localStorage.setItem('nba-exp',JSON.stringify(EXP))}catch(e){}
+  bfMemo={};expPend.push(...add);
+  if(BF.tab==='ct'&&!$('#sheet').hidden&&['ajuda','emblemas','niveis'].includes(ctSec))ctSecUI();
+  clearTimeout(expFT);expFT=setTimeout(expFlush,1800);return add.length;
+}
+let expFT=0;
+function expFlush(){
+  if(!expPend.length||TOUR||!TOURD)return;
+  const P=expPend.filter(k=>EXP[k]);expPend=[];if(!P.length)return;
+  const xp=P.reduce((a,k)=>a+expPts(k),0),before={};Object.keys(EXP).forEach(k=>{if(!P.includes(k))before[k]=1});
+  const th=[10,25,EXPF.length],tb=expTier(expCount(before),th),ta=expTier(expCount(EXP),th),sb=expTier(expCount(before,'j_'),[2,4,7]),sa=expTier(expCount(EXP,'j_'),[2,4,7]);
+  const em=[ta>tb?'🧭 Explorador '+TIERN[ta]:'',sa>sb?'🎨 Estilista '+TIERN[sa]:''].filter(Boolean).join(' · ');
+  toast('✅ '+(P.length===1?'1 item que você já usava foi marcado':P.length+' itens que você já usava foram marcados')+' · +'+xp+' XP<small style="display:block;font-size:15px">'+(em?'Emblema: '+em:'Veja em Conta › 🧭 Ajuda')+'</small>','#1f7a3d',{ms:3800});
+}
 function helpUI(){
   document.querySelectorAll('#hlpSeg [data-hl]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.hl==='1')===HELP));
   const box=$('#expBox');if(!box)return;const n=expCount(EXP),tot=EXPF.length,xp=Object.keys(EXP).filter(k=>EXPK.has(k)).reduce((a,k)=>a+expPts(k),0);
@@ -3688,6 +3724,7 @@ function tourPos(){
 function tourEnd(done,on){
   const T_=TOUR;if(!T_)return;TOUR=null;T_.o.remove();
   if(T_.kind==='welcome'){if(on!==undefined){HELP=on;try{localStorage.setItem('nba-help',on?'1':'0')}catch(e){}}if(T_.opt.onEnd)T_.opt.onEnd(done);
+    setTimeout(expFlush,3600);
     if(done)setTimeout(()=>toast(on?'🧭 Dicas ligadas <small style="display:block;font-size:15px">Guia de boas-vindas · +20 XP</small>':'🎓 Guia concluído · +20 XP<small style="display:block;font-size:15px">As dicas ficam em Conta › 🧭 Ajuda</small>','#e8590c',{ms:3000}),250)}
 }
 document.addEventListener('click',e=>{
@@ -3702,7 +3739,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(!TOUR)return;if(e.key==='Escape'){e.preventDefault();tourEnd(false)}else if(e.key==='ArrowRight'&&TOUR.S[TOUR.i][3]!=='fim'){const b=TOUR.o.querySelector('[data-tg=next]');if(b)b.click()}else if(e.key==='ArrowLeft'){const b=TOUR.o.querySelector('[data-tg=prev]');if(b)b.click()}});
 addEventListener('resize',()=>{if(TOUR)tourPos()});addEventListener('scroll',()=>{if(TOUR)requestAnimationFrame(tourPos)},{passive:true,capture:true});
 // Primeiro acesso: espera a tela de entrada sair e as preferências da conta chegarem
-let tourTry=0;window.__nbaT={get EXP(){return EXP},get HELP(){return HELP},get TOURD(){return TOURD},career:u=>career(u),badges:u=>badges(u),setBF:(p,k)=>{BF.uid='u1';BF.players=p;BF.picks=k;bfMemo={}},cnt:()=>[expCount(EXP),EXPF.length]};
+let tourTry=0;window.__nbaT={get EXP(){return EXP},get HELP(){return HELP},get TOURD(){return TOURD},career:u=>career(u),badges:u=>badges(u),setBF:(p,k)=>{BF.ok=true;BF.uid='u1';BF.players=p;BF.picks=k;bfMemo={}},cnt:()=>[expCount(EXP),EXPF.length],bf:()=>expBackfill()};
 function tourMaybe(){
   if(TOURD||TOUR)return;tourTry++;
   const gateOn=WEB&&!$('#gate').hidden,sheet=!$('#sheet').hidden,waitPrefs=WEB&&FBU&&FBOK&&!PREFOK&&tourTry<8;
@@ -3740,7 +3777,7 @@ acctUI();if(WEB){try{GUEST=localStorage.getItem('nba-guest')==='1';ACCH=localSto
 document.querySelectorAll('.thBtn').forEach(b=>b.addEventListener('click',()=>{theme=theme==='auto'?'light':theme==='light'?'dark':'auto';try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme();savePrefs()}));applyTheme();
 genUI();somUI();favSel();fixNum();tmSel();skinIcon();today();week();prefsInit();bfInit();yday();table();leaders();feed();cestJ();rounds();route();
 setTimeout(()=>{if($('#v-jogos').classList.contains('on'))celebrate(META.dia,1)},700);
-setTimeout(tourMaybe,2600);
+setTimeout(()=>expBackfill(),1200);setTimeout(tourMaybe,2600);
 if(fav){const inW=WEST.some(r=>r[0]===fav);if(inW){conf='W';table()}}
 }
 </script>
