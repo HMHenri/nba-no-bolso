@@ -2,6 +2,14 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.16.11
+
+**Comparar: cartas na quadra e contraste**
+- As duas cartas ficam sobre um fundo de quadra (`img/quadra.webp`, a imagem enviada pelo usuário), no celular e no computador.
+- No computador, as cartas têm o mesmo tamanho do celular (até 172 px de largura) e ficam centralizadas. No celular, diminuem um pouco para caber com o "VS".
+- O desenho do jogador se ajusta ao tamanho da carta e não encosta mais no nome. A linha do time mostra só o nome do time; a posição está no selo do canto.
+- Contraste automático: em cores escuras (como o preto dos Nets) o texto fica branco, em cores claras fica preto (`fgOn`). Vale para o nome dos jogadores no comparativo (agora numa etiqueta na cor do time), para as porcentagens das barras e para o texto das cartas.
+
 ## 2026.12.16.10
 
 **Barra de nível**
