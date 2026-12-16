@@ -1,6 +1,6 @@
 # NBA no bolso — Documentação técnica
 
-Versão do app: **2026.12.16** · Atualizado em 16/12/2026
+Versão do app: **2026.12.16.2** · Atualizado em 16/12/2026
 
 Este documento explica como o NBA no bolso funciona e como montar tudo do zero, à mão ou com outra IA, **sem depender do Claude**. O histórico de versões fica em [`CHANGELOG.md`](../CHANGELOG.md).
 
@@ -163,7 +163,7 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
 | Caminho | Quem lê / escreve | Conteúdo |
 |---|---|---|
 | `allowed/{email}` | administradores; cada pessoa lê o próprio | `by`, `at`, `role` (`user` ou `admin`), `roleBy`, `roleAt` |
-| `data/users/{uid}/prefs` | só a própria pessoa | Meu jogador e Meu time: `fav, skin, name, num, sex, hair, hcol` |
+| `data/users/{uid}/prefs` | só a própria pessoa | Meu jogador, Meu time e visual: `fav, skin, name, num, sex, hair, hcol, theme` |
 | `players/{uid}` | liberados leem; dono escreve | Basketball Friends: `nick, skin, sex, team, num, groups, by, hair, hcol, since` |
 | `picks/{uid}` | liberados leem; dono escreve | Palpites `r.<data>.g.<VIS-MAN> = {w, m, z, zp, t, l}`, `r.<data>.gold`, jogos assistidos `w.<data>.<VIS-MAN>` |
 | `groups/{gid}` | liberados leem; dono administra | `name, owner, created, codes` |
@@ -191,7 +191,9 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
 
 ### 4.8 Visual e comportamento
 
-- Tema claro/escuro/automático (`nba-theme` no aparelho), aplicado por um script no `<head>`.
+- Tema claro/escuro/automático: guardado no aparelho (`nba-theme`, aplicado por um script no `<head>`) e na conta (`prefs.theme`). Com login, a mudança chega aos outros aparelhos na hora (`onSnapshot` do documento de preferências e nova leitura ao voltar para o app; `prefTheme()`).
+- Barra superior no visual Automático com Meu time: `topBar()` põe a classe `tbar` no `header.top` com `--tb-bg` (cor do time, `T`), `--tb-bd` (cor secundária, `TRIM`) e `--tb-fg` (branco ou preto pelo contraste, `hexLum`); também troca a `meta theme-color`.
+- Tabela: opções `☝️ Um por vez`, `📂 Abrir todos` e `📁 Recolher todos` (`stSetMode`, `stMode`, travadas por `stBusy` durante 450 ms).
 - Meu time: os blocos do time ganham uma linha laranja que corre em volta (40% do contorno, `@property --snk` + `conic-gradient` + máscara). Com "reduzir movimento" o contorno fica parado.
 - Alertas (`toast(html, cor, {shake, ms})`): o aviso "Um jogo de cada vez" treme e fica 3 s.
 - Logos giram como moeda ao abrir e ao rolar (`coinSpin`).
@@ -211,7 +213,7 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 
 ## 6. Versões e publicação
 
-- A versão aparece em Conta (constante `APP_VER`, formato `AAAA.MM.DD`). Quando ela muda, o workflow `.github/workflows/versao.yml` cria sozinho a etiqueta (*tag*) `vAAAA.MM.DD` e uma *Release* no GitHub com as notas daquela versão tiradas do `CHANGELOG.md`.
+- A versão aparece em Conta (constante `APP_VER`, formato `AAAA.MM.DD`, com `.2`, `.3`… quando sai mais de uma no mesmo dia). Quando ela muda, o workflow `.github/workflows/versao.yml` cria sozinho a etiqueta (*tag*) `vAAAA.MM.DD` e uma *Release* no GitHub com as notas daquela versão tiradas do `CHANGELOG.md`.
 - Toda mudança de código: atualizar `APP_VER`, `CHANGELOG.md`, este documento e fazer o commit com mensagem em português.
 - Commits automáticos: "Dados automáticos (ESPN): …" (GitHub Action) e "Atualiza dados: …" (tarefa do Claude). Eles não mudam a versão.
 

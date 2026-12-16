@@ -63,7 +63,7 @@ button,select{font:inherit;color:inherit}
     <div id="tabCt" role="tabpanel" aria-labelledby="tbCt" hidden>
       <div class="cats ctNav" id="ctNav" role="group" aria-label="Seções da conta"><button type="button" data-csec="conta">👤 Conta</button><button type="button" data-csec="visual">🎨 Visual</button><button type="button" data-csec="avisos">🔔 Avisos<i id="bellN"></i></button><button type="button" data-csec="emblemas">🏅 Emblemas</button><button type="button" data-csec="niveis">⭐ Níveis e itens</button><button type="button" data-csec="app" id="ctNavApp" hidden>📲 Instalar app</button><button type="button" data-csec="admin" id="ctNavAdm" hidden>🔑 Administração</button></div>
       <section class="ctS" data-sec="conta"><h4>👤 Conta</h4><div id="ctAcc"></div><div class="bfbtns"><button type="button" class="bfbtn" id="acct" hidden></button></div><p class="note appver">NBA no bolso · versão <b id="appVer"></b> · <a href="https://github.com/HMHenri/nba-no-bolso/blob/main/CHANGELOG.md" target="_blank" rel="noopener">o que mudou</a></p></section>
-      <section class="ctS" data-sec="visual" hidden><h4>🎨 Visual</h4><div class="seg3" id="thSeg" role="group" aria-label="Visual do app"><button type="button" data-th="auto">🌓 Automático</button><button type="button" data-th="light">☀️ Claro</button><button type="button" data-th="dark">🌙 Escuro</button></div><p class="note">Automático segue o modo do seu celular ou computador. A escolha vale para este aparelho.</p></section>
+      <section class="ctS" data-sec="visual" hidden><h4>🎨 Visual</h4><div class="seg3" id="thSeg" role="group" aria-label="Visual do app"><button type="button" data-th="auto">🌓 Automático</button><button type="button" data-th="light">☀️ Claro</button><button type="button" data-th="dark">🌙 Escuro</button></div><p class="note">Automático segue o modo claro ou escuro do seu celular ou computador e, com o Meu time escolhido, pinta a barra do topo com as cores do time. Com a conta Google, a escolha vale em todos os seus aparelhos ao mesmo tempo.</p></section>
       <section class="ctS" data-sec="avisos" hidden><h4>🔔 Avisos</h4><div id="ntfPerm"></div><div id="ntfList"></div></section>
       <section class="ctS" data-sec="emblemas" hidden><div id="ctBdg"></div></section>
       <section class="ctS" data-sec="niveis" hidden><div id="ctLvl"></div></section>
@@ -310,6 +310,12 @@ section.view.on{display:block}
 .st .w{color:var(--pos);font-weight:700}.st .l{color:var(--west);font-weight:700}
 .st tr.x td{display:none;text-align:start;font-size:14px;color:var(--mut);background:var(--bg)}
 .st tr.x.on td{display:table-cell}
+.stmode{margin-top:8px}.stmode button{font-size:13px;min-height:38px}.stmode button:disabled{opacity:.55;cursor:wait}
+header.top.tbar{background:var(--tb-bg);color:var(--tb-fg);border-bottom:4px solid var(--tb-bd);box-shadow:inset 0 3px 0 var(--tb-bd);backdrop-filter:none;-webkit-backdrop-filter:none}
+header.top.tbar h1,header.top.tbar .fav{color:var(--tb-fg)}
+header.top.tbar p,header.top.tbar .stamp{color:color-mix(in srgb,var(--tb-fg) 82%,transparent)}
+header.top.tbar .skinbtn{box-shadow:0 0 0 2px var(--tb-bd)}
+header.top.tbar .fav select{background:color-mix(in srgb,#000 35%,var(--tb-bg));border-color:var(--tb-bd)}
 .adrole{display:inline-flex;gap:4px;margin-top:6px;flex-wrap:wrap;width:auto}.adrole button{min-height:32px;padding:0 10px;border:0;border-radius:9px;background:transparent;font:700 13px Barlow,sans-serif;color:var(--ink);cursor:pointer}.adrole button[aria-pressed=true]{background:var(--org);color:#fff}
 .appver{margin-top:14px}
 .st tr.x.on .rost{margin-top:10px}
@@ -334,6 +340,7 @@ section.view.on{display:block}
     <button id="bE" aria-pressed="true">Costa Leste</button>
     <button id="bW" aria-pressed="false">Costa Oeste</button>
   </div>
+  <div class="seg3 stmode" id="stMode" role="group" aria-label="Como abrir os times da tabela"><button type="button" data-sm="um" aria-pressed="true">☝️ Um por vez</button><button type="button" data-sm="todos" aria-pressed="false">📂 Abrir todos</button><button type="button" data-sm="nenhum" aria-pressed="false">📁 Recolher todos</button></div>
   <div class="card" style="margin-top:12px;overflow:hidden">
     <table class="st" id="st"><thead><tr><th>#</th><th>Time</th><th title="Wins">V</th><th title="Losses">D</th><th title="Games behind">JA</th><th title="Streak">Seq.</th></tr></thead><tbody></tbody></table>
   </div>
@@ -818,7 +825,7 @@ const T={ATL:['Atlanta Hawks','#e03a3e'],BOS:['Boston Celtics','#007a33'],BKN:['
 // [time, V, D, %, JA, casa, fora, pontos feitos, pontos sofridos, sequência, últimos 10]
 // DADOS-INICIO
 // META: carimbo e rótulos de data. dia = data (AAAA-MM-DD, Brasília) dos jogos de "hoje"; ontemDia = data (AAAA-MM-DD, EUA) da rodada de "ontem".
-const META={stamp:'Dados de quarta-feira, 16/12/2026, 15:43 (Brasília)',dia:'2026-12-16',ontemDia:'2026-12-15',hoje:'qua, 16/12',ontem:'ter, 15/12',tabela:'após a rodada de 15/12',lideres:'média por jogo, até 14/12',nota:'Atualizado às 15:43 (Brasília), antes do início dos jogos de hoje, que começam às 21:00. Toque num jogo para ver detalhes e os pontos de cada quarto.'};
+const META={stamp:'Dados de quarta-feira, 16/12/2026, 14:53 (Brasília)',dia:'2026-12-16',ontemDia:'2026-12-15',hoje:'qua, 16/12',ontem:'ter, 15/12',tabela:'após a rodada de 15/12',lideres:'média por jogo, até 14/12',nota:'Atualizado às 14:53 (Brasília), antes do início dos jogos de hoje, que começam às 21:00. Toque num jogo para ver detalhes e os pontos de cada quarto.'};
 
 // EAST/WEST: [sigla, V, D, '%', 'JA', 'casa', 'fora', pontos feitos, pontos sofridos, 'W3'/'L2' sequência, 'últimos 10'], em ordem de classificação.
 // TODAY: {t:'HH:MM' (Brasília), d?:'AAAA-MM-DD' se diferente de META.dia, a:visitante, h:mandante, arena, tv, info, snap?:{a,h,txt} parcial ao vivo, fin?:{a,h} placar final, q?:[[pontos por quarto do visitante até agora],[do mandante]]}
@@ -1271,7 +1278,7 @@ const GAMES=[
 // l: [nome, time, adversário, pts, reb, ast] em ordem de pontos (reb/ast null se não souber). p:1 = lista parcial (só os destaques de cada jogo).
 const CEST={
  '2026-12-15':{l:[['Victor Wembanyama','SAS','CLE',39,12,1],['Nikola Jokić','DEN','POR',30,5,6],['Deni Avdija','POR','DEN',25,3,6],['James Harden','CLE','SAS',24,5,9],['Stephon Castle','SAS','CLE',23,6,14],['Donovan Mitchell','CLE','SAS',23,6,7],['Ja Morant','POR','DEN',21,7,4],['Jamal Murray','DEN','POR',20,2,2],['DeMar DeRozan','DEN','POR',17,4,1],['Devin Vassell','SAS','CLE',16,2,0]]},
- '2026-12-14':{l:[['Cedric Coward','MEM','GSW',44,6,6],['Stephen Curry','GSW','MEM',40,4,3],['Cooper Flagg','DAL','MIL',35,7,11],['Norman Powell','CHI','MIA',34,3,2],['Devin Booker','PHX','ATL',33,1,2],['Austin Reaves','LAL','NOP',31,3,10],['Mikal Bridges','NYK','HOU',30,3,3],['Bam Adebayo','MIA','CHI',30,7,1],['Scottie Barnes','TOR','CHA',29,6,6],['LaMelo Ball','MIN','UTA',29,4,7]]},
+ '2026-12-14':{p:1,l:[['Cedric Coward','MEM','GSW',44,6,6],['Stephen Curry','GSW','MEM',40,4,3],['Cooper Flagg','DAL','MIL',35,7,11],['Norman Powell','CHI','MIA',34,null,null],['Devin Booker','PHX','ATL',33,null,null],['Austin Reaves','LAL','NOP',31,3,10],['Mikal Bridges','NYK','HOU',30,3,3],['Bam Adebayo','MIA','CHI',30,7,null],['Scottie Barnes','TOR','CHA',29,6,6],['LaMelo Ball','MIN','UTA',29,4,7]]},
  '2026-12-13':{l:[['Victor Wembanyama','SAS','LAC',46,15,8],['Darius Acuff Jr.','SAC','NOP',36,5,5],['Jayson Tatum','BOS','BKN',36,6,11],['Aaron Nesmith','IND','DET',32,6,3],['Shai Gilgeous-Alexander','OKC','TOR',32,1,4],['Amen Thompson','HOU','CHI',31,7,1],['Ivica Zubac','IND','DET',28,16,3],['Michael Porter Jr.','NOP','SAC',28,7,1],['Darius Garland','LAC','SAS',28,4,7],['Kevin Durant','HOU','CHI',26,3,6]]},
  '2026-12-12':{l:[['Donovan Mitchell','CLE','GSW',38,4,4],['Brice Sensabaugh','UTA','DEN',35,9,0],['Jamal Murray','DEN','UTA',31,5,4],['Tyrese Maxey','PHI','ORL',29,1,2],['Bones Hyland','MIN','PHX',28,5,6],['Dillon Brooks','PHX','MIN',28,4,1],['Yaxel Lendeborg','GSW','CLE',27,7,9],['Miles Bridges','PHX','MIN',26,6,2],['Brandin Podziemski','GSW','CLE',25,6,6],['Deni Avdija','POR','ATL',25,8,11]]}
 };
@@ -2093,7 +2100,7 @@ function fbStart(){
 async function useAcct(){
   if(!WEB){if(!window.claude||!claude.use)return null;const db=await claude.use('db'),u=await claude.use('user');return db&&u?{db,user:u}:null}
   const f=await fbStart();if(!f||!FBU||!FBOK)return null;const uid=FBU.uid;
-  return {db:{doc:p=>{const r=f.fs.doc(p);return {get:()=>r.get(),set:o=>r.set(o),update:o=>r.set(o,{merge:true})}},collection:n=>f.fs.collection(n)},user:{id:async()=>uid,can:async()=>true}};
+  return {db:{doc:p=>{const r=f.fs.doc(p);return {get:()=>r.get(),set:o=>r.set(o),update:o=>r.set(o,{merge:true}),onSnapshot:(cb,er)=>r.onSnapshot(cb,er||(()=>{}))}},collection:n=>f.fs.collection(n)},user:{id:async()=>uid,can:async()=>true}};
 }
 async function login(){
   const f=await fbStart();if(!f)return;
@@ -2345,7 +2352,20 @@ function applyTheme(){
   if(theme==='auto'){if(thHost)r.setAttribute('data-theme',thHost);else r.removeAttribute('data-theme')}else r.setAttribute('data-theme',theme);
   thLock=false;
   document.querySelectorAll('#thSeg [data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===theme));
+  topBar();
   document.querySelectorAll('.thBtn').forEach(b=>{b.innerHTML=THL[theme][0]+'<span class="tl"> '+THL[theme][1]+'</span>';b.title='Visual: '+THL[theme][1]+' (toque para trocar)';b.setAttribute('aria-label','Visual '+THL[theme][1]+'. Toque para trocar entre claro, escuro e automático.')});
+}
+// Visual automático + Meu time escolhido: barra superior nas cores do time (fundo na cor principal, contorno na secundária)
+function hexLum(h){const m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return 0;const n=parseInt(m[1],16),c=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function topBar(){
+  const t=document.querySelector('header.top');if(!t)return;const on=theme==='auto'&&fav&&T[fav];
+  t.classList.toggle('tbar',!!on);
+  let mc=document.querySelector('meta[name=theme-color]');
+  if(!on){t.style.removeProperty('--tb-bg');t.style.removeProperty('--tb-bd');t.style.removeProperty('--tb-fg');if(mc)mc.setAttribute('content','#e8590c');return}
+  const bg=tcol(fav),tr=(typeof TRIM!=='undefined'&&TRIM[fav])||'#ffffff',fg=hexLum(bg)>.45?'#111111':'#ffffff';
+  const bd=Math.abs(hexLum(tr)-hexLum(bg))<.08?(fg==='#ffffff'?'#ffffff':'#111111'):tr;
+  t.style.setProperty('--tb-bg',bg);t.style.setProperty('--tb-bd',bd);t.style.setProperty('--tb-fg',fg);
+  if(mc)mc.setAttribute('content',bg);
 }
 new MutationObserver(()=>{if(thLock)return;thHost=document.documentElement.getAttribute('data-theme');if(theme!=='auto'&&thHost!==theme)applyTheme()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 // ===== Tela de entrada (só no site): Google com e-mail liberado, ou convidado =====
@@ -2430,10 +2450,15 @@ function swatches(){$('#sw').innerHTML=SKINS.map((c,i)=>`<button style="backgrou
 function savePrefs(){
   bfSync();
   try{localStorage.setItem('nba-skin',skin);localStorage.setItem('nba-jname',jname);localStorage.setItem('nba-jnum',jnum);localStorage.setItem('nba-gen',gen);localStorage.setItem('nba-hair',hair);localStorage.setItem('nba-hcol',hcol)}catch(e){}
-  if(!DBP)return;const o={fav,skin,name:jname,num:jnum,sex:gen,hair,hcol},v=JSON.stringify(o);if(v===lastSaved)return;lastSaved=v;
+  if(!DBP)return;const o={fav,skin,name:jname,num:jnum,sex:gen,hair,hcol,theme},v=JSON.stringify(o);if(v===lastSaved)return;lastSaved=v;
   DBP.ref.set(o).catch(()=>{DBP=null;saveNote()});
 }
 function saveNote(){$('#saveNote').textContent=WEB?(DBP?'✅ Salvo na sua conta Google: vale no celular e no computador em que você entrar com ela.':'💾 Salvo só neste aparelho. Toque em Entrar com Google, no topo, para usar no celular e no computador.'):DBP?'✅ Salvo na sua conta do Claude: vale em qualquer celular ou computador em que você entrar com ela.':'💾 Salvo neste aparelho. Entrando na sua conta do Claude, suas escolhas passam a valer em todos os seus aparelhos.'}
+function prefTheme(t){
+  if(!['auto','light','dark'].includes(t)||t===theme)return;theme=t;try{localStorage.setItem('nba-theme',theme)}catch(e){}
+  try{const o=JSON.parse(lastSaved||'{}');o.theme=t;lastSaved=JSON.stringify(o)}catch(e){}
+  applyTheme();
+}
 async function prefsInit(){
   try{
     const A=await useAcct();if(!A)return;
@@ -2441,15 +2466,19 @@ async function prefsInit(){
     const id=await u.id();if(!id)return;
     const ref=db.doc('data/users/'+id+'/prefs'),snap=await ref.get();
     DBP={ref};
-    if(snap.exists){const d=snap.data();lastSaved=JSON.stringify({fav:d.fav||'',skin:d.skin||'',name:d.name||'',num:d.num||'',sex:d.sex||'m',hair:d.hair||'',hcol:d.hcol||''});
+    if(snap.exists){const d=snap.data();lastSaved=JSON.stringify({fav:d.fav||'',skin:d.skin||'',name:d.name||'',num:d.num||'',sex:d.sex||'m',hair:d.hair||'',hcol:d.hcol||'',theme:d.theme||'auto'});
+      prefTheme(d.theme);
       if(okHair(d.hair)&&d.hair!==hair){hair=d.hair;try{localStorage.setItem('nba-hair',hair)}catch(e){}}if(okHcol(d.hcol)&&d.hcol!==hcol){hcol=d.hcol;try{localStorage.setItem('nba-hcol',hcol)}catch(e){}}skinIcon();
       if((d.sex==='m'||d.sex==='f')&&d.sex!==gen){gen=d.sex;try{localStorage.setItem('nba-gen',gen)}catch(e){}genUI();skinIcon();preview()}
       if(typeof d.name==='string'){jname=d.name.slice(0,12);try{localStorage.setItem('nba-jname',jname)}catch(e){}}
       if(ALLN.includes(d.num)){jnum=d.num;try{localStorage.setItem('nba-jnum',jnum)}catch(e){}}
       if(SKINS.includes(d.skin)&&d.skin!==skin){skin=d.skin;try{localStorage.setItem('nba-skin',skin)}catch(e){}skinIcon();swatches();preview()}
       if(typeof d.fav==='string'&&d.fav!==fav&&(d.fav===''||T[d.fav])){$('#fav').value=d.fav;$('#fav').dispatchEvent(new Event('change'))}}
-    else if(!(snap.metadata&&snap.metadata.fromCache)&&(fav||skin!==SKINS[1]||jname||jnum!=='7'||gen!=='m'))savePrefs();
+    else if(!(snap.metadata&&snap.metadata.fromCache)&&(fav||skin!==SKINS[1]||jname||jnum!=='7'||gen!=='m'||theme!=='auto'))savePrefs();
     saveNote();
+    // Visual em tempo real: mudou em outro aparelho, muda aqui também
+    try{if(ref.onSnapshot)ref.onSnapshot(s=>{if(s&&s.exists&&!(s.metadata&&s.metadata.hasPendingWrites)){const x=s.data()||{};prefTheme(x.theme)}})}catch(e){}
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DBP)DBP.ref.get().then(s=>{if(s&&s.exists)prefTheme((s.data()||{}).theme)}).catch(()=>{})});
   }catch(e){DBP=null}
 }
 
@@ -3003,7 +3032,24 @@ function rosterHTML(k){
   const th=(c,l,t)=>`<th><button type="button" data-rs="${c}" aria-pressed="${rsort===c}" title="${t}">${l}</button></th>`;
   return `<div class="rost"><p class="rtop">🏀 Cestinha do time na temporada: <b>${esc(accName(top.n))}</b>, ${top.pts} pontos em ${top.gp} jogos.</p><div class="rsc"><table><thead><tr><th>Jogador</th>${th('j','J','Jogos')}${th('p','PTS','Pontos por jogo')}${th('t','Total','Pontos na temporada')}${th('r','REB','Rebotes por jogo')}${th('a','AST','Assistências por jogo')}</tr></thead><tbody>${L.map(p=>{const n=accName(p.n);return `<tr><td><span class="rn">${face(n,k)}<span>${esc(n)}<small>${POSN[p.pos]||esc(p.pos)}</small></span></span></td><td>${p.gp}</td><td><b>${p.ppg.toFixed(1)}</b></td><td>${p.pts}</td><td>${p.rpg.toFixed(1)}</td><td>${p.apg.toFixed(1)}</td></tr>`}).join('')}</tbody></table></div><p class="note">Jogadores que já entraram em quadra na temporada. Toque no título de uma coluna para ordenar. J = jogos, PTS = pontos por jogo, Total = pontos na temporada, REB = rebotes e AST = assistências por jogo. ${rostLive?'Atualizado pela ESPN às '+rostHora+'.':'Dados de '+ELENCO.data+(WEB?'.':'; no site o elenco se atualiza sozinho pela ESPN.')}</p></div>`;
 }
-function stToggle(k){if(stOpen.has(k))stOpen.delete(k);else{stOpen.add(k);rostLoad()}table()}
+let stMode='um',stBusy=false;try{if(localStorage.getItem('nba-stmode')==='todos')stMode='todos'}catch(e){}
+if(stMode==='todos')Object.keys(T).forEach(k=>stOpen.add(k));
+function stModeUI(){document.querySelectorAll('#stMode [data-sm]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.sm===stMode);b.disabled=stBusy})}
+// Só uma opção por vez: os botões ficam travados enquanto a tabela é redesenhada
+function stSetMode(m){
+  if(stBusy||!['um','todos','nenhum'].includes(m))return;stBusy=true;stModeUI();
+  if(m==='todos'){Object.keys(T).forEach(k=>stOpen.add(k));rostLoad()}
+  else if(m==='nenhum')stOpen.clear();
+  else{const vis=(conf==='E'?EAST:WEST).map(r=>r[0]),keep=[...stOpen].find(k=>vis.includes(k));stOpen.clear();if(keep)stOpen.add(keep)}
+  stMode=m;try{localStorage.setItem('nba-stmode',m==='todos'?'todos':'um')}catch(e){}
+  table();setTimeout(()=>{stBusy=false;stModeUI()},450);
+}
+function stToggle(k){
+  if(stBusy)return;
+  if(stOpen.has(k))stOpen.delete(k);else{if(stMode!=='todos')stOpen.clear();stOpen.add(k);rostLoad()}
+  if(stMode==='nenhum'&&stOpen.size)stMode='um';
+  stModeUI();table();
+}
 function table(){
   const rows=conf==='E'?EAST:WEST;
   $('#stTitle').textContent='Costa '+(conf==='E'?'Leste':'Oeste');
@@ -3049,7 +3095,7 @@ function favSel(){
   const s=$('#fav');
   Object.keys(T).sort((a,b)=>T[a][0].localeCompare(T[b][0])).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=T[k][0];s.appendChild(o)});
   s.value=fav;
-  s.addEventListener('change',()=>{fav=s.value;try{localStorage.setItem('nba-fav',fav)}catch(e){}fixNum();if(!$('#sheet').hidden){wheel();preview()}skinIcon();savePrefs();today();yday();table();feed();cestJ();rounds();week();if($('#v-jogos').classList.contains('on')&&(wsel===META.dia||wsel===addD(META.dia,-1)))celebrate(wsel,1);if(fav){tsel=fav;$('#tm').value=fav;}if($('#v-rodadas').classList.contains('on'))chart()});
+  s.addEventListener('change',()=>{fav=s.value;try{localStorage.setItem('nba-fav',fav)}catch(e){}fixNum();topBar();if(!$('#sheet').hidden){wheel();preview()}skinIcon();savePrefs();today();yday();table();feed();cestJ();rounds();week();if($('#v-jogos').classList.contains('on')&&(wsel===META.dia||wsel===addD(META.dia,-1)))celebrate(wsel,1);if(fav){tsel=fav;$('#tm').value=fav;}if($('#v-rodadas').classList.contains('on'))chart()});
 }
 
 function route(){
@@ -3066,6 +3112,7 @@ function route(){
 const toggle=e=>{const tv=e.target.closest('.tvb');if(tv){e.stopPropagation();watchToggle(tv);return}const g=e.target.closest('.g');if(g)g.classList.toggle('open')};
 $('#wkDay').addEventListener('click',e=>{const tv=e.target.closest('.tvb');if(tv)watchToggle(tv)});
 ['#today','#yday'].forEach(id=>{const el=$(id);el.addEventListener('click',toggle);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(e)}})});
+$('#stMode').addEventListener('click',e=>{const b=e.target.closest('[data-sm]');if(b)stSetMode(b.dataset.sm)});stModeUI();if(stMode==='todos')rostLoad();
 $('#st').addEventListener('click',e=>{const s=e.target.closest('[data-rs]');if(s){rsort=s.dataset.rs;table();return}const r=e.target.closest('tr.r');if(r)stToggle(r.dataset.k)});
 $('#st').addEventListener('keydown',e=>{const r=e.target.closest('tr.r');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();stToggle(r.dataset.k)}});
 $('#bE').addEventListener('click',()=>{conf='E';table()});
@@ -3113,7 +3160,7 @@ const BDG=[['cesta','🏀','Primeira Cesta','Primeiro vencedor certo',[1]],['buz
 const TIERN=['','Bronze','Prata','Ouro'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.16';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.16.2';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // ===== Dados guardados no repositório (data/nba.json), atualizados sozinhos pela GitHub Action =====
 let GH=null;
 async function ghData(){
@@ -3505,10 +3552,10 @@ document.addEventListener('click',e=>{
   e.preventDefault();location.href=u.href;
 });
 $('#instDlg').addEventListener('click',e=>{if(e.target.id==='instDlg'||e.target.closest('[data-i=close]'))$('#instDlg').hidden=true});
-$('#tabCt').addEventListener('click',e=>{const b=e.target.closest('[data-n],[data-th],[data-csec]');if(!b)return;if(b.dataset.csec){ctSec=b.dataset.csec;ctSecUI();return}if(b.dataset.th){theme=b.dataset.th;try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme()}else if(b.dataset.n==='perm')Notification.requestPermission().then(()=>ntfUI())});
+$('#tabCt').addEventListener('click',e=>{const b=e.target.closest('[data-n],[data-th],[data-csec]');if(!b)return;if(b.dataset.csec){ctSec=b.dataset.csec;ctSecUI();return}if(b.dataset.th){theme=b.dataset.th;try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme();savePrefs()}else if(b.dataset.n==='perm')Notification.requestPermission().then(()=>ntfUI())});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&WEB){if(Date.now()-liveAt>25000)livePoll();if(Date.now()-syncAt>5*60000)espnSync(Date.now()-syncAt>20*60000)}});
 acctUI();if(WEB){try{GUEST=localStorage.getItem('nba-guest')==='1';ACCH=localStorage.getItem('nba-acc')==='1'}catch(e){}gateRender();fbStart();pwaInit();livePoll();ghData().finally(()=>espnSync(true));setInterval(()=>espnSync(false),5*60000);setInterval(()=>espnSync(true),20*60000)}
-document.querySelectorAll('.thBtn').forEach(b=>b.addEventListener('click',()=>{theme=theme==='auto'?'light':theme==='light'?'dark':'auto';try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme()}));applyTheme();
+document.querySelectorAll('.thBtn').forEach(b=>b.addEventListener('click',()=>{theme=theme==='auto'?'light':theme==='light'?'dark':'auto';try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme();savePrefs()}));applyTheme();
 genUI();somUI();favSel();fixNum();tmSel();skinIcon();today();week();prefsInit();bfInit();yday();table();leaders();feed();cestJ();rounds();route();
 setTimeout(()=>{if($('#v-jogos').classList.contains('on'))celebrate(META.dia,1)},700);
 if(fav){const inW=WEST.some(r=>r[0]===fav);if(inW){conf='W';table()}}
@@ -3516,3 +3563,4 @@ if(fav){const inW=WEST.some(r=>r[0]===fav);if(inW){conf='W';table()}}
 </script>
 </body>
 </html>
+

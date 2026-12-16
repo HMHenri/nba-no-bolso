@@ -2,6 +2,17 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.16.2
+
+**Tabela**
+- Abaixo de Costa Leste/Oeste: **☝️ Um por vez** (abrir um time fecha o outro), **📂 Abrir todos** e **📁 Recolher todos**. Só uma opção por vez: os botões travam enquanto a tabela é redesenhada. A escolha "Abrir todos" fica guardada no aparelho.
+
+**Barra superior**
+- No visual **Automático**, com o Meu time escolhido, a barra do topo fica nas cores do time: fundo na cor principal, contorno na secundária e letras brancas ou pretas conforme o contraste. A cor da barra do celular (app instalado) acompanha. Em Claro ou Escuro, nada muda.
+
+**Visual sincronizado**
+- A escolha Automático/Claro/Escuro fica na conta (Firestore `data/users/{uid}/prefs.theme`) e muda ao mesmo tempo em todos os aparelhos em que a pessoa entrou.
+
 ## 2026.12.16
 
 **Infraestrutura**
