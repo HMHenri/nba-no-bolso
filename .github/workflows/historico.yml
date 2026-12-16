@@ -1,0 +1,39 @@
+name: Atualizar histórico dos jogadores
+
+# Busca na ESPN as estatísticas de todas as temporadas dos jogadores atuais
+# e grava em data/historico.json (usado na tela Comparar). Não depende do Claude.
+on:
+  schedule:
+    - cron: '37 9 * * *'   # uma vez por dia (09:37 UTC = 06:37 de Brasília)
+  workflow_dispatch: {}     # botão "Run workflow" na aba Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+jobs:
+  historico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Coletar histórico na ESPN
+        run: node scripts/historico.mjs
+      - name: Gravar no repositório (só se mudou)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then echo "Sem mudanças."; exit 0; fi
+          git commit -m "Histórico dos jogadores (ESPN): $(TZ=America/Sao_Paulo date '+%d/%m/%Y %H:%M') Brasília"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
