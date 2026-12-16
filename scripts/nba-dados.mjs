@@ -14,6 +14,7 @@ const fmtD = (ms, tz) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 
 const fmtT = ms => new Intl.DateTimeFormat('pt-BR', { timeZone: BR, hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ms));
 const addD = (d, n) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
 const r1 = v => Math.round(v * 10) / 10;
+const REV = 2; // versão do formato/lógica de data/nba.json
 
 const LCAT = [
   ['Pontos', 'offensive.avgPoints', 'offensive', 'avgPoints', 0],
@@ -30,6 +31,7 @@ export async function coletar(prev, getJson, opts = {}) {
   const seasonStart = opts.seasonStart || (prev && prev.temporadaInicio) || '2026-10-20';
   const out = {
     v: 1,
+    rev: REV,
     temporada: opts.season || (prev && prev.temporada) || '2026-27',
     temporadaInicio: seasonStart,
     games: prev && Array.isArray(prev.games) ? prev.games.slice() : [],
@@ -45,7 +47,9 @@ export async function coletar(prev, getJson, opts = {}) {
   // 1) Jogos encerrados (temporada regular): busca a partir de 3 dias antes do último jogo guardado.
   const have = new Set(out.games.map(g => g[0] + '|' + g[1] + '|' + g[3]));
   const lastDay = out.games.length ? out.games.map(g => g[0]).sort().pop() : null;
-  let from = lastDay ? addD(lastDay, -3) : seasonStart;
+  // Uma vez por dia (e quando o formato muda) relê a temporada inteira, para corrigir qualquer falha anterior.
+  const full = !prev || (prev.rev || 0) < REV || new Date(now).getUTCHours() === 9 || opts.full;
+  let from = (lastDay && !full) ? addD(lastDay, -3) : seasonStart;
   if (from < seasonStart) from = seasonStart;
   const days = [];
   for (let d = from; d <= addD(todayET, 7); d = addD(d, 1)) days.push(d);
@@ -64,7 +68,7 @@ export async function coletar(prev, getJson, opts = {}) {
         id: String(ev.id), ms: Date.parse(ev.date), a, h, as: +A.score || 0, hs: +H.score || 0, n,
         post: ty.state === 'post' || ty.completed === true,
         reg: !ev.season || ev.season.type === 2,
-        cup: (c.notes || []).some(x => /cup/i.test(x.headline || '') && /(final|championship)/i.test(x.headline || '')),
+        cup: (c.notes || []).some(x => /cup/i.test(x.headline || '') && /championship|(^|\W)final(\W|$)/i.test(x.headline || '')), // só a final da Copa NBA não conta (quartas e semis contam)
       };
     }).filter(Boolean);
   }
