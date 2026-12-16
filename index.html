@@ -538,6 +538,12 @@ nav.tabs a[aria-current=page]{color:var(--org)}
 .zpick{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 2px}
 .zpick button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:21px;cursor:pointer}
 .mr{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tvb.arm{border-color:var(--west);color:var(--west);background:transparent}
+.tvb.shake{animation:shk .45s}
+@keyframes shk{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+header .fav select{background:#111;color:#fff;border:1px solid #111;transition:background .15s,border-color .15s}
+header .fav select:hover,header .fav select:focus,header .fav select:active{background:var(--org);border-color:var(--org);color:#fff;outline:none}
+header .fav select option{background:#111;color:#fff}
 .tvb{position:relative;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:2px 10px 2px 6px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mut);font:700 13px Barlow,sans-serif;cursor:pointer;overflow:visible}
 .tvb svg{width:30px;height:26px;display:block}
 .tvb.on{border-color:var(--org);color:var(--org);background:var(--org2)}
@@ -1343,12 +1349,25 @@ const tvSvg=on=>'<svg viewBox="0 0 40 34" aria-hidden="true"><path d="M14 2l6 6 
 const tvInner=on=>tvSvg(on)+'<span>'+(on?'Assisti':'Assisti?')+'</span>';
 const wCloud=()=>!!(BF.ok&&BF.uid&&BF.players[BF.uid]&&bfReady());
 function isWatched(d,k){if(wCloud())return !!(((((BF.picks[BF.uid]||{}).w)||{})[d]||{})[k]);return !!((WLOC[d]||{})[k])}
-function nightGame(d,k){const g=TODAY.find(x=>x.a+'-'+x.h===k);if(g&&d===META.dia)return !!(g.d&&g.d!==META.dia);const w=(typeof WEEK!=='undefined'?WEEK:[]).find(x=>x[0]===d&&x[2]+'-'+x[3]===k);return !!(w&&w[4])}
+function tipOf(d,k){
+  if(TIPS[d+'|'+k])return TIPS[d+'|'+k];
+  if(d===META.dia){const g=TODAY.find(x=>x.a+'-'+x.h===k);if(g)return new Date((g.d||META.dia)+'T'+g.t+':00-03:00').getTime()}
+  const w=(typeof WEEK!=='undefined'?WEEK:[]).find(x=>x[0]===d&&x[2]+'-'+x[3]===k);if(w)return new Date((w[4]?addD(d,1):d)+'T'+w[1]+':00-03:00').getTime();
+  return 0;
+}
+function watchedOn(d){const o=wCloud()?((((BF.picks[BF.uid]||{}).w)||{})[d]||{}):(WLOC[d]||{});return Object.keys(o).filter(k=>o[k])}
+function nightGameOld(d,k){const g=TODAY.find(x=>x.a+'-'+x.h===k);if(g&&d===META.dia)return !!(g.d&&g.d!==META.dia);const w=(typeof WEEK!=='undefined'?WEEK:[]).find(x=>x[0]===d&&x[2]+'-'+x[3]===k);return !!(w&&w[4])}
 function tvBtn(d,k){const on=isWatched(d,k);return '<button type="button" class="tvb'+(on?' on':'')+'" data-d="'+d+'" data-k="'+k+'" aria-pressed="'+on+'" aria-label="Assisti a este jogo">'+tvInner(on)+'</button>'}
 function tvSync(){document.querySelectorAll('.tvb').forEach(b=>{const on=isWatched(b.dataset.d,b.dataset.k);if(b.classList.contains('on')!==on){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.innerHTML=tvInner(on)}})}
 function popcorn(btn){if(RM)return;for(let i=0;i<8;i++){const p=document.createElement('span');p.className='pop';p.textContent=i===4?'🏀':'🍿';p.style.setProperty('--dx',(Math.random()*70-35).toFixed(0)+'px');p.style.setProperty('--dy',(-40-Math.random()*30).toFixed(0)+'px');p.style.setProperty('--r',(Math.random()*260-130).toFixed(0)+'deg');p.style.animationDelay=(i*50)+'ms';btn.appendChild(p);setTimeout(()=>p.remove(),1500)}}
+function nightGame(d,k){const t=tipOf(d,k);if(t)return new Date(t-3*36e5).toISOString().slice(0,10)!==d;return nightGameOld(d,k)}
 function watchToggle(btn){
-  const d=btn.dataset.d,k=btn.dataset.k,on=!isWatched(d,k),v=on?(nightGame(d,k)?2:1):null,cloud=wCloud()&&!BF.ro;
+  const d=btn.dataset.d,k=btn.dataset.k,was=isWatched(d,k);
+  if(was&&btn.dataset.arm!=='1'){btn.dataset.arm='1';btn.classList.add('arm');btn.innerHTML=tvSvg(true)+'<span>Desmarcar?</span>';clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.dataset.arm='';btn.classList.remove('arm');btn.innerHTML=tvInner(isWatched(d,k))},3500);return}
+  btn.dataset.arm='';btn.classList.remove('arm');clearTimeout(btn._t);
+  if(!was){const t=tipOf(d,k);if(t){const clash=watchedOn(d).filter(x=>x!==k).find(x=>{const u=tipOf(d,x);return u&&Math.abs(u-t)<150*60000});
+    if(clash){const ab=clash.split('-');toast('📺 Um jogo de cada vez<small>Você já marcou '+esc(short(ab[0]))+' × '+esc(short(ab[1]))+', que passou no mesmo horário. Não dá para assistir a dois jogos ao mesmo tempo.</small>','#3a3a3c');btn.classList.add('shake');setTimeout(()=>btn.classList.remove('shake'),500);return}}}
+  const on=!was,v=on?(nightGame(d,k)?2:1):null,cloud=wCloud()&&!BF.ro;
   WLOC[d]=WLOC[d]||{};if(on)WLOC[d][k]=v;else delete WLOC[d][k];try{localStorage.setItem('nba-watch',JSON.stringify(WLOC))}catch(e){}
   if(cloud){const P=BF.picks[BF.uid]||{};BF.picks[BF.uid]=Object.assign({},P,{w:Object.assign({},P.w,{[d]:Object.assign({},(P.w||{})[d],{[k]:v})})});writePick(d,{w:{[d]:{[k]:v}}});bfMemo={}}
   btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on);btn.innerHTML=tvInner(on);
@@ -2006,6 +2025,118 @@ function instOpen(){
   $('#instBody').innerHTML=isIOS?'<p class="note" style="font-size:15px">No iPhone ou iPad, pelo Safari:</p><ol><li>Toque em <b>Compartilhar</b> (o quadrado com a seta para cima).</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>. O ícone 🏀 aparece junto dos seus apps.</li></ol>':'<p class="note" style="font-size:15px">No Chrome ou Edge, abra o menu ⋮ e escolha <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b> no celular).</p>';
   $('#instDlg').hidden=false;
 }
+// ===== Dados direto da ESPN (só no site): classificação, resultados, jogos do dia, agenda e líderes =====
+// Grátis e sem gastar a atualização do Claude. Se a ESPN falhar, ficam valendo os dados que vieram do Claude.
+const ETZ='America/New_York',BTZ='America/Sao_Paulo',TIPS={};
+let syncAt=0,syncBusy=false;
+const fmtD=(ms,tz)=>new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms));
+const fmtT=ms=>new Intl.DateTimeFormat('pt-BR',{timeZone:BTZ,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(ms));
+const ab2=x=>(typeof ESPN_AB!=='undefined'&&ESPN_AB[x])||x;
+function slateDate(){const now=Date.now(),bd=fmtD(now,BTZ),h=+new Intl.DateTimeFormat('en-GB',{timeZone:BTZ,hour:'2-digit',hour12:false}).format(new Date(now));return h<10?addD(bd,-1):bd}
+function stampUI(){const s=$('#stamp');if(!s)return;const last=Math.max(liveAt||0,syncAt||0);s.textContent=last?'ESPN: atualizado às '+new Date(last).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · textos e vídeos: '+META.stamp.replace(/^Dados de /,''):META.stamp}
+function topOf(L,t){
+  const r=L.rating||L.points;if(!r||!r.athlete)return null;const n=r.athlete.displayName,v=String(r.displayValue||'');
+  const m=k=>{const x=new RegExp('(\\d+)\\s*'+k,'i').exec(v);return x?+x[1]:null};
+  let p=m('PTS');const rb=m('REB'),as=m('AST');if(p==null&&L.points)p=+L.points.value||+L.points.displayValue||null;if(p==null)return null;
+  const parts=[p+' pts'];if(rb!=null)parts.push(rb+' reb');if(as!=null)parts.push(as+' ast');
+  return {n,p,r:rb,as,s:n+' ('+t+'): '+parts.join(', ')};
+}
+async function espnDay(d){
+  try{
+    const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates='+d.replace(/-/g,''),{cache:'no-store'});if(!r.ok)return null;
+    const j=await r.json();
+    return (j.events||[]).map(ev=>{
+      const c=ev.competitions&&ev.competitions[0];if(!c||!c.competitors)return null;
+      const H=c.competitors.find(x=>x.homeAway==='home'),A=c.competitors.find(x=>x.homeAway==='away');if(!H||!A)return null;
+      const a=ab2(A.team.abbreviation),h=ab2(H.team.abbreviation);if(!T[a]||!T[h])return null;
+      const st=ev.status||c.status||{},ty=st.type||{},lead=x=>{const L={};(x.leaders||[]).forEach(l=>{const p=l.leaders&&l.leaders[0];if(p)L[l.name]=p});return L};
+      return {ms:Date.parse(ev.date),a,h,k:a+'-'+h,state:ty.state,name:ty.name||'',period:+st.period||0,clock:st.displayClock||'',as:+A.score||0,hs:+H.score||0,
+        q:[(A.linescores||[]).map(l=>+l.value||0),(H.linescores||[]).map(l=>+l.value||0)],
+        venue:c.venue?(c.venue.fullName+(c.venue.address&&c.venue.address.city?', '+c.venue.address.city:'')):'',tv:(c.broadcasts||[]).flatMap(b=>b.names||[]).join(' / '),
+        LA:lead(A),LH:lead(H),url:/^\d+$/.test(String(ev.id))?'https://www.espn.com/nba/game/_/gameId/'+ev.id:'',
+        reg:!ev.season||ev.season.type===2,cup:(c.notes||[]).some(n=>/cup/i.test(n.headline||'')&&/(final|championship)/i.test(n.headline||''))};
+    }).filter(Boolean);
+  }catch(e){return null}
+}
+async function espnStandings(){
+  const r=await fetch('https://site.api.espn.com/apis/v2/sports/basketball/nba/standings',{cache:'no-store'});if(!r.ok)return;const j=await r.json();
+  (j.children||[]).forEach(ch=>{
+    const east=/east/i.test(ch.name||'');
+    const rows=((ch.standings&&ch.standings.entries)||[]).map(en=>{
+      const S={};(en.stats||[]).forEach(s=>{S[s.name]=s;if(s.type)S[s.type]=s});const dv=n=>(S[n]&&S[n].displayValue)||'';
+      const gb=dv('gamesBehind');
+      return {seed:+(S.playoffSeed&&S.playoffSeed.value)||99,row:[ab2(en.team.abbreviation),+dv('wins')||0,+dv('losses')||0,dv('winPercent').replace(/^0(?=\.)/,''),(!gb||gb==='0'||gb==='0.0')?'-':gb,dv('home'),dv('road'),+dv('avgPointsFor')||0,+dv('avgPointsAgainst')||0,dv('streak'),dv('lasttengames')]};
+    }).filter(x=>T[x.row[0]]).sort((a,b)=>a.seed-b.seed).map(x=>x.row);
+    if(rows.length===15){const A=east?EAST:WEST;A.splice(0,A.length,...rows)}
+  });
+  [...EAST,...WEST].forEach(r=>{REC[r[0]]=r[1]+'-'+r[2];if(typeof PCT!=='undefined')PCT[r[0]]=parseFloat(r[3])||0});
+  META.tabela='atualizada pela ESPN';
+}
+const LCAT=[['Pontos','offensive.avgPoints','offensive','avgPoints',0],['Rebotes','general.avgRebounds','general','avgRebounds',0],['Assistências','offensive.avgAssists','offensive','avgAssists',0],['Roubos','defensive.avgSteals','defensive','avgSteals',0],['Tocos','defensive.avgBlocks','defensive','avgBlocks',0],['Bolas de 3','offensive.threePointFieldGoalsMade','offensive','threePointFieldGoalsMade',1]];
+async function espnLeaders(){
+  const deacc=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(),known={};
+  Object.values(LEAD).forEach(c=>(c.l||[]).forEach(p=>known[deacc(p[0])]=p[0]));
+  let n=0;
+  await Promise.all(LCAT.map(async([cat,sort,grp,field,tot])=>{
+    try{
+      const r=await fetch('https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/statistics/byathlete?region=us&lang=en&contentorigin=espn&isqualified=true&page=1&limit=5&sort='+sort+':desc',{cache:'no-store'});if(!r.ok)return;
+      const j=await r.json(),gi=(j.categories||[]).find(c=>c.name===grp),fi=gi&&gi.names?gi.names.indexOf(field):-1;if(fi<0)return;
+      const l=(j.athletes||[]).map(x=>{const nm=x.athlete.displayName,team=ab2(x.athlete.teamShortName||''),cv=(x.categories||[]).find(c=>c.name===grp),v=cv&&cv.values?+cv.values[fi]:NaN;return [known[deacc(nm)]||nm,team,tot?Math.round(v):Math.round(v*10)/10]}).filter(p=>T[p[1]]&&isFinite(p[2]));
+      if(l.length>=3&&LEAD[cat]){LEAD[cat].l=l.slice(0,5);n++}
+    }catch(e){}
+  }));
+  if(n)META.lideres='média por jogo · ESPN';
+}
+async function espnSync(full){
+  if(!WEB||syncBusy)return;syncBusy=true;
+  try{
+    const slate=slateDate(),y=addD(slate,-1);if(slate!==META.dia)full=true;
+    const days=new Set([y,slate]);
+    if(full){const t=new Date(slate+'T12:00:00'),mon=addD(slate,-((t.getDay()+6)%7));for(let d=mon;d<y;d=addD(d,1))days.add(d);for(let i=1;i<=7;i++)days.add(addD(slate,i))}
+    const res={};await Promise.all([...days].map(async d=>{res[d]=await espnDay(d)}));
+    const ok=d=>Array.isArray(res[d]);
+    Object.keys(res).forEach(d=>(res[d]||[]).forEach(ev=>{TIPS[d+'|'+ev.k]=ev.ms}));
+    let gch=false;
+    Object.keys(res).forEach(d=>(res[d]||[]).forEach(ev=>{
+      if(ev.state!=='post'||!ev.reg||ev.cup||GAMES.some(g=>g[0]===d&&g[1]===ev.a&&g[3]===ev.h))return;
+      const n=Math.max(ev.q[0].length,ev.q[1].length);GAMES.push([d,ev.a,ev.as,ev.h,ev.hs].concat(n>4?[n===5?'OT':(n-4)+'OT']:[]));
+      if(typeof GRES!=='undefined')GRES[d+':'+ev.k]={a:ev.as,h:ev.hs,ot:n>4};gch=true;
+    }));
+    if(gch){const nd=[...new Set(GAMES.map(g=>g[0]))].sort().reverse();DAYS.splice(0,DAYS.length,...nd)}
+    if(full&&ok(slate)){
+      const fut=[];for(let i=0;i<=7;i++){const d=addD(slate,i);(res[d]||[]).forEach(ev=>fut.push({ms:ev.ms,w:[d,fmtT(ev.ms),ev.a,ev.h].concat(fmtD(ev.ms,BTZ)!==d?[1]:[])}))}
+      fut.sort((a,b)=>a.w[0]<b.w[0]?-1:a.w[0]>b.w[0]?1:a.ms-b.ms);if(fut.length)WEEK.splice(0,WEEK.length,...fut.map(x=>x.w));
+    }
+    let newDay=false;
+    if(slate!==META.dia&&ok(slate)&&ok(y)){
+      newDay=true;
+      TODAY.splice(0,TODAY.length,...res[slate].slice().sort((a,b)=>a.ms-b.ms).map(ev=>{
+        const bd=fmtD(ev.ms,BTZ),g={t:fmtT(ev.ms),a:ev.a,h:ev.h,arena:ev.venue||'—',tv:ev.tv?ev.tv+' (EUA)':'—',info:''};if(bd!==slate)g.d=bd;
+        if(ev.state==='post'){g.fin={a:ev.as,h:ev.hs};g.q=ev.q}else if(ev.state==='in'){g.snap={a:ev.as,h:ev.hs,txt:liveTxt(ev.period||1,ev.clock,ev.name)};g.q=ev.q}
+        return g;
+      }));
+      const yd=res[y].filter(ev=>ev.state==='post').sort((a,b)=>a.ms-b.ms);
+      Object.keys(G12).forEach(k=>delete G12[k]);
+      YDAY.splice(0,YDAY.length,...yd.map(ev=>{
+        const tops=[[ev.LA,ev.a],[ev.LH,ev.h]].map(([L,t])=>topOf(L,t)).filter(Boolean).sort((a,b)=>b.p-a.p);if(ev.url)G12[ev.a]=ev.url;
+        return {a:ev.a,h:ev.h,as:ev.as,hs:ev.hs,q:ev.q,top:tops.length?tops.map(x=>x.s):['Destaques indisponíveis'],info:''};
+      }));
+      if(!CEST[y]){const L=[];yd.forEach(ev=>[[ev.LA,ev.a,ev.h],[ev.LH,ev.h,ev.a]].forEach(([Lx,t,o])=>{const x=topOf(Lx,t);if(x)L.push([x.n,t,o,x.p,x.r,x.as])}));if(L.length)CEST[y]={p:1,l:L.sort((a,b)=>b[3]-a[3]).slice(0,10)}}
+      const lab=d=>WD[new Date(d+'T12:00:00').getDay()]+', '+fd(d);
+      META.dia=slate;META.ontemDia=y;META.hoje=lab(slate);META.ontem=lab(y);
+      META.nota='Jogos e placares direto da ESPN, atualizados sozinhos. Toque num jogo para ver detalhes e os pontos de cada quarto.';
+      wsel=null;
+    }
+    if(full)await Promise.all([espnStandings().catch(()=>{}),espnLeaders().catch(()=>{})]);
+    syncAt=Date.now();
+    const open=sel=>[...document.querySelectorAll(sel+' .g.open')].map(x=>x.dataset.i),reopen=(sel,ids)=>ids.forEach(i=>{const x=document.querySelector(sel+' [data-i="'+i+'"]');if(x)x.classList.add('open')});
+    const o1=open('#today'),o2=open('#yday');
+    labels();today();reopen('#today',o1);yday();reopen('#yday',o2);table();leaders();cestJ();week();rounds();
+    if($('#v-rodadas').classList.contains('on'))chart();
+    if(typeof bfMemo!=='undefined'){bfMemo={};bfRender();bfCheck()}
+    if(newDay)livePoll();
+  }finally{syncBusy=false}
+}
 // ===== Placar em tempo real (só no site): ESPN, gratuito, sem gastar a atualização do Claude =====
 const ESPN_AB={GS:'GSW',NY:'NYK',SA:'SAS',NO:'NOP',UTAH:'UTA',UTH:'UTA',WSH:'WAS',PHO:'PHX',BRK:'BKN',CHO:'CHA'};
 let liveT=0,liveAt=0;
@@ -2038,7 +2169,7 @@ async function livePoll(){
         bfMemo={};bfRender();bfCheck();
         if(fav&&fin.some(g=>g.a===fav||g.h===fav)&&$('#v-jogos').classList.contains('on')&&wsel===META.dia)celebrate(META.dia);
       }
-      $('#stamp').textContent=META.stamp+' · placar ao vivo às '+new Date(liveAt).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' (ESPN)';
+      stampUI();
     }
   }catch(e){}
   const now=Date.now();
@@ -2287,7 +2418,8 @@ $('#ch').addEventListener('click',pick);$('#ch').addEventListener('pointermove',
 const chRO=new ResizeObserver(()=>{if($('#v-rodadas').classList.contains('on'))chart()});chRO.observe($('#ch'));
 window.addEventListener('hashchange',route);
 
-[['#stamp','stamp'],['#hHoje','hoje'],['#hOntem','ontem'],['#hTab','tabela'],['#hLead','lideres'],['#nHoje','nota']].forEach(([id,k])=>$(id).textContent=k==='hoje'?META.hoje+' · '+TODAY.length+' jogos':k==='ontem'?META.ontem+' · '+YDAY.length+' jogos':META[k]);
+function labels(){[['#stamp','stamp'],['#hHoje','hoje'],['#hOntem','ontem'],['#hTab','tabela'],['#hLead','lideres'],['#nHoje','nota']].forEach(([id,k])=>$(id).textContent=k==='hoje'?META.hoje+' · '+TODAY.length+' jogos':k==='ontem'?META.ontem+' · '+YDAY.length+' jogos':META[k]);if(typeof stampUI==='function')stampUI()}
+labels();
 $('#rcats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){rcat=b.dataset.c;recs()}});
 $('#rscope').addEventListener('click',e=>{const b=e.target.closest('button');if(b){rsc=b.dataset.s;recs()}});
 recs();
@@ -2684,10 +2816,16 @@ setInterval(()=>{if(!$('#sheet').hidden&&BF.tab==='bf')bfRender();else{bfMemo={}
 $('#acct').addEventListener('click',()=>{if(!FB){fbStart();return}if(!FBU){login();return}if(!outArm){outArm=1;acctUI();setTimeout(()=>{outArm=0;acctUI()},4000);return}FB.auth.signOut()});
 $('#gate').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const a=b.dataset.g;if(a==='login')login();else if(a==='guest')asGuest();else if(a==='other'&&FB){try{localStorage.removeItem('nba-guest')}catch(x){}FB.auth.signOut()}});
 $('#instBtn').addEventListener('click',instOpen);
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href]');if(!a||!WEB||!isStandalone()||e.defaultPrevented)return;
+  let u;try{u=new URL(a.getAttribute('href'),location.href)}catch(x){return}
+  if(!/^https?:$/.test(u.protocol)||u.origin===location.origin)return;
+  e.preventDefault();location.href=u.href;
+});
 $('#instDlg').addEventListener('click',e=>{if(e.target.id==='instDlg'||e.target.closest('[data-i=close]'))$('#instDlg').hidden=true});
 $('#tabCt').addEventListener('click',e=>{const b=e.target.closest('[data-n],[data-th]');if(!b)return;if(b.dataset.th){theme=b.dataset.th;try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme()}else if(b.dataset.n==='perm')Notification.requestPermission().then(()=>ntfUI())});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&WEB&&Date.now()-liveAt>25000)livePoll()});
-acctUI();if(WEB){try{GUEST=localStorage.getItem('nba-guest')==='1';ACCH=localStorage.getItem('nba-acc')==='1'}catch(e){}gateRender();fbStart();pwaInit();livePoll()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&WEB){if(Date.now()-liveAt>25000)livePoll();if(Date.now()-syncAt>5*60000)espnSync(Date.now()-syncAt>20*60000)}});
+acctUI();if(WEB){try{GUEST=localStorage.getItem('nba-guest')==='1';ACCH=localStorage.getItem('nba-acc')==='1'}catch(e){}gateRender();fbStart();pwaInit();livePoll();espnSync(true);setInterval(()=>espnSync(false),5*60000);setInterval(()=>espnSync(true),20*60000)}
 document.querySelectorAll('.thBtn').forEach(b=>b.addEventListener('click',()=>{theme=theme==='auto'?'light':theme==='light'?'dark':'auto';try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme()}));applyTheme();
 genUI();somUI();favSel();fixNum();tmSel();skinIcon();today();week();prefsInit();bfInit();yday();table();leaders();feed();cestJ();rounds();route();
 setTimeout(()=>{if($('#v-jogos').classList.contains('on'))celebrate(META.dia,1)},700);
