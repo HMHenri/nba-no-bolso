@@ -2,6 +2,21 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.16.7
+
+**Emblemas com níveis**
+- Cada emblema agora sobe de nível conforme você completa, em até 8 níveis: Bronze, Prata, Ouro, Platina, Diamante, Rubi, Esmeralda e Lenda.
+- A tela mostra "nível X de N", o progresso até o próximo nível (com barra) e, no título, o total de níveis conquistados.
+- Níveis de cada emblema:
+  - **Dias seguidos (até 365):** Homem de Ferro 7/30/60/100/180/270/365; Sequência de pipoca 3/7/30/60/100/180/365.
+  - **Palpites:** Cesta certa (antes Primeira Cesta) 1/10/50/100/250/500/1000; Buzzer Beater 1/5/15/30/60/100; Caçador de Zebras 3/10/25/50/100/200; Mão Quente 5/10/15/20/30/40; Jogo Perfeito 1/3/10/20/40/80; Rei da Rodada 1/10/30/60/100/200; Dinastia 1/3/5/10/20 (agora conta quantas vezes você fez 3 dias seguidos em 1º); Torcedor Fiel 5/20/50/82/120/164.
+  - **Jogos assistidos:** Maratonista 5/25/82/150/250/365/500/1000; Coruja 1/5/15/30/60/100; Torcedor de sofá 5/20/50/82/120/164.
+  - **Amigos:** Anfitrião 1/5/15/30/50.
+  - **Meu jogador:** Colecionador de tênis 3/10/20/30; Dono da bola 3/7/10/14; Explorador 10/20/30/todos; Estilista 2/5/8/todos.
+  - Chegou de convite e Aluno aplicado continuam com um nível só.
+- **Novo: 🎖️ Colecionador de emblemas**, que soma os níveis conquistados em todos os outros emblemas: 5/15/30/50/70/90/todos (105).
+- Ajuda e guia da Conta explicam os níveis dos emblemas.
+
 ## 2026.12.16.6
 
 **Correções**

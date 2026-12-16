@@ -74,7 +74,8 @@ button,select{font:inherit;color:inherit}
       <p><b>Lances</b> · vídeos oficiais, com filtros. <b>Rodadas</b> · resultados, cestinhas e gráfico de um time. <b>Tabela</b> · Costa Leste e Oeste; toque num time para o elenco; Um por vez, Abrir todos e Recolher todos. <b>Líderes</b> e <b>Recordes</b> · escolha a estatística. <b>Guia</b> · o básico do basquete e as siglas.</p>
       <p><b>Meu jogador</b> · nome, número (joinha), cor do cabelo (olha para cima), rosto com 10 expressões (cada uma com a sua reação), pele (dois joinhas), 👟 30 tênis e 🏀 14 bolas (arraste; 🎲 Aleatório diário troca todo dia sem repetir), Frente/Costas/Lado, sexo, 🎲 Aleatório, penteado e som da torcida. Vitória e derrota usam o seu visual, o tênis e a bola.</p>
       <p><b>Basketball Friends</b> · grupos e convites, palpites antes do jogo, Ficha de Ouro e bônus contra a estatística, ranking por dia, semana e temporada.</p>
-      <p><b>Conta</b> · Visual (Automático, Claro, Escuro), Avisos, 🏅 Emblemas (entre eles 👟 Colecionador de tênis e 🏀 Dono da bola), ⭐ Níveis e itens, 🧭 Ajuda e Instalar app.</p>
+      <p><b>Conta</b> · Visual (Automático, Claro, Escuro), Avisos, 🏅 Emblemas, ⭐ Níveis e itens, 🧭 Ajuda e Instalar app.</p>
+      <p><b>Emblemas</b> · cada um sobe de nível conforme você completa: Bronze, Prata, Ouro, Platina, Diamante, Rubi, Esmeralda e Lenda (os de dias seguidos vão até 365 dias). Entre eles 👟 Colecionador de tênis, 🏀 Dono da bola e 🎖️ Colecionador de emblemas, que soma os níveis de todos.</p>
       <p><b>Rodapé</b> · hora da última atualização da ESPN; todos os horários são de Brasília.</p>
       </details><div id="expBox"></div></section>
       <section class="ctS" data-sec="app" id="ctInst" hidden><h4>📲 Instalar app</h4><p class="note" style="margin:0 0 8px">Coloque o NBA no bolso na tela inicial do celular ou do computador, como um aplicativo.</p><button type="button" class="bfbtn pri" id="instBtn">Instalar app</button></section>
@@ -831,7 +832,8 @@ nav.tabs a[aria-current=page] svg{background:var(--org2)}
 .seg3 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .bfbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px}
 .bfbg div{padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-size:13px;line-height:1.35}
-.bfbg div.off{opacity:.6}.bfbg div.t1{border-color:#b0793f}.bfbg div.t2{border-color:#9aa4ae}.bfbg div.t3{border-color:#d4a017}
+.bfbg div.off{opacity:.6}.bfbg div.t1{border-color:#b0793f}.bfbg div.t2{border-color:#9aa4ae}.bfbg div.t3{border-color:#d4a017}.bfbg div.t4{border-color:#7fb3c8}.bfbg div.t5{border-color:#3fb6ec;box-shadow:0 0 0 2px rgba(63,182,236,.18)}.bfbg div.t6{border-color:#d1335b;box-shadow:0 0 0 2px rgba(209,51,91,.18)}.bfbg div.t7{border-color:#1fa36b;box-shadow:0 0 0 2px rgba(31,163,107,.2)}.bfbg div.t8{border-color:#8e44ad;background:linear-gradient(135deg,color-mix(in srgb,#8e44ad 10%,var(--card)),color-mix(in srgb,#f5c242 14%,var(--card)));box-shadow:0 0 0 2px rgba(245,194,66,.35)}
+.bfbg .mu{display:block}.bgb{display:block;height:5px;border-radius:4px;background:var(--line);overflow:hidden;margin:5px 0 3px}.bgb>i{display:block;height:100%;background:var(--org)}
 .bfbg b{display:block;font-size:14px}
 .bflv{display:grid;gap:6px;font-size:14px;line-height:1.3}
 .bflv div{display:flex;gap:10px}.bflv div.off{opacity:.6}
@@ -3475,13 +3477,17 @@ const EXPF=[['v_jogos','Abrir a tela Jogos'],['v_lances','Abrir a tela Lances'],
 const EXPK=new Map(EXPF);const expPts=k=>k==='g_tour'?20:5;
 const tryK=k=>/^(ts|bs)_[a-z0-9]+$/.test(k);
 const expCount=(X,p)=>Object.keys(X||{}).filter(k=>EXPK.has(k)&&(!p||k.startsWith(p))).length;
-const BDG=[['cesta','🏀','Primeira Cesta','Primeiro vencedor certo',[1]],['buzzer','⏱️','Buzzer Beater','Acertos em jogos decididos por até 3 pontos ou na prorrogação',[1,5,15]],['zebra','🦓','Caçador de Zebras','Acertos contra a estatística (time com menos chance)',[3,10,25]],['quente','🔥','Mão Quente','Vencedores certos em sequência',[5,10,20]],['perfeito','💯','Jogo Perfeito','Dias perfeitos com 5 jogos ou mais',[1,3,10]],['ferro','🛡️','Homem de Ferro','Dias seguidos com palpite',[7,30,82]],['rei','👑','Rei da Rodada','1º lugar do dia num grupo com 3 ou mais',[1,10,30]],['dinastia','🏆','Dinastia','1º lugar do dia 3 vezes seguidas no mesmo grupo',[1]],['fiel','❤️','Torcedor Fiel','Vitórias do Meu time acertadas',[5,20,50]],['anfitriao','🤝','Anfitrião','Amigos que entraram pelo seu convite',[1,5,15]],['convidado','🎟️','Chegou de convite','Entrou num grupo pelo convite de um amigo',[1]],['maratona','📺','Maratonista','Jogos que você assistiu',[5,25,82]],['pipoca','🍿','Sequência de pipoca','Dias seguidos assistindo jogos',[3,7,30]],['coruja','🦉','Coruja','Jogos assistidos que começam depois da meia-noite',[1,5,15]],['sofa','🛋️','Torcedor de sofá','Jogos do Meu time assistidos',[5,20,50]]];
-BDG.push(['colecao','👟','Colecionador de tênis','Modelos de tênis diferentes que o seu jogador já usou',[3,10,30]],['bolas','🏀','Dono da bola','Bolas diferentes que o seu jogador já usou',[3,7,14]]);
-BDG.push(['explorador','🧭','Explorador','Telas e opções usadas pela primeira vez',[10,25,EXPF.length]],['estilista','🎨','Estilista','Itens do Meu jogador personalizados',[2,5,10]],['aluno','🎓','Aluno aplicado','Fez o guia de boas-vindas',[1]]);
-const TIERN=['','Bronze','Prata','Ouro'];
+// Emblemas com níveis (até 8): Bronze, Prata, Ouro, Platina, Diamante, Rubi, Esmeralda e Lenda. Os de dias seguidos vão até 365.
+const BDG=[['cesta','🏀','Cesta certa','Vencedores certos nos palpites',[1,10,50,100,250,500,1000]],['buzzer','⏱️','Buzzer Beater','Acertos em jogos decididos por até 3 pontos ou na prorrogação',[1,5,15,30,60,100]],['zebra','🦓','Caçador de Zebras','Acertos contra a estatística (time com menos chance)',[3,10,25,50,100,200]],['quente','🔥','Mão Quente','Vencedores certos em sequência',[5,10,15,20,30,40]],['perfeito','💯','Jogo Perfeito','Dias perfeitos com 5 jogos ou mais',[1,3,10,20,40,80]],['ferro','🛡️','Homem de Ferro','Dias seguidos com palpite',[7,30,60,100,180,270,365]],['rei','👑','Rei da Rodada','1º lugar do dia num grupo com 3 ou mais',[1,10,30,60,100,200]],['dinastia','🏆','Dinastia','Vezes em 1º lugar do dia 3 dias seguidos no mesmo grupo',[1,3,5,10,20]],['fiel','❤️','Torcedor Fiel','Vitórias do Meu time acertadas',[5,20,50,82,120,164]],['anfitriao','🤝','Anfitrião','Amigos que entraram pelo seu convite',[1,5,15,30,50]],['convidado','🎟️','Chegou de convite','Entrou num grupo pelo convite de um amigo',[1]],['maratona','📺','Maratonista','Jogos que você assistiu',[5,25,82,150,250,365,500,1000]],['pipoca','🍿','Sequência de pipoca','Dias seguidos assistindo jogos',[3,7,30,60,100,180,365]],['coruja','🦉','Coruja','Jogos assistidos que começam depois da meia-noite',[1,5,15,30,60,100]],['sofa','🛋️','Torcedor de sofá','Jogos do Meu time assistidos',[5,20,50,82,120,164]]];
+BDG.push(['colecao','👟','Colecionador de tênis','Modelos de tênis diferentes que o seu jogador já usou',[3,10,20,30]],['bolas','🏀','Dono da bola','Bolas diferentes que o seu jogador já usou',[3,7,10,14]]);
+BDG.push(['explorador','🧭','Explorador','Telas e opções usadas pela primeira vez',[10,20,30,EXPF.length]],['estilista','🎨','Estilista','Itens do Meu jogador personalizados',[2,5,8,EXPF.filter(f=>f[0].startsWith('j_')).length]],['aluno','🎓','Aluno aplicado','Fez o guia de boas-vindas',[1]]);
+// Colecionador de emblemas: soma dos níveis conquistados em todos os outros emblemas
+{const tot=BDG.reduce((a,b)=>a+b[4].length,0);BDG.push(['emblemas','🎖️','Colecionador de emblemas','Níveis conquistados somando todos os emblemas',[5,15,30,50,70,90,tot]])}
+const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
+const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.16.6';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.16.7';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // ===== Dados guardados no repositório (data/nba.json), atualizados sozinhos pela GitHub Action =====
 let GH=null;
 async function ghData(){
@@ -3583,10 +3589,13 @@ function badges(uid){
   const R=((BF.picks[uid]||{}).r)||{},team=(BF.players[uid]||{}).team;let hits=0,buzz=0,zeb=0,run=0,hot=0,perf=0,fiel=0;
   Object.keys(R).sort().forEach(d=>{const s=scoreRound(uid,d);roundGames(d).slice().sort((a,b)=>a.lock-b.lock).forEach(g=>{const p=s.per[g.k];if(!p)return;if(p.ok){hits++;run++;if(run>hot)hot=run;if(p.close)buzz++;if(p.z)zeb++;if(team&&R[d].g[g.k].w===team)fiel++}else run=0});if(s.perfect&&s.poss>=5)perf++});
   let rei=0,din=0;
-  (((BF.players[uid]||{}).groups)||[]).forEach(gid=>{let r3=0;allDates().filter(d=>d<=META.dia).forEach(d=>{const gs=roundGames(d);if(!gs.length||!gs.every(g=>g.res))return;const rows=rankRows(gid,d,'d').filter(r=>r.made);if(rows.length<3)return;const me=rows.find(r=>r.u===uid);if(me&&me.rank===1&&me.pts>0){rei++;r3++;if(r3>=3)din=1}else r3=0})});
+  (((BF.players[uid]||{}).groups)||[]).forEach(gid=>{let r3=0;allDates().filter(d=>d<=META.dia).forEach(d=>{const gs=roundGames(d);if(!gs.length||!gs.every(g=>g.res))return;const rows=rankRows(gid,d,'d').filter(r=>r.made);if(rows.length<3)return;const me=rows.find(r=>r.u===uid);if(me&&me.rank===1&&me.pts>0){rei++;r3++;if(r3===3)din++}else r3=0})});
   const host=Object.keys(BF.players).filter(u=>u!==uid&&Object.values(BF.players[u].by||{}).includes(uid)).length;
   const V={cesta:hits,buzzer:buzz,zebra:zeb,quente:hot,perfeito:perf,ferro:career(uid).best,rei,dinastia:din,fiel,anfitriao:host,convidado:Object.keys((BF.players[uid]||{}).by||{}).length?1:0,maratona:career(uid).wN,pipoca:career(uid).wBest,coruja:career(uid).wNight,sofa:career(uid).wFav,explorador:expCount(career(uid).X),colecao:Object.keys(career(uid).X).filter(k=>k.startsWith('ts_')).length,bolas:Object.keys(career(uid).X).filter(k=>k.startsWith('bs_')).length,estilista:expCount(career(uid).X,'j_'),aluno:career(uid).X.g_tour?1:0};
-  return bfMemo[key]=BDG.map(([id,ic,nm,ds,th])=>{const v=V[id]||0;let t=0;th.forEach(x=>{if(v>=x)t++});return {id,ic,nm,ds,v,t:th.length===1?(t?3:0):t,next:th[t]}});
+  const L=BDG.filter(b=>b[0]!=='emblemas').map(([id,ic,nm,ds,th])=>{const v=V[id]||0;let t=0;th.forEach(x=>{if(v>=x)t++});return {id,ic,nm,ds,v,t,n:th.length,th,next:th[t],prev:t?th[t-1]:0}});
+  const sum=L.reduce((a,b)=>a+b.t,0),E=BDG.find(b=>b[0]==='emblemas');let et=0;E[4].forEach(x=>{if(sum>=x)et++});
+  L.push({id:'emblemas',ic:E[1],nm:E[2],ds:E[3],v:sum,t:et,n:E[4].length,th:E[4],next:E[4][et],prev:et?E[4][et-1]:0});
+  return bfMemo[key]=L;
 }
 
 // ----- personagem: avatar em miniatura (ranking) e itens no desenho de costas -----
@@ -3800,7 +3809,9 @@ function rankHTML(gid){
     return `<div class="bfr${mine?' me':''}"><span class="n">${medal}</span>${bust(pl,c.lv,kg.includes(o.u),40)}<div class="who">${esc(pl.nick||'Jogador')}${mine?' <span class="bfst">você</span>':''}<small>nível ${c.lv} · ${o.made}/${o.poss} palpites · 🔥 ${c.streak}${stt?' · '+stt:''}</small><div class="rbar" aria-hidden="true"><b style="width:${fillPct(o.u,d,per)}%"></b></div></div><span class="ac" title="Vencedores certos">${o.right}<small>acertos</small></span><span class="v">${o.pts}${vtxt||'<small>pontos</small>'}</span>${pk?`<div class="pk">${pk}</div>`:''}</div>`}).join('')+'</div>';
   return h+'<p class="note">Desempate: mais vencedores certos, depois mais margens certas, depois quem fechou o palpite mais cedo. Verde acertou, vermelho errou, borda dourada é a Ficha de Ouro.</p>';
 }
-function badgesHTML(){return `<h4>Emblemas</h4><div class="bfbg">${badges(BF.uid).map(b=>`<div class="${b.t?'t'+b.t:'off'}"><b>${b.ic} ${b.nm}</b>${b.t?(TIERN[b.t]||'Conquistado'):'Bloqueado'}${b.next?` · ${b.v}/${b.next}`:''}<br><span class="mu">${b.ds}</span></div>`).join('')}</div>`}
+function badgesHTML(){const B=badges(BF.uid),got=B.reduce((a,b)=>a+(b.id==='emblemas'?0:b.t),0),all=B.reduce((a,b)=>a+(b.id==='emblemas'?0:b.n),0);
+  return `<h4>Emblemas <small>${got} de ${all} níveis</small></h4><p class="note" style="margin:0 0 8px">Cada emblema sobe de nível conforme você completa: Bronze, Prata, Ouro, Platina, Diamante, Rubi, Esmeralda e Lenda. Os de dias seguidos vão até 365 dias. O 🎖️ Colecionador de emblemas soma os níveis de todos.</p><div class="bfbg">${B.map(b=>{const one=b.n===1,cls=b.t?(one?'t3':'t'+b.t):'off',pct=b.next?Math.round((b.v-b.prev)/(b.next-b.prev)*100):100;
+    return `<div class="${cls}"><b>${b.ic} ${b.nm}</b>${b.t?(one?'Conquistado':TIERN[b.t]+' · nível '+b.t+' de '+b.n):'Bloqueado'}${b.next?` · ${b.v}/${b.next}`:b.t&&!one?' · completo':''}${!one?`<i class="bgb"><i style="width:${Math.max(0,Math.min(100,pct))}%"></i></i>`:''}<span class="mu">${b.ds}</span></div>`}).join('')}</div>`}
 function levelsHTML(){const lv=career(BF.uid).lv;return `<h4>Níveis e itens <small>o seu jogador muda a cada nível</small></h4><p class="note" style="margin:0 0 8px">Cabelos, rostos, os 30 tênis e as 14 bolas ficam liberados desde o nível 1, no Meu jogador. Os níveis dão itens extras no desenho. Usar tênis e bolas diferentes vale os emblemas 👟 Colecionador de tênis e 🏀 Dono da bola.</p><div class="bflv">${LVL.map((l,i)=>`<div class="${i<lv?'':'off'}"><span>${i<lv?'✓':'🔒'}</span><span><b>${i+1} · ${l[1]}</b> <span class="mu">${l[0]} XP</span><br>${l[2]}</span></div>`).join('')}</div>`}
 function bfHTML(){
   let h='<h3>🤝 Basketball Friends</h3><p class="note" style="margin:2px 0 8px">Palpite nos jogos da NBA antes de começarem, ganhe pontos e suba no ranking dos amigos. Sem dinheiro: vale só a resenha.</p>';
@@ -3894,17 +3905,17 @@ function lookTry(){
   if(!add.length)return;const n0=Object.keys(EXP).filter(k=>k.startsWith('ts_')).length,m0=Object.keys(EXP).filter(k=>k.startsWith('bs_')).length;
   add.forEach(k=>EXP[k]=Date.now());try{localStorage.setItem('nba-exp',JSON.stringify(EXP))}catch(e){}
   bfMemo={};expSync();
-  const n1=Object.keys(EXP).filter(k=>k.startsWith('ts_')).length,m1=Object.keys(EXP).filter(k=>k.startsWith('bs_')).length,tt=[3,10,30],bt=[3,7,14];
+  const n1=Object.keys(EXP).filter(k=>k.startsWith('ts_')).length,m1=Object.keys(EXP).filter(k=>k.startsWith('bs_')).length,tt=BTH('colecao'),bt=BTH('bolas');
   if(Date.now()>expQuiet&&!TOUR){if(expTier(n1,tt)>expTier(n0,tt))toast('👟 Emblema Colecionador de tênis · '+TIERN[expTier(n1,tt)]+'<small style="display:block;font-size:15px">'+n1+' modelos usados</small>','#e8590c',{ms:2600});
     else if(expTier(m1,bt)>expTier(m0,bt))toast('🏀 Emblema Dono da bola · '+TIERN[expTier(m1,bt)]+'<small style="display:block;font-size:15px">'+m1+' bolas usadas</small>','#e8590c',{ms:2600})}
 }
 function expHit(k){
   if(!EXPK.has(k)||EXP[k])return;
-  const b1=expTier(expCount(EXP),[10,25,EXPF.length]),s1=expTier(expCount(EXP,'j_'),[2,5,10]);
+  const b1=expTier(expCount(EXP),BTH('explorador')),s1=expTier(expCount(EXP,'j_'),BTH('estilista'));
   EXP[k]=Date.now();try{localStorage.setItem('nba-exp',JSON.stringify(EXP))}catch(e){}
   bfMemo={};expSync();progUI();if(BF.tab==='ct'&&ctSec==='ajuda'&&!$('#sheet').hidden)helpUI();
   if(TOUR||Date.now()<expQuiet)return;
-  const b2=expTier(expCount(EXP),[10,25,EXPF.length]),s2=expTier(expCount(EXP,'j_'),[2,5,10]);
+  const b2=expTier(expCount(EXP),BTH('explorador')),s2=expTier(expCount(EXP,'j_'),BTH('estilista'));
   let h='🧭 Primeira vez: '+esc(EXPK.get(k))+' <small style="display:block;font-size:15px">+'+expPts(k)+' XP</small>';
   if(b2>b1)h='🏅 Emblema Explorador · '+TIERN[b2]+'<small style="display:block;font-size:15px">'+esc(EXPK.get(k))+' · +'+expPts(k)+' XP</small>';
   else if(s2>s1)h='🎨 Emblema Estilista · '+TIERN[s2]+'<small style="display:block;font-size:15px">'+esc(EXPK.get(k))+' · +'+expPts(k)+' XP</small>';
@@ -3953,7 +3964,7 @@ function expFlush(){
   if(!expPend.length||TOUR||!TOURD)return;
   const P=expPend.filter(k=>EXP[k]);expPend=[];if(!P.length)return;
   const xp=P.reduce((a,k)=>a+expPts(k),0),before={};Object.keys(EXP).forEach(k=>{if(!P.includes(k))before[k]=1});
-  const th=[10,25,EXPF.length],tb=expTier(expCount(before),th),ta=expTier(expCount(EXP),th),sb=expTier(expCount(before,'j_'),[2,5,10]),sa=expTier(expCount(EXP,'j_'),[2,5,10]);
+  const th=BTH('explorador'),tb=expTier(expCount(before),th),ta=expTier(expCount(EXP),th),sb=expTier(expCount(before,'j_'),BTH('estilista')),sa=expTier(expCount(EXP,'j_'),BTH('estilista'));
   const em=[ta>tb?'🧭 Explorador '+TIERN[ta]:'',sa>sb?'🎨 Estilista '+TIERN[sa]:''].filter(Boolean).join(' · ');
   toast('✅ '+(P.length===1?'1 item que você já usava foi marcado':P.length+' itens que você já usava foram marcados')+' · +'+xp+' XP<small style="display:block;font-size:15px">'+(em?'Emblema: '+em:'Veja em Conta › 🧭 Ajuda')+'</small>','#1f7a3d',{ms:3800});
 }
@@ -3962,7 +3973,7 @@ function helpUI(){
   const box=$('#expBox');if(!box)return;const n=expCount(EXP),tot=EXPF.length,xp=Object.keys(EXP).filter(k=>EXPK.has(k)).reduce((a,k)=>a+expPts(k),0);
   const grp=[['v_','Telas'],['m_','Menu do jogador'],['c_','Conta'],['a_','Opções'],['j_','Meu jogador'],['b_','Basketball Friends'],['g_','Guia']];
   const tn=Object.keys(EXP).filter(k=>k.startsWith('ts_')).length,bn=Object.keys(EXP).filter(k=>k.startsWith('bs_')).length;
-  box.innerHTML='<div class="swl" style="margin-top:14px">👟 Coleção · '+tn+' de '+TENIS.length+' tênis · 🏀 '+bn+' de '+BOLAS.length+' bolas</div><p class="note">Cada modelo usado conta, inclusive o do 🎲 aleatório diário de cada dia. Emblemas Colecionador de tênis (3, 10 e 30) e Dono da bola (3, 7 e 14).</p><div class="swl" style="margin-top:14px">🧭 Primeiras vezes · '+n+' de '+tot+' · '+xp+' XP</div><div class="bfbar"><i style="width:'+Math.round(n/tot*100)+'%"></i></div><p class="note">Cada tela ou opção usada pela primeira vez vale +5 XP (o guia de boas-vindas vale +20) e conta para os emblemas Explorador, Estilista e Aluno aplicado.'+(BF.ok&&BF.uid&&BF.players[BF.uid]?'':' O XP aparece no seu nível quando você entra no Basketball Friends; o que você já explorou fica guardado.')+'</p>'+
+  box.innerHTML='<div class="swl" style="margin-top:14px">👟 Coleção · '+tn+' de '+TENIS.length+' tênis · 🏀 '+bn+' de '+BOLAS.length+' bolas</div><p class="note">Cada modelo usado conta, inclusive o do 🎲 aleatório diário de cada dia. Emblemas Colecionador de tênis e Dono da bola, que sobem de nível a cada modelo novo.</p><div class="swl" style="margin-top:14px">🧭 Primeiras vezes · '+n+' de '+tot+' · '+xp+' XP</div><div class="bfbar"><i style="width:'+Math.round(n/tot*100)+'%"></i></div><p class="note">Cada tela ou opção usada pela primeira vez vale +5 XP (o guia de boas-vindas vale +20) e conta para os emblemas Explorador, Estilista e Aluno aplicado.'+(BF.ok&&BF.uid&&BF.players[BF.uid]?'':' O XP aparece no seu nível quando você entra no Basketball Friends; o que você já explorou fica guardado.')+'</p>'+
     grp.map(([p,t])=>'<div class="expG"><b>'+t+'</b>'+EXPF.filter(f=>f[0].startsWith(p)).map(f=>'<span class="'+(EXP[f[0]]?'ok':'')+'">'+(EXP[f[0]]?'✓':'○')+' '+esc(f[1])+'</span>').join('')+'</div>').join('');
 }
 function helpSet(on){HELP=!!on;try{localStorage.setItem('nba-help',HELP?'1':'0')}catch(e){}helpUI();savePrefs();if(!on&&TOUR&&TOUR.kind==='screen')tourEnd()}
@@ -3974,7 +3985,7 @@ const GUIDE={
  v_lideres:[['#cats','📊 Estatística','Escolha pontos, rebotes, assistências e outras.'],['#lead','🏆 Os melhores da temporada','Lista dos líderes da estatística escolhida, com os desenhos dos jogadores.']],
  v_recordes:[['#rcats','📜 Tipo de recorde','Escolha o tipo de pontuação.'],['#rscope','🔎 Onde vale','Troque entre os recordes disponíveis.']],
  v_guia:[['#v-guia .steps','📘 NBA para iniciantes','O básico do basquete e o significado das siglas em inglês que aparecem no app (W, L, PCT, GB…).']],
- m_ct:[['#ctNav','⚙️ Sua conta','Visual (claro, escuro ou automático), Avisos, Emblemas, Níveis e itens e Ajuda, onde você liga ou desliga estas dicas.']],
+ m_ct:[['#ctNav','⚙️ Sua conta','Visual (claro, escuro ou automático), Avisos, Emblemas (cada um com até 8 níveis, mais o Colecionador de emblemas), Níveis e itens e Ajuda, onde você liga ou desliga estas dicas.']],
  m_me:[['#pname','✍️ Nome na camisa','Até 12 letras.'],['#wheel','🔢 Número','A roleta mostra só os números disponíveis no seu time. Trocou? Ele faz joinha.'],['#faces','😊 Rosto','10 expressões, cada uma com a sua reação: feliz pula, triste abaixa a cabeça, bravo cruza os braços, determinado bate bola…'],['#sw','🎨 Tom de pele','Escolha um dos 6 tons.'],['#shoeW','👟 Tênis','Arraste para escolher. No 🎲 Aleatório diário ele troca de tênis todo dia, sem repetir o do dia anterior.'],['#ballW','🏀 Bola','Com uma bola escolhida, o jogador segura e usa a bola nas reações e na comemoração.'],['#rndBtn','🎲 Aleatório','Sorteia tudo de uma vez.'],['#hcats','💇 Penteado','Escolha o cabelo. A cor fica na roleta ao lado do número.']],
  m_bf:[['#tabBF','🤝 Basketball Friends','Crie um grupo ou entre com um convite e palpite em quem vence cada jogo antes de começar. Acertar contra a estatística dá bônus.']]
 };
