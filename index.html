@@ -71,7 +71,7 @@ button,select{font:inherit;color:inherit}
       <details class="hlpG"><summary>📖 O que tem em cada tela</summary>
       <p><b>Topo</b> · ⭐ nível com a barra até o próximo, 🔥 dias seguidos e 📺 jogos assistidos (toque para ver os níveis). Embaixo, a temporada fica fixa à esquerda e uma esteira mostra o Meu time no dia escolhido em Jogos (hoje, por padrão): jogo ou resultado, chance de vitória, ginásio e TV, último e próximo jogo, campanha, sequência, casa e fora, pontos e cestinhas. Toque na esteira para pausar e toque de novo para continuar. Ela fica girando as mesmas informações e só troca quando surge algo novo do dia (no fim da volta) ou quando você escolhe outro dia. ⭐ Meu time pinta o app nas cores do time.</p>
       <p><b>Jogos</b> · dias da semana, jogos de hoje (toque para o placar por quarto; antes do jogo, a chance de vitória), 📺 "Assisti?" (vale XP) e resultados de ontem.</p>
-      <p><b>Lances</b> · vídeos oficiais, com filtros. <b>Rodadas</b> · resultados, cestinhas e gráfico de um time. <b>Tabela</b> · Costa Leste e Oeste; toque num time para o elenco; Um por vez, Abrir todos e Recolher todos. <b>Líderes</b> e <b>Recordes</b> · escolha a estatística. <b>Comparar</b> · escolha time e jogador dos dois lados; cartas nas cores dos times e barras com quem leva vantagem em cada estatística. <b>Guia</b> · índice de tópicos no topo, com regras, pontos, faltas, posições, temporada, tabela, estatísticas, termos, draft e horários, sempre com exemplos. No celular, arraste a barra de abas para ver todas.</p>
+      <p><b>Lances</b> · vídeos oficiais, com filtros. <b>Rodadas</b> · resultados, cestinhas e gráfico de um time. <b>Tabela</b> · Costa Leste e Oeste; toque num time para o elenco; Um por vez, Abrir todos e Recolher todos. <b>Líderes</b> e <b>Recordes</b> · escolha a estatística. <b>Comparar</b> · escolha time e jogador dos dois lados; cartas nas cores dos times, barras com quem leva vantagem em cada estatística e 👑 coroa para o vencedor da comparação. <b>Guia</b> · índice de tópicos no topo, com regras, pontos, faltas, posições, temporada, tabela, estatísticas, termos, draft e horários, sempre com exemplos. No celular, arraste a barra de abas para ver todas.</p>
       <p><b>Meu jogador</b> · nome, número (joinha), cor do cabelo (olha para cima), rosto com 10 expressões (cada uma com a sua reação), pele (dois joinhas), 👟 30 tênis e 🏀 14 bolas (arraste; 🎲 Aleatório diário troca todo dia sem repetir), Frente/Costas/Lado, sexo, 🎲 Aleatório, penteado e som da torcida. Vitória e derrota usam o seu visual, o tênis e a bola.</p>
       <p><b>Basketball Friends</b> · grupos e convites, palpites antes do jogo, Ficha de Ouro e bônus contra a estatística, ranking por dia, semana e temporada.</p>
       <p><b>Conta</b> · Visual (Automático, Claro, Escuro), Avisos, 🏅 Emblemas, ⭐ Níveis e itens, 🧭 Ajuda e Instalar app.</p>
@@ -398,7 +398,13 @@ header.top.tbar .subbar{background:color-mix(in srgb,#000 25%,var(--tb-bg));bord
 .cmpS label{font-size:12px;font-weight:800;color:var(--mut)}.cmpS select{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Barlow,sans-serif;padding:0 8px}
 .cmpVs,.cmpVs2{font:800 20px "Barlow Condensed",sans-serif;color:var(--org);align-self:center}
 .cmpCards{display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:14px;padding:18px 10px;border-radius:18px;background:linear-gradient(rgba(10,14,30,.18),rgba(10,14,30,.18)),url("img/quadra.webp") center/cover no-repeat;box-shadow:inset 0 0 0 1px var(--line)}
-.cmpCards .pcard{width:clamp(116px,36vw,172px);flex:none}.cmpVs2{color:#fff!important;text-shadow:0 2px 6px rgba(0,0,0,.6);font-size:24px!important}
+.cmpCards .pcard{width:clamp(116px,36vw,172px);flex:none}
+.cmpCards{padding-top:30px!important}.pcw{position:relative;flex:none}
+.pcw.king .pcard{box-shadow:0 0 0 3px #f5c242,0 0 22px 4px rgba(245,194,66,.65),0 10px 24px rgba(0,0,0,.28),inset 0 0 0 3px var(--c2)}
+.pcrown{position:absolute;left:50%;top:-26px;width:52px;transform:translateX(-50%) rotate(-6deg);z-index:2;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));animation:crownIn .6s cubic-bezier(.2,1.6,.4,1) both}
+.pcrown svg{display:block;width:100%}
+@keyframes crownIn{from{transform:translate(-50%,-14px) rotate(-30deg) scale(.4);opacity:0}to{transform:translateX(-50%) rotate(-6deg) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.pcrown{animation:none}}.cmpVs2{color:#fff!important;text-shadow:0 2px 6px rgba(0,0,0,.6);font-size:24px!important}
 .pcard{aspect-ratio:5/7;border-radius:16px;padding:6px;background:linear-gradient(150deg,var(--c1),color-mix(in srgb,var(--c1) 55%,#000));box-shadow:0 10px 24px rgba(0,0,0,.28),inset 0 0 0 3px var(--c2);position:relative;overflow:hidden}
 .pcard::before{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);transform:rotate(8deg);pointer-events:none}
 .pcin{height:100%;border:2px solid var(--c2);border-radius:11px;display:flex;flex-direction:column;align-items:center;padding:6px;color:var(--fg,#fff);text-align:center;position:relative}
@@ -3515,13 +3521,15 @@ function cmpUI(){
   const A=cmpFind(CMP[0]),B=cmpFind(CMP[1]);if(!A||!B){$('#cmpCards').innerHTML='';$('#cmpTab').innerHTML='<p class="note">Escolha dois jogadores.</p>';return}
   const kA=CMP[0].k,kB=CMP[1].k,teamPts=k=>cmpList(k).reduce((a,p)=>a+(+p.pts||0),0);
   const vA=x=>x==='share'?(teamPts(kA)?Math.round(A.pts/teamPts(kA)*1000)/10:undefined):A[x],vB=x=>x==='share'?(teamPts(kB)?Math.round(B.pts/teamPts(kB)*1000)/10:undefined):B[x];
-  $('#cmpCards').innerHTML=cmpCard(A,kA,0)+'<div class="cmpVs2">VS</div>'+cmpCard(B,kB,1);
+  $('#cmpCards').innerHTML='<div class="pcw">'+cmpCard(A,kA,0)+'</div><div class="cmpVs2">VS</div><div class="pcw">'+cmpCard(B,kB,1)+'</div>';
   let wa=0,wb=0,rows='';const f=(v,u)=>(Number.isInteger(v)?String(v):(+v).toFixed(1)).replace('.',',')+(u||'');
   CMPS.forEach(([x,lb,u,low])=>{const a=vA(x),b=vB(x);if(a==null||b==null||isNaN(a)||isNaN(b)||(a===0&&b===0&&!['gp','pts','dd','td'].includes(x)))return;
     const sum=(+a)+(+b),pa=sum?Math.round(a/sum*100):50,pb=100-pa,better=a===b?0:(low?(a<b?1:2):(a>b?1:2));if(better===1)wa++;else if(better===2)wb++;
     rows+='<div class="crow"><div class="cval'+(better===1?' win':'')+'">'+f(a,u)+'</div><div class="cmid"><div class="clab">'+lb+(low?' <small>(menos é melhor)</small>':'')+'</div><div class="cbar"><i style="width:'+pa+'%;background:'+T[kA][1]+';color:'+fgOn(T[kA][1])+'"><em>'+pa+'%</em></i><i style="width:'+pb+'%;background:'+T[kB][1]+';color:'+fgOn(T[kB][1])+'"><em>'+pb+'%</em></i></div></div><div class="cval r'+(better===2?' win':'')+'">'+f(b,u)+'</div></div>'});
   const nA=accName?accName(A.n):A.n,nB=accName?accName(B.n):B.n,tot=wa+wb;
   $('#cmpTab').innerHTML='<div class="csum">'+(wa===wb?'⚖️ Empate: '+wa+' a '+wb:'🏆 <b>'+esc(wa>wb?nA:nB)+'</b> leva vantagem em '+Math.max(wa,wb)+' de '+tot+' estatísticas')+'</div><div class="chead"><span class="cnm" style="background:'+T[kA][1]+';color:'+fgOn(T[kA][1])+';border-color:'+(TRIM[kA]||'#fff')+'">'+esc(nA)+'</span><span class="cnm" style="background:'+T[kB][1]+';color:'+fgOn(T[kB][1])+';border-color:'+(TRIM[kB]||'#fff')+'">'+esc(nB)+'</span></div>'+rows;
+  // coroa para quem leva vantagem em mais estatísticas (empate: sem coroa)
+  if(wa!==wb){const w=$('#cmpCards').querySelectorAll('.pcw')[wa>wb?0:1];w.classList.add('king');w.insertAdjacentHTML('afterbegin','<span class="pcrown" title="Vencedor da comparação" aria-label="Vencedor da comparação"><svg viewBox="0 0 64 44" aria-hidden="true"><path d="M6 40V12l14 12L32 4l12 20 14-12v28z" fill="#f5c242" stroke="#8a6110" stroke-width="2.5" stroke-linejoin="round"/><rect x="6" y="34" width="52" height="7" rx="2" fill="#e0a92e" stroke="#8a6110" stroke-width="2"/><circle cx="32" cy="4.5" r="3.6" fill="#fff3c4" stroke="#8a6110" stroke-width="1.6"/><circle cx="6" cy="11" r="3" fill="#fff3c4" stroke="#8a6110" stroke-width="1.6"/><circle cx="58" cy="11" r="3" fill="#fff3c4" stroke="#8a6110" stroke-width="1.6"/></svg></span>')}
   $('#cmpNote').textContent='As porcentagens nas barras mostram a fatia de cada jogador na soma dos dois. '+(rostLive?'Dados da ESPN, atualizados às '+rostHora+'.':'Dados de '+ELENCO.data+'. No site, roubos, tocos, aproveitamentos e minutos também aparecem.');
   $('#cmpSrc').textContent=rostLive?'ESPN · '+rostHora:'dados de '+ELENCO.data;
 }
@@ -3685,7 +3693,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.16.11';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.16.12';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // ===== Dados guardados no repositório (data/nba.json), atualizados sozinhos pela GitHub Action =====
 let GH=null;
 async function ghData(){
@@ -4232,7 +4240,7 @@ const GUIDE={
  v_lideres:[['#cats','📊 Estatística','Escolha pontos, rebotes, assistências e outras.'],['#lead','🏆 Os melhores da temporada','Lista dos líderes da estatística escolhida, com os desenhos dos jogadores.']],
  v_recordes:[['#rcats','📜 Tipo de recorde','Escolha o tipo de pontuação.'],['#rscope','🔎 Onde vale','Troque entre os recordes disponíveis.']],
  v_guia:[['.gidx','📑 Tópicos','Toque num tópico para ir direto à explicação: regras, pontos, faltas, posições, temporada, tabela, estatísticas, termos e mais, sempre com exemplos.'],['.gtour','▶️ Tutorial do app','Já sabe o básico? Veja onde fica cada coisa no app.']],
- v_comp:[['.cmpF','⚖️ Escolha os jogadores','Para cada lado, primeiro o time e depois o jogador.'],['#cmpCards','🃏 Cartas','Cada jogador vira uma carta colecionável nas cores do time dele.'],['#cmpTab','📊 Comparativo','Números de cada um e barras com a fatia de cada jogador. O destaque mostra quem leva vantagem. Cada jogador novo comparado conta para o emblema 🔎 Olheiro.']],
+ v_comp:[['.cmpF','⚖️ Escolha os jogadores','Para cada lado, primeiro o time e depois o jogador.'],['#cmpCards','🃏 Cartas','Cada jogador vira uma carta colecionável nas cores do time dele.'],['#cmpTab','📊 Comparativo','Números de cada um e barras com a fatia de cada jogador. Quem vence mais estatísticas ganha a 👑 coroa na carta. Cada jogador novo comparado conta para o emblema 🔎 Olheiro.']],
  m_ct:[['#ctNav','⚙️ Sua conta','Visual (claro, escuro ou automático), Avisos, Emblemas (cada um com até 8 níveis, mais o Colecionador de emblemas), Níveis e itens e Ajuda, onde você liga ou desliga estas dicas.']],
  m_me:[['#pname','✍️ Nome na camisa','Até 12 letras.'],['#wheel','🔢 Número','A roleta mostra só os números disponíveis no seu time. Trocou? Ele faz joinha.'],['#faces','😊 Rosto','10 expressões, cada uma com a sua reação: feliz pula, triste abaixa a cabeça, bravo cruza os braços, determinado bate bola…'],['#sw','🎨 Tom de pele','Escolha um dos 6 tons.'],['#shoeW','👟 Tênis','Arraste para escolher. No 🎲 Aleatório diário ele troca de tênis todo dia, sem repetir o do dia anterior.'],['#ballW','🏀 Bola','Com uma bola escolhida, o jogador segura e usa a bola nas reações e na comemoração.'],['#rndBtn','🎲 Aleatório','Sorteia tudo de uma vez.'],['#hcats','💇 Penteado','Escolha o cabelo. A cor fica na roleta ao lado do número.']],
  m_bf:[['#tabBF','🤝 Basketball Friends','Crie um grupo ou entre com um convite e palpite em quem vence cada jogo antes de começar. Acertar contra a estatística dá bônus.']]

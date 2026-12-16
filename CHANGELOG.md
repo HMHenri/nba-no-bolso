@@ -2,6 +2,14 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.16.12
+
+**Comparar: coroa para o vencedor**
+- O jogador que leva vantagem em mais estatísticas ganha uma 👑 coroa dourada sobre a carta, com animação de entrada e brilho dourado em volta.
+- Em caso de empate, ninguém ganha coroa.
+- Com "reduzir movimento", a coroa aparece sem animação.
+- Ajuda e guia da tela citam a coroa.
+
 ## 2026.12.16.11
 
 **Comparar: cartas na quadra e contraste**
