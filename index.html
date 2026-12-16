@@ -61,12 +61,13 @@ button,select{font:inherit;color:inherit}
   <div class="sheetIn card">
     <div class="shHead"><div class="mtabs three" role="tablist" aria-label="Menu do jogador"><button type="button" role="tab" id="tbCt" aria-selected="true" aria-controls="tabCt">⚙️ Conta</button><button type="button" role="tab" id="tbMe" aria-selected="false" aria-controls="tabMe">Meu jogador</button><button type="button" role="tab" id="tbBF" aria-selected="false" aria-controls="tabBF">Basketball Friends</button><button type="button" role="tab" id="tbAd" aria-selected="false" aria-controls="tabAd" hidden>🔑 Acessos</button></div><button type="button" class="shX" id="sheetClose" aria-label="Fechar">✕</button></div>
     <div id="tabCt" role="tabpanel" aria-labelledby="tbCt" hidden>
-      <div class="cats ctNav" id="ctNav" role="group" aria-label="Seções da conta"><button type="button" data-csec="conta">👤 Conta</button><button type="button" data-csec="visual">🎨 Visual</button><button type="button" data-csec="avisos">🔔 Avisos<i id="bellN"></i></button><button type="button" data-csec="emblemas">🏅 Emblemas</button><button type="button" data-csec="niveis">⭐ Níveis e itens</button><button type="button" data-csec="app" id="ctNavApp" hidden>📲 Instalar app</button><button type="button" data-csec="admin" id="ctNavAdm" hidden>🔑 Administração</button></div>
+      <div class="cats ctNav" id="ctNav" role="group" aria-label="Seções da conta"><button type="button" data-csec="conta">👤 Conta</button><button type="button" data-csec="visual">🎨 Visual</button><button type="button" data-csec="avisos">🔔 Avisos<i id="bellN"></i></button><button type="button" data-csec="emblemas">🏅 Emblemas</button><button type="button" data-csec="niveis">⭐ Níveis e itens</button><button type="button" data-csec="ajuda">🧭 Ajuda</button><button type="button" data-csec="app" id="ctNavApp" hidden>📲 Instalar app</button><button type="button" data-csec="admin" id="ctNavAdm" hidden>🔑 Administração</button></div>
       <section class="ctS" data-sec="conta"><h4>👤 Conta</h4><div id="ctAcc"></div><div class="bfbtns"><button type="button" class="bfbtn" id="acct" hidden></button></div><p class="note appver">NBA no bolso · versão <b id="appVer"></b> · <a href="https://github.com/HMHenri/nba-no-bolso/blob/main/CHANGELOG.md" target="_blank" rel="noopener">o que mudou</a></p></section>
       <section class="ctS" data-sec="visual" hidden><h4>🎨 Visual</h4><div class="seg3" id="thSeg" role="group" aria-label="Visual do app"><button type="button" data-th="auto">🌓 Automático</button><button type="button" data-th="light">☀️ Claro</button><button type="button" data-th="dark">🌙 Escuro</button></div><p class="note">Automático segue o modo claro ou escuro do seu celular ou computador e, com o Meu time escolhido, pinta a barra do topo com as cores do time. Com a conta Google, a escolha vale em todos os seus aparelhos ao mesmo tempo.</p></section>
       <section class="ctS" data-sec="avisos" hidden><h4>🔔 Avisos</h4><div id="ntfPerm"></div><div id="ntfList"></div></section>
       <section class="ctS" data-sec="emblemas" hidden><div id="ctBdg"></div></section>
       <section class="ctS" data-sec="niveis" hidden><div id="ctLvl"></div></section>
+      <section class="ctS" data-sec="ajuda" hidden><h4>🧭 Ajuda</h4><div class="swl">Dicas em cada tela</div><div class="seg3 two" id="hlpSeg" role="group" aria-label="Dicas em cada tela"><button type="button" data-hl="1">✅ Ligadas</button><button type="button" data-hl="0">Desligadas</button></div><p class="note">Ligadas: toda vez que você abrir uma tela (Jogos, Tabela, Meu jogador…), aparece um guia rápido mostrando o que dá para fazer nela.</p><div class="bfbtns"><button type="button" class="bfbtn" data-tour="1">▶️ Ver o guia de boas-vindas de novo</button></div><div id="expBox"></div></section>
       <section class="ctS" data-sec="app" id="ctInst" hidden><h4>📲 Instalar app</h4><p class="note" style="margin:0 0 8px">Coloque o NBA no bolso na tela inicial do celular ou do computador, como um aplicativo.</p><button type="button" class="bfbtn pri" id="instBtn">Instalar app</button></section>
       <section class="ctS" data-sec="admin" id="ctAdm" hidden><h4>🔑 Administração</h4><p class="note" style="margin:0 0 8px">Libere os e-mails que podem entrar e mande os convites.</p><button type="button" class="bfbtn" id="adBtn">Abrir painel administrativo</button></section>
     </div>
@@ -310,6 +311,20 @@ section.view.on{display:block}
 .st .w{color:var(--pos);font-weight:700}.st .l{color:var(--west);font-weight:700}
 .st tr.x td{display:none;text-align:start;font-size:14px;color:var(--mut);background:var(--bg)}
 .st tr.x.on td{display:table-cell}
+.tour{position:fixed;inset:0;z-index:9998}
+.tour .tsp{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.62);outline:3px solid #e8590c;outline-offset:1px;pointer-events:none;transition:left .25s,top .25s,width .25s,height .25s}
+.tour .tsp.none{left:50%;top:45%;width:1px;height:1px;outline:0}
+.tour .tcard{position:fixed;left:12px;right:12px;max-width:400px;margin:0 auto;background:var(--card);color:var(--ink);border:2px solid #e8590c;border-radius:16px;padding:12px 14px 12px;box-shadow:0 14px 36px rgba(0,0,0,.4);outline:0}
+.tour .tct{display:flex;justify-content:space-between;align-items:center;font:700 13px Barlow,sans-serif;color:var(--mut)}
+.tour .tx{border:0;background:transparent;color:var(--mut);font:700 14px Barlow,sans-serif;cursor:pointer;padding:6px 4px;min-height:32px}
+.tour h4{margin:2px 0 4px;font:800 20px/1.15 "Barlow Condensed",sans-serif}
+.tour p{margin:0;font:500 15px/1.4 Barlow,sans-serif}
+.tour .tnav{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+.tour .toff{display:block;margin:10px 0 0 auto;border:0;background:transparent;color:var(--mut);text-decoration:underline;font:600 13px Barlow,sans-serif;cursor:pointer;padding:4px 0}
+@media (prefers-reduced-motion:reduce){.tour .tsp{transition:none}}
+.seg3.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.expG{margin-top:10px;font:500 14px/1.35 Barlow,sans-serif}.expG b{display:block;margin-bottom:3px}.expG span{display:block;color:var(--mut)}.expG span.ok{color:var(--ink)}
+#expBox .bfbar{height:8px;border-radius:6px;background:var(--line);overflow:hidden}#expBox .bfbar i{display:block;height:100%;background:var(--org)}
 .stmode{margin-top:8px}.stmode button{font-size:13px;min-height:38px}.stmode button:disabled{opacity:.55;cursor:wait}
 header.top.tbar{background:var(--tb-bg);color:var(--tb-fg);border-bottom:4px solid var(--tb-bd);box-shadow:inset 0 3px 0 var(--tb-bd);backdrop-filter:none;-webkit-backdrop-filter:none}
 header.top.tbar h1,header.top.tbar .fav{color:var(--tb-fg)}
@@ -2134,6 +2149,8 @@ function ctSecUI(){
   const inBF=BF.ok&&BF.uid&&BF.players[BF.uid],noBF='<p class="note">'+(WEB&&!(FBU&&FBOK)?'Entre com uma conta Google liberada e participe do Basketball Friends para ganhar emblemas e subir de nível.':'Entre num grupo do Basketball Friends para ganhar emblemas e subir de nível.')+'</p>';
   if(ctSec==='emblemas'){bfMemo={};$('#ctBdg').innerHTML=inBF?badgesHTML():'<h4>🏅 Emblemas</h4>'+noBF}
   if(ctSec==='niveis'){bfMemo={};$('#ctLvl').innerHTML=inBF?levelsHTML():'<h4>⭐ Níveis e itens</h4>'+noBF}
+  if(ctSec==='ajuda')helpUI();
+  if(EXPK.has('c_'+ctSec))expHit('c_'+ctSec);
 }
 // ===== Instalar como app (só no site): manifesto, ícones e service worker ficam no repositório =====
 let instEvt=null;
@@ -2450,7 +2467,7 @@ function swatches(){$('#sw').innerHTML=SKINS.map((c,i)=>`<button style="backgrou
 function savePrefs(){
   bfSync();
   try{localStorage.setItem('nba-skin',skin);localStorage.setItem('nba-jname',jname);localStorage.setItem('nba-jnum',jnum);localStorage.setItem('nba-gen',gen);localStorage.setItem('nba-hair',hair);localStorage.setItem('nba-hcol',hcol)}catch(e){}
-  if(!DBP)return;const o={fav,skin,name:jname,num:jnum,sex:gen,hair,hcol,theme},v=JSON.stringify(o);if(v===lastSaved)return;lastSaved=v;
+  if(!DBP)return;const o={fav,skin,name:jname,num:jnum,sex:gen,hair,hcol,theme,help:HELP?1:0,tour:TOURD?1:0},v=JSON.stringify(o);if(v===lastSaved)return;lastSaved=v;
   DBP.ref.set(o).catch(()=>{DBP=null;saveNote()});
 }
 function saveNote(){$('#saveNote').textContent=WEB?(DBP?'✅ Salvo na sua conta Google: vale no celular e no computador em que você entrar com ela.':'💾 Salvo só neste aparelho. Toque em Entrar com Google, no topo, para usar no celular e no computador.'):DBP?'✅ Salvo na sua conta do Claude: vale em qualquer celular ou computador em que você entrar com ela.':'💾 Salvo neste aparelho. Entrando na sua conta do Claude, suas escolhas passam a valer em todos os seus aparelhos.'}
@@ -2459,6 +2476,13 @@ function prefTheme(t){
   try{const o=JSON.parse(lastSaved||'{}');o.theme=t;lastSaved=JSON.stringify(o)}catch(e){}
   applyTheme();
 }
+function prefHelp(d){
+  if(!d)return;let ch=false;
+  if(d.tour&&!TOURD){TOURD=true;ch=true;try{localStorage.setItem('nba-tour','1')}catch(e){}}
+  if((d.help===1||d.help===0)&&!!d.help!==HELP){HELP=!!d.help;ch=true;try{localStorage.setItem('nba-help',HELP?'1':'0')}catch(e){}}
+  if(!ch)return;try{const o=JSON.parse(lastSaved||'{}');o.help=HELP?1:0;o.tour=TOURD?1:0;lastSaved=JSON.stringify(o)}catch(e){}
+  helpUI();
+}
 async function prefsInit(){
   try{
     const A=await useAcct();if(!A)return;
@@ -2466,19 +2490,20 @@ async function prefsInit(){
     const id=await u.id();if(!id)return;
     const ref=db.doc('data/users/'+id+'/prefs'),snap=await ref.get();
     DBP={ref};
-    if(snap.exists){const d=snap.data();lastSaved=JSON.stringify({fav:d.fav||'',skin:d.skin||'',name:d.name||'',num:d.num||'',sex:d.sex||'m',hair:d.hair||'',hcol:d.hcol||'',theme:d.theme||'auto'});
-      prefTheme(d.theme);
+    if(snap.exists){const d=snap.data();lastSaved=JSON.stringify({fav:d.fav||'',skin:d.skin||'',name:d.name||'',num:d.num||'',sex:d.sex||'m',hair:d.hair||'',hcol:d.hcol||'',theme:d.theme||'auto',help:d.help?1:0,tour:d.tour?1:0});
+      prefTheme(d.theme);prefHelp(d);
       if(okHair(d.hair)&&d.hair!==hair){hair=d.hair;try{localStorage.setItem('nba-hair',hair)}catch(e){}}if(okHcol(d.hcol)&&d.hcol!==hcol){hcol=d.hcol;try{localStorage.setItem('nba-hcol',hcol)}catch(e){}}skinIcon();
       if((d.sex==='m'||d.sex==='f')&&d.sex!==gen){gen=d.sex;try{localStorage.setItem('nba-gen',gen)}catch(e){}genUI();skinIcon();preview()}
       if(typeof d.name==='string'){jname=d.name.slice(0,12);try{localStorage.setItem('nba-jname',jname)}catch(e){}}
       if(ALLN.includes(d.num)){jnum=d.num;try{localStorage.setItem('nba-jnum',jnum)}catch(e){}}
       if(SKINS.includes(d.skin)&&d.skin!==skin){skin=d.skin;try{localStorage.setItem('nba-skin',skin)}catch(e){}skinIcon();swatches();preview()}
       if(typeof d.fav==='string'&&d.fav!==fav&&(d.fav===''||T[d.fav])){$('#fav').value=d.fav;$('#fav').dispatchEvent(new Event('change'))}}
-    else if(!(snap.metadata&&snap.metadata.fromCache)&&(fav||skin!==SKINS[1]||jname||jnum!=='7'||gen!=='m'||theme!=='auto'))savePrefs();
+    else if(!(snap.metadata&&snap.metadata.fromCache)&&(fav||skin!==SKINS[1]||jname||jnum!=='7'||gen!=='m'||theme!=='auto'||HELP||TOURD))savePrefs();
+    PREFOK=true;
     saveNote();
     // Visual em tempo real: mudou em outro aparelho, muda aqui também
-    try{if(ref.onSnapshot)ref.onSnapshot(s=>{if(s&&s.exists&&!(s.metadata&&s.metadata.hasPendingWrites)){const x=s.data()||{};prefTheme(x.theme)}})}catch(e){}
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DBP)DBP.ref.get().then(s=>{if(s&&s.exists)prefTheme((s.data()||{}).theme)}).catch(()=>{})});
+    try{if(ref.onSnapshot)ref.onSnapshot(s=>{if(s&&s.exists&&!(s.metadata&&s.metadata.hasPendingWrites)){const x=s.data()||{};prefTheme(x.theme);prefHelp(x)}})}catch(e){}
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DBP)DBP.ref.get().then(s=>{if(s&&s.exists){const x=s.data()||{};prefTheme(x.theme);prefHelp(x)}}).catch(()=>{})});
   }catch(e){DBP=null}
 }
 
@@ -3107,6 +3132,7 @@ function route(){
   window.scrollTo(0,0);
   if(ok==='rodadas')chart();
   if(ok==='admin'&&!$('#adEm'))adPanel();
+  if(ok!=='admin'){expHit('v_'+nv);helpScreen('v_'+nv)}
 }
 
 const toggle=e=>{const tv=e.target.closest('.tvb');if(tv){e.stopPropagation();watchToggle(tv);return}const g=e.target.closest('.g');if(g)g.classList.toggle('open')};
@@ -3156,11 +3182,21 @@ $('#somSeg').addEventListener('click',e=>{const b=e.target.closest('[data-s]');i
 // ===== Basketball Friends: palpites entre amigos, pontos, níveis e emblemas =====
 const BF_URL=WEB?SITE_URL:'https://claude.ai/artifact/LArjKUdfMEo2GBbkY3aJkW';
 const LVL=[[0,'Calouro','Seu jogador com nome e número na camisa'],[100,'Reserva','Camisa do Meu time'],[250,'Rotação','Munhequeiras nas cores do time'],[500,'Sexto Homem','Tênis coloridos e meião'],[900,'Titular','Moldura prata no avatar'],[1500,'Capitão','Braçadeira de capitão'],[2400,'All-Star','Estrela All-Star na camisa e no avatar'],[3600,'All-NBA','Moldura dourada e quadra no fundo'],[5200,'MVP','Holofote no seu jogador'],[7500,'Hall da Fama','Moldura de ouro brilhante e selo HOF']];
+// Primeiras vezes: cada tela ou opção usada pela primeira vez vale XP (guia de boas-vindas vale 20)
+const EXPF=[['v_jogos','Abrir a tela Jogos'],['v_lances','Abrir a tela Lances'],['v_rodadas','Abrir a tela Rodadas'],['v_tabela','Abrir a tela Tabela'],['v_lideres','Abrir a tela Líderes'],['v_recordes','Abrir a tela Recordes'],['v_guia','Abrir a tela Guia'],
+ ['m_ct','Abrir a Conta'],['m_me','Abrir o Meu jogador'],['m_bf','Abrir o Basketball Friends'],['c_visual','Conta › Visual'],['c_avisos','Conta › Avisos'],['c_emblemas','Conta › Emblemas'],['c_niveis','Conta › Níveis e itens'],['c_ajuda','Conta › Ajuda'],
+ ['a_fav','Escolher o Meu time'],['a_tema','Trocar o visual'],['a_som','Ajustar o som da torcida'],['a_notif','Ativar as notificações'],['a_jogo','Abrir um jogo'],['a_assisti','Usar o "Assisti?"'],['a_dia','Ver outro dia da semana'],
+ ['a_costa','Trocar de costa na Tabela'],['a_elenco','Abrir o elenco de um time'],['a_stmode','Usar Abrir todos ou Recolher todos'],['a_lider','Trocar a estatística dos Líderes'],['a_recorde','Trocar o tipo de recorde'],['a_video','Filtrar os Lances'],['a_rodada','Ver outra rodada'],['a_grafico','Ver o gráfico de outro time'],
+ ['j_nome','Pôr nome na camisa'],['j_num','Escolher o número'],['j_pele','Escolher o tom de pele'],['j_cabelo','Escolher o penteado'],['j_cor','Escolher a cor do cabelo'],['j_sexo','Escolher o sexo do jogador'],['j_vista','Girar o jogador'],
+ ['b_grupo','Criar ou entrar num grupo'],['b_palpite','Fazer um palpite'],['b_convite','Compartilhar um convite'],['g_tour','Fazer o guia de boas-vindas']];
+const EXPK=new Map(EXPF);const expPts=k=>k==='g_tour'?20:5;
+const expCount=(X,p)=>Object.keys(X||{}).filter(k=>EXPK.has(k)&&(!p||k.startsWith(p))).length;
 const BDG=[['cesta','🏀','Primeira Cesta','Primeiro vencedor certo',[1]],['buzzer','⏱️','Buzzer Beater','Acertos em jogos decididos por até 3 pontos ou na prorrogação',[1,5,15]],['zebra','🦓','Caçador de Zebras','Acertos contra a estatística (time com menos chance)',[3,10,25]],['quente','🔥','Mão Quente','Vencedores certos em sequência',[5,10,20]],['perfeito','💯','Jogo Perfeito','Dias perfeitos com 5 jogos ou mais',[1,3,10]],['ferro','🛡️','Homem de Ferro','Dias seguidos com palpite',[7,30,82]],['rei','👑','Rei da Rodada','1º lugar do dia num grupo com 3 ou mais',[1,10,30]],['dinastia','🏆','Dinastia','1º lugar do dia 3 vezes seguidas no mesmo grupo',[1]],['fiel','❤️','Torcedor Fiel','Vitórias do Meu time acertadas',[5,20,50]],['anfitriao','🤝','Anfitrião','Amigos que entraram pelo seu convite',[1,5,15]],['convidado','🎟️','Chegou de convite','Entrou num grupo pelo convite de um amigo',[1]],['maratona','📺','Maratonista','Jogos que você assistiu',[5,25,82]],['pipoca','🍿','Sequência de pipoca','Dias seguidos assistindo jogos',[3,7,30]],['coruja','🦉','Coruja','Jogos assistidos que começam depois da meia-noite',[1,5,15]],['sofa','🛋️','Torcedor de sofá','Jogos do Meu time assistidos',[5,20,50]]];
+BDG.push(['explorador','🧭','Explorador','Telas e opções usadas pela primeira vez',[10,25,EXPF.length]],['estilista','🎨','Estilista','Itens do Meu jogador personalizados',[2,4,7]],['aluno','🎓','Aluno aplicado','Fez o guia de boas-vindas',[1]]);
 const TIERN=['','Bronze','Prata','Ouro'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.16.2';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.16.3';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // ===== Dados guardados no repositório (data/nba.json), atualizados sozinhos pela GitHub Action =====
 let GH=null;
 async function ghData(){
@@ -3236,8 +3272,10 @@ function career(uid){
   if(wd.size){let L=allDates().filter(dd=>dd>=[...wd].sort()[0]&&dd<=META.dia&&roundGames(dd).length);if(L.length&&L.at(-1)===META.dia&&!wd.has(META.dia))L=L.slice(0,-1);
     L.forEach(dd=>{if(wd.has(dd)){wRun++;if(wRun===3)xp+=10;if(wRun===7)xp+=25;if(wRun%15===0)xp+=50;if(wRun>wBest)wBest=wRun}else wRun=0})}
   xp+=25*Object.keys((BF.players[uid]||{}).by||{}).length+25*Object.keys(BF.players).filter(u=>u!==uid&&Object.values((BF.players[u]||{}).by||{}).includes(uid)).length;
+  const X=uid===BF.uid?Object.assign({},((BF.picks[uid]||{}).x)||{},EXP):(((BF.picks[uid]||{}).x)||{});
+  Object.keys(X).forEach(k=>{if(EXPK.has(k))xp+=expPts(k)});
   let lv=0;LVL.forEach((l,i)=>{if(xp>=l[0])lv=i});
-  return bfMemo[key]={xp,lv:lv+1,streak:run,best,played,wN,wRun,wBest,wNight,wFav};
+  return bfMemo[key]={xp,lv:lv+1,streak:run,best,played,wN,wRun,wBest,wNight,wFav,X};
 }
 function members(gid){return Object.keys(BF.players).filter(u=>(BF.players[u].groups||[]).includes(gid))}
 function weekOf(d){const t=new Date(d+'T12:00:00'),m=addD(d,-((t.getDay()+6)%7));return [0,1,2,3,4,5,6].map(i=>addD(m,i))}
@@ -3262,7 +3300,7 @@ function badges(uid){
   let rei=0,din=0;
   (((BF.players[uid]||{}).groups)||[]).forEach(gid=>{let r3=0;allDates().filter(d=>d<=META.dia).forEach(d=>{const gs=roundGames(d);if(!gs.length||!gs.every(g=>g.res))return;const rows=rankRows(gid,d,'d').filter(r=>r.made);if(rows.length<3)return;const me=rows.find(r=>r.u===uid);if(me&&me.rank===1&&me.pts>0){rei++;r3++;if(r3>=3)din=1}else r3=0})});
   const host=Object.keys(BF.players).filter(u=>u!==uid&&Object.values(BF.players[u].by||{}).includes(uid)).length;
-  const V={cesta:hits,buzzer:buzz,zebra:zeb,quente:hot,perfeito:perf,ferro:career(uid).best,rei,dinastia:din,fiel,anfitriao:host,convidado:Object.keys((BF.players[uid]||{}).by||{}).length?1:0,maratona:career(uid).wN,pipoca:career(uid).wBest,coruja:career(uid).wNight,sofa:career(uid).wFav};
+  const V={cesta:hits,buzzer:buzz,zebra:zeb,quente:hot,perfeito:perf,ferro:career(uid).best,rei,dinastia:din,fiel,anfitriao:host,convidado:Object.keys((BF.players[uid]||{}).by||{}).length?1:0,maratona:career(uid).wN,pipoca:career(uid).wBest,coruja:career(uid).wNight,sofa:career(uid).wFav,explorador:expCount(career(uid).X),estilista:expCount(career(uid).X,'j_'),aluno:career(uid).X.g_tour?1:0};
   return bfMemo[key]=BDG.map(([id,ic,nm,ds,th])=>{const v=V[id]||0;let t=0;th.forEach(x=>{if(v>=x)t++});return {id,ic,nm,ds,v,t:th.length===1?(t?3:0):t,next:th[t]}});
 }
 
@@ -3377,6 +3415,7 @@ function bfDot(){
   b.classList.toggle('dot',on);b.setAttribute('aria-label',on?'Personalizar o seu jogador. Há jogos sem palpite no Basketball Friends':'Personalizar o seu jogador');
 }
 function bfRender(){
+  expSync();
   bfMemo={};bustN=0;
   const me=BF.ok&&BF.uid&&BF.players[BF.uid];
   const lv=me?career(BF.uid).lv:1,cr=me?isKing(BF.uid):false;
@@ -3494,6 +3533,7 @@ function bfTab(t){
   [['ct','tbCt','tabCt'],['me','tbMe','tabMe'],['bf','tbBF','tabBF'],['ad','tbAd','tabAd']].forEach(([k,b,p])=>{$('#'+b).setAttribute('aria-selected',t===k);$('#'+p).hidden=t!==k});
   if(t==='me')requestAnimationFrame(()=>{wheel();hwheel();hcatsUI();somUI();preview()});else if(t==='ct')ctRender();else{BF.force=true;bfRender()}
   $('.sheetIn').scrollTop=0;
+  if(!$('#sheet').hidden){expHit('m_'+t);helpScreen('m_'+t)}
 }
 async function bfInit(){
   const fail=()=>{BF.fail=true;bfRender()};
@@ -3552,12 +3592,155 @@ document.addEventListener('click',e=>{
   e.preventDefault();location.href=u.href;
 });
 $('#instDlg').addEventListener('click',e=>{if(e.target.id==='instDlg'||e.target.closest('[data-i=close]'))$('#instDlg').hidden=true});
-$('#tabCt').addEventListener('click',e=>{const b=e.target.closest('[data-n],[data-th],[data-csec]');if(!b)return;if(b.dataset.csec){ctSec=b.dataset.csec;ctSecUI();return}if(b.dataset.th){theme=b.dataset.th;try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme();savePrefs()}else if(b.dataset.n==='perm')Notification.requestPermission().then(()=>ntfUI())});
+// ===== Primeiras vezes (XP) e guia do app =====
+let EXP={},HELP=false,TOURD=false,PREFOK=false,TOUR=null,expQuiet=Date.now()+2500;
+try{EXP=JSON.parse(localStorage.getItem('nba-exp')||'{}')||{};HELP=localStorage.getItem('nba-help')==='1';TOURD=localStorage.getItem('nba-tour')==='1'}catch(e){}
+const expTier=(n,th)=>th.filter(x=>n>=x).length;
+function expHit(k){
+  if(!EXPK.has(k)||EXP[k])return;
+  const b1=expTier(expCount(EXP),[10,25,EXPF.length]),s1=expTier(expCount(EXP,'j_'),[2,4,7]);
+  EXP[k]=Date.now();try{localStorage.setItem('nba-exp',JSON.stringify(EXP))}catch(e){}
+  bfMemo={};expSync();if(BF.tab==='ct'&&ctSec==='ajuda'&&!$('#sheet').hidden)helpUI();
+  if(TOUR||Date.now()<expQuiet)return;
+  const b2=expTier(expCount(EXP),[10,25,EXPF.length]),s2=expTier(expCount(EXP,'j_'),[2,4,7]);
+  let h='🧭 Primeira vez: '+esc(EXPK.get(k))+' <small style="display:block;font-size:15px">+'+expPts(k)+' XP</small>';
+  if(b2>b1)h='🏅 Emblema Explorador · '+TIERN[b2]+'<small style="display:block;font-size:15px">'+esc(EXPK.get(k))+' · +'+expPts(k)+' XP</small>';
+  else if(s2>s1)h='🎨 Emblema Estilista · '+TIERN[s2]+'<small style="display:block;font-size:15px">'+esc(EXPK.get(k))+' · +'+expPts(k)+' XP</small>';
+  toast(h,'#e8590c',{ms:2200});
+}
+// Junta as primeiras vezes do aparelho com as da conta (picks/<id>.x), para valer no ranking e em todos os aparelhos
+function expSync(){
+  if(!(BF.ok&&!BF.ro&&BF.uid&&BF.players[BF.uid]&&BF.db))return;
+  const P=BF.picks[BF.uid]||{},C=P.x||{},miss={};let imp=false;
+  Object.keys(C).forEach(k=>{if(EXPK.has(k)&&!EXP[k]){EXP[k]=C[k];imp=true}});
+  if(imp)try{localStorage.setItem('nba-exp',JSON.stringify(EXP))}catch(e){}
+  Object.keys(EXP).forEach(k=>{if(EXPK.has(k)&&!C[k])miss[k]=EXP[k]});
+  if(!Object.keys(miss).length)return;
+  BF.picks[BF.uid]=Object.assign({},P,{x:Object.assign({},C,miss)});
+  try{const r=writePick(null,{x:miss});if(r&&r.catch)r.catch(()=>{})}catch(e){}
+}
+function helpUI(){
+  document.querySelectorAll('#hlpSeg [data-hl]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.hl==='1')===HELP));
+  const box=$('#expBox');if(!box)return;const n=expCount(EXP),tot=EXPF.length,xp=Object.keys(EXP).filter(k=>EXPK.has(k)).reduce((a,k)=>a+expPts(k),0);
+  const grp=[['v_','Telas'],['m_','Menu do jogador'],['c_','Conta'],['a_','Opções'],['j_','Meu jogador'],['b_','Basketball Friends'],['g_','Guia']];
+  box.innerHTML='<div class="swl" style="margin-top:14px">🧭 Primeiras vezes · '+n+' de '+tot+' · '+xp+' XP</div><div class="bfbar"><i style="width:'+Math.round(n/tot*100)+'%"></i></div><p class="note">Cada tela ou opção usada pela primeira vez vale +5 XP (o guia de boas-vindas vale +20) e conta para os emblemas Explorador, Estilista e Aluno aplicado.'+(BF.ok&&BF.uid&&BF.players[BF.uid]?'':' O XP aparece no seu nível quando você entra no Basketball Friends; o que você já explorou fica guardado.')+'</p>'+
+    grp.map(([p,t])=>'<div class="expG"><b>'+t+'</b>'+EXPF.filter(f=>f[0].startsWith(p)).map(f=>'<span class="'+(EXP[f[0]]?'ok':'')+'">'+(EXP[f[0]]?'✓':'○')+' '+esc(f[1])+'</span>').join('')+'</div>').join('');
+}
+function helpSet(on){HELP=!!on;try{localStorage.setItem('nba-help',HELP?'1':'0')}catch(e){}helpUI();savePrefs();if(!on&&TOUR&&TOUR.kind==='screen')tourEnd()}
+const GUIDE={
+ v_jogos:[['#wk','📅 Dias da semana','Toque num dia para ver os jogos dele. Em dias que já passaram, se o Meu time jogou, rola a comemoração.'],['#today','🏀 Jogos de hoje','Toque num jogo para abrir o placar por quarto. Antes de começar, aparece a chance de vitória de cada time. A TV com pipoca marca "Assisti?" e dá XP.'],['#yday','✅ Resultados de ontem','Placar final e os cestinhas de cada jogo.']],
+ v_lances:[['#vf','🎬 Filtros','Escolha que tipo de vídeo quer ver.'],['#feed','📺 Vídeos oficiais','Só vídeos da NBA e dos canais oficiais dos times. Toque para assistir.']],
+ v_rodadas:[['#days','🗓️ Rodadas','Escolha a rodada para ver os resultados.'],['#rlist','📋 Resultados','Todos os jogos da rodada escolhida.'],['#rcest','🔥 Cestinhas','Quem mais fez pontos na rodada.'],['#tm','📈 Gráfico do time','Escolha um time para ver os pontos dele em cada jogo da temporada.']],
+ v_tabela:[['#bE','🧭 Costa Leste e Costa Oeste','Cada time disputa vaga só contra os do próprio lado. Troque de costa aqui.'],['#stMode','📂 Como abrir os times','Um por vez fecha o time anterior ao abrir outro; Abrir todos mostra o elenco de todos; Recolher todos fecha tudo.'],['#st','👆 Toque num time','Abre o elenco: jogadores, jogos, pontos, rebotes e assistências. Toque no título de uma coluna para ordenar.']],
+ v_lideres:[['#cats','📊 Estatística','Escolha pontos, rebotes, assistências e outras.'],['#lead','🏆 Os melhores da temporada','Lista dos líderes da estatística escolhida, com os desenhos dos jogadores.']],
+ v_recordes:[['#rcats','📜 Tipo de recorde','Escolha o tipo de pontuação.'],['#rscope','🔎 Onde vale','Troque entre os recordes disponíveis.']],
+ v_guia:[['#v-guia .steps','📘 NBA para iniciantes','O básico do basquete e o significado das siglas em inglês que aparecem no app (W, L, PCT, GB…).']],
+ m_ct:[['#ctNav','⚙️ Sua conta','Visual (claro, escuro ou automático), Avisos, Emblemas, Níveis e itens e Ajuda, onde você liga ou desliga estas dicas.']],
+ m_me:[['#pname','✍️ Nome na camisa','Até 12 letras.'],['#wheel','🔢 Número','A roleta mostra só os números disponíveis no seu time.'],['#sw','🎨 Tom de pele','Escolha um dos 6 tons.'],['#hcats','💇 Penteado','Escolha o cabelo. A cor fica na roleta ao lado do número.'],['#somSeg','🔊 Som da torcida','Sempre, só na 1ª vez ou desligado.']],
+ m_bf:[['#tabBF','🤝 Basketball Friends','Crie um grupo ou entre com um convite e palpite em quem vence cada jogo antes de começar. Acertar contra a estatística dá bônus.']]
+};
+function tourWelcome(force){
+  if(TOUR)return;
+  const st=[[null,'Bem-vindo ao NBA no bolso! 🏀','Em menos de 1 minuto eu mostro onde fica cada coisa. Dá para pular quando quiser.'],
+   ['#fav','⭐ Meu time','Escolha o seu time do coração. As cores dele aparecem no app e os jogos dele ganham destaque.'],
+   ['nav.tabs','📱 As telas do app','Jogos, Lances (vídeos oficiais), Rodadas, Tabela, Líderes, Recordes e Guia, que explica o basquete do zero.'],
+   ['#wk','📅 Dias da semana','Toque num dia para ver os jogos dele.'],
+   ['#today','🏀 Jogos','Toque num jogo para ver o placar por quarto. A TV com pipoca marca "Assisti?" e dá XP.'],
+   ['#skinBtn','🧑 Seu jogador e sua conta','Monte o seu jogador, mude o visual, veja avisos, emblemas e níveis e jogue o Basketball Friends com os amigos.'],
+   ['#stamp','🔄 Sempre atualizado','Aqui aparece a hora da última atualização. O placar ao vivo se atualiza sozinho.'],
+   [null,'🧭 Explore e ganhe XP','A primeira vez que você usa cada tela ou opção vale +5 XP e conta para o emblema Explorador. Este guia vale +20 XP.<br><br><b>Quer um guia rápido toda vez que abrir uma tela?</b> Você pode mudar isso depois em Conta › 🧭 Ajuda.','fim']];
+  tourRun(st,{kind:'welcome',onEnd:done=>{TOURD=true;try{localStorage.setItem('nba-tour','1')}catch(e){}if(done)expHit('g_tour');savePrefs();helpUI()}});
+}
+function helpScreen(k){
+  if(!HELP||TOUR||!GUIDE[k]||!$('#gate').hidden&&WEB)return;
+  setTimeout(()=>{if(!TOUR)tourRun(GUIDE[k],{kind:'screen',key:k})},350);
+}
+function tourVis(el){if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden'}
+function tourRun(steps,opt){
+  const S=steps.filter(s=>!s[0]||tourVis(document.querySelector(s[0])));if(!S.length)return;
+  const o=document.createElement('div');o.className='tour';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Guia do app');
+  o.innerHTML='<div class="tsp"></div><div class="tcard" tabindex="-1"></div>';document.body.appendChild(o);
+  TOUR={o,S,i:0,kind:opt.kind,opt,key:opt.key};tourShow();
+}
+function tourShow(){
+  const T_=TOUR;if(!T_)return;const s=T_.S[T_.i],sp=T_.o.querySelector('.tsp'),c=T_.o.querySelector('.tcard'),last=T_.i===T_.S.length-1,el=s[0]&&document.querySelector(s[0]);
+  let bt='';
+  if(s[3]==='fim')bt='<button type="button" class="bfbtn pri" data-tg="on">✅ Ligar dicas em cada tela</button><button type="button" class="bfbtn" data-tg="off">Agora não</button>';
+  else bt=(T_.i?'<button type="button" class="bfbtn" data-tg="prev">Voltar</button>':'')+'<button type="button" class="bfbtn pri" data-tg="next">'+(last?'Entendi':'Próximo')+'</button>';
+  c.innerHTML='<div class="tct"><span>'+(T_.S.length>1?(T_.i+1)+' de '+T_.S.length:'Dica')+'</span><button type="button" class="tx" data-tg="skip" aria-label="Fechar o guia">'+(T_.kind==='welcome'&&s[3]!=='fim'?'Pular':'✕')+'</button></div><h4>'+s[1]+'</h4><p>'+s[2]+'</p><div class="tnav">'+bt+'</div>'+(T_.kind==='screen'?'<button type="button" class="toff" data-tg="hoff">Desligar as dicas em cada tela</button>':'');
+  if(el&&!el.closest('header.top,nav.tabs')){
+    const r0=el.getBoundingClientRect(),vh=innerHeight,inSheet=el.closest('.sheetIn');
+    if(r0.height>vh*0.5){el.scrollIntoView({block:'start',behavior:'instant'});if(!inSheet){const hh=(document.querySelector('header.top')||{}).offsetHeight||0;window.scrollBy({top:-(hh+12),behavior:'instant'})}}
+    else el.scrollIntoView({block:'center',behavior:'instant'});
+  }
+  tourPos();requestAnimationFrame(tourPos);setTimeout(tourPos,320);
+  const f=c.querySelector('[data-tg=next],[data-tg=on]');if(f)f.focus({preventScroll:true});
+}
+function tourPos(){
+  const T_=TOUR;if(!T_)return;const s=T_.S[T_.i],sp=T_.o.querySelector('.tsp'),c=T_.o.querySelector('.tcard'),el=s[0]&&document.querySelector(s[0]);
+  const vh=innerHeight,r=el?el.getBoundingClientRect():null;
+  if(r){const p=6,top=Math.max(r.top-p,4),h=Math.min(r.bottom+p-top,vh*0.6);sp.className='tsp';sp.style.cssText='left:'+(r.left-p)+'px;top:'+top+'px;width:'+(r.width+p*2)+'px;height:'+Math.max(h,24)+'px'}
+  else{sp.className='tsp none';sp.style.cssText=''}
+  c.style.top='';c.style.bottom='';const ch=c.offsetHeight;
+  if(!r)c.style.top=Math.max(16,(vh-ch)/2)+'px';
+  else{const sb=sp.getBoundingClientRect(),bot=sb.bottom+12;if(bot+ch<vh-8)c.style.top=bot+'px';else if(sb.top-12-ch>8)c.style.top=(sb.top-12-ch)+'px';else c.style.bottom='12px'}
+}
+function tourEnd(done,on){
+  const T_=TOUR;if(!T_)return;TOUR=null;T_.o.remove();
+  if(T_.kind==='welcome'){if(on!==undefined){HELP=on;try{localStorage.setItem('nba-help',on?'1':'0')}catch(e){}}if(T_.opt.onEnd)T_.opt.onEnd(done);
+    if(done)setTimeout(()=>toast(on?'🧭 Dicas ligadas <small style="display:block;font-size:15px">Guia de boas-vindas · +20 XP</small>':'🎓 Guia concluído · +20 XP<small style="display:block;font-size:15px">As dicas ficam em Conta › 🧭 Ajuda</small>','#e8590c',{ms:3000}),250)}
+}
+document.addEventListener('click',e=>{
+  if(!TOUR)return;const b=e.target.closest('.tour [data-tg]');if(!b)return;e.preventDefault();e.stopPropagation();const a=b.dataset.tg;
+  if(a==='next'){if(TOUR.i<TOUR.S.length-1){TOUR.i++;tourShow()}else tourEnd(true)}
+  else if(a==='prev'){if(TOUR.i>0){TOUR.i--;tourShow()}}
+  else if(a==='skip')tourEnd(false);
+  else if(a==='on')tourEnd(true,true);
+  else if(a==='off')tourEnd(true,false);
+  else if(a==='hoff'){tourEnd(false);helpSet(false);toast('Dicas desligadas<small style="display:block;font-size:15px">Para ligar de novo: Conta › 🧭 Ajuda</small>','#e8590c',{ms:2600})}
+},true);
+document.addEventListener('keydown',e=>{if(!TOUR)return;if(e.key==='Escape'){e.preventDefault();tourEnd(false)}else if(e.key==='ArrowRight'&&TOUR.S[TOUR.i][3]!=='fim'){const b=TOUR.o.querySelector('[data-tg=next]');if(b)b.click()}else if(e.key==='ArrowLeft'){const b=TOUR.o.querySelector('[data-tg=prev]');if(b)b.click()}});
+addEventListener('resize',()=>{if(TOUR)tourPos()});addEventListener('scroll',()=>{if(TOUR)requestAnimationFrame(tourPos)},{passive:true,capture:true});
+// Primeiro acesso: espera a tela de entrada sair e as preferências da conta chegarem
+let tourTry=0;window.__nbaT={get EXP(){return EXP},get HELP(){return HELP},get TOURD(){return TOURD},career:u=>career(u),badges:u=>badges(u),setBF:(p,k)=>{BF.uid='u1';BF.players=p;BF.picks=k;bfMemo={}},cnt:()=>[expCount(EXP),EXPF.length]};
+function tourMaybe(){
+  if(TOURD||TOUR)return;tourTry++;
+  const gateOn=WEB&&!$('#gate').hidden,sheet=!$('#sheet').hidden,waitPrefs=WEB&&FBU&&FBOK&&!PREFOK&&tourTry<8;
+  if(gateOn||sheet||waitPrefs||(document.querySelector('.fx')&&tourTry<6)){if(tourTry<200)setTimeout(tourMaybe,1500);return}
+  if(location.hash&&!['#jogos',''].includes(location.hash))location.hash='jogos';
+  tourWelcome();
+}
+// Ganchos das primeiras vezes
+$('#fav').addEventListener('change',()=>{if(fav)expHit('a_fav')});
+$('#thSeg').addEventListener('click',e=>{if(e.target.closest('[data-th]'))expHit('a_tema')});
+document.querySelectorAll('.thBtn').forEach(b=>b.addEventListener('click',()=>expHit('a_tema')));
+$('#somSeg').addEventListener('click',e=>{if(e.target.closest('[data-s]'))expHit('a_som')});
+['#today','#yday'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.closest('.tvb'))expHit('a_assisti');else if(e.target.closest('.g'))expHit('a_jogo')}));
+$('#wkDay').addEventListener('click',e=>{if(e.target.closest('.tvb'))expHit('a_assisti')});
+$('#wk').addEventListener('click',e=>{if(e.target.closest('button'))expHit('a_dia')});
+$('#bW').addEventListener('click',()=>expHit('a_costa'));$('#bE').addEventListener('click',()=>{if(conf==='E')expHit('a_costa')});
+$('#st').addEventListener('click',e=>{if(!e.target.closest('[data-rs]')&&e.target.closest('tr.r'))expHit('a_elenco')});
+$('#stMode').addEventListener('click',e=>{const b=e.target.closest('[data-sm]');if(b&&b.dataset.sm!=='um')expHit('a_stmode')});
+$('#cats').addEventListener('click',e=>{if(e.target.closest('button'))expHit('a_lider')});
+$('#rcats').addEventListener('click',e=>{if(e.target.closest('button'))expHit('a_recorde')});
+$('#rscope').addEventListener('click',e=>{if(e.target.closest('button'))expHit('a_recorde')});
+$('#vf').addEventListener('click',e=>{if(e.target.closest('button'))expHit('a_video')});
+$('#days').addEventListener('click',e=>{if(e.target.closest('button'))expHit('a_rodada')});
+$('#tm').addEventListener('change',()=>expHit('a_grafico'));
+$('#pname').addEventListener('input',()=>expHit('j_nome'));
+['pointerdown','wheel','touchstart','keydown'].forEach(ev=>{$('#wheel').addEventListener(ev,()=>expHit('j_num'),{passive:true});$('#hwheel').addEventListener(ev,()=>expHit('j_cor'),{passive:true})});
+$('#sw').addEventListener('click',e=>{if(e.target.closest('button'))expHit('j_pele')});
+$('#hcats').addEventListener('click',e=>{if(e.target.closest('[data-h]'))expHit('j_cabelo')});
+document.querySelectorAll('.gbtn').forEach(b=>b.addEventListener('click',()=>expHit('j_sexo')));
+$('#vsel').addEventListener('click',e=>{if(e.target.closest('[data-v]'))expHit('j_vista')});$('#pv').addEventListener('click',()=>expHit('j_vista'));
+$('#tabBF').addEventListener('click',e=>{const b=e.target.closest('[data-act]'),a=b&&b.dataset.act;if(a==='w')expHit('b_palpite');else if(a==='create'||a==='join')expHit('b_grupo');else if(a==='copy'||a==='share')expHit('b_convite');else if(e.target.closest('a[href^="https://wa.me"]'))expHit('b_convite')});
+$('#tabCt').addEventListener('click',e=>{const b=e.target.closest('[data-n],[data-th],[data-csec],[data-hl],[data-tour]');if(!b)return;if(b.dataset.hl){helpSet(b.dataset.hl==='1');return}if(b.dataset.tour){$('#sheet').hidden=true;document.body.style.overflow='';if(location.hash&&location.hash!=='#jogos')location.hash='jogos';setTimeout(()=>tourWelcome(true),350);return}if(b.dataset.n==='perm')expHit('a_notif');if(b.dataset.csec){ctSec=b.dataset.csec;ctSecUI();return}if(b.dataset.th){theme=b.dataset.th;try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme();savePrefs()}else if(b.dataset.n==='perm')Notification.requestPermission().then(()=>ntfUI())});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&WEB){if(Date.now()-liveAt>25000)livePoll();if(Date.now()-syncAt>5*60000)espnSync(Date.now()-syncAt>20*60000)}});
 acctUI();if(WEB){try{GUEST=localStorage.getItem('nba-guest')==='1';ACCH=localStorage.getItem('nba-acc')==='1'}catch(e){}gateRender();fbStart();pwaInit();livePoll();ghData().finally(()=>espnSync(true));setInterval(()=>espnSync(false),5*60000);setInterval(()=>espnSync(true),20*60000)}
 document.querySelectorAll('.thBtn').forEach(b=>b.addEventListener('click',()=>{theme=theme==='auto'?'light':theme==='light'?'dark':'auto';try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme();savePrefs()}));applyTheme();
 genUI();somUI();favSel();fixNum();tmSel();skinIcon();today();week();prefsInit();bfInit();yday();table();leaders();feed();cestJ();rounds();route();
 setTimeout(()=>{if($('#v-jogos').classList.contains('on'))celebrate(META.dia,1)},700);
+setTimeout(tourMaybe,2600);
 if(fav){const inW=WEST.some(r=>r[0]===fav);if(inW){conf='W';table()}}
 }
 </script>

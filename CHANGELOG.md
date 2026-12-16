@@ -2,6 +2,23 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.16.3
+
+**Primeiras vezes valem XP e emblemas**
+- Cada tela, aba do menu, seção da Conta e opção (Meu time, visual, som, abrir um jogo, "Assisti?", elenco na Tabela, filtros, itens do Meu jogador, palpite, grupo, convite…) usada pela primeira vez vale **+5 XP**; 41 itens no total. O guia de boas-vindas vale **+20 XP**.
+- Aparece o aviso "🧭 Primeira vez: … +5 XP".
+- Três emblemas novos: **🧭 Explorador** (10 / 25 / todos os itens), **🎨 Estilista** (2 / 4 / 7 itens do Meu jogador) e **🎓 Aluno aplicado** (fez o guia).
+- Fica guardado no aparelho e, no Basketball Friends, na conta (`picks/<id>.x`), então vale no ranking e em todos os aparelhos. Quem ainda não está no Basketball Friends não perde nada: o XP entra quando ele entrar.
+
+**Guia de boas-vindas**
+- No primeiro acesso, um guia de 8 passos destaca o Meu time, as telas, os dias da semana, os jogos, o menu do jogador e a hora da atualização. Dá para voltar, pular ou fechar com Esc.
+- No fim, a pessoa escolhe se quer **dicas em cada tela**.
+
+**Dicas em cada tela (Conta › 🧭 Ajuda)**
+- Nova seção 🧭 Ajuda na Conta: liga ou desliga as dicas, revê o guia de boas-vindas e mostra a lista "Primeiras vezes" (o que já foi explorado e o que falta).
+- Com as dicas ligadas, toda vez que a pessoa abre uma tela (Jogos, Lances, Rodadas, Tabela, Líderes, Recordes, Guia, Conta, Meu jogador e Basketball Friends) aparece um guia rápido dela, com o botão "Desligar as dicas em cada tela".
+- A escolha e o "guia já feito" ficam na conta (`prefs.help`, `prefs.tour`) e valem em todos os aparelhos.
+
 ## 2026.12.16.2
 
 **Tabela**

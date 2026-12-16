@@ -1,6 +1,6 @@
 # NBA no bolso — Documentação técnica
 
-Versão do app: **2026.12.16.2** · Atualizado em 16/12/2026
+Versão do app: **2026.12.16.3** · Atualizado em 16/12/2026
 
 Este documento explica como o NBA no bolso funciona e como montar tudo do zero, à mão ou com outra IA, **sem depender do Claude**. O histórico de versões fica em [`CHANGELOG.md`](../CHANGELOG.md).
 
@@ -163,9 +163,9 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
 | Caminho | Quem lê / escreve | Conteúdo |
 |---|---|---|
 | `allowed/{email}` | administradores; cada pessoa lê o próprio | `by`, `at`, `role` (`user` ou `admin`), `roleBy`, `roleAt` |
-| `data/users/{uid}/prefs` | só a própria pessoa | Meu jogador, Meu time e visual: `fav, skin, name, num, sex, hair, hcol, theme` |
+| `data/users/{uid}/prefs` | só a própria pessoa | Meu jogador, Meu time, visual e ajuda: `fav, skin, name, num, sex, hair, hcol, theme, help, tour` |
 | `players/{uid}` | liberados leem; dono escreve | Basketball Friends: `nick, skin, sex, team, num, groups, by, hair, hcol, since` |
-| `picks/{uid}` | liberados leem; dono escreve | Palpites `r.<data>.g.<VIS-MAN> = {w, m, z, zp, t, l}`, `r.<data>.gold`, jogos assistidos `w.<data>.<VIS-MAN>` |
+| `picks/{uid}` | liberados leem; dono escreve | Palpites `r.<data>.g.<VIS-MAN> = {w, m, z, zp, t, l}`, `r.<data>.gold`, jogos assistidos `w.<data>.<VIS-MAN>`, primeiras vezes `x.<chave> = hora` |
 | `groups/{gid}` | liberados leem; dono administra | `name, owner, created, codes` |
 
 **Perfis de acesso** (painel `#admin`, aba Conta › Administração):
@@ -193,6 +193,8 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
 
 - Tema claro/escuro/automático: guardado no aparelho (`nba-theme`, aplicado por um script no `<head>`) e na conta (`prefs.theme`). Com login, a mudança chega aos outros aparelhos na hora (`onSnapshot` do documento de preferências e nova leitura ao voltar para o app; `prefTheme()`).
 - Barra superior no visual Automático com Meu time: `topBar()` põe a classe `tbar` no `header.top` com `--tb-bg` (cor do time, `T`), `--tb-bd` (cor secundária, `TRIM`) e `--tb-fg` (branco ou preto pelo contraste, `hexLum`); também troca a `meta theme-color`.
+- Primeiras vezes: catálogo `EXPF` (41 itens, chaves `v_` telas, `m_` abas do menu, `c_` seções da Conta, `a_` opções, `j_` Meu jogador, `b_` Basketball Friends, `g_tour` guia). `expHit(chave)` grava em `EXP` (localStorage `nba-exp`) e mostra o aviso; `expSync()` junta com `picks/<id>.x` (Basketball Friends). `career()` soma 5 XP por item (20 no `g_tour`); `badges()` tem `explorador`, `estilista` e `aluno`.
+- Guia: motor `tourRun(passos,opções)` (destaque com sombra, cartão com Voltar/Próximo/Pular, Esc fecha), `tourWelcome()` no primeiro acesso (`tourMaybe()` espera a tela de entrada e as preferências), `GUIDE[tela]` com as dicas por tela e `helpScreen()` chamado em `route()` e `bfTab()` quando `HELP` está ligado. Preferências `prefs.help` e `prefs.tour` (e `nba-help`, `nba-tour` no aparelho). Seção Conta › 🧭 Ajuda (`helpUI()`).
 - Tabela: opções `☝️ Um por vez`, `📂 Abrir todos` e `📁 Recolher todos` (`stSetMode`, `stMode`, travadas por `stBusy` durante 450 ms).
 - Meu time: os blocos do time ganham uma linha laranja que corre em volta (40% do contorno, `@property --snk` + `conic-gradient` + máscara). Com "reduzir movimento" o contorno fica parado.
 - Alertas (`toast(html, cor, {shake, ms})`): o aviso "Um jogo de cada vez" treme e fica 3 s.
