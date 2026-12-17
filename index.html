@@ -1081,7 +1081,7 @@ const T={ATL:['Atlanta Hawks','#e03a3e'],BOS:['Boston Celtics','#007a33'],BKN:['
 // [time, V, D, %, JA, casa, fora, pontos feitos, pontos sofridos, sequência, últimos 10]
 // DADOS-INICIO
 // META: carimbo e rótulos de data. dia = data (AAAA-MM-DD, Brasília) dos jogos de "hoje"; ontemDia = data (AAAA-MM-DD, EUA) da rodada de "ontem".
-const META={stamp:'Dados de quarta-feira, 16/12/2026, 21:43 (Brasília)',dia:'2026-12-16',ontemDia:'2026-12-15',hoje:'qua, 16/12',ontem:'ter, 15/12',tabela:'após a rodada de 15/12',lideres:'média por jogo, até 14/12',nota:'Placares ao vivo coletados por volta das 21:43 (Brasília). Toque num jogo para ver detalhes e os pontos de cada quarto.'};
+const META={stamp:'Dados de quarta-feira, 16/12/2026, 22:43 (Brasília)',dia:'2026-12-16',ontemDia:'2026-12-15',hoje:'qua, 16/12',ontem:'ter, 15/12',tabela:'após a rodada de 15/12',lideres:'média por jogo, até 15/12',nota:'Placares parciais coletados por volta das 22:42 (Brasília). Toque num jogo para ver detalhes e os pontos de cada quarto.'};
 
 // EAST/WEST: [sigla, V, D, '%', 'JA', 'casa', 'fora', pontos feitos, pontos sofridos, 'W3'/'L2' sequência, 'últimos 10'], em ordem de classificação.
 // TODAY: {t:'HH:MM' (Brasília), d?:'AAAA-MM-DD' se diferente de META.dia, a:visitante, h:mandante, arena, tv, info, snap?:{a,h,txt} parcial ao vivo, fin?:{a,h} placar final, q?:[[pontos por quarto do visitante até agora],[do mandante]]}
@@ -1093,17 +1093,17 @@ const WEST=[['SAS',22,5,'.815','-','11-3','11-2',117.2,107.0,'W5','8-2'],['LAL',
 
 
 const TODAY=[
- {t:'21:00',a:'WAS',h:'BOS',arena:'TD Garden, Boston',tv:'ESPN (EUA)',info:'Os líderes do Leste (18-8) buscam a 7ª vitória seguida contra os Wizards (9-17), que perderam a 2ª seguida. Na segunda-feira, Boston venceu Washington por 134 a 103.',snap:{a:27,h:33,txt:'1º quarto, 1:59'},q:[[27],[33]]},
- {t:'21:00',a:'LAC',h:'CHA',arena:'Spectrum Center, Charlotte',tv:'NBA League Pass',info:'Os Hornets (7-17) tentam a 3ª vitória seguida contra os Clippers (5-19), que perderam as últimas 4 e venceram só 1 dos últimos 10 jogos.',snap:{a:34,h:37,txt:'2º quarto, 9:15'},q:[[27,7],[35,2]]},
- {t:'21:00',a:'PHX',h:'DET',arena:'Little Caesars Arena, Detroit',tv:'NBA League Pass',info:'Os Pistons (15-10) querem encerrar uma sequência de 2 derrotas contra os Suns (11-14), que venceram o último jogo.',snap:{a:27,h:27,txt:'1º quarto, 1:00'},q:[[27],[27]]},
- {t:'21:00',a:'GSW',h:'IND',arena:'Gainbridge Fieldhouse, Indianápolis',tv:'NBA League Pass',info:'Os Warriors (14-11) venceram só 4 dos 13 jogos fora de casa. Os Pacers (10-15) vêm de vitória.',snap:{a:28,h:35,txt:'2º quarto, 10:01'}},
- {t:'21:00',a:'CLE',h:'ORL',arena:'Kia Center, Orlando',tv:'NBA League Pass',info:'Os Cavaliers (10-16) perderam as últimas 4 e jogam no dia seguinte à derrota para os Spurs. O Magic (13-11) venceu os últimos 2.',snap:{a:32,h:20,txt:'início do 2º quarto'},q:[[32,0],[20,0]]},
- {t:'21:30',a:'DAL',h:'BKN',arena:'Barclays Center, Brooklyn',tv:'NBA League Pass',info:'Os Mavericks (14-10) vêm de 2 vitórias seguidas; os Nets (9-16) venceram os Pistons no último segundo na segunda-feira.',snap:{a:4,h:2,txt:'1º quarto, 10:55'},q:[[4],[2]]},
- {t:'21:30',a:'SAS',h:'TOR',arena:'Scotiabank Arena, Toronto',tv:'NBA League Pass',info:'Os Spurs (22-5), melhor campanha da liga, jogam pela 2ª noite seguida e buscam a 6ª vitória em sequência. Os Raptors (10-15) perderam os últimos 2.',snap:{a:0,h:0,txt:'1º quarto, 12:00'},q:[[0],[0]]},
- {t:'22:00',a:'UTA',h:'CHI',arena:'United Center, Chicago',tv:'NBA League Pass',info:'Duelo de times que vêm de derrota: o Jazz (7-20) perdeu os últimos 2 e os Bulls (10-15), o último.'},
- {t:'22:00',a:'MIA',h:'MEM',arena:'FedExForum, Memphis',tv:'NBA League Pass',info:'O Heat (17-8) venceu os últimos 3 e 8 dos últimos 10. Os Grizzlies (18-9) vêm de 2 vitórias, a última com 44 pontos de Cedric Coward.'},
- {t:'22:00',a:'NYK',h:'NOP',arena:'Smoothie King Center, Nova Orleans',tv:'NBA League Pass',info:'Os Knicks (14-12), atuais campeões, vêm da vitória em Houston. Os Pelicans (8-19) perderam para os Lakers no último jogo.'},
- {t:'22:00',a:'SAC',h:'OKC',arena:'Paycom Center, Oklahoma City',tv:'NBA League Pass',info:'O Thunder (13-12) tenta a 3ª vitória seguida contra os Kings (3-21), pior campanha da NBA.'},
+ {t:'21:00',a:'WAS',h:'BOS',arena:'TD Garden, Boston',tv:'ESPN (EUA)',info:'Os líderes do Leste (18-8) buscam a 7ª vitória seguida contra os Wizards (9-17), que perderam a 2ª seguida. Na segunda-feira, Boston venceu Washington por 134 a 103.',snap:{a:62,h:68,txt:'em andamento'}},
+ {t:'21:00',a:'LAC',h:'CHA',arena:'Spectrum Center, Charlotte',tv:'NBA League Pass',info:'Os Hornets (7-17) tentam a 3ª vitória seguida contra os Clippers (5-19), que perderam as últimas 4 e venceram só 1 dos últimos 10 jogos.',snap:{a:57,h:66,txt:'em andamento'}},
+ {t:'21:00',a:'PHX',h:'DET',arena:'Little Caesars Arena, Detroit',tv:'NBA League Pass',info:'Os Pistons (15-10) querem encerrar uma sequência de 2 derrotas contra os Suns (11-14), que venceram o último jogo.',snap:{a:66,h:54,txt:'em andamento'}},
+ {t:'21:00',a:'GSW',h:'IND',arena:'Gainbridge Fieldhouse, Indianápolis',tv:'NBA League Pass',info:'Os Warriors (14-11) venceram só 4 dos 13 jogos fora de casa. Os Pacers (10-15) vêm de vitória.',snap:{a:62,h:79,txt:'em andamento'}},
+ {t:'21:00',a:'CLE',h:'ORL',arena:'Kia Center, Orlando',tv:'NBA League Pass',info:'Os Cavaliers (10-16) perderam as últimas 4 e jogam no dia seguinte à derrota para os Spurs. O Magic (13-11) venceu os últimos 2.',snap:{a:67,h:49,txt:'em andamento'}},
+ {t:'21:30',a:'DAL',h:'BKN',arena:'Barclays Center, Brooklyn',tv:'NBA League Pass',info:'Os Mavericks (14-10) vêm de 2 vitórias seguidas; os Nets (9-16) venceram os Pistons no último segundo na segunda-feira.',snap:{a:37,h:21,txt:'em andamento'}},
+ {t:'21:30',a:'SAS',h:'TOR',arena:'Scotiabank Arena, Toronto',tv:'NBA League Pass',info:'Os Spurs (22-5), melhor campanha da liga, jogam pela 2ª noite seguida e buscam a 6ª vitória em sequência. Os Raptors (10-15) perderam os últimos 2.',snap:{a:43,h:43,txt:'em andamento'}},
+ {t:'22:00',a:'UTA',h:'CHI',arena:'United Center, Chicago',tv:'NBA League Pass',info:'Duelo de times que vêm de derrota: o Jazz (7-20) perdeu os últimos 2 e os Bulls (10-15), o último.',snap:{a:28,h:36,txt:'em andamento'}},
+ {t:'22:00',a:'MIA',h:'MEM',arena:'FedExForum, Memphis',tv:'NBA League Pass',info:'O Heat (17-8) venceu os últimos 3 e 8 dos últimos 10. Os Grizzlies (18-9) vêm de 2 vitórias, a última com 44 pontos de Cedric Coward.',snap:{a:28,h:18,txt:'em andamento'}},
+ {t:'22:00',a:'NYK',h:'NOP',arena:'Smoothie King Center, Nova Orleans',tv:'NBA League Pass',info:'Os Knicks (14-12), atuais campeões, vêm da vitória em Houston. Os Pelicans (8-19) perderam para os Lakers no último jogo.',snap:{a:39,h:30,txt:'em andamento'}},
+ {t:'22:00',a:'SAC',h:'OKC',arena:'Paycom Center, Oklahoma City',tv:'NBA League Pass',info:'O Thunder (13-12) tenta a 3ª vitória seguida contra os Kings (3-21), pior campanha da NBA.',snap:{a:25,h:26,txt:'em andamento'}},
  {t:'22:30',a:'MIL',h:'HOU',arena:'Toyota Center, Houston',tv:'NBA League Pass',info:'Os Rockets (19-7) venceram 13 dos 15 jogos em casa e querem encerrar uma sequência de 2 derrotas. Os Bucks (5-22) perderam os últimos 4.'},
  {t:'23:30',a:'LAL',h:'MIN',arena:'Target Center, Minneapolis',tv:'ESPN (EUA)',info:'Duelo entre o 2º (Lakers, 19-6) e o 3º (Timberwolves, 20-7) do Oeste. Luka Dončić, cestinha da liga, é dúvida por uma contusão na panturrilha direita; ele desfalcou os Lakers nos últimos 2 jogos.'}
 ];
@@ -1132,11 +1132,11 @@ const VIDS=[
 ];
 
 const LEAD={
- 'Pontos':{u:'PTS',en:'PTS',l:[['Luka Dončić','LAL',35.9],['Victor Wembanyama','SAS',32.2],['Shai Gilgeous-Alexander','OKC',31.3],['Scottie Barnes','TOR',28.7],['Giannis Antetokounmpo','MIA',27.9]]},
- 'Rebotes':{u:'REB',en:'REB',l:[['Karl-Anthony Towns','NYK',13.2],['Domantas Sabonis','SAC',12.9],['Giannis Antetokounmpo','MIA',12.7],['Victor Wembanyama','SAS',12.4],['Donovan Clingan','POR',11.2]]},
- 'Assistências':{u:'AST',en:'AST',l:[['Nikola Jokić','DEN',8.9],['Josh Giddey','CHI',8.9],['Davion Mitchell','MIA',8.8],['Trae Young','WAS',8.8],['Luka Dončić','LAL',7.9]]},
+ 'Pontos':{u:'PTS',en:'PTS',l:[['Luka Dončić','LAL',35.9],['Victor Wembanyama','SAS',32.4],['Shai Gilgeous-Alexander','OKC',31.3],['Scottie Barnes','TOR',28.7],['Giannis Antetokounmpo','MIA',27.9]]},
+ 'Rebotes':{u:'REB',en:'REB',l:[['Karl-Anthony Towns','NYK',13.2],['Domantas Sabonis','SAC',12.9],['Giannis Antetokounmpo','MIA',12.7],['Victor Wembanyama','SAS',12.4],['Isaiah Hartenstein','OKC',11.1]]},
+ 'Assistências':{u:'AST',en:'AST',l:[['Josh Giddey','CHI',8.9],['Davion Mitchell','MIA',8.8],['Nikola Jokić','DEN',8.8],['Trae Young','WAS',8.8],['Luka Dončić','LAL',7.9]]},
  'Roubos':{u:'ROB',en:'STL',l:[['Dyson Daniels','ATL',2.8],['Matisse Thybulle','LAL',2.3],['Cooper Flagg','DAL',2.1],['Luka Dončić','LAL',1.9],['Paul George','BOS',1.9]]},
- 'Tocos':{u:'TOC',en:'BLK',l:[['Victor Wembanyama','SAS',3.7],['Walker Kessler','LAL',2.1],['Donovan Clingan','POR',2.1],['Aday Mara','OKC',1.6],['Daniel Gafford','DAL',1.6]]},
+ 'Tocos':{u:'TOC',en:'BLK',l:[['Victor Wembanyama','SAS',3.5],['Walker Kessler','LAL',2.1],['Donovan Clingan','POR',2.0],['Aday Mara','OKC',1.6],['Daniel Gafford','DAL',1.6]]},
  'Bolas de 3':{u:'3PT',en:'3PM',tot:1,l:[['Luka Dončić','LAL',96],['Desmond Bane','ORL',95],['Klay Thompson','MIA',87],['Michael Porter Jr.','NOP',80],['Nickeil Alexander-Walker','ATL',78]]}
 };
 
