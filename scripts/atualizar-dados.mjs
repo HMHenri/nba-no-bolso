@@ -33,3 +33,7 @@ if (prev && !mudou(prev, out)) {
   fs.writeFileSync(FILE, JSON.stringify(out));
   console.log('Gravado ' + FILE + ' (' + out.games.length + ' jogos, ' + Object.keys(out.cest).length + ' dias de cestinhas).');
 }
+// Horários de início num arquivo à parte (lido pelo site e pelo link do Claude, caminho relativo data/horarios.json).
+const HFILE = 'data/horarios.json', hor = JSON.stringify({ v: 1, tips: out.tips || {} });
+let hPrev = ''; try { hPrev = fs.readFileSync(HFILE, 'utf8'); } catch (e) { }
+if (hPrev !== hor && Object.keys(out.tips || {}).length) { fs.writeFileSync(HFILE, hor); console.log('Gravado ' + HFILE + ' (' + Object.keys(out.tips).length + ' horários).'); }

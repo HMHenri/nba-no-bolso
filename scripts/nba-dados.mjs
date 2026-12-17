@@ -14,7 +14,7 @@ const fmtD = (ms, tz) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 
 const fmtT = ms => new Intl.DateTimeFormat('pt-BR', { timeZone: BR, hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ms));
 const addD = (d, n) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
 const r1 = v => Math.round(v * 10) / 10;
-const REV = 2; // versão do formato/lógica de data/nba.json
+const REV = 3; // versão do formato/lógica de data/nba.json (3: horários de início em tips)
 
 const LCAT = [
   ['Pontos', 'offensive.avgPoints', 'offensive', 'avgPoints', 0],
@@ -36,6 +36,8 @@ export async function coletar(prev, getJson, opts = {}) {
     temporadaInicio: seasonStart,
     games: prev && Array.isArray(prev.games) ? prev.games.slice() : [],
     cest: prev && prev.cest ? { ...prev.cest } : {},
+    // horário de início de cada jogo da temporada: 'AAAA-MM-DD|VIS-MAN' (data dos EUA) -> milissegundos. Usado na regra "um jogo de cada vez" do Assisti.
+    tips: prev && prev.tips ? { ...prev.tips } : {},
     east: prev ? prev.east : null, west: prev ? prev.west : null,
     lead: prev ? prev.lead : null, week: prev ? prev.week : null,
     elenco: prev ? prev.elenco : '',
@@ -72,6 +74,7 @@ export async function coletar(prev, getJson, opts = {}) {
       };
     }).filter(Boolean);
   }
+  for (const d of Object.keys(board)) for (const ev of board[d]) if (ev.ms) out.tips[d + '|' + ev.a + '-' + ev.h] = ev.ms;
   let added = 0;
   for (const d of Object.keys(board)) {
     for (const ev of board[d]) {
