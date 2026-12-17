@@ -70,7 +70,7 @@ button,select{font:inherit;color:inherit}
       <section class="ctS" data-sec="ajuda" hidden><h4>🧭 Ajuda</h4><div class="swl">Dicas em cada tela</div><div class="seg3 two" id="hlpSeg" role="group" aria-label="Dicas em cada tela"><button type="button" data-hl="1">✅ Ligadas</button><button type="button" data-hl="0">Desligadas</button></div><p class="note">Ligadas: toda vez que você abrir uma tela (Jogos, Tabela, Meu jogador…), aparece um guia rápido mostrando o que dá para fazer nela.</p><div class="bfbtns"><button type="button" class="bfbtn" data-tour="1">▶️ Ver o guia de boas-vindas de novo</button></div>
       <details class="hlpG"><summary>📖 O que tem em cada tela</summary>
       <p><b>Topo</b> · ⭐ nível com a barra até o próximo, 🔥 dias seguidos e 📺 jogos assistidos (toque para ver os níveis). Embaixo, a temporada fica fixa à esquerda e uma esteira mostra o Meu time no dia escolhido em Jogos (hoje, por padrão): jogo ou resultado, chance de vitória, ginásio e TV, último e próximo jogo, campanha, sequência, casa e fora, pontos e cestinhas. Toque na esteira para pausar e toque de novo para continuar. Ela fica girando as mesmas informações e só troca quando surge algo novo do dia (no fim da volta) ou quando você escolhe outro dia. ⭐ Meu time pinta o app nas cores do time.</p>
-      <p><b>Jogos</b> · dias da semana, jogos de hoje (toque para o placar por quarto; antes do jogo, a chance de vitória), 📺 "Assisti?" (vale XP) e resultados de ontem.</p>
+      <p><b>Jogos</b> · dias da semana, jogos de hoje (toque para o placar por quarto; antes do jogo, a chance de vitória), 📺 "Assisti?" (vale XP e moedas; mais de um jogo no mesmo dia só se não forem no mesmo horário) e resultados de ontem.</p>
       <p><b>Cartas</b> · abra a 🎁 caixa diária (grátis) e as caixas da loja para ganhar partes das cartas dos jogadores; complete cartas Comuns (3 partes), Raras (4), Épicas (5) e Lendárias (6). Moedas 🪙 vêm de tudo o que você faz, inclusive do que já tinha feito antes: palpite certo (3), margem certa (2), acerto contra a estatística (5), dia perfeito (20), 1º/2º/3º do dia no grupo (30/15/8), 1º da semana no grupo (100), jogo assistido (3), cada nível (100), nível de emblema (50), primeira vez (10), missões diárias e cartas completas. O extrato completo fica em Cartas › Regras. Emblema 🃏 Colecionador de cartas.</p>
       <p><b>Lances</b> · vídeos oficiais, com filtros. <b>Rodadas</b> · resultados, cestinhas e gráfico de um time. <b>Tabela</b> · Costa Leste e Oeste; toque num time para o elenco; Um por vez, Abrir todos e Recolher todos. <b>Líderes</b> e <b>Recordes</b> · escolha a estatística. <b>Comparar</b> · escolha time e jogador dos dois lados; Comparação da temporada (com Temporada X e Temporada Y, uma para cada jogador) ou Pontos totais da carreira (com "Todos os jogadores existentes?": Sim traz todos que já jogaram pelo time, com busca pelo nome); cartas nas cores dos times, barras com quem leva vantagem em cada estatística e 👑 coroa para o vencedor da comparação. <b>Guia</b> · índice de tópicos no topo, com regras, pontos, faltas, posições, temporada, tabela, estatísticas, termos, draft e horários, sempre com exemplos. No celular, arraste a barra de abas para ver todas.</p>
       <p><b>Meu jogador</b> · nome, número (joinha), cor do cabelo (olha para cima), rosto com 10 expressões (cada uma com a sua reação), pele (dois joinhas), 👟 30 tênis e 🏀 14 bolas (arraste; 🎲 Aleatório diário troca todo dia sem repetir), Frente/Costas/Lado, sexo, 🎲 Aleatório, penteado e som da torcida. Vitória e derrota usam o seu visual, o tênis e a bola.</p>
@@ -838,7 +838,7 @@ header .fav select:hover,header .fav select:focus,header .fav select:active{back
 header .fav select option{background:#111;color:#fff}
 .tvb{position:relative;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:2px 10px 2px 6px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mut);font:700 13px Barlow,sans-serif;cursor:pointer;overflow:visible}
 .tvb svg{width:30px;height:26px;display:block}
-.tvb.on{border-color:var(--org);color:var(--org);background:var(--org2)}
+.tvb.on{border-color:var(--org);color:var(--org);background:var(--org2)}.tvb.clash{border-style:dashed;border-color:#8a8a8f;color:var(--mut);background:transparent;opacity:.85}
 .pop{position:absolute;left:14px;top:4px;font-size:15px;pointer-events:none;animation:pop 1.1s ease-out both}
 @keyframes pop{0%{transform:translate(0,0) scale(.5);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1.1);opacity:0}}
 :root{--faces:url("img/jogadores.webp")}
@@ -1710,7 +1710,7 @@ function today(){
 // ===== Assisti ao jogo: TV com balde de pipoca (XP e emblemas no Basketball Friends) =====
 let WLOC={},watchTold=0;try{WLOC=JSON.parse(localStorage.getItem('nba-watch')||'{}')||{}}catch(e){}
 const tvSvg=on=>'<svg viewBox="0 0 40 34" aria-hidden="true"><path d="M14 2l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="2" y="8" width="36" height="24" rx="5" fill="'+(on?'#1d1a18':'none')+'" stroke="currentColor" stroke-width="2.2"/><path d="M14 17h12l-2 13h-8z" fill="'+(on?'#fff':'none')+'" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M16.6 17.5l1.2 12M20 17.5v12M23.4 17.5l-1.2 12" stroke="'+(on?'#d62d20':'currentColor')+'" stroke-width="1.5"/><circle cx="16" cy="15" r="2.4" fill="'+(on?'#ffe9a8':'none')+'" stroke="currentColor" stroke-width="1.1"/><circle cx="20" cy="13.4" r="2.6" fill="'+(on?'#fff6d6':'none')+'" stroke="currentColor" stroke-width="1.1"/><circle cx="24" cy="15" r="2.4" fill="'+(on?'#ffe9a8':'none')+'" stroke="currentColor" stroke-width="1.1"/></svg>';
-const tvInner=on=>tvSvg(on)+'<span>'+(on?'Assisti':'Assisti?')+'</span>';
+const tvInner=(on,cl)=>tvSvg(on)+'<span>'+(cl?'⚠️ Mesmo horário':on?'Assisti':'Assisti?')+'</span>';
 const wCloud=()=>!!(BF.ok&&BF.uid&&BF.players[BF.uid]&&bfReady());
 function isWatched(d,k){if(wCloud())return !!(((((BF.picks[BF.uid]||{}).w)||{})[d]||{})[k]);return !!((WLOC[d]||{})[k])}
 function tipOf(d,k){
@@ -1719,18 +1719,26 @@ function tipOf(d,k){
   const w=(typeof WEEK!=='undefined'?WEEK:[]).find(x=>x[0]===d&&x[2]+'-'+x[3]===k);if(w)return new Date((w[4]?addD(d,1):d)+'T'+w[1]+':00-03:00').getTime();
   return 0;
 }
+// Um jogo de cada vez: dois jogos marcados que começam no MESMO horário (ex.: 21:00 e 21:00) contam uma vez só. 21:00 e 21:30 pode.
+// Horário desconhecido não bloqueia (não dá para saber); a temporada inteira vem de data/horarios.json.
+const WGAP=60000; // menos de 1 minuto de diferença no início = mesmo horário
+function wValid(d,o){const ks=Object.keys(o||{}).filter(k=>o[k]);if(ks.length<2)return ks;const t=ks.map(k=>[k,tipOf(d,k)]),keep=[];let last=-1e15;
+  t.filter(x=>x[1]).sort((a,b)=>a[1]-b[1]).forEach(([k,ms])=>{if(ms-last>=WGAP){keep.push(k);last=ms}});return keep.concat(t.filter(x=>!x[1]).map(x=>x[0]))}
+function wObj(d){return wCloud()?((((BF.picks[BF.uid]||{}).w)||{})[d]||{}):(WLOC[d]||{})}
+function wClash(d,k){const o=wObj(d);return !!o[k]&&!wValid(d,o).includes(k)}
 function watchedOn(d){const o=wCloud()?((((BF.picks[BF.uid]||{}).w)||{})[d]||{}):(WLOC[d]||{});return Object.keys(o).filter(k=>o[k])}
 function nightGameOld(d,k){const g=TODAY.find(x=>x.a+'-'+x.h===k);if(g&&d===META.dia)return !!(g.d&&g.d!==META.dia);const w=(typeof WEEK!=='undefined'?WEEK:[]).find(x=>x[0]===d&&x[2]+'-'+x[3]===k);return !!(w&&w[4])}
-function tvBtn(d,k){const on=isWatched(d,k);return '<button type="button" class="tvb'+(on?' on':'')+'" data-d="'+d+'" data-k="'+k+'" aria-pressed="'+on+'" aria-label="Assisti a este jogo">'+tvInner(on)+'</button>'}
-function tvSync(){document.querySelectorAll('.tvb').forEach(b=>{const on=isWatched(b.dataset.d,b.dataset.k);if(b.classList.contains('on')!==on){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.innerHTML=tvInner(on)}})}
+function tvBtn(d,k){const on=isWatched(d,k),cl=on&&wClash(d,k);return '<button type="button" class="tvb'+(on?' on':'')+(cl?' clash':'')+'" data-d="'+d+'" data-k="'+k+'" aria-pressed="'+on+'" aria-label="'+(cl?'Marcado, mas passou no mesmo horário de outro jogo e não conta. Toque para desmarcar':'Assisti a este jogo')+'">'+tvInner(on,cl)+'</button>'}
+function tvSync(){document.querySelectorAll('.tvb').forEach(b=>{if(b.dataset.arm==='1')return;const on=isWatched(b.dataset.d,b.dataset.k),cl=on&&wClash(b.dataset.d,b.dataset.k);if(b.classList.contains('on')!==on||b.classList.contains('clash')!==cl){b.classList.toggle('on',on);b.classList.toggle('clash',cl);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',cl?'Marcado, mas passou no mesmo horário de outro jogo e não conta. Toque para desmarcar':'Assisti a este jogo');b.innerHTML=tvInner(on,cl)}})}
 function popcorn(btn){if(RM)return;for(let i=0;i<8;i++){const p=document.createElement('span');p.className='pop';p.textContent=i===4?'🏀':'🍿';p.style.setProperty('--dx',(Math.random()*70-35).toFixed(0)+'px');p.style.setProperty('--dy',(-40-Math.random()*30).toFixed(0)+'px');p.style.setProperty('--r',(Math.random()*260-130).toFixed(0)+'deg');p.style.animationDelay=(i*50)+'ms';btn.appendChild(p);setTimeout(()=>p.remove(),1500)}}
 function nightGame(d,k){const t=tipOf(d,k);if(t)return new Date(t-3*36e5).toISOString().slice(0,10)!==d;return nightGameOld(d,k)}
 function watchToggle(btn){
   const d=btn.dataset.d,k=btn.dataset.k,was=isWatched(d,k);
-  if(was&&btn.dataset.arm!=='1'){btn.dataset.arm='1';btn.classList.add('arm');btn.innerHTML=tvSvg(true)+'<span>Desmarcar?</span>';clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.dataset.arm='';btn.classList.remove('arm');btn.innerHTML=tvInner(isWatched(d,k))},3500);return}
-  btn.dataset.arm='';btn.classList.remove('arm');clearTimeout(btn._t);
-  if(!was){const t=tipOf(d,k);if(t){const clash=watchedOn(d).filter(x=>x!==k).find(x=>{const u=tipOf(d,x);return u&&Math.abs(u-t)<150*60000});
-    if(clash){const ab=clash.split('-');toast('📺 Um jogo de cada vez<small>Você já marcou '+esc(short(ab[0]))+' × '+esc(short(ab[1]))+', que passou no mesmo horário. Não dá para assistir a dois jogos ao mesmo tempo.</small>','#3a3a3c',{shake:true,ms:3000});btn.classList.add('shake');setTimeout(()=>btn.classList.remove('shake'),500);return}}}
+  if(was&&btn.dataset.arm!=='1'){if(wClash(d,k))toast('📺 Mesmo horário<small>Este jogo passou no mesmo horário de outro que você marcou, então não conta. Toque de novo para desmarcar.</small>','#3a3a3c',{ms:3500});
+    btn.dataset.arm='1';btn.classList.add('arm');btn.innerHTML=tvSvg(true)+'<span>Desmarcar?</span>';clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.dataset.arm='';btn.classList.remove('arm');btn.innerHTML=tvInner(isWatched(d,k),wClash(d,k))},3500);return}
+  btn.dataset.arm='';btn.classList.remove('arm');clearTimeout(btn._t);setTimeout(tvSync,0);
+  if(!was){const t=tipOf(d,k);if(t){const clash=wValid(d,wObj(d)).filter(x=>x!==k).find(x=>{const u=tipOf(d,x);return u&&Math.abs(u-t)<WGAP});
+    if(clash){const ab=clash.split('-');toast('📺 Um jogo de cada vez<small>Você já marcou '+esc(short(ab[0]))+' × '+esc(short(ab[1]))+', que começou no mesmo horário. Jogos em horários diferentes (ex.: 21:00 e 21:30) podem.</small>','#3a3a3c',{shake:true,ms:3000});btn.classList.add('shake');setTimeout(()=>btn.classList.remove('shake'),500);return}}}
   const on=!was,v=on?(nightGame(d,k)?2:1):null,cloud=wCloud()&&!BF.ro;
   WLOC[d]=WLOC[d]||{};if(on)WLOC[d][k]=v;else delete WLOC[d][k];try{localStorage.setItem('nba-watch',JSON.stringify(WLOC))}catch(e){}
   if(cloud){const P=BF.picks[BF.uid]||{};BF.picks[BF.uid]=Object.assign({},P,{w:Object.assign({},P.w,{[d]:Object.assign({},(P.w||{})[d],{[k]:v})})});writePick(d,{w:{[d]:{[k]:v}}});bfMemo={}}
@@ -2658,6 +2666,8 @@ function instOpen(){
 // ===== Dados direto da ESPN (só no site): classificação, resultados, jogos do dia, agenda e líderes =====
 // Grátis e sem gastar a atualização do Claude. Se a ESPN falhar, ficam valendo os dados que vieram do Claude.
 const ETZ='America/New_York',BTZ='America/Sao_Paulo',TIPS={};
+async function horLoad(){try{const j=await fetch('data/horarios.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null);if(!j||!j.tips)return;let n=0;
+  Object.entries(j.tips).forEach(([k,v])=>{if(!TIPS[k]&&v){TIPS[k]=+v;n++}});if(n){bfMemo={};tvSync();try{progUI()}catch(e){}}}catch(e){}}
 let syncAt=0,syncBusy=false;
 const fmtD=(ms,tz)=>new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms));
 const fmtT=ms=>new Intl.DateTimeFormat('pt-BR',{timeZone:BTZ,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(ms));
@@ -3756,7 +3766,7 @@ function coinsEarned(){
   try{if(me){const c=career(BF.uid),k=coinBF(BF.uid),B=badges(BF.uid),bv=id=>(B.find(b=>b.id===id)||{}).v||0;Object.assign(n,k);
     n.diaP=c.played.size;n.seqP=c.sb||0;n.dinastia=bv('dinastia');n.convite=bv('anfitriao');n.convidado=bv('convidado');
     n.assisti=c.wN;n.sofa=c.wFav;n.coruja=c.wNight;n.seqW=c.wsb||0;n.emblema=B.filter(b=>b.id!=='emblemas').reduce((a,b)=>a+b.t,0)}
-  else{Object.keys(WLOC||{}).forEach(d=>Object.keys(WLOC[d]||{}).forEach(g=>{const v=WLOC[d][g];if(!v)return;n.assisti++;if(v===2)n.coruja++;if(fav&&g.split('-').includes(fav))n.sofa++}))}}catch(e){}
+  else{Object.keys(WLOC||{}).forEach(d=>wValid(d,WLOC[d]||{}).forEach(g=>{const v=WLOC[d][g];if(!v)return;n.assisti++;if(v===2)n.coruja++;if(fav&&g.split('-').includes(fav))n.sofa++}))}}catch(e){}
   try{n.nivel=Math.max(0,myProg().lv-1)}catch(e){}
   try{n.primeira=expCount(EXP)}catch(e){}
   n.bonus=CARDS.bonus||0;
@@ -4034,7 +4044,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.16.16';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.17';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // ===== Dados guardados no repositório (data/nba.json), atualizados sozinhos pela GitHub Action =====
 let GH=null;
 async function ghData(){
@@ -4105,7 +4115,7 @@ function career(uid){
     if(L.length&&L.at(-1)===META.dia&&!played.has(META.dia)&&roundGames(META.dia).some(g=>!locked(g)))L=L.slice(0,-1);
     L.forEach(d=>{if(played.has(d)){run++;const b=(run===3?10:0)+(run===7?25:0)+(run%15===0?50:0);xp+=b;sb+=b;if(run>best)best=run}else run=0})}
   const W=((BF.picks[uid]||{}).w)||{},tm=(BF.players[uid]||{}).team;let wN=0,wNight=0,wFav=0,wRun=0,wBest=0;const wd=new Set();
-  Object.keys(W).forEach(dd=>{const o=W[dd]||{};Object.keys(o).forEach(k=>{const v=o[k];if(!v)return;wN++;wd.add(dd);if(v===2)wNight++;if(tm&&k.split('-').includes(tm))wFav++})});
+  Object.keys(W).forEach(dd=>{const o=W[dd]||{};wValid(dd,o).forEach(k=>{const v=o[k];if(!v)return;wN++;wd.add(dd);if(v===2)wNight++;if(tm&&k.split('-').includes(tm))wFav++})});
   xp+=wN*3;
   if(wd.size){let L=allDates().filter(dd=>dd>=[...wd].sort()[0]&&dd<=META.dia&&roundGames(dd).length);if(L.length&&L.at(-1)===META.dia&&!wd.has(META.dia))L=L.slice(0,-1);
     L.forEach(dd=>{if(wd.has(dd)){wRun++;const b=(wRun===3?10:0)+(wRun===7?25:0)+(wRun%15===0?50:0);xp+=b;wsb+=b;if(wRun>wBest)wBest=wRun}else wRun=0})}
@@ -4196,7 +4206,7 @@ function myProg(){
   const me=BF.ok&&BF.uid&&BF.players&&BF.players[BF.uid];let xp=0,streak=0,wN=0;
   if(me){const c=career(BF.uid);xp=c.xp;streak=c.streak;wN=c.wN}
   else{xp=Object.keys(EXP).filter(k=>EXPK.has(k)).reduce((a,k)=>a+expPts(k),0);const days=Object.keys(WLOC||{}).filter(d=>Object.keys(WLOC[d]||{}).length).sort();
-    wN=days.reduce((a,d)=>a+Object.keys(WLOC[d]).length,0);xp+=wN*3;let d=todayBR();if(!days.includes(d))d=addD(d,-1);while(days.includes(d)){streak++;d=addD(d,-1)}}
+    wN=days.reduce((a,d)=>a+wValid(d,WLOC[d]).length,0);xp+=wN*3;let d=todayBR();if(!days.includes(d))d=addD(d,-1);while(days.includes(d)){streak++;d=addD(d,-1)}}
   let lv=0;LVL.forEach((l,i)=>{if(xp>=l[0])lv=i});const cur=LVL[lv][0],nx=LVL[lv+1]?LVL[lv+1][0]:null;
   return {xp,lv:lv+1,name:LVL[lv][1],pct:nx?Math.max(0,Math.min(100,Math.round((xp-cur)/(nx-cur)*100))):100,nx,streak,wN,me:!!me};
 }
@@ -4336,7 +4346,7 @@ function rulesHTML(){return `<details><summary>Como funciona</summary><ul class=
 <li><b>Palpite do Dia</b> é o que você escolhe antes dos jogos. <b>Pontos do Dia</b> é o que você ganha com ele, somado a cada jogo encerrado.</li>
 <li>Os palpites dos amigos aparecem quando cada jogo começa.</li>
 <li>XP = seus pontos + 5 por dia jogado + bônus de sequência (3º dia +10, 7º dia +25 e +50 a cada 15 dias). O XP define o nível e os itens do seu jogador.</li>
-<li>Assistiu a um jogo? Toque na TV 📺 no cartão do jogo: +3 XP por jogo e bônus por dias seguidos assistindo (3º dia +10, 7º dia +25, +50 a cada 15). Isso não muda o ranking dos palpites.</li>
+<li>Assistiu a um jogo? Toque na TV 📺 no cartão do jogo: +3 XP por jogo e bônus por dias seguidos assistindo (3º dia +10, 7º dia +25, +50 a cada 15). Isso não muda o ranking dos palpites.</li><li>Um jogo de cada vez: dá para marcar mais de um jogo no mesmo dia, desde que não comecem no mesmo horário (21:00 e 21:30 pode; 21:00 e 21:00 não). Se dois jogos do mesmo horário já estavam marcados, só um conta e o outro aparece como ⚠️ Mesmo horário.</li>
 <li>Convite: quem convida e quem entra pelo convite ganham +25 XP e um emblema.</li>
 <li>No ranking, a coluna <b>acertos</b> mostra quantos vencedores a pessoa acertou no período escolhido.</li>
 <li>Os placares entram quando o app é atualizado, algumas vezes por dia; a pontuação pode demorar um pouco depois do fim do jogo.</li>
@@ -4594,7 +4604,7 @@ function tourWelcome(force){
    ['#fav','⭐ Meu time','Escolha o seu time do coração. As cores dele aparecem no app e os jogos dele ganham destaque.'],
    ['nav.tabs','📱 As telas do app','Jogos, Cartas (caixas de presente com cartas dos jogadores), Lances (vídeos oficiais), Rodadas, Tabela, Líderes, Recordes, Comparar (jogador × jogador) e Guia, que explica o basquete do zero. No celular, arraste a barra para ver todas.'],
    ['#wk','📅 Dias da semana','Toque num dia para ver os jogos dele.'],
-   ['#today','🏀 Jogos','Toque num jogo para ver o placar por quarto. A TV com pipoca marca "Assisti?" e dá XP.'],
+   ['#today','🏀 Jogos','Toque num jogo para ver o placar por quarto. A TV com pipoca marca "Assisti?" e dá XP. Dois jogos que começam no mesmo horário não contam juntos (21:00 e 21:30 pode).'],
    ['#skinBtn','🧑 Seu jogador e sua conta','Monte o seu jogador, mude o visual, veja avisos, emblemas e níveis e jogue o Basketball Friends com os amigos.'],
    ['#prog','⭐ Seu progresso','Nível, dias seguidos e jogos assistidos. Toque para ver os níveis e os itens que o seu jogador ganha.'],['#subbar','🏀 Temporada e Meu time','À esquerda, a temporada e a fase. Ao lado passa uma esteira com o jogo do Meu time no dia escolhido (hoje, se você não escolher outro), chance de vitória, ginásio e TV, último e próximo jogo, campanha e cestinha. Toque para pausar.'],
    [null,'🧭 Explore e ganhe XP','A primeira vez que você usa cada tela ou opção vale +5 XP e conta para o emblema Explorador. Este guia vale +20 XP.<br><br><b>Quer um guia rápido toda vez que abrir uma tela?</b> Você pode mudar isso depois em Conta › 🧭 Ajuda.','fim']];
@@ -4698,7 +4708,7 @@ $('#tabCt').addEventListener('click',e=>{const b=e.target.closest('[data-n],[dat
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&WEB){if(Date.now()-liveAt>25000)livePoll();if(Date.now()-syncAt>5*60000)espnSync(Date.now()-syncAt>20*60000)}});
 acctUI();if(WEB){try{GUEST=localStorage.getItem('nba-guest')==='1';ACCH=localStorage.getItem('nba-acc')==='1'}catch(e){}gateRender();fbStart();pwaInit();livePoll();ghData().finally(()=>espnSync(true));setInterval(()=>espnSync(false),5*60000);setInterval(()=>espnSync(true),20*60000)}
 document.querySelectorAll('.thBtn').forEach(b=>b.addEventListener('click',()=>{theme=theme==='auto'?'light':theme==='light'?'dark':'auto';try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme();savePrefs()}));applyTheme();
-genUI();somUI();favSel();fixNum();tmSel();skinIcon();subbarUI();progUI();today();week();prefsInit();cardsInit();bfInit();yday();table();leaders();feed();cestJ();rounds();route();
+genUI();somUI();favSel();fixNum();tmSel();skinIcon();subbarUI();progUI();today();week();prefsInit();cardsInit();horLoad();bfInit();yday();table();leaders();feed();cestJ();rounds();route();
 setTimeout(()=>{if($('#v-jogos').classList.contains('on'))celebrate(META.dia,1)},700);
 setTimeout(()=>{expBackfill();lookTry()},1200);setTimeout(tourMaybe,2600);
 if(fav){const inW=WEST.some(r=>r[0]===fav);if(inW){conf='W';table()}}

@@ -2,6 +2,15 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.17
+
+**Assisti: um jogo de cada vez, pelo horário de início**
+- Dá para marcar mais de um jogo no mesmo dia, desde que **não comecem no mesmo horário**: 21:00 e 21:30 pode; 21:00 e 21:00 não. Antes, a regra exigia 2h30 de diferença.
+- Ao tentar marcar um jogo no mesmo horário de outro já marcado, aparece o aviso "📺 Um jogo de cada vez".
+- **O que já estava marcado:** se dois jogos do mesmo horário já estavam marcados, só um conta para XP, emblemas, moedas e o contador do topo. O outro aparece como "⚠️ Mesmo horário"; tocar mostra o motivo e permite desmarcar (`wValid`, `wClash`).
+- **Horários de toda a temporada:** a coleta automática (GitHub Action) agora guarda o horário de início de cada jogo em `data/horarios.json` e em `tips` do `data/nba.json` (formato `REV` 3). Antes, dias antigos não tinham horário e a regra não funcionava neles. O link do Claude recebeu o mesmo arquivo.
+- Ajuda e guia da tela atualizados.
+
 ## 2026.12.16.16
 
 **Moedas 🪙 de tudo o que se faz no app (inclusive o que já foi feito antes)**
