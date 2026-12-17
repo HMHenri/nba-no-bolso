@@ -1,6 +1,6 @@
 # NBA no bolso — Documentação técnica
 
-Versão do app: **2026.12.16.15** · Atualizado em 16/12/2026
+Versão do app: **2026.12.16.16** · Atualizado em 16/12/2026
 
 Este documento explica como o NBA no bolso funciona e como montar tudo do zero, à mão ou com outra IA, **sem depender do Claude**. O histórico de versões fica em [`CHANGELOG.md`](../CHANGELOG.md).
 
@@ -214,6 +214,12 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
   - formato `{v, ate, fonte, campos, p:{<id Basketball-Reference>:[nome, posição, times (siglas atuais, 'CHI/WAS'), primeira, última, temporadas, jogos, minutos, pontos, rebotes, assistências, roubos, tocos, erros, cestas, tentativas, cestas3, tentativas3, lances, tentativasLL, triplosDuplos, incompletos]}, atualizado}`;
   - `incompletos`: bits 1 minutos, 2 roubos, 4 tocos, 8 erros;
   - siglas antigas → franquia atual no mapa `FRANQ`; times extintos e a ABA ficam de fora.
+- Moedas (desde 2026.12.16.16):
+  - `COINR` = [id, rótulo, moedas por vez].
+  - `coinBF(uid)` conta acertos, margens, zebras, jogos decididos no fim, Meu time, dias cheios e perfeitos, 1º/2º/3º do dia e 1º da semana em cada grupo (`rankRows`, só com 3+ pessoas que palpitaram e rodada ou semana encerrada).
+  - `career()` passou a devolver `sb`/`wsb` (bônus de dias seguidos com palpite e assistindo).
+  - `coinsEarned()` devolve `{items, total, bonus, lv, ex}`; saldo = `total − CARDS.spent`. Tudo é calculado a partir dos dados salvos, sem gravar moedas, por isso vale para o passado.
+  - `coinWatch()` (chamado em `progUI`, espera 5 s) mostra o aviso de moedas novas.
 - Missões, "A fazer": `MISGO` (missão → [tela ou @bf/@me, seletor a destacar, dica]) e `misGo(k)` (classe `.cdflash`).
 - Cartas (`#v-cartas`, rota `#cartas`):
   - Constantes: `RAR` [id, nome, partes, cor], `BOXES` (preço, nº de partes, chances, mínimo garantido), `MIS` (missões), `DUPC`/`DONEC` (moedas por repetida e por carta completa), `COIN_LV`=50, `COIN_EXP`=10.

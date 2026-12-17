@@ -71,7 +71,7 @@ button,select{font:inherit;color:inherit}
       <details class="hlpG"><summary>📖 O que tem em cada tela</summary>
       <p><b>Topo</b> · ⭐ nível com a barra até o próximo, 🔥 dias seguidos e 📺 jogos assistidos (toque para ver os níveis). Embaixo, a temporada fica fixa à esquerda e uma esteira mostra o Meu time no dia escolhido em Jogos (hoje, por padrão): jogo ou resultado, chance de vitória, ginásio e TV, último e próximo jogo, campanha, sequência, casa e fora, pontos e cestinhas. Toque na esteira para pausar e toque de novo para continuar. Ela fica girando as mesmas informações e só troca quando surge algo novo do dia (no fim da volta) ou quando você escolhe outro dia. ⭐ Meu time pinta o app nas cores do time.</p>
       <p><b>Jogos</b> · dias da semana, jogos de hoje (toque para o placar por quarto; antes do jogo, a chance de vitória), 📺 "Assisti?" (vale XP) e resultados de ontem.</p>
-      <p><b>Cartas</b> · abra a 🎁 caixa diária (grátis) e as caixas da loja para ganhar partes das cartas dos jogadores; complete cartas Comuns (3 partes), Raras (4), Épicas (5) e Lendárias (6). Moedas 🪙 vêm dos níveis de emblema (50 cada), das primeiras vezes (10), das missões diárias e das cartas completas. Emblema 🃏 Colecionador de cartas.</p>
+      <p><b>Cartas</b> · abra a 🎁 caixa diária (grátis) e as caixas da loja para ganhar partes das cartas dos jogadores; complete cartas Comuns (3 partes), Raras (4), Épicas (5) e Lendárias (6). Moedas 🪙 vêm de tudo o que você faz, inclusive do que já tinha feito antes: palpite certo (3), margem certa (2), acerto contra a estatística (5), dia perfeito (20), 1º/2º/3º do dia no grupo (30/15/8), 1º da semana no grupo (100), jogo assistido (3), cada nível (100), nível de emblema (50), primeira vez (10), missões diárias e cartas completas. O extrato completo fica em Cartas › Regras. Emblema 🃏 Colecionador de cartas.</p>
       <p><b>Lances</b> · vídeos oficiais, com filtros. <b>Rodadas</b> · resultados, cestinhas e gráfico de um time. <b>Tabela</b> · Costa Leste e Oeste; toque num time para o elenco; Um por vez, Abrir todos e Recolher todos. <b>Líderes</b> e <b>Recordes</b> · escolha a estatística. <b>Comparar</b> · escolha time e jogador dos dois lados; Comparação da temporada (com Temporada X e Temporada Y, uma para cada jogador) ou Pontos totais da carreira (com "Todos os jogadores existentes?": Sim traz todos que já jogaram pelo time, com busca pelo nome); cartas nas cores dos times, barras com quem leva vantagem em cada estatística e 👑 coroa para o vencedor da comparação. <b>Guia</b> · índice de tópicos no topo, com regras, pontos, faltas, posições, temporada, tabela, estatísticas, termos, draft e horários, sempre com exemplos. No celular, arraste a barra de abas para ver todas.</p>
       <p><b>Meu jogador</b> · nome, número (joinha), cor do cabelo (olha para cima), rosto com 10 expressões (cada uma com a sua reação), pele (dois joinhas), 👟 30 tênis e 🏀 14 bolas (arraste; 🎲 Aleatório diário troca todo dia sem repetir), Frente/Costas/Lado, sexo, 🎲 Aleatório, penteado e som da torcida. Vitória e derrota usam o seu visual, o tênis e a bola.</p>
       <p><b>Basketball Friends</b> · grupos e convites, palpites antes do jogo, Ficha de Ouro e bônus contra a estatística, ranking por dia, semana e temporada.</p>
@@ -433,7 +433,7 @@ header.top.tbar .subbar{background:color-mix(in srgb,#000 25%,var(--tb-bg));bord
 .cdBoxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}.cdBox{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 6px;gap:3px}.cdBox b{font-size:13.5px}.cdBox span{font-size:11px;color:var(--mut);min-height:28px}.cdBox .boxim.small{width:74px;height:74px}
 .cdBox.brara{border-color:#3b82f6}.cdBox.blendaria{border-color:#f5c242;box-shadow:0 0 0 2px rgba(245,194,66,.25)}
 .cdMis{padding:12px;margin-bottom:12px}.msr{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.msr.cl{opacity:.65}.msi{font-size:20px}.mst{font-size:14px}.msc{font:800 14px Barlow,sans-serif;color:var(--org);white-space:nowrap}.msok{font-size:12px;color:var(--mut)}.msr .bfbtn{min-height:36px;padding:4px 10px;font-size:13px}.msr .bfbtn.go{border-style:dashed}.msr .bfbtn.go:hover{border-color:var(--org);color:var(--org)}.cdflash{animation:cdfl 1.4s ease-out 2}@keyframes cdfl{0%{box-shadow:0 0 0 0 rgba(232,89,12,.8)}100%{box-shadow:0 0 0 14px rgba(232,89,12,0)}}
-.cdRules{padding:10px 12px;margin-bottom:12px}.cdRules summary{font-weight:800;cursor:pointer}.cdRules p{font-size:13.5px;line-height:1.45;margin:8px 0 0}
+.cdRules{padding:10px 12px;margin-bottom:12px}.cdRules summary{font-weight:800;cursor:pointer}.cdLedger{display:grid;gap:2px;font-size:13px;margin-top:8px}.cdLedger>div{display:grid;grid-template-columns:minmax(0,1fr) 38px 46px 54px;gap:6px;align-items:center;padding:5px 6px;border-radius:8px}.cdLedger>div>span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.cdLedger>div:not(.on):not(.clh):not(.clt){opacity:.55}.cdLedger .clh{font-weight:800;color:var(--mut);font-size:12px}.cdLedger .on{background:rgba(201,154,6,.12)}.cdLedger .clt{border-top:2px solid var(--line);margin-top:4px;font-weight:700}.cdLedger b{color:#b07d00}[data-theme=dark] .cdLedger b{color:#f5c242}.cdRules p{font-size:13.5px;line-height:1.45;margin:8px 0 0}
 .cdAlbH{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.cdFil{display:flex;gap:6px;flex-wrap:wrap}.cdFil select{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px Barlow,sans-serif;padding:0 6px;max-width:44vw}
 .cdAlb{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin:10px 0}
 .rc{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px}.rcl{font:800 10.5px Barlow,sans-serif;color:#fff;background:var(--rc);border-radius:999px;padding:1px 8px;white-space:nowrap}.rc.r3 .rcl,.rc.r0 .rcl{color:#111}
@@ -3721,11 +3721,54 @@ function cardPool(){
 }
 const cardDone=c=>c&&c.n>=needOf(c.r);
 const cardsDone=()=>Object.values(CARDS.f).filter(cardDone).length;
-function coinsEarned(){
-  let lv=0;try{if(BF.ok&&BF.uid&&BF.players[BF.uid])lv=badges(BF.uid).filter(b=>b.id!=='emblemas').reduce((a,b)=>a+b.t,0)}catch(e){}
-  let ex=0;try{ex=expCount(EXP)}catch(e){}
-  return {lv,ex,emb:lv*COIN_LV,exp:ex*COIN_EXP,bonus:CARDS.bonus,total:lv*COIN_LV+ex*COIN_EXP+CARDS.bonus};
+// Fontes de moedas: [id, rótulo, moedas por vez]. 'seqP', 'seqW' e 'bonus' já vêm em moedas (1 por ponto).
+const COINR=[
+  ['acerto','🎯 Palpite certo (vencedor)',3],['margem','📏 Margem certa',2],['zebra','🦓 Acerto contra a estatística',5],['buzzer','⏱️ Acerto em jogo decidido no fim',2],
+  ['fiel','❤️ Vitória do Meu time acertada',2],['cheio','📋 Dia com palpite em todos os jogos',5],['perfeito','💯 Dia perfeito (todos os vencedores, 3+ jogos)',20],
+  ['diaP','📅 Dia com palpites',5],['seqP','🔥 Dias seguidos com palpite (10 no 3º dia, 25 no 7º, 50 a cada 15)',1],
+  ['rank1','🥇 1º lugar do dia num grupo',30],['rank2','🥈 2º lugar do dia num grupo',15],['rank3','🥉 3º lugar do dia num grupo',8],
+  ['semana','🏆 1º lugar da semana num grupo',100],['dinastia','👑 Dinastia (3 dias seguidos em 1º)',50],
+  ['convite','🤝 Amigo que entrou pelo seu convite',50],['convidado','💌 Entrou num grupo por convite',20],
+  ['assisti','📺 Jogo assistido',3],['sofa','🛋️ Jogo do Meu time assistido',2],['coruja','🦉 Jogo assistido depois da meia-noite',2],['seqW','🍿 Dias seguidos assistindo (10 no 3º dia, 25 no 7º, 50 a cada 15)',1],
+  ['nivel','⭐ Nível alcançado (cada um acima do 1)',100],['emblema','🏅 Nível de emblema',COIN_LV],['primeira','🧭 Primeira vez',COIN_EXP],
+  ['bonus','🎁 Missões, cartas completas e partes repetidas',1]];
+// conta, para quem está no Basketball Friends, acertos, ranking do dia e da semana em cada grupo etc.
+function coinBF(uid){
+  const key='k'+uid;if(bfMemo[key])return bfMemo[key];
+  const R=((BF.picks[uid]||{}).r)||{},team=(BF.players[uid]||{}).team,o={acerto:0,margem:0,zebra:0,buzzer:0,fiel:0,cheio:0,perfeito:0,rank1:0,rank2:0,rank3:0,semana:0};
+  Object.keys(R).forEach(d=>{const s=scoreRound(uid,d);o.margem+=s.marg||0;if(s.full)o.cheio++;if(s.perfect)o.perfeito++;
+    roundGames(d).forEach(g=>{const p=s.per[g.k];if(!p||!p.ok)return;o.acerto++;if(p.z)o.zebra++;if(p.close)o.buzzer++;if(team&&R[d].g&&R[d].g[g.k]&&R[d].g[g.k].w===team)o.fiel++})});
+  const days=allDates().filter(d=>d<=META.dia),done=d=>{const gs=roundGames(d);return gs.length&&gs.every(g=>g.res)};
+  (((BF.players[uid]||{}).groups)||[]).forEach(gid=>{
+    days.forEach(d=>{if(!done(d))return;const rows=rankRows(gid,d,'d').filter(r=>r.made);if(rows.length<3)return;const me=rows.find(r=>r.u===uid);if(!me||!(me.pts>0))return;
+      if(me.rank===1)o.rank1++;else if(me.rank===2)o.rank2++;else if(me.rank===3)o.rank3++});
+    const wk=new Set(days.map(d=>weekOf(d)[6]));
+    wk.forEach(sun=>{if(sun>META.dia)return;const ds=weekOf(sun).filter(x=>roundGames(x).length);if(!ds.length||!ds.every(done))return;
+      const rows=rankRows(gid,sun,'w').filter(r=>r.made);if(rows.length<3)return;const me=rows.find(r=>r.u===uid);if(me&&me.rank===1&&me.pts>0)o.semana++})});
+  return bfMemo[key]=o;
 }
+function coinsEarned(){
+  const n={};COINR.forEach(r=>n[r[0]]=0);
+  const me=BF.ok&&BF.uid&&BF.players&&BF.players[BF.uid];
+  try{if(me){const c=career(BF.uid),k=coinBF(BF.uid),B=badges(BF.uid),bv=id=>(B.find(b=>b.id===id)||{}).v||0;Object.assign(n,k);
+    n.diaP=c.played.size;n.seqP=c.sb||0;n.dinastia=bv('dinastia');n.convite=bv('anfitriao');n.convidado=bv('convidado');
+    n.assisti=c.wN;n.sofa=c.wFav;n.coruja=c.wNight;n.seqW=c.wsb||0;n.emblema=B.filter(b=>b.id!=='emblemas').reduce((a,b)=>a+b.t,0)}
+  else{Object.keys(WLOC||{}).forEach(d=>Object.keys(WLOC[d]||{}).forEach(g=>{const v=WLOC[d][g];if(!v)return;n.assisti++;if(v===2)n.coruja++;if(fav&&g.split('-').includes(fav))n.sofa++}))}}catch(e){}
+  try{n.nivel=Math.max(0,myProg().lv-1)}catch(e){}
+  try{n.primeira=expCount(EXP)}catch(e){}
+  n.bonus=CARDS.bonus||0;
+  const items=COINR.map(([id,lb,each])=>({id,lb,each,n:n[id]||0,c:(n[id]||0)*each}));
+  const total=items.reduce((a,x)=>a+x.c,0);
+  return {items,total,bonus:n.bonus,lv:n.emblema,ex:n.primeira};
+}
+// avisa quando chegam moedas novas por conquistas (inclusive, na 1ª vez, as do que já tinha sido feito antes)
+let coinT=0;function coinWatch(){clearTimeout(coinT);coinT=setTimeout(()=>{try{
+  const C=coinsEarned(),E=C.total-C.bonus;let seen=null,v2=false;try{seen=localStorage.getItem('nba-coinseen');v2=!!localStorage.getItem('nba-coinv2')}catch(e){}
+  if(!v2){const old=C.lv*COIN_LV+C.ex*COIN_EXP,d=E-old;try{localStorage.setItem('nba-coinv2','1');localStorage.setItem('nba-coinseen',String(E))}catch(e){}
+    if(d>0)toast('🪙 +'+d.toLocaleString('pt-BR')+' moedas<small style="display:block;font-size:15px">Agora palpites certos, ranking dos grupos, jogos assistidos, níveis e muito mais também dão moedas. Contamos tudo o que você já tinha feito!</small>','#c99a06',{ms:6000});return}
+  const s0=+seen||0;if(E>s0){try{localStorage.setItem('nba-coinseen',String(E))}catch(e){}if(E-s0>=1)toast('🪙 +'+(E-s0).toLocaleString('pt-BR')+' moedas por conquistas novas','#c99a06',{ms:3200})}
+  if($('#v-cartas')&&$('#v-cartas').classList.contains('on'))cardsUI()}catch(e){}},5000)}
+
 const coins=()=>Math.max(0,coinsEarned().total-CARDS.spent);
 function cardsSave(){
   const lim=addD(todayBR(),-8);Object.keys(CARDS.mc).forEach(k=>{if(k.slice(0,10)<lim)delete CARDS.mc[k]});
@@ -3808,8 +3851,10 @@ function cardsUI(){
    '<p><b>Raridade</b> pela média de pontos na temporada: os 2% melhores são <b style="color:'+RAR[3][3]+'">Lendária</b>, até 10% <b style="color:'+RAR[2][3]+'">Épica</b>, até 30% <b style="color:'+RAR[1][3]+'">Rara</b> e o resto <b>Comum</b>. Jogadores com menos de 3 jogos são Comuns.</p>'+
    '<p><b>Partes para completar</b>: Comum 3, Rara 4, Épica 5, Lendária 6. Cada caixa sorteia partes; quem já está começada tem mais chance de sair, e 1 em cada 5 sorteios tenta o seu Meu time.</p>'+
    '<p><b>Chances por parte</b>: caixa diária e comum 65% Comum, 25% Rara, 8% Épica, 2% Lendária · rara 50/33/13/4 · lendária 35/35/22/8.</p>'+
-   '<p><b>Moedas 🪙</b>: cada nível de emblema = '+COIN_LV+' · cada primeira vez = '+COIN_EXP+' · missões diárias 15 a 40 · carta completa = Comum '+DONEC[0]+', Rara '+DONEC[1]+', Épica '+DONEC[2]+', Lendária '+DONEC[3]+' · parte repetida de carta já completa = '+DUPC.join(' / ')+'.</p>'+
-   '<p><b>Suas moedas</b>: emblemas '+C.emb+' ('+C.lv+' níveis) + primeiras vezes '+C.exp+' ('+C.ex+') + missões e cartas '+C.bonus+' − gastas '+CARDS.spent+' = <b>'+bal+'</b>.</p></details>';
+   '<p><b>Moedas 🪙</b>: tudo o que você faz no app vale moedas, inclusive o que já tinha feito antes. Palpites, ranking e convites contam para quem está no Basketball Friends. Missões diárias 15 a 40 · carta completa = Comum '+DONEC[0]+', Rara '+DONEC[1]+', Épica '+DONEC[2]+', Lendária '+DONEC[3]+' · parte repetida de carta já completa = '+DUPC.join(' / ')+'.</p>'+
+   '<div class="cdLedger" role="table" aria-label="De onde vêm suas moedas"><div class="clh" role="row"><span role="columnheader">Fonte</span><span role="columnheader">Vale</span><span role="columnheader">Você</span><span role="columnheader">🪙</span></div>'+
+   C.items.map(x=>'<div role="row" class="'+(x.c?'on':'')+'"><span role="cell">'+esc(x.lb)+'</span><span role="cell">'+(x.each===1?'—':x.each)+'</span><span role="cell">'+x.n.toLocaleString('pt-BR')+'</span><span role="cell"><b>'+x.c.toLocaleString('pt-BR')+'</b></span></div>').join('')+
+   '<div class="clt" role="row"><span role="cell">Ganhas '+C.total.toLocaleString('pt-BR')+' − gastas em caixas '+CARDS.spent.toLocaleString('pt-BR')+'</span><span role="cell"></span><span role="cell"></span><span role="cell"><b>'+bal.toLocaleString('pt-BR')+'</b></span></div></div></details>';
   const teams=Object.keys(T).sort((a,b)=>T[a][0].localeCompare(T[b][0]));
   h+='<div class="cdAlbH"><h3>🃏 Álbum</h3><div class="cdFil"><select data-f="show" aria-label="Mostrar"><option value="minhas">Minhas cartas</option><option value="andamento">Em andamento</option><option value="completas">Completas</option><option value="todas">Todas</option></select><select data-f="rar" aria-label="Raridade"><option value="all">Todas as raridades</option>'+RAR.map((x,r)=>'<option value="'+r+'">'+x[1]+'</option>').join('')+'</select><select data-f="team" aria-label="Time"><option value="all">Todos os times</option>'+teams.map(k=>'<option value="'+k+'">'+esc(T[k][0])+'</option>').join('')+'</select></div></div>';
   let L;const own=Object.keys(CARDS.f).map(key=>Object.assign({key},CARDS.f[key]));
@@ -3986,7 +4031,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.16.15';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.16.16';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // ===== Dados guardados no repositório (data/nba.json), atualizados sozinhos pela GitHub Action =====
 let GH=null;
 async function ghData(){
@@ -4052,20 +4097,20 @@ function career(uid){
   const key='c'+uid;if(bfMemo[key])return bfMemo[key];
   const R=((BF.picks[uid]||{}).r)||{};let xp=0;const played=new Set();
   Object.keys(R).sort().forEach(d=>{const gs=roundGames(d);if(!gs.length||!gs.some(locked))return;const s=scoreRound(uid,d);if(!s.made)return;played.add(d);xp+=s.pts+5});
-  const first=[...played].sort()[0];let run=0,best=0;
+  const first=[...played].sort()[0];let run=0,best=0,sb=0,wsb=0;
   if(first){let L=allDates().filter(d=>d>=first&&d<=META.dia&&roundGames(d).length);
     if(L.length&&L.at(-1)===META.dia&&!played.has(META.dia)&&roundGames(META.dia).some(g=>!locked(g)))L=L.slice(0,-1);
-    L.forEach(d=>{if(played.has(d)){run++;if(run===3)xp+=10;if(run===7)xp+=25;if(run%15===0)xp+=50;if(run>best)best=run}else run=0})}
+    L.forEach(d=>{if(played.has(d)){run++;const b=(run===3?10:0)+(run===7?25:0)+(run%15===0?50:0);xp+=b;sb+=b;if(run>best)best=run}else run=0})}
   const W=((BF.picks[uid]||{}).w)||{},tm=(BF.players[uid]||{}).team;let wN=0,wNight=0,wFav=0,wRun=0,wBest=0;const wd=new Set();
   Object.keys(W).forEach(dd=>{const o=W[dd]||{};Object.keys(o).forEach(k=>{const v=o[k];if(!v)return;wN++;wd.add(dd);if(v===2)wNight++;if(tm&&k.split('-').includes(tm))wFav++})});
   xp+=wN*3;
   if(wd.size){let L=allDates().filter(dd=>dd>=[...wd].sort()[0]&&dd<=META.dia&&roundGames(dd).length);if(L.length&&L.at(-1)===META.dia&&!wd.has(META.dia))L=L.slice(0,-1);
-    L.forEach(dd=>{if(wd.has(dd)){wRun++;if(wRun===3)xp+=10;if(wRun===7)xp+=25;if(wRun%15===0)xp+=50;if(wRun>wBest)wBest=wRun}else wRun=0})}
+    L.forEach(dd=>{if(wd.has(dd)){wRun++;const b=(wRun===3?10:0)+(wRun===7?25:0)+(wRun%15===0?50:0);xp+=b;wsb+=b;if(wRun>wBest)wBest=wRun}else wRun=0})}
   xp+=25*Object.keys((BF.players[uid]||{}).by||{}).length+25*Object.keys(BF.players).filter(u=>u!==uid&&Object.values((BF.players[u]||{}).by||{}).includes(uid)).length;
   const X=uid===BF.uid?Object.assign({},((BF.picks[uid]||{}).x)||{},EXP):(((BF.picks[uid]||{}).x)||{});
   Object.keys(X).forEach(k=>{if(EXPK.has(k))xp+=expPts(k)});
   let lv=0;LVL.forEach((l,i)=>{if(xp>=l[0])lv=i});
-  return bfMemo[key]={xp,lv:lv+1,streak:run,best,played,wN,wRun,wBest,wNight,wFav,X};
+  return bfMemo[key]={xp,lv:lv+1,streak:run,best,played,wN,wRun,wBest,wNight,wFav,X,sb,wsb};
 }
 function members(gid){return Object.keys(BF.players).filter(u=>(BF.players[u].groups||[]).includes(gid))}
 function weekOf(d){const t=new Date(d+'T12:00:00'),m=addD(d,-((t.getDay()+6)%7));return [0,1,2,3,4,5,6].map(i=>addD(m,i))}
@@ -4156,6 +4201,7 @@ function progUI(){
   try{const el=$('#prog');if(!el)return;const p=myProg();
     el.innerHTML='<span class="plv" title="'+p.xp+' XP'+(p.nx?' · faltam '+(p.nx-p.xp)+' XP para o próximo nível':'')+'"><b>⭐ Nv '+p.lv+'</b> '+esc(p.name)+'<i class="pbar"><i style="width:'+p.pct+'%"></i><em>'+p.pct+'%</em></i></span><span title="'+(p.me?'Dias seguidos com palpite':'Dias seguidos assistindo jogos')+'">🔥 '+p.streak+' '+(p.streak===1?'dia':'dias')+'</span><span title="Jogos assistidos">📺 '+p.wN+'</span>';
     el.setAttribute('aria-label','Nível '+p.lv+', '+p.name+', '+p.xp+' XP. '+p.streak+' dias seguidos. '+p.wN+' jogos assistidos. Toque para ver os níveis.')}catch(e){}
+  coinWatch();
 }
 function seasonPhase(d){return d<'2026-10-21'?'Pré-temporada':d<='2027-04-12'?'Temporada regular':d<='2027-04-17'?'Play-in':d<='2027-06-25'?'Playoffs':'Fora de temporada'}
 // Sub-barra: temporada fixa à esquerda + esteira com o Meu time no dia escolhido (por padrão, hoje)
@@ -4533,7 +4579,7 @@ const GUIDE={
  v_lideres:[['#cats','📊 Estatística','Escolha pontos, rebotes, assistências e outras.'],['#lead','🏆 Os melhores da temporada','Lista dos líderes da estatística escolhida, com os desenhos dos jogadores.']],
  v_recordes:[['#rcats','📜 Tipo de recorde','Escolha o tipo de pontuação.'],['#rscope','🔎 Onde vale','Troque entre os recordes disponíveis.']],
  v_guia:[['.gidx','📑 Tópicos','Toque num tópico para ir direto à explicação: regras, pontos, faltas, posições, temporada, tabela, estatísticas, termos e mais, sempre com exemplos.'],['.gtour','▶️ Tutorial do app','Já sabe o básico? Veja onde fica cada coisa no app.']],
- v_cartas:[['.cdHead','🪙 Moedas e coleção','Suas moedas e quantas cartas você já completou em cada raridade.'],['.cdDaily','🎁 Caixa diária','Grátis, uma por dia: 3 partes de cartas de jogadores.'],['.cdShop','🛒 Loja','Troque moedas por caixas comum, rara ou lendária. As melhores garantem cartas mais raras.'],['.cdMis','🎯 Missões','3 por dia. Toque em "A fazer" para ir direto à tela da missão; quando cumprir, volte e toque em Resgatar.'],['.cdAlbH','🃏 Álbum','Todas as suas cartas. As partes que faltam ficam cobertas; filtre por raridade, time ou situação.']],
+ v_cartas:[['.cdHead','🪙 Moedas e coleção','Suas moedas e quantas cartas você já completou em cada raridade. Moedas vêm de tudo: palpites certos, ranking do dia e da semana nos grupos, jogos assistidos, níveis, emblemas, primeiras vezes e missões. Em Regras você vê o extrato.'],['.cdDaily','🎁 Caixa diária','Grátis, uma por dia: 3 partes de cartas de jogadores.'],['.cdShop','🛒 Loja','Troque moedas por caixas comum, rara ou lendária. As melhores garantem cartas mais raras.'],['.cdMis','🎯 Missões','3 por dia. Toque em "A fazer" para ir direto à tela da missão; quando cumprir, volte e toque em Resgatar.'],['.cdAlbH','🃏 Álbum','Todas as suas cartas. As partes que faltam ficam cobertas; filtre por raridade, time ou situação.']],
  v_comp:[['.cmpMode','📅 Tipo de comparação','Comparação da temporada (médias por jogo de uma temporada) ou Σ Pontos totais (tudo o que cada um fez na carreira).'],['.cmpAll','🏛️ Todos os jogadores existentes?','Só em Pontos totais. Sim: a lista do time traz todos que já jogaram pela franquia desde 1946-47, com uma busca pelo nome no topo da lista. Não: só o elenco atual. Cada lenda comparada conta para o emblema 🏛️ Arqueólogo.'],['.cmpF','⚖️ Escolha os jogadores','Para cada lado, o time, o jogador e a temporada: Temporada X para o jogador 1 e Temporada Y para o jogador 2. Dá para comparar anos diferentes, como um novato hoje contra um astro no ano de estreia. Cada temporada passada vista conta para o emblema 📜 Historiador.'],['#cmpCards','🃏 Cartas','Cada jogador vira uma carta colecionável nas cores do time dele.'],['#cmpTab','📊 Comparativo','Números de cada um e barras com a fatia de cada jogador. Quem vence mais estatísticas ganha a 👑 coroa na carta. Cada jogador novo comparado conta para o emblema 🔎 Olheiro.']],
  m_ct:[['#ctNav','⚙️ Sua conta','Visual (claro, escuro ou automático), Avisos, Emblemas (cada um com até 8 níveis, mais o Colecionador de emblemas), Níveis e itens e Ajuda, onde você liga ou desliga estas dicas.']],
  m_me:[['#pname','✍️ Nome na camisa','Até 12 letras.'],['#wheel','🔢 Número','A roleta mostra só os números disponíveis no seu time. Trocou? Ele faz joinha.'],['#faces','😊 Rosto','10 expressões, cada uma com a sua reação: feliz pula, triste abaixa a cabeça, bravo cruza os braços, determinado bate bola…'],['#sw','🎨 Tom de pele','Escolha um dos 6 tons.'],['#shoeW','👟 Tênis','Arraste para escolher. No 🎲 Aleatório diário ele troca de tênis todo dia, sem repetir o do dia anterior.'],['#ballW','🏀 Bola','Com uma bola escolhida, o jogador segura e usa a bola nas reações e na comemoração.'],['#rndBtn','🎲 Aleatório','Sorteia tudo de uma vez.'],['#hcats','💇 Penteado','Escolha o cabelo. A cor fica na roleta ao lado do número.']],

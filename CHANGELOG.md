@@ -2,6 +2,39 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.16.16
+
+**Moedas 🪙 de tudo o que se faz no app (inclusive o que já foi feito antes)**
+- Novas fontes de moedas, calculadas a partir dos dados já salvos. Por isso o passado conta também.
+
+| Fonte | Moedas |
+|---|---|
+| Palpite certo (vencedor) | 3 |
+| Margem certa | 2 |
+| Acerto contra a estatística | 5 |
+| Acerto em jogo decidido no fim | 2 |
+| Vitória do Meu time acertada | 2 |
+| Dia com palpite em todos os jogos | 5 |
+| Dia perfeito (todos os vencedores, 3+ jogos) | 20 |
+| Dia com palpites | 5 |
+| Dias seguidos com palpite | 10 no 3º dia, 25 no 7º, 50 a cada 15 |
+| 1º / 2º / 3º lugar do dia num grupo (3+ pessoas que palpitaram, dia encerrado) | 30 / 15 / 8 |
+| 1º lugar da semana num grupo (semana encerrada) | 100 |
+| Dinastia (3 dias seguidos em 1º) | 50 |
+| Amigo que entrou pelo seu convite | 50 |
+| Entrou num grupo por convite | 20 |
+| Jogo assistido | 3 |
+| Jogo do Meu time assistido | +2 |
+| Jogo depois da meia-noite | +2 |
+| Dias seguidos assistindo | 10 no 3º dia, 25 no 7º, 50 a cada 15 |
+| Cada nível acima do 1 | 100 |
+
+- Continuam valendo: nível de emblema 50, primeira vez 10, missões, cartas completas e partes repetidas.
+- Quem não está no Basketball Friends ganha pelos jogos assistidos no aparelho, níveis e primeiras vezes.
+- **Extrato** em Cartas › Regras: tabela com cada fonte, quanto vale, quantas vezes você fez e o total, menos o que foi gasto em caixas.
+- **Aviso:** na primeira abertura desta versão aparece "🪙 +N moedas", com as moedas das conquistas que você já tinha. Depois, um aviso a cada nova conquista que dá moedas (`coinWatch`, guarda `nba-coinseen` e `nba-coinv2`).
+- Guia da tela e Ajuda atualizados.
+
 ## 2026.12.16.15
 
 **Comparar › Pontos totais: "Todos os jogadores existentes?"**
