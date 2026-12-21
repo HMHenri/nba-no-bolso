@@ -1,6 +1,6 @@
 # NBA no bolso — Documentação técnica
 
-Versão do app: **2026.12.21.6** · Atualizado em 16/12/2026
+Versão do app: **2026.12.21.7** · Atualizado em 16/12/2026
 
 Este documento explica como o NBA no bolso funciona e como montar tudo do zero, à mão ou com outra IA, **sem depender do Claude**. O histórico de versões fica em [`CHANGELOG.md`](../CHANGELOG.md).
 
@@ -243,6 +243,18 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
   - `cardZoom(key,src)` abre a ampliada (`.tcz`), com inclinação por `--rx/--ry` e reflexo por `--gx/--gy`.
   - Nacionalidade: `HIST[nome].c` (código ISO; `natOf`), vindo de `data/historico.json`.
 - Scripts que geram as imagens (precisam das imagens originais): `tools/cartas_molduras.py`, `tools/cartas_pecas.py` (usa `tools/comum_top.npy`), `tools/cartas_bustos.py` e `tools/cartas_bandeiras.py`.
+- Ajustes de 2026.12.21.7:
+  - **Bustos:** `img/bustos.webp?v=2`, refeito por `tools/cartas_bustos_rembg.py` (rembg isnet-anime).
+    - A máscara ignora os cantos de cima, onde ficam os logos.
+    - Os recortes usam o mesmo enquadramento pela cabeça e a mesma grade 23×22 de 160×142.
+  - **Meu jogador:**
+    - `armG` (ombro ±35/−174, braço de 37), braços com 17 de espessura e punho com raio 9,6;
+    - pernas com 19, em ±12,5; tênis de 40 em ±17;
+    - cabeça com escala `HS=1.2` (`drawFig`) e 1,2 no `drawPlayer`;
+    - cabelos Curto, Moicano, Black power (lado) e Dreads redesenhados em `hairDraw`.
+  - **Carta ampliada:** `cardZoom` usa `pointerdown` com `setPointerCapture`, `pointermove` e `rest()` ao soltar; `.tczst{touch-action:none}`.
+  - **Setas de Tênis/Bola:** `.arw.arwh` com `data-arw="shoeW|ballW"`; `hwNext()` acha o próximo modelo liberado.
+  - **Topo da carta:** `.tct` (escudo, `lpos(k)` sobre `--logos`) e `.tcpo` (posição de `s.pos`) no `tcard`.
 - Batalha de Cartas (desde 2026.12.21.5, aba `#batalha`, código entre `// ===== Batalha de Cartas` e `function helpScreen`):
   - **Estado:** cada jogador grava só o próprio `picks/<id>.bt`:
     - `rid` (sala), `j` (entrada), `ts` (sinal de vida a cada 30 s), `v` (versão local);

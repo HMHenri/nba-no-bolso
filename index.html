@@ -24,6 +24,7 @@ button,select{font:inherit;color:inherit}
 .btMsg{display:grid;gap:8px;justify-items:start}.btMsg p{margin:0}
 .btTop{display:flex;gap:12px;align-items:center}.btTop>div{display:grid;gap:2px}.btTop span{font-size:13px;color:var(--mut)}
 .btRooms h3,.btRank h3,.btRoom h3{margin:0 0 8px}
+#v-batalha>.card,#v-batalha>details.card{margin:0 0 18px;padding:14px 14px 12px;border-radius:16px}#v-batalha>.h2{margin-bottom:12px}#v-batalha .btRow{padding:10px}#v-batalha .btSeat{padding:10px}#v-batalha .btList{gap:10px}#v-batalha .btSeats{gap:10px;margin:12px 0}#v-batalha .btGrid{gap:12px}#v-batalha .bfbtns{gap:10px;margin:10px 0}#v-batalha .btJoin{margin:14px 0 12px}#v-batalha .btTab>div{padding:7px 4px}
 .btJoin,.btInv{display:flex;gap:8px;margin:10px 0}.btJoin input,.btInv input{flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px system-ui;text-transform:uppercase;letter-spacing:.08em}
 .btInv input{text-transform:none;letter-spacing:0;font-size:13px}
 .btList{display:grid;gap:8px}.btRow{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px}.btRow>span:nth-child(2){flex:1;display:grid}.btRow small{color:var(--mut)}
@@ -83,10 +84,12 @@ button,select{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){.btflip{animation-duration:.01s}.btTimer.hot{animation:none}}
 .tc{position:relative;width:100%;aspect-ratio:3/4;container-type:inline-size;border-radius:4.6%/3.45%;overflow:hidden;user-select:none;-webkit-user-select:none;background:#14161a}
 .tc>*{position:absolute;margin:0}
+.tc .tct{left:9.5%;top:4.6%;width:15.5%;height:auto;aspect-ratio:1;border-radius:50%;background:var(--logos) var(--lp)/600% 500% no-repeat;box-shadow:0 0 0 .7cqw var(--tc),0 .6cqw 1.6cqw rgba(0,0,0,.5)}
+.tc .tcpo{right:9.5%;top:5.6%;min-width:15.5%;height:8.2%;padding:0 1.6cqw;display:grid;place-items:center;font:800 7.4cqw/1 "Barlow Condensed",sans-serif;font-style:normal;color:#fff;background:rgba(0,0,0,.62);border:.6cqw solid rgba(255,214,102,.85);border-radius:2cqw;letter-spacing:.04em}
 .tcb{inset:0;background:url("img/cartas.webp?v=1") 0 0/600% 100% no-repeat}
 .tcf{left:40.2%;top:4.46%;width:20.1%;height:10.2%;background:url("img/bandeiras.webp?v=1") no-repeat;border-radius:1px}
 .tcf0{display:grid;place-items:center;font-size:8cqw;font-style:normal;background:none}
-.tcp{left:21.1%;top:23.1%;width:57.7%;height:38.15%;background:url("img/bustos.webp?v=1") no-repeat;background-size:2300% 2200%}
+.tcp{left:21.1%;top:23.1%;width:57.7%;height:38.15%;background:url("img/bustos.webp?v=2") no-repeat;background-size:2300% 2200%}
 .tcp0{display:grid;place-items:center;font:800 15cqw/1 "Barlow Condensed",sans-serif;color:rgba(255,255,255,.75);font-style:normal;background:none}
 .tcn{left:13.5%;top:65.9%;width:73%;height:7.55%;display:flex;align-items:center;justify-content:center;padding:0 3%}
 .tcn span{font:800 6.4cqw/1 "Barlow Condensed",sans-serif;color:#fff;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em;text-shadow:0 1px 2px rgba(0,0,0,.7)}
@@ -113,7 +116,7 @@ button,select{font:inherit;color:inherit}
 @keyframes tczout{to{opacity:0}}
 .tczx{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(0,0,0,.55);color:#fff;font:800 22px/1 Barlow,sans-serif;cursor:pointer;z-index:2}
 .tczx:hover,.tczx:focus-visible{background:var(--org);border-color:#fff;outline:none}
-.tczst{width:min(84vw,360px,calc((100vh - 190px)*.75));perspective:1100px}
+.tczst{width:min(84vw,360px,calc((100vh - 190px)*.75));perspective:1100px;touch-action:none;-webkit-user-select:none;user-select:none}
 .tczst.anim{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .tczc{position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));--gx:30%;--gy:20%}
 .tczc.anim{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -246,10 +249,10 @@ header.top.tbar.v2 .tstats,header.top.tbar.v2 .tstats b,header.top.tbar.v2 .prog
       <p><b>Topo</b> · ⭐ nível com a barra até o próximo, 🔥 dias seguidos e 📺 jogos assistidos (toque para ver os níveis). Embaixo, a temporada fica fixa à esquerda e uma esteira mostra o Meu time no dia escolhido em Jogos (hoje, por padrão): jogo ou resultado, chance de vitória, ginásio e TV, último e próximo jogo, campanha, sequência, casa e fora, pontos e cestinhas. Toque na esteira para pausar e toque de novo para continuar. Ela fica girando as mesmas informações e só troca quando surge algo novo do dia (no fim da volta) ou quando você escolhe outro dia. ⭐ Meu time pinta o app nas cores do time.</p>
       <p><b>Topo</b> · seu nível com a barra e o título; embaixo 📅 dias com o app aberto, 📺 jogos assistidos, 🏆 1º lugares nos grupos, 🎯 palpites certos e 🃏 cartas completas (toque para ver os níveis); ⭐ Meu time; temporada e notícias do seu time passando. A seta ⌃ no fim do topo recolhe tudo, deixando só o nome e as notícias; ⌄ mostra de novo.</p>
       <p><b>Jogos</b> · dias da semana, jogos de hoje (toque para o placar por quarto; antes do jogo, a chance de vitória), 📺 "Assisti?" (vale XP e moedas; mais de um jogo no mesmo dia só se não forem no mesmo horário) e resultados de ontem.</p>
-      <p><b>Cartas</b> · as cartas seguem os modelos de cada raridade (Comum, Rara, Épica e Lendária) com a bandeira do país do jogador no topo; as partes que faltam ficam cobertas por peças com cadeado. Toque numa carta para ampliar, com reflexo de luz. Abra a 🎁 caixa diária (grátis) e as caixas da loja para ganhar partes das cartas dos jogadores; complete cartas Comuns (3 partes), Raras (4), Épicas (5) e Lendárias (6). Tênis e bolas também saem nas caixas (Comum a Lendária) e liberam no Meu jogador quando completos. Moedas 🪙 vêm de tudo o que você faz, inclusive do que já tinha feito antes: palpite certo (3), margem certa (2), acerto contra a estatística (5), dia perfeito (20), 1º/2º/3º do dia no grupo (30/15/8), 1º da semana no grupo (100), jogo assistido (3), cada nível (100), nível de emblema (50), primeira vez (10), missões diárias e cartas completas. O extrato completo fica em Cartas › Regras. Emblema 🃏 Colecionador de cartas.</p>
+      <p><b>Cartas</b> · as cartas seguem os modelos de cada raridade (Comum, Rara, Épica e Lendária) com o escudo do time à esquerda, a bandeira do país no meio e a posição à direita, no topo; as partes que faltam ficam cobertas por peças com cadeado. Toque numa carta para ampliar, com reflexo de luz. Abra a 🎁 caixa diária (grátis) e as caixas da loja para ganhar partes das cartas dos jogadores; complete cartas Comuns (3 partes), Raras (4), Épicas (5) e Lendárias (6). Tênis e bolas também saem nas caixas (Comum a Lendária) e liberam no Meu jogador quando completos. Moedas 🪙 vêm de tudo o que você faz, inclusive do que já tinha feito antes: palpite certo (3), margem certa (2), acerto contra a estatística (5), dia perfeito (20), 1º/2º/3º do dia no grupo (30/15/8), 1º da semana no grupo (100), jogo assistido (3), cada nível (100), nível de emblema (50), primeira vez (10), missões diárias e cartas completas. O extrato completo fica em Cartas › Regras. Emblema 🃏 Colecionador de cartas.</p>
       <p><b>Batalha</b> · ⚔️ Batalha de Cartas online com os amigos do Basketball Friends: salas públicas ou privadas (link), 2 a 4 jogadores, baralho de 5 a 14 cartas completas (2 Lendárias, 3 Épicas, 4 Raras e 5 Comuns em 14), atributo sorteado a cada rodada, 15 s para escolher (senão sai uma carta aleatória), última rodada com os 3 atributos valendo 2, desempate só entre os empatados, rank, Top 10 e prêmio semanal em moedas.</p>
       <p><b>Lances</b> · vídeos oficiais, com filtros. <b>Rodadas</b> · resultados, cestinhas e gráfico de um time. <b>Tabela</b> · Costa Leste e Oeste; toque num time para o elenco; Um por vez, Abrir todos e Recolher todos. <b>Líderes</b> e <b>Recordes</b> · escolha a estatística. <b>Comparar</b> · escolha time e jogador dos dois lados; Comparação da temporada (com Temporada X e Temporada Y, uma para cada jogador) ou Pontos totais da carreira (com "Todos os jogadores existentes?": Sim traz todos que já jogaram pelo time, com busca pelo nome); cartas nas cores dos times, barras com quem leva vantagem em cada estatística e 👑 coroa para o vencedor da comparação. <b>Guia</b> · índice de tópicos no topo, com regras, pontos, faltas, posições, temporada, tabela, estatísticas, termos, draft e horários, sempre com exemplos. No celular, arraste a barra de abas para ver todas.</p>
-      <p><b>Meu jogador</b> · nome, número (joinha), cor do cabelo (olha para cima), rosto com 10 expressões (cada uma com a sua reação), pele (dois joinhas), 👟 30 tênis e 🏀 14 bolas (arraste; 🎲 Aleatório diário troca todo dia sem repetir), Frente/Costas/Lado, sexo, 🎲 Aleatório, penteado e som da torcida. Vitória e derrota usam o seu visual, o tênis e a bola.</p>
+      <p><b>Meu jogador</b> · nome, número (joinha), cor do cabelo (olha para cima), rosto com 10 expressões (cada uma com a sua reação), pele (dois joinhas), 👟 30 tênis e 🏀 14 bolas (arraste ou use as setas ‹ ›, que pulam para o próximo modelo liberado; 🎲 Aleatório diário troca todo dia sem repetir), Frente/Costas/Lado, sexo, 🎲 Aleatório, penteado e som da torcida. Vitória e derrota usam o seu visual, o tênis e a bola.</p>
       <p><b>Basketball Friends</b> · grupos e convites, palpites antes do jogo, Ficha de Ouro e bônus contra a estatística, ranking por dia, semana e temporada.</p>
       <p><b>Conta</b> · Visual (Automático, Claro, Escuro), Avisos, 🏅 Emblemas, ⭐ Níveis e itens, 🧭 Ajuda e Instalar app.</p>
       <p><b>Emblemas</b> · cada um sobe de nível conforme você completa: Bronze, Prata, Ouro, Platina, Diamante, Rubi, Esmeralda e Lenda (os de dias seguidos vão até 365 dias). Entre eles 👟 Colecionador de tênis, 🏀 Dono da bola, 🔎 Olheiro (jogadores comparados), 🃏 Colecionador de cartas e 🎖️ Colecionador de emblemas. Cada nível de emblema também vale 50 moedas na tela Cartas, que soma os níveis de todos.</p>
@@ -271,9 +274,9 @@ header.top.tbar.v2 .tstats,header.top.tbar.v2 .tstats b,header.top.tbar.v2 .prog
       <div><div class="pl">Pele</div><button type="button" class="arw" data-arw="sw" data-d="-1" aria-label="Tom de pele anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sw swv" id="sw" role="group" aria-label="Cor de pele"></div><button type="button" class="arw" data-arw="sw" data-d="1" aria-label="Próximo: tom de pele"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     </div>
     <div class="lkl"><b>👟 Tênis</b><span id="shoeL"></span></div>
-    <div class="hwW"><div class="hwhl" id="shoeW" role="listbox" tabindex="0" aria-label="Tênis"></div></div>
+    <div class="hwW"><button type="button" class="arw arwh l" data-arw="shoeW" data-d="-1" aria-label="Tênis anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="hwhl" id="shoeW" role="listbox" tabindex="0" aria-label="Tênis"></div><button type="button" class="arw arwh r" data-arw="shoeW" data-d="1" aria-label="Próximo tênis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <div class="lkl"><b>🏀 Bola</b><span id="ballL"></span></div>
-    <div class="hwW"><div class="hwhl hwb" id="ballW" role="listbox" tabindex="0" aria-label="Bola de basquete"></div></div>
+    <div class="hwW"><button type="button" class="arw arwh l" data-arw="ballW" data-d="-1" aria-label="Bola anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="hwhl hwb" id="ballW" role="listbox" tabindex="0" aria-label="Bola de basquete"></div><button type="button" class="arw arwh r" data-arw="ballW" data-d="1" aria-label="Próxima bola"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <div class="vsel" id="vsel" role="group" aria-label="Ver o jogador"><button type="button" data-v="front" aria-pressed="true">Frente</button><button type="button" data-v="back" aria-pressed="false">Costas</button><button type="button" data-v="side" aria-pressed="false">Lado</button></div>
     <p class="note" id="retNote"></p>
     <div class="swl" style="margin-top:12px">Sexo</div>
@@ -548,6 +551,7 @@ header.top.tbar .subbar{background:color-mix(in srgb,#000 25%,var(--tb-bg));bord
 .faces svg{width:100%;height:100%;display:block}
 .lkl{display:flex;align-items:baseline;gap:8px;margin-top:12px;font-size:13px}.lkl b{flex:none}.lkl span{color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hwW{position:relative;margin-top:4px}
+.arw.arwh{position:absolute;top:50%;transform:translateY(-50%);width:32px;min-width:0;max-width:none;height:32px;margin:0;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.18)}.arw.arwh:active{transform:translateY(-50%) scale(.94)}.arw.arwh.l{left:-6px}.arw.arwh.r{right:-6px}
 .hwW::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:86px;transform:translateX(-50%);border:2px solid var(--org);border-radius:12px;pointer-events:none}
 .hwhl{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px calc(50% - 41px);border-radius:14px;background:var(--bg);border:1px solid var(--line);scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
 .hwhl::-webkit-scrollbar{display:none}
@@ -2277,7 +2281,7 @@ function drawShoe(x,idx,v,cx,by,h,flip,ang){
 }
 // tênis de lado: o tornozelo fica a 30% do calcanhar e 30% abaixo do topo; a sola encosta no chão quando a perna está reta
 function shoeSide(x,idx,ax,ay,ang){
-  const im=sprite('tenis'),h=30,w=h*128/72;x.save();x.translate(ax,ay);if(ang)x.rotate(ang);
+  const im=sprite('tenis'),h=38,w=h*128/72;x.save();x.translate(ax,ay);if(ang)x.rotate(ang);
   if(im)x.drawImage(im,64,idx*72,128,72,-w*.3,-h*.3,w,h);
   else{x.fillStyle='#f4f4f4';x.strokeStyle='#c0392b';x.lineWidth=2;rrp(x,-w*.3,h*.2,w,h*.5,h*.2);x.fill();x.stroke()}
   x.restore();
@@ -2336,13 +2340,13 @@ function hairDraw(x,v,layer,st,c){
   switch(st){
     case 'careca':break;
     case 'raspado':if(F){cap(17.7,.6);burns(5,.6)}break;
-    case 'curto':if(F){cap(18.6);x.beginPath();x.ellipse(0,-15.5,13,5.5,0,P,2*P);x.fill();burns(8)}break;
+    case 'curto':if(F){cap(18.6);x.beginPath();if(v==='side')x.ellipse(-3,-11,16.5,11.5,-.12,P*.95,2*P);else x.ellipse(0,-11,17.6,11.5,0,P,2*P);x.fill();burns(8)}break;
     case 'moicano':if(F){cap(17.6,.28);
-      if(v==='front'){rrp(x,-4.6,-29,9.2,26,4);x.fill();[-2.6,0,2.6].forEach(o=>circ(o,-29,2.4))}
-      else if(v==='back'){rrp(x,-4.6,-29,9.2,40,4);x.fill()}
-      else for(let i=0;i<9;i++){const a=P*(1.12+i*.105);circ(Math.cos(a)*20.5,Math.sin(a)*20.5-1,4.6)}}
+      if(v==='front'){x.beginPath();x.moveTo(-6,-14);x.lineTo(-3.4,-33);x.quadraticCurveTo(0,-36,3.4,-33);x.lineTo(6,-14);x.closePath();x.fill()}
+      else if(v==='back'){x.beginPath();x.moveTo(-3.4,-33);x.quadraticCurveTo(0,-36,3.4,-33);x.lineTo(4.6,14);x.quadraticCurveTo(0,17,-4.6,14);x.closePath();x.fill()}
+      else{x.beginPath();x.moveTo(10,-9);x.quadraticCurveTo(9,-31,-6,-33);x.quadraticCurveTo(-19,-32,-21,-10);x.quadraticCurveTo(-14,-15,-4,-13);x.quadraticCurveTo(4,-12,10,-9);x.closePath();x.fill()}}
       break;
-    case 'blackpower':if(v==='side'){if(!F)circ(-3,-6,26);else cap(18.4)}else if(!F||v==='back'){circ(0,-6,27)}else cap(18.4);break;
+    case 'blackpower':if(v==='side'){if(!F)circ(-8,-8,24.5);else cap(18.4)}else if(!F||v==='back'){circ(0,-6,27)}else cap(18.4);break;
     case 'cacheado':{
       const ring=(a0,a1,n,R,r,oy)=>{for(let i=0;i<n;i++){const a=P*(a0+(a1-a0)*i/(n-1));circ(Math.cos(a)*R,(oy||0)+Math.sin(a)*R,r)}};
       if(v==='side'){if(!F){ring(.55,1.6,7,18,7.2,-2);circ(-8,-15,9)}else{cap(18.6);ring(1.05,1.85,6,18,5.8,-1)}}
@@ -2360,7 +2364,7 @@ function hairDraw(x,v,layer,st,c){
       break}
     case 'dreads':{
       const loc=(x0,y0,x1,y1,w)=>{x.lineWidth=w||3.6;x.beginPath();x.moveTo(x0,y0);x.quadraticCurveTo((x0+x1)/2+(x1-x0)*.2,(y0+y1)/2,x1,y1);x.stroke()};
-      if(v==='front'){if(!F)[-1,1].forEach(d=>{[13,16.5,19.5].forEach((o,i)=>loc(d*o,-12,d*(o+1.5),15-i*2))});else{cap(18.6);[-1,1].forEach(d=>{loc(d*8,-16,d*11.5,1.5,3.4);loc(d*12.5,-13,d*15.5,7,3.4)})}}
+      if(v==='front'){if(!F)[-1,1].forEach(d=>{[12,14.5,17,19.5,21.5].forEach((o,i)=>loc(d*o,-13,d*(o+2),19-i*1.5))});else{cap(18.6);[-1,1].forEach(d=>{loc(d*8,-16,d*11.5,1.5,3.4);loc(d*12.5,-13,d*15.5,7,3.4)})}}
       else if(v==='back'){cap(18.6);[-14,-9.5,-5,0,5,9.5,14].forEach(o=>loc(o*.8,-8,o,20-Math.abs(o)*.3,3.8))}
       else{if(!F){[-15,-11,-7].forEach((o,i)=>loc(o,-10,o-4,18-i*2,3.8))}else{cap(18.6);loc(6,-16,12,0,3.4);loc(1,-17,4,-4,3.4)}}
       break}
@@ -2389,32 +2393,32 @@ function hairDraw(x,v,layer,st,c){
 const hairTop=st=>({blackpower:-34,cacheado:-29,moicano:-32,coque:-30,comprido:-26})[st]||-21;
 // ----- vista de frente ou de costas (prévia, Grupo e reações) -----
 const FP0={la:[.1,.04],ra:[.1,.04],lf:0,rf:0,lt:0,rt:0,jump:0,bx:0,hx:0,hy:0,tilt:0,look:0,sh:0,ball:null,face:''};
-function armG(sd,a,dy){const L=38,Sx=sd*36,Sy=-170+(dy||0),ex=Sx+sd*Math.sin(a[0])*L,ey=Sy+Math.cos(a[0])*L;return {sd,Sx,Sy,ex,ey,hx:ex+sd*Math.sin(a[1])*L,hy:ey+Math.cos(a[1])*L}}
+function armG(sd,a,dy){const L=37,Sx=sd*35,Sy=-174+(dy||0),ex=Sx+sd*Math.sin(a[0])*L,ey=Sy+Math.cos(a[0])*L;return {sd,Sx,Sy,ex,ey,hx:ex+sd*Math.sin(a[1])*L,hy:ey+Math.cos(a[1])*L}}
 function armPart(x,g,part,K,wc,thumb){
-  x.strokeStyle=K.skin;x.lineWidth=13;x.beginPath();
+  x.strokeStyle=K.skin;x.lineWidth=17;x.beginPath();
   if(part==='up'){x.moveTo(g.Sx,g.Sy);x.lineTo(g.ex,g.ey);x.stroke();return}
   x.moveTo(g.ex,g.ey);x.lineTo(g.hx,g.hy);x.stroke();
-  const wx=g.ex+(g.hx-g.ex)*.72,wy=g.ey+(g.hy-g.ey)*.72;x.save();x.translate(wx,wy);x.rotate(Math.atan2(g.hy-g.ey,g.hx-g.ex));x.fillStyle=wc;x.fillRect(-3.6,-8.6,7.2,17.2);x.restore();
-  x.fillStyle=K.skin;x.beginPath();x.arc(g.hx,g.hy,7.2,0,7);x.fill();
-  if(thumb){rrp(x,g.hx-2.5,g.hy-14,5,10,2.5);x.fill()}
+  const wx=g.ex+(g.hx-g.ex)*.72,wy=g.ey+(g.hy-g.ey)*.72;x.save();x.translate(wx,wy);x.rotate(Math.atan2(g.hy-g.ey,g.hx-g.ex));x.fillStyle=wc;x.fillRect(-4.2,-11.5,8.4,23);x.restore();
+  x.fillStyle=K.skin;x.beginPath();x.arc(g.hx,g.hy,9.6,0,7);x.fill();
+  if(thumb){rrp(x,g.hx-3.2,g.hy-17.5,6.4,12,3.2);x.fill()}
 }
 function drawFig(x,cx,gy,s,v,P){
   P=Object.assign({},FP0,P||{});const K=kit(),back=v==='back',hc=okHcol(hcol)?hcol:'#2a1b12';
   const wc=bfLv>=3?(String(K.trim).toLowerCase()==='#ffffff'?K.jersey:K.trim):'#f4f4f4';
   x.save();x.translate(cx+P.bx*s,gy-P.jump*s);x.scale(s,s);x.lineCap='round';x.lineJoin='round';
-  const HX=P.hx,HY=-204+P.hy,si=shoeIdx(),bi=P.ball&&P.ball.idx!=null?P.ball.idx:ballIdx();
-  const head=layer=>{x.save();x.translate(HX,HY);x.rotate(P.tilt);hairDraw(x,back?'back':'front',layer,hair,hc);x.restore()};
+  const HX=P.hx,HY=-201+P.hy,HS=1.2,si=shoeIdx(),bi=P.ball&&P.ball.idx!=null?P.ball.idx:ballIdx();
+  const head=layer=>{x.save();x.translate(HX,HY);x.rotate(P.tilt);x.scale(HS,HS);hairDraw(x,back?'back':'front',layer,hair,hc);x.restore()};
   if(!back)head('b');
   const G=[armG(-1,P.la,P.sh),armG(1,P.ra,P.sh)];
   G.forEach((g,i)=>{armPart(x,g,'up',K,wc);if(!(i?P.rf:P.lf))armPart(x,g,'fore',K,wc,i?P.rt:P.lt)});
   if(P.ball&&P.ball.behind)drawBall(x,bi,P.ball.x,P.ball.y,P.ball.r||11,P.ball.rot||0);
-  x.strokeStyle=K.skin;x.lineWidth=13;[-11,11].forEach(o=>{x.beginPath();x.moveTo(o,-64);x.lineTo(o,-22);x.stroke()});
-  if(bfLv>=4)[-11,11].forEach(o=>{x.fillStyle='#f4f4f4';x.fillRect(o-6.8,-40,13.6,16);x.fillStyle=K.trim;x.fillRect(o-6.8,-37,13.6,3)});
+  x.strokeStyle=K.skin;x.lineWidth=19;[-12.5,12.5].forEach(o=>{x.beginPath();x.moveTo(o,-64);x.lineTo(o,-24);x.stroke()});
+  if(bfLv>=4)[-12.5,12.5].forEach(o=>{x.fillStyle='#f4f4f4';x.fillRect(o-9.5,-42,19,17);x.fillStyle=K.trim;x.fillRect(o-9.5,-39,19,3)});
   const lift=P.foot||0;
-  drawShoe(x,si,back?2:0,-12,-lift,30,!back,0);drawShoe(x,si,back?2:0,12,0,30,back,0);
+  drawShoe(x,si,back?2:0,-17,-lift,40,!back,0);drawShoe(x,si,back?2:0,17,0,40,back,0);
   x.fillStyle=shadeHex(K.jersey,.93);x.strokeStyle=K.trim;x.lineWidth=2.4;rrp(x,-29,-96,58,37,[0,0,7,7]);x.fill();x.stroke();
   x.strokeStyle=shadeHex(K.jersey,.7);x.lineWidth=1.6;x.beginPath();x.moveTo(0,-60);x.lineTo(0,-75);x.stroke();
-  x.fillStyle=K.skin;x.fillRect(-6.5,-193,13,18);
+  x.fillStyle=K.skin;x.fillRect(-7,-188,14,12);
   x.fillStyle=K.jersey;x.strokeStyle=K.trim;x.lineWidth=2.6;x.beginPath();
   x.moveTo(-13,-181+P.sh);x.quadraticCurveTo(0,(back?-171:-157)+P.sh,13,-181+P.sh);x.lineTo(21,-181+P.sh);x.quadraticCurveTo(22,-158,32,-150);x.lineTo(32,-91);x.lineTo(-32,-91);x.lineTo(-32,-150);x.quadraticCurveTo(-22,-158,-21,-181+P.sh);x.closePath();x.fill();x.stroke();
   x.fillStyle=K.trim;x.textAlign='center';x.textBaseline='middle';
@@ -2422,7 +2426,7 @@ function drawFig(x,cx,gy,s,v,P){
   else{x.font='800 24px "Barlow Condensed",sans-serif';x.fillText(jnum,0,-129)}
   if(bfLv>=7&&!back)bfStar(x,-15,-146,4.6,'#f5c242');
   if(bfLv>=10){x.fillStyle='#d4a017';x.font='800 8px "Barlow Condensed",sans-serif';x.fillText('HOF',15,-78)}
-  x.save();x.translate(HX,HY);x.rotate(P.tilt);
+  x.save();x.translate(HX,HY);x.rotate(P.tilt);x.scale(HS,HS);
   x.fillStyle=back?K.skin:K.skin;[-1,1].forEach(d=>{rrp(x,d*17.4-4.4,-2.5,8.8,11,4.4);x.fill()});
   x.beginPath();x.arc(0,0,17,0,7);x.fill();
   hairDraw(x,back?'back':'front','f',hair,hc);
@@ -2434,7 +2438,7 @@ function drawFig(x,cx,gy,s,v,P){
   if(bfLv>=6){const g=G[0];x.save();const mx=(g.Sx+g.ex)/2,my=(g.Sy+g.ey)/2;x.fillStyle='#fff';x.strokeStyle=K.trim;x.lineWidth=1;x.fillRect(mx-5,my-6,10,10);x.strokeRect(mx-5,my-6,10,10);x.fillStyle=K.jersey;x.font='800 8px "Barlow Condensed",sans-serif';x.fillText('C',mx,my-.6);x.restore()}
   G.forEach((g,i)=>{if(i?P.rf:P.lf)armPart(x,g,'fore',K,wc,i?P.rt:P.lt)});
   if(P.ball&&!P.ball.behind)drawBall(x,bi,P.ball.x,P.ball.y,P.ball.r||11,P.ball.rot||0);
-  if(P.ball&&P.ball.cover!=null){const g=G[P.ball.cover];x.fillStyle=K.skin;x.beginPath();x.arc(g.hx,g.hy,7.2,0,7);x.fill()}
+  if(P.ball&&P.ball.cover!=null){const g=G[P.ball.cover];x.fillStyle=K.skin;x.beginPath();x.arc(g.hx,g.hy,9.6,0,7);x.fill()}
   x.restore();
   return G;
 }
@@ -2445,20 +2449,20 @@ function drawPlayer(x,hx,gy,s,P,lift){
   const wc=bfLv>=3?(String(K.trim).toLowerCase()==='#ffffff'?K.jersey:K.trim):'#f4f4f4';
   x.save();x.translate(hx,hip);x.scale(s,s);x.lineCap='round';x.lineJoin='round';
   const leg=(l,c)=>{const kx=Math.sin(l[0])*33,ky=Math.cos(l[0])*33,ax=kx+Math.sin(l[1])*12,ay=ky+Math.cos(l[1])*12;
-    x.strokeStyle=c;x.lineWidth=13;x.beginPath();x.moveTo(0,0);x.lineTo(kx,ky);x.lineTo(ax,ay);x.stroke();
-    if(bfLv>=4){x.save();x.translate(ax,ay);x.rotate(-l[1]);x.fillStyle='#f4f4f4';x.fillRect(-6.8,-13,13.6,11);x.fillStyle=K.trim;x.fillRect(-6.8,-11,13.6,3);x.restore()}
+    x.strokeStyle=c;x.lineWidth=19;x.beginPath();x.moveTo(0,0);x.lineTo(kx,ky);x.lineTo(ax,ay);x.stroke();
+    if(bfLv>=4){x.save();x.translate(ax,ay);x.rotate(-l[1]);x.fillStyle='#f4f4f4';x.fillRect(-9.5,-14,19,12);x.fillStyle=K.trim;x.fillRect(-9.5,-12,19,3);x.restore()}
     shoeSide(x,si,ax,ay,-l[1]*.85)};
   const arm=(a,c,front)=>{const kx=2+Math.sin(a[0])*37,ky=-98+Math.cos(a[0])*37,ex=kx+Math.sin(a[1])*36,ey=ky+Math.cos(a[1])*36;
-    x.strokeStyle=c;x.lineWidth=12;x.beginPath();x.moveTo(2,-98);x.lineTo(kx,ky);x.lineTo(ex,ey);x.stroke();
-    const wx=kx+(ex-kx)*.72,wy=ky+(ey-ky)*.72;x.save();x.translate(wx,wy);x.rotate(Math.atan2(ey-ky,ex-kx));x.fillStyle=wc;x.fillRect(-3.4,-8,6.8,16);x.restore();
-    x.fillStyle=c;x.beginPath();x.arc(ex,ey,6.6,0,7);x.fill();return {x:ex,y:ey}};
+    x.strokeStyle=c;x.lineWidth=16;x.beginPath();x.moveTo(2,-98);x.lineTo(kx,ky);x.lineTo(ex,ey);x.stroke();
+    const wx=kx+(ex-kx)*.72,wy=ky+(ey-ky)*.72;x.save();x.translate(wx,wy);x.rotate(Math.atan2(ey-ky,ex-kx));x.fillStyle=wc;x.fillRect(-4.2,-10.5,8.4,21);x.restore();
+    x.fillStyle=c;x.beginPath();x.arc(ex,ey,9,0,7);x.fill();return {x:ex,y:ey}};
   leg(P.legs[1],dk);const h2=arm(P.arms[1],dk);
   leg(P.legs[0],K.skin);
   x.fillStyle=shadeHex(K.jersey,.93);x.strokeStyle=K.trim;x.lineWidth=2.4;x.beginPath();x.moveTo(-15,-27);x.lineTo(17,-27);x.lineTo(17,9);x.lineTo(6,9);x.lineTo(3,3);x.lineTo(0,9);x.lineTo(-15,9);x.closePath();x.fill();x.stroke();
   x.fillStyle=K.skin;x.fillRect(-3,-120,11,18);
-  x.fillStyle=K.jersey;x.strokeStyle=K.trim;x.lineWidth=2.6;rrp(x,-16,-108,34,82,[10,8,2,2]);x.fill();x.stroke();
+  x.fillStyle=K.jersey;x.strokeStyle=K.trim;x.lineWidth=2.6;rrp(x,-17,-110,36,84,[11,9,2,2]);x.fill();x.stroke();
   x.beginPath();x.ellipse(2,-90,10.5,15,0,0,7);x.stroke();
-  const hd=P.hd||0,hsh=P.hs||0;x.save();x.translate(5+hd*5+hsh*5,-136+hd*7);x.rotate(hd*.45+hsh*.22);
+  const hd=P.hd||0,hsh=P.hs||0;x.save();x.translate(5+hd*5+hsh*5,-134+hd*7);x.rotate(hd*.45+hsh*.22);x.scale(1.2,1.2);
   hairDraw(x,'side','b',hair,hc);
   x.fillStyle=K.skin;x.beginPath();x.arc(0,0,17,0,7);x.fill();x.beginPath();x.arc(16.4,4.6,2.6,0,7);x.fill();
   x.fillStyle=dk;rrp(x,-6.5,-1,7,10,3.5);x.fill();
@@ -4111,6 +4115,8 @@ function tcard(c,opt){
   let h='<div class="tc tr'+r+(n>=N?' tdone':'')+(opt.newIdx===0?' tnew':'')+'" role="img" aria-label="'+esc(nm)+' · carta '+RAR[r][1]+' · '+n+' de '+N+' partes'+(nat?' · '+(PAISN[nat]||nat.toUpperCase()):'')+' · '+f1c(s.ppg)+' pontos, '+f1c(s.rpg)+' rebotes e '+f1c(s.apg)+' assistências por jogo">';
   h+='<div class="tcb" style="background-position:'+(r*20)+'% 0"></div>';
   h+=fc?'<i class="tcf" style="'+fc+'"></i>':'<i class="tcf tcf0">🏀</i>';
+  if(c.k&&T[c.k])h+='<i class="tct" style="'+lpos(c.k)+';--tc:'+T[c.k][1]+'" title="'+esc(T[c.k][0])+'"></i>';
+  {const po=String(s.pos||c.pos||'').toUpperCase().slice(0,2);if(po)h+='<i class="tcpo">'+esc(po)+'</i>'}
   h+=bc?'<i class="tcp" style="'+bc+'"></i>':'<i class="tcp tcp0">'+esc(ini(c.nm))+'</i>';
   h+='<div class="tcn"><span>'+esc(nm)+'</span></div><div class="tcs"><b>'+f1c(s.ppg)+'</b><b>'+f1c(s.rpg)+'</b><b>'+f1c(s.apg)+'</b></div>';
   (PEC[r]||[]).forEach((p,j)=>{const no=j+2,isNew=opt.newIdx===no-1;if(no>n||isNew)h+='<i class="tcx'+(isNew?' tcout':'')+'" style="'+pecCss(p)+'"></i>'});
@@ -4144,7 +4150,13 @@ function cardZoom(key,src){
   const tilt=e=>{if(RM)return;const r=st.getBoundingClientRect(),px=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),py=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
     o.classList.remove('idle');cd.classList.remove('anim');cd.style.setProperty('--ry',((px-.5)*24).toFixed(2)+'deg');cd.style.setProperty('--rx',((.5-py)*18).toFixed(2)+'deg');
     cd.style.setProperty('--gx',(px*100).toFixed(1)+'%');cd.style.setProperty('--gy',(py*100).toFixed(1)+'%');clearTimeout(o._t);o._t=setTimeout(()=>{cd.classList.add('anim');cd.style.setProperty('--rx','0deg');cd.style.setProperty('--ry','0deg');o.classList.add('idle')},1800)};
-  o.addEventListener('pointermove',tilt);o.addEventListener('pointerdown',tilt);
+  // dedo ou mouse: a carta segue o ponteiro; ao soltar volta devagar (no celular a carta não rola a página)
+  const rest=d=>{clearTimeout(o._t);o._t=setTimeout(()=>{cd.classList.add('anim');cd.style.setProperty('--rx','0deg');cd.style.setProperty('--ry','0deg');cd.style.setProperty('--gx','30%');cd.style.setProperty('--gy','20%');o.classList.add('idle')},d)};
+  st.style.touchAction='none';
+  st.addEventListener('pointerdown',e=>{try{st.setPointerCapture(e.pointerId)}catch(er){}tilt(e)});
+  o.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||(st.hasPointerCapture&&st.hasPointerCapture(e.pointerId)))tilt(e)});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>st.addEventListener(t,e=>{if(e.pointerType!=='mouse')rest(220)}));
+  st.addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
   const close=()=>{if(o.dataset.c)return;o.dataset.c='1';
     if(!RM&&tczSrc&&document.body.contains(tczSrc)){const a=tczSrc.getBoundingClientRect(),b=st.getBoundingClientRect();o.classList.add('out');st.classList.add('anim');
       st.style.transform='translate('+(a.left+a.width/2-(b.left+b.width/2))+'px,'+(a.top+a.height/2-(b.top+b.height/2))+'px) scale('+(a.width/b.width)+')';setTimeout(()=>o.remove(),420)}else o.remove();
@@ -4343,9 +4355,13 @@ $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.id==
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').hidden=true});
 // setas ⌃/⌄: número e cabelo giram a roleta um item; rosto e pele escolhem o anterior/próximo
 function arwStep(t,d){if(t==='wheel'||t==='hwheel'){$('#'+t).scrollBy({top:d*IH,behavior:RM?'auto':'smooth'});return}
+  if(t==='shoeW'||t==='ballW'){const j=hwNext(t,d);if(j){if(t==='shoeW')setShoe(j.dataset.shoe);else setBall(j.dataset.ball)}setTimeout(arwSync,450);return}
   const el=$('#'+t),bs=[...el.querySelectorAll('button')],i=bs.findIndex(b=>b.getAttribute('aria-pressed')==='true'),nb=bs[Math.max(0,Math.min(bs.length-1,(i<0?0:i)+d))];
   if(nb&&nb!==bs[i]){nb.click();const b2=$('#'+t).querySelector('[aria-pressed=true]');if(b2)b2.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})}setTimeout(arwSync,60)}
+// Tênis e Bola: a seta vai para o próximo modelo liberado (os bloqueados aparecem ao arrastar)
+function hwNext(t,d){const bs=[...$('#'+t).querySelectorAll('button')],i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true');let j=(i<0?0:i)+d;while(j>=0&&j<bs.length&&bs[j].classList.contains('lk'))j+=d;return j>=0&&j<bs.length?bs[j]:null}
 function arwSync(){try{document.querySelectorAll('.arw').forEach(b=>{const t=b.dataset.arw,d=+b.dataset.d,el=$('#'+t);if(!el)return;
+  if(t==='shoeW'||t==='ballW'){b.disabled=!hwNext(t,d);return}
   if(t==='wheel'||t==='hwheel'){const max=el.scrollHeight-el.clientHeight;b.disabled=d<0?el.scrollTop<=2:el.scrollTop>=max-2}
   else{const bs=[...el.querySelectorAll('button')],i=bs.findIndex(x=>x.getAttribute('aria-pressed')==='true');b.disabled=d<0?i<=0:i>=bs.length-1}})}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest('.arw');if(b){arwStep(b.dataset.arw,+b.dataset.d);expHit('a_setas')}});
@@ -4393,7 +4409,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.21.6';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.21.7';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // Versão nova: limpa caches antigos sozinho (sem sair da conta nem apagar dados) e, ao voltar para o app, confere se há versão publicada mais nova.
 async function cacheClear(){try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
   try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}}catch(e){}}
@@ -4963,7 +4979,7 @@ const GUIDE={
  v_lideres:[['#cats','📊 Estatística','Escolha pontos, rebotes, assistências e outras.'],['#lead','🏆 Os melhores da temporada','Lista dos líderes da estatística escolhida, com os desenhos dos jogadores.']],
  v_recordes:[['#rcats','📜 Tipo de recorde','Escolha o tipo de pontuação.'],['#rscope','🔎 Onde vale','Troque entre os recordes disponíveis.']],
  v_guia:[['.gidx','📑 Tópicos','Toque num tópico para ir direto à explicação: regras, pontos, faltas, posições, temporada, tabela, estatísticas, termos e mais, sempre com exemplos.'],['.gtour','▶️ Tutorial do app','Já sabe o básico? Veja onde fica cada coisa no app.']],
- v_cartas:[['#cdAlb','🃏 Álbum','Cada carta segue o modelo da raridade: bandeira do país do jogador no topo, foto, nome e pontos, rebotes e assistências por jogo. As partes que faltam ficam cobertas por peças com cadeado. Toque numa carta para ampliar e incline o aparelho ou passe o dedo para ver o reflexo.'],['.cdHead','🪙 Moedas e coleção','Suas moedas e quantas cartas você já completou em cada raridade. Moedas vêm de tudo: palpites certos, ranking do dia e da semana nos grupos, jogos assistidos, níveis, emblemas, primeiras vezes e missões. Em Regras você vê o extrato.'],['.cdDaily','🎁 Caixa diária','Grátis, uma por dia: 3 partes de cartas de jogadores.'],['.cdShop','🛒 Loja','Troque moedas por caixas comum, rara ou lendária. As melhores garantem cartas mais raras.'],['.cdMis','🎯 Missões','3 por dia. Toque em "A fazer" para ir direto à tela da missão; quando cumprir, volte e toque em Resgatar.'],['.cdAlbH','🃏 Álbum','Todas as suas cartas. As partes que faltam ficam cobertas; filtre por raridade, time ou situação.']],
+ v_cartas:[['#cdAlb','🃏 Álbum','Cada carta segue o modelo da raridade: bandeira do país do jogador no topo, foto, nome e pontos, rebotes e assistências por jogo. As partes que faltam ficam cobertas por peças com cadeado. No topo: escudo do time, bandeira do país e posição. Toque numa carta para ampliar e arraste o dedo (ou o mouse) sobre ela para ver o relevo e o reflexo; ao soltar, ela volta ao lugar.'],['.cdHead','🪙 Moedas e coleção','Suas moedas e quantas cartas você já completou em cada raridade. Moedas vêm de tudo: palpites certos, ranking do dia e da semana nos grupos, jogos assistidos, níveis, emblemas, primeiras vezes e missões. Em Regras você vê o extrato.'],['.cdDaily','🎁 Caixa diária','Grátis, uma por dia: 3 partes de cartas de jogadores.'],['.cdShop','🛒 Loja','Troque moedas por caixas comum, rara ou lendária. As melhores garantem cartas mais raras.'],['.cdMis','🎯 Missões','3 por dia. Toque em "A fazer" para ir direto à tela da missão; quando cumprir, volte e toque em Resgatar.'],['.cdAlbH','🃏 Álbum','Todas as suas cartas. As partes que faltam ficam cobertas; filtre por raridade, time ou situação.']],
  v_batalha:[['#btTop','⭐ Seu rank','Pontos de batalha: 10 por adversário que ficou atrás de você + 5 por partida. Os ranks seguem os níveis do jogador (Calouro a Hall da Fama).'],['#btRooms','🏟️ Salas','Crie uma sala pública (aparece para os amigos) ou privada (só com o link ou o código). De 2 a 4 jogadores; todos marcam Pronto e o anfitrião toca em Jogar.'],['#btDeck','🃏 Meu baralho','De 5 a 14 cartas completas, com 2 Lendárias, 3 Épicas, 4 Raras e 5 Comuns em 14 (proporcional com menos). Filtre por raridade, time e força (PTS + REB + AST).'],['#btRank','🏆 Top 10','Vitórias, derrotas e rank. Toda semana o top 3 ganha moedas.']],
  v_comp:[['.cmpMode','📅 Tipo de comparação','Comparação da temporada (médias por jogo de uma temporada) ou Σ Pontos totais (tudo o que cada um fez na carreira).'],['.cmpAll','🏛️ Todos os jogadores existentes?','Só em Pontos totais. Sim: a lista do time traz todos que já jogaram pela franquia desde 1946-47, com uma busca pelo nome no topo da lista. Não: só o elenco atual. Cada lenda comparada conta para o emblema 🏛️ Arqueólogo.'],['.cmpF','⚖️ Escolha os jogadores','Para cada lado, o time, o jogador e a temporada: Temporada X para o jogador 1 e Temporada Y para o jogador 2. Dá para comparar anos diferentes, como um novato hoje contra um astro no ano de estreia. Cada temporada passada vista conta para o emblema 📜 Historiador.'],['#cmpCards','🃏 Cartas','Cada jogador vira uma carta colecionável nas cores do time dele.'],['#cmpTab','📊 Comparativo','Números de cada um e barras com a fatia de cada jogador. Quem vence mais estatísticas ganha a 👑 coroa na carta. Cada jogador novo comparado conta para o emblema 🔎 Olheiro.']],
  m_ct:[['#ctNav','⚙️ Sua conta','Visual (claro, escuro ou automático), Avisos, Emblemas (cada um com até 8 níveis, mais o Colecionador de emblemas), Níveis e itens e Ajuda, onde você liga ou desliga estas dicas.']],

@@ -2,6 +2,30 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.21.7
+
+**Nova leva de ajustes (bugs e interface)**
+- **Fotos das cartas refeitas:** os 496 bustos (`img/bustos.webp`, `?v=2`) foram recortados de novo das imagens enviadas pelo usuário, com remoção de fundo por IA (rembg, modelo isnet-anime; para os casos difíceis, isnet-general-use).
+  - Acabou o halo branco e os ombros cortados, por exemplo no Trey Murphy III.
+  - Logos de time e restos de moldura que sobravam ao lado da cabeça foram tirados.
+  - Script: `tools/cartas_bustos_rembg.py`.
+- **Meu jogador mais fiel às imagens "Frente, lado e costas" e "Esqueleto":**
+  - cabeça 20% maior, mais perto da regata;
+  - braços e pernas mais grossos, punhos maiores, munhequeiras mais largas;
+  - tênis maiores e afastados como na referência, nas 3 vistas.
+- **Cabelos mais fiéis ao "Mapa dos cabelos":**
+  - Curto vira um domo liso;
+  - Moicano ganha crista afinando para cima, varrida para trás de lado e com faixa longa nas costas;
+  - no Black power de lado, o volume fica atrás e o rosto aparece;
+  - Dreads ganham mais mechas até o queixo.
+- **Carta ampliada no celular:** o relevo e o reflexo seguem o dedo.
+  - `pointer` com captura, e `touch-action: none` só na carta ampliada, para o álbum continuar rolando.
+  - Ao soltar, a carta volta devagar. Quem usa "reduzir movimento" continua sem o efeito.
+- **Setas ‹ › em Tênis e Bola** (Meu jogador): pulam para o próximo modelo liberado; ficam apagadas quando não há mais.
+- **Topo das cartas:** escudo do time no canto esquerdo e posição (PG, SG, SF, PF, C, G, F) no direito, com a bandeira no meio. Vale para o álbum, a carta ampliada e a Batalha.
+- **Batalha:** mais espaço entre os blocos e dentro deles (salas, baralho, Top 10, assentos).
+- Ajuda e guia da tela Cartas atualizados.
+
 ## 2026.12.21.6
 
 **Batalha de Cartas: mãos segurando o leque**
