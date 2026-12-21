@@ -1,6 +1,6 @@
 # Basquete no bolso — Documentação técnica
 
-Versão do app: **2026.12.21.10** · Atualizado em 16/12/2026
+Versão do app: **2026.12.21.11** · Atualizado em 16/12/2026
 
 Este documento explica como o Basquete no bolso funciona e como montar tudo do zero, à mão ou com outra IA, **sem depender do Claude**. O histórico de versões fica em [`CHANGELOG.md`](../CHANGELOG.md).
 
@@ -243,6 +243,20 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
   - `cardZoom(key,src)` abre a ampliada (`.tcz`), com inclinação por `--rx/--ry` e reflexo por `--gx/--gy`.
   - Nacionalidade: `HIST[nome].c` (código ISO; `natOf`), vindo de `data/historico.json`.
 - Scripts que geram as imagens (precisam das imagens originais): `tools/cartas_molduras.py`, `tools/cartas_pecas.py` (usa `tools/comum_top.npy`), `tools/cartas_bustos.py` e `tools/cartas_bandeiras.py`.
+- Mesa da Batalha (desde 2026.12.21.11): `btTableHTML` monta `#btArena`, uma camada fixa sobre a tela inteira, com `.btStage` em 16:9 (`container-type: inline-size`, medidas em `cqw` e %).
+  - **Lugares:** `pos` de cada jogador = `b` (você), `r`, `t`, `l`.
+  - **Coordenadas (% da imagem `img/mesa.webp`):**
+    - marcações do centro em `SL`;
+    - placas em `PL`;
+    - fichas em `CH`;
+    - mãos dos adversários em `.btOHt/.btOHl/.btOHr`, sprite `img/maos_adv.webp` de 958×340 (topo 420×242 em x 0; esquerda 269×340 em x 420; direita em x 689).
+  - **Fichas:** `.btChips`, sprite `img/fichas.webp` com 14 células de 120×280 alinhadas por baixo; `--n` = cartas − 1.
+    - `.btFly` (`img/ficha_topo.webp`) voa até a marcação quando a quantidade cai (`BT.chips`).
+    - Carta que acabou de cair: classe `.land` (`BT.land`).
+  - **Tela cheia:** `btFull()` (Fullscreen API + `screen.orientation.lock('landscape')`) e `btFullExit()`.
+    - Chamada no `btStart`, no primeiro toque de quem usa celular e no botão ⛶.
+    - O aviso `.btRot` aparece em retrato até 900 px.
+    - Enquanto a mesa está aberta, o `body` recebe a classe `btPlay`.
 - Modo Teste (desde 2026.12.21.10; só o super admin, só no site):
   - **Liga e desliga:** a chave `nba-testmode` (`'1'`/`'0'`, fora do prefixo) fica no aparelho. O script no começo do `<head>` define `window.TESTMODE` e troca `Storage.prototype.getItem/setItem/removeItem` do `localStorage` para usar o prefixo `teste:`. `TEST_RESET()` apaga só as chaves `teste:`.
   - **Banco:** `fbStart()` não carrega o SDK do Firebase. Usa `testFirebase()`, um banco falso com `auth`, `firestore().doc/collection`, `set` com merge, `update`, `delete` e `onSnapshot`, guardado em `teste:mockdb`.

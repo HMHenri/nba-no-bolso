@@ -89,6 +89,45 @@ button,select{font:inherit;color:inherit}
 .btPod.p1{border-color:#f5c242;background:rgba(245,194,66,.12)}.btPod.me{box-shadow:inset 0 0 0 2px #e8590c}.btPos{font-size:24px;width:34px;text-align:center}
 @media (min-width:640px){.btT .btHc{width:92px;flex-basis:92px}.btT .btSlot{width:88px}.btT .n4 .btSlot{width:76px}.btT .btAct{bottom:236px}.btT .btc{bottom:276px}.btSlot{width:88px}.n4 .btSlot{width:76px}.btHc{width:92px;flex-basis:92px}.btc{left:22%;right:22%}}
 @media (prefers-reduced-motion:reduce){.btflip{animation-duration:.01s}.btTimer.hot{animation:none}}
+/* Batalha: mesa em tela cheia, paisagem */
+body.btPlay{overflow:hidden}body.btPlay #testBar{display:none}
+#btArena{position:fixed;inset:0;z-index:9500;background:#1a110b;display:grid;place-items:center;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.btStage{position:relative;width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9;background:url("img/mesa.webp?v=1") center/100% 100% no-repeat;container-type:inline-size;overflow:hidden;color:#fff}
+.btRot{display:none;position:absolute;inset:0;z-index:30;place-items:center;padding:24px;text-align:center;background:rgba(15,10,6,.94)}.btRot b{font-size:20px}.btRot p{color:#e9dccf}
+@media (orientation:portrait) and (max-width:900px){#btArena .btRot{display:grid}#btArena .btStage{visibility:hidden}}
+.btBan{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;align-items:center;gap:1cqw;padding:.5cqw 2.2cqw .7cqw;background:linear-gradient(#1f2a3d,#141c2b);border:.25cqw solid #e8740c;border-top:0;border-radius:0 0 1.6cqw 1.6cqw;font:800 1.55cqw/1.1 system-ui;letter-spacing:.03em;white-space:nowrap;z-index:6;box-shadow:0 .4cqw 1cqw rgba(0,0,0,.45)}.btBan b{color:#ffa94d}
+.btStage .btTimer{--p:1;position:static;flex:0 0 2.6cqw;width:2.6cqw;height:2.6cqw;border-radius:50%;display:grid;place-items:center;font:800 1.2cqw system-ui;font-style:normal;background:conic-gradient(#ffd43b calc(var(--p)*360deg),rgba(255,255,255,.18) 0);box-shadow:inset 0 0 0 .35cqw #172033}
+.btStage .btTimer.hot{background:conic-gradient(#ff6b6b calc(var(--p)*360deg),rgba(255,255,255,.18) 0);animation:btPulse .5s infinite alternate}
+.btFs{position:absolute;left:1.2cqw;top:1cqw;z-index:7;width:3.4cqw;height:3.4cqw;min-width:28px;min-height:28px;border-radius:.8cqw;border:0;background:rgba(0,0,0,.55);color:#fff;font:700 1.8cqw system-ui;cursor:pointer}
+.btPlate{position:absolute;z-index:10;display:flex;align-items:center;gap:.7cqw;padding:.45cqw 1.1cqw .45cqw .5cqw;background:linear-gradient(#202c42,#141c2b);border:.22cqw solid #e8740c;border-radius:1cqw;box-shadow:0 .3cqw .8cqw rgba(0,0,0,.5);max-width:17cqw}
+.btPlate>span{display:grid;min-width:0}.btPlate b{font:800 1.25cqw/1.1 system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}.btPlate small{font:700 1.1cqw system-ui;color:#ffd43b}
+.btPlate svg,.btPlate img,.btPlate canvas{width:2.6cqw!important;height:2.6cqw!important;flex:0 0 auto}.btPlate.out{opacity:.55}
+.btOH{position:absolute;z-index:3;background:url("img/maos_adv.webp?v=1") no-repeat;pointer-events:none;filter:drop-shadow(0 .5cqw .8cqw rgba(0,0,0,.4))}
+.btOHt{left:50%;top:9.2%;width:18cqw;aspect-ratio:420/242;transform:translateX(-50%);background-size:228.1% auto;background-position:0 0}
+.btOHl{left:8.4%;top:34%;width:13.3cqw;aspect-ratio:269/340;background-size:356.1% auto;background-position:60.9% 0}
+.btOHr{right:8.4%;top:34%;width:13.3cqw;aspect-ratio:269/340;background-size:356.1% auto;background-position:100% 0}
+.btOH.out{opacity:.5}
+.btChips{position:absolute;z-index:4;width:4.3cqw;aspect-ratio:120/280;transform:translate(-50%,-100%);background:url("img/fichas.webp?v=1") no-repeat;background-size:1400% 100%;background-position:calc(var(--n)*100%/13) 0;filter:drop-shadow(0 .35cqw .4cqw rgba(0,0,0,.45));overflow:hidden}
+.btChips::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:btShine 4.5s ease-in-out infinite;mix-blend-mode:screen;-webkit-mask:url("img/fichas.webp?v=1") no-repeat;-webkit-mask-size:1400% 100%;-webkit-mask-position:calc(var(--n)*100%/13) 0}
+@keyframes btShine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.btChips em{position:absolute;right:-.2cqw;bottom:-.2cqw;font:800 1.05cqw/1 system-ui;font-style:normal;background:#141c2b;border:.15cqw solid #e8740c;border-radius:1cqw;padding:.15cqw .45cqw}
+.btFly{position:absolute;z-index:8;width:3.2cqw;aspect-ratio:1;margin:-3.4cqw 0 0 -1.6cqw;background:url("img/ficha_topo.webp?v=1") center/contain no-repeat;animation:btFlyA .75s ease-in forwards;pointer-events:none}
+@keyframes btFlyA{0%{transform:translate(0,0) scale(1) rotateY(0);opacity:1}60%{opacity:1}100%{transform:translate(calc(var(--dx)*1cqw),calc(var(--dy)*1cqw)) scale(.5) rotateY(540deg);opacity:0}}
+.btSl2{position:absolute;z-index:5;display:grid;place-items:center}.btSl2>*{width:100%}.btSl2 .btflip{width:100%}
+.btSl2.land{animation:btLand .45s cubic-bezier(.2,.9,.3,1.2) both}.btSl2.sb.land{--fx:0;--fy:18cqw}.btSl2.st.land{--fx:0;--fy:-14cqw}.btSl2.sl.land{--fx:-22cqw;--fy:0}.btSl2.sr.land{--fx:22cqw;--fy:0}
+@keyframes btLand{from{transform:translate(var(--fx),var(--fy)) rotate(-12deg) scale(1.25);opacity:.4}to{transform:none;opacity:1}}
+.btStage .btWin{top:-1.2cqw;right:-1cqw;padding:.2cqw .7cqw;font:900 1.3cqw system-ui}
+.btMid{position:absolute;left:50%;top:58.3%;transform:translateX(-50%);z-index:5;min-width:13.5cqw;text-align:center;padding:.45cqw 1.2cqw;background:#141c2b;border:.18cqw solid #e8740c;border-radius:.9cqw;font:800 1.25cqw/1.2 system-ui;white-space:nowrap;box-shadow:0 .3cqw .7cqw rgba(0,0,0,.45)}
+.btH2{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:flex-end;z-index:9;pointer-events:none}
+.btH2 .btFanH{position:relative;z-index:1;display:flex;align-items:flex-end;pointer-events:auto}
+.btH2 .btHc{width:var(--cw);flex:0 0 var(--cw)}
+.btHands2{position:absolute;left:0;right:0;bottom:0;height:100%;pointer-events:none}
+.btBot{position:absolute;left:50%;bottom:.5cqw;transform:translateX(-50%);z-index:12;display:flex;align-items:center;gap:1cqw}
+.btBot .btPlate{position:static}
+.btExit{position:absolute;right:1.4cqw;top:1cqw;z-index:12;border:.2cqw solid #fff;border-radius:1cqw;background:linear-gradient(#ef4444,#b91c1c);color:#fff;font:800 1.3cqw system-ui;padding:.6cqw 1.8cqw;min-height:28px;cursor:pointer;box-shadow:0 .3cqw .8cqw rgba(0,0,0,.5)}
+.btGo{position:absolute;right:2.5cqw;bottom:2.5cqw;z-index:12;border:0;border-radius:1.2cqw;background:linear-gradient(#ff922b,#e8590c);color:#fff;font:800 1.8cqw system-ui;padding:1cqw 2.4cqw;min-height:34px;cursor:pointer;box-shadow:0 .4cqw 1cqw rgba(0,0,0,.5);animation:btPulse .7s infinite alternate}
+.at-p .btSl2 .tcs b:nth-child(1),.at-b .btSl2 .tcs b:nth-child(2),.at-a .btSl2 .tcs b:nth-child(3),.at-p .btH2 .tcs b:nth-child(1),.at-b .btH2 .tcs b:nth-child(2),.at-a .btH2 .tcs b:nth-child(3){color:#ffd43b;text-shadow:0 0 6px #000,0 0 2px #000}
+@media (prefers-reduced-motion:reduce){.btChips::after,.btFly,.btSl2.land,.btGo{animation:none}.btFly{display:none}}
 .tc{position:relative;width:100%;aspect-ratio:3/4;container-type:inline-size;border-radius:4.6%/3.45%;overflow:hidden;user-select:none;-webkit-user-select:none;background:#14161a}
 .tc>*{position:absolute;margin:0}
 .tc .tct{left:9.5%;top:4.6%;width:15.5%;height:auto;aspect-ratio:1;border-radius:50%;background:var(--logos) var(--lp)/600% 500% no-repeat;box-shadow:0 0 0 .7cqw var(--tc),0 .6cqw 1.6cqw rgba(0,0,0,.5)}
@@ -257,7 +296,7 @@ header.top.tbar.v2 .tstats,header.top.tbar.v2 .tstats b,header.top.tbar.v2 .prog
       <p><b>Topo</b> · seu nível com a barra e o título; embaixo 📅 dias seguidos com o app aberto (contando também os dias com palpites, jogos assistidos e primeiras vezes), 📺 jogos assistidos, 🏆 1º lugares nos grupos, 🎯 palpites certos e 🃏 cartas completas (toque para ver os níveis); ⭐ Meu time; temporada e notícias do seu time passando. A seta ⌃ no fim do topo recolhe tudo, deixando só o nome e as notícias; ⌄ mostra de novo.</p>
       <p><b>Jogos</b> · dias da semana, jogos de hoje (toque para o placar por quarto; antes do jogo, a chance de vitória), 📺 "Assisti?" (vale XP e moedas; mais de um jogo no mesmo dia só se não forem no mesmo horário) e resultados de ontem.</p>
       <p><b>Cartas</b> · as cartas seguem os modelos de cada raridade (Comum, Rara, Épica e Lendária) com o escudo do time à esquerda, a bandeira do país no meio e a posição à direita, no topo; as partes que faltam ficam cobertas por peças com cadeado. Toque numa carta para ampliar, com reflexo de luz. Abra a 🎁 caixa diária (grátis) e as caixas da loja para ganhar partes das cartas dos jogadores; complete cartas Comuns (3 partes), Raras (4), Épicas (5) e Lendárias (6). Tênis e bolas também saem nas caixas (Comum a Lendária) e liberam no Meu jogador quando completos. Moedas 🪙 vêm de tudo o que você faz, inclusive do que já tinha feito antes: palpite certo (3), margem certa (2), acerto contra a estatística (5), dia perfeito (20), 1º/2º/3º do dia no grupo (30/15/8), 1º da semana no grupo (100), jogo assistido (3), cada nível (100), nível de emblema (50), primeira vez (10), missões diárias e cartas completas. O extrato completo fica em Cartas › Regras. Emblema 🃏 Colecionador de cartas.</p>
-      <p><b>Batalha</b> · ⚔️ Batalha de Cartas online com os amigos do Basketball Friends: salas públicas ou privadas (link), 2 a 4 jogadores, baralho de 5 a 14 cartas completas (2 Lendárias, 3 Épicas, 4 Raras e 5 Comuns em 14), atributo sorteado a cada rodada, 15 s para escolher (senão sai uma carta aleatória), última rodada com os 3 atributos valendo 2, desempate só entre os empatados, rank, Top 10 e prêmio semanal em moedas.</p>
+      <p><b>Batalha</b> · ⚔️ Batalha de Cartas online (a partida abre em tela cheia, com o celular deitado; cada jogador tem um lugar fixo na quadra: você embaixo, o 2º à direita, o 3º em cima e o 4º à esquerda; as fichas de basquete na frente de cada um mostram quantas cartas ele ainda tem) com os amigos do Basketball Friends: salas públicas ou privadas (link), 2 a 4 jogadores, baralho de 5 a 14 cartas completas (2 Lendárias, 3 Épicas, 4 Raras e 5 Comuns em 14), atributo sorteado a cada rodada, 15 s para escolher (senão sai uma carta aleatória), última rodada com os 3 atributos valendo 2, desempate só entre os empatados, rank, Top 10 e prêmio semanal em moedas.</p>
       <p><b>Lances</b> · vídeos oficiais, com filtros. <b>Rodadas</b> · resultados, cestinhas e gráfico de um time. <b>Tabela</b> · Costa Leste e Oeste; toque num time para o elenco; Um por vez, Abrir todos e Recolher todos. <b>Líderes</b> e <b>Recordes</b> · escolha a estatística. <b>Comparar</b> · escolha time e jogador dos dois lados; Comparação da temporada (com Temporada X e Temporada Y, uma para cada jogador) ou Pontos totais da carreira (com "Todos os jogadores existentes?": Sim traz todos que já jogaram pelo time, com busca pelo nome); cartas nas cores dos times, barras com quem leva vantagem em cada estatística e 👑 coroa para o vencedor da comparação. <b>Guia</b> · índice de tópicos no topo, com regras, pontos, faltas, posições, temporada, tabela, estatísticas, termos, draft e horários, sempre com exemplos. No celular, arraste a barra de abas para ver todas.</p>
       <p><b>Meu jogador</b> · nome, número (joinha), cor do cabelo (olha para cima), rosto com 10 expressões (cada uma com a sua reação), pele (dois joinhas), 👟 30 tênis e 🏀 14 bolas (arraste ou use as setas ‹ ›, que pulam para o próximo modelo liberado; 🎲 Aleatório diário troca todo dia sem repetir), Frente/Costas/Lado, sexo, 🎲 Aleatório, penteado e som da torcida. Vitória e derrota usam o seu visual, o tênis e a bola.</p>
       <p><b>Basketball Friends</b> · grupos e convites, palpites antes do jogo, Ficha de Ouro e bônus contra a estatística, ranking por dia, semana (domingo a sábado) e temporada.</p>
@@ -4417,7 +4456,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.21.10';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.21.11';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // Versão nova: limpa caches antigos sozinho (sem sair da conta nem apagar dados) e, ao voltar para o app, confere se há versão publicada mais nova.
 async function cacheClear(){try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
   try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}}catch(e){}}
@@ -5120,7 +5159,7 @@ function btLeave(){const c=btCtx(),me=btMe();if(c&&!c.gone&&c.room.st==='play'&&
   btSave({});BT.sel=-1}
 function btReady(){const me=btMe()||{};if(me.rd){btUp({rd:0,dk:[]});return}if(btOwn().length<5){toast('Você precisa de pelo menos 5 cartas completas.','#c92a2a');return}
   const dk=btSnap();if(dk.length<5){toast('Não deu para montar o baralho.','#c92a2a');return}btUp({rd:1,dk});expHit('a_btdeck')}
-function btStart(){const c=btCtx();if(!c||!c.isHost||c.room.st!=='lobby')return;const S=c.seats.slice(0,BT_MAX);
+function btStart(){const c=btCtx();if(!c||!c.isHost||c.room.st!=='lobby')return;btFull();const S=c.seats.slice(0,BT_MAX);
   if(S.length<2||!S.every(u=>btB(u).rd&&(btB(u).dk||[]).length>=5)){toast('Precisa de 2 a 4 jogadores, todos prontos.','#e8590c');return}
   btUp({mv:[],au:[],room:Object.assign({},c.room,{st:'play',seats:S,seed:Math.floor(Math.random()*2147483647)+1,t:Date.now(),dk:S.map(u=>({u,c:(btB(u).dk||[]).slice(0,14).map(x=>{const pe=btPool()[x.key];return pe?Object.assign({},x,{p:+pe.p.ppg||0,b:+pe.p.rpg||0,a:+pe.p.apg||0}):x})}))})})}
 function btPlay(idx){const c=btCtx();if(!c||c.gone)return;const g=btGame(c),s=g.cur;if(!s||!s.miss.includes(BF.uid))return;
@@ -5160,7 +5199,8 @@ function btRender(force){
     else if(c){sig='l'+JSON.stringify([c.seats.map(u=>[u,btB(u).rd]),c.room.pub,BT.deckOpen,BT.f,btDeck()]);if(!force&&sig===BT.sig)return;h=btRoomHTML(c)}
     else{sig='h'+JSON.stringify([ok,btPublic().map(r=>r.rid+r.n),BT.deckOpen,BT.f,btDeck(),Object.values(btHist()).map(x=>Object.keys(x).length),(btMe()||{}).gone,BT.pend,btBusy()]);if(!force&&sig===BT.sig)return;h=btHomeHTML(ok)}
   }catch(e){h='<div class="card btMsg"><b>Algo deu errado na Batalha.</b><p class="note">'+esc(String(e&&e.message||e))+'</p><button type="button" class="bfbtn" data-bt="leave">Voltar</button></div>';sig='err'}
-  BT.sig=sig;const sy=window.scrollY;root.innerHTML='<div class="h2"><h2>⚔️ Batalha de Cartas</h2><span>online · 2 a 4 jogadores</span></div>'+h;
+  BT.sig=sig;const sy=window.scrollY,inG=sig[0]==='g'&&h.indexOf('id="btArena"')>=0;root.innerHTML=inG?h:'<div class="h2"><h2>⚔️ Batalha de Cartas</h2><span>online · 2 a 4 jogadores</span></div>'+h;
+  if(inG)document.body.classList.add('btPlay');else if(document.body.classList.contains('btPlay')){document.body.classList.remove('btPlay');btFullExit();setTimeout(()=>{try{root.scrollIntoView({block:'start'})}catch(e){}},60)}
   window.scrollTo(0,sy);
   const t=$('#btTable');if(t){const hd=document.querySelector('header.top'),nv=document.querySelector('nav.tabs'),hh=hd&&getComputedStyle(hd).position!=='static'?hd.getBoundingClientRect().height:0,nb=nv&&getComputedStyle(nv).position==='fixed'&&nv.getBoundingClientRect().top>innerHeight/2?nv.getBoundingClientRect().height:0;
     t.style.height=Math.max(500,Math.min(820,innerHeight-hh-nb-12))+'px';const k=sig.slice(0,12);if(BT.scr!==k){BT.scr=k;window.scrollTo(0,t.getBoundingClientRect().top+scrollY-hh-6)}}}
@@ -5200,6 +5240,7 @@ function btTop10HTML(){const H=btHist(),W=btWk(),L=Object.keys(H).map(u=>Object.
 function btRulesHTML(){return '<details class="card btRules"><summary>📜 Regras da Batalha</summary>'+
   '<p><b>Sala</b>: pública (aparece na lista) ou privada (só com o link ou o código). De 2 a 4 jogadores. Cada um marca "Estou pronto" e o anfitrião toca em Jogar.</p>'+
   '<p><b>Baralho</b>: de 5 a 14 cartas completas. Com 14: 2 Lendárias, 3 Épicas, 4 Raras e 5 Comuns. Com menos, a mesma proporção:</p><div class="btQt">'+[5,6,7,8,9,10,11,12,13,14].map(n=>{const q=BT_Q(n);return '<span><b>'+n+'</b> '+q.join('·')+'</span>'}).join('')+'</div><p class="note">Lendária · Épica · Rara · Comum. Faltou carta de uma raridade? Entra uma emprestada aleatória 🔁.</p>'+
+  '<p><b>Mesa</b>: a partida abre em tela cheia e se joga com o celular deitado (na horizontal). Você fica embaixo; o 2º jogador à direita, o 3º em cima e o 4º à esquerda, com as mãos e as cartas de costas. As fichas de basquete na frente de cada um são as cartas que ele ainda tem na mão. Toque numa carta para escolher e toque de novo (ou em Jogar) para lançá-la no centro.</p>'+
   '<p><b>Rodadas</b>: o primeiro jogador é sorteado e o atributo (PTS, REB ou AST) também. Cada um tem 15 segundos para escolher uma carta; quem não escolher joga uma carta aleatória da mão. As cartas são reveladas no sentido horário e o maior valor ganha 1 ponto (empate: todos os empatados ganham). As rodadas são tantas quanto o menor baralho da mesa.</p>'+
   '<p><b>Última rodada</b>: compara os 3 atributos (melhor de 3) e vale 2 pontos.</p>'+
   '<p><b>Empate no total</b>: rodadas extras só entre os empatados, até sair a ordem. Os outros assistem ou saem.</p>'+
@@ -5223,32 +5264,59 @@ function btDisp(c,g){const now=Date.now();let lastDone=-1;g.steps.forEach((s,k)=
   return g.cur?{s:g.cur,rev:0,i:g.cur.i}:{s:null,rev:0,i:-1,end:1}}
 function btSeatPos(c){const n=c.seats.length,mi=c.seats.indexOf(BF.uid),pos={},cw=n===2?['ps-top']:n===3?['ps-lft','ps-rgt']:['ps-lft','ps-top','ps-rgt'];for(let k=1;k<n;k++)pos[c.seats[(mi+k)%n]]=cw[k-1];pos[BF.uid]='ps-bot';return pos}
 function btTableHTML(c,g){
+  // Mesa em tela cheia (paisagem): fundo img/mesa.webp; tudo em % do palco 16:9, igual no celular e no computador
   const D=btDisp(c,g);if(D.end)return btResHTML(c,g);
-  const s=D.s,pos=btSeatPos(c),dk=c.dk,usedBy={};c.seats.forEach(u=>usedBy[u]=new Set());
+  const s=D.s,dk=c.dk,usedBy={},n=c.seats.length,mi=c.seats.indexOf(BF.uid),POS=n===2?['r']:n===3?['r','t']:['r','t','l'],pos={};
+  for(let k=1;k<n;k++)pos[c.seats[(mi+k)%n]]=POS[k-1];pos[BF.uid]='b';
+  c.seats.forEach(u=>usedBy[u]=new Set());
   g.steps.forEach(st=>{if(!st.miss.length&&(!D.rev||st.i<=s.i))Object.keys(st.pl).forEach(u=>usedBy[u].add(st.pl[u]))});
   const handOf=u=>{const all=(dk[u]||[]).map((_,j)=>j),r=all.filter(j=>!usedBy[u].has(j)&&(D.rev||s.pl[u]!==j));return r.length?r:all};
+  const cnt=u=>{const all=(dk[u]||[]).length;let k=0;(dk[u]||[]).forEach((_,j)=>{if(!usedBy[u].has(j)&&(D.rev||s.pl[u]!==j))k++});return all?k:0};
   const sc=Object.assign({},g.score);if(D.rev&&s.win&&s.kind!=='tie')s.win.forEach(u=>sc[u]-=s.kind==='last'?2:1);
-  const ord=[];{const L=s.players,st0=c.seats.indexOf(s.lead);for(let k=0;k<c.seats.length;k++){const u=c.seats[(st0+k)%c.seats.length];if(L.includes(u))ord.push(u)}}
+  const ord=[];{const L=s.players,st0=c.seats.indexOf(s.lead);for(let k=0;k<n;k++){const u=c.seats[(st0+k)%n];if(L.includes(u))ord.push(u)}}
   const el=D.rev?(Date.now()-D.t0)/1000:0;
-  const ttl=s.kind==='tie'?'⚖️ Desempate · '+btAtN(s.attr):s.kind==='last'?'🔥 Última rodada · 3 atributos · vale 2':'Rodada '+(s.i+1)+' de '+g.N+' · '+btAtN(s.attr);
-  let h='<div class="btT at-'+s.attr+(BT_HAND?' hasHand':'')+'" id="btTable">';
-  c.seats.forEach(u=>{if(u===BF.uid)return;const n=handOf(u).length,mine=pos[u];
-    h+='<div class="bto '+mine+(s.players.includes(u)?'':' out')+'">'+btAv(u,36)+'<span class="btnk">'+esc(btNick(u))+(btB(u).gone||btB(u).rid!==c.rid?' 💤':'')+'</span><span class="btsc">'+(sc[u]||0)+' pts</span><div class="btfan">'+Array.from({length:Math.min(n,7)},()=>'<div class="btbk">'+tback()+'</div>').join('')+'</div></div>'});
-  h+='<div class="btc"><div class="btChip"><span>'+ttl+'</span>'+(D.rev?'':'<i class="btTimer" id="btTimer" role="timer" aria-label="Segundos para escolher"></i>')+'</div><div class="btSlots n'+ord.length+'">';
-  ord.forEach((u,k)=>{const p=pos[u],played=s.pl[u]!=null,card=played?dk[u][s.pl[u]]:null,win=D.rev&&s.win&&s.win.includes(u);
+  const SL={t:[46.8,30.2,6.25,11.4],l:[37.5,43.5,6.4,13.9],r:[56,43.5,6.4,13.9],b:[46.6,64.8,6.6,14.5]};
+  const PL={t:'left:50%;top:5.2%;transform:translateX(-50%)',l:'left:1.6%;top:47.4%',r:'right:1.6%;top:47.4%',b:''};
+  const CH={t:[61,27.5],l:[26,65],r:[74,38],b:[60.5,80]};// fichas: ponto de apoio (x%, y% da base da pilha)
+  const ttl=s.kind==='tie'?'DESEMPATE · ATRIBUTO: <b>'+btAtN(s.attr)+'</b>':s.kind==='last'?'ÚLTIMA RODADA · <b>3 ATRIBUTOS</b> · VALE 2':'RODADA '+(s.i+1)+'/'+g.N+' · ATRIBUTO: <b>'+btAtN(s.attr)+'</b>';
+  const myTurn=!D.rev&&s.miss.includes(BF.uid),inHand=s.players.includes(BF.uid);
+  let h='<div id="btArena" class="at-'+s.attr+'"><div class="btRot" role="alert"><div><b>📱↻ Vire o celular na horizontal</b><p>A Batalha é jogada com a tela deitada, para caber a quadra e os 4 jogadores.</p><div class="bfbtns"><button type="button" class="bfbtn pri" data-bt="full">⛶ Tela cheia</button><button type="button" class="bfbtn" data-bt="leave">Sair</button></div></div></div><div class="btStage" id="btStage">';
+  h+='<div class="btBan"><span>'+ttl+'</span>'+(D.rev?'':'<i class="btTimer" id="btTimer" role="timer" aria-label="Segundos para escolher"></i>')+'</div>';
+  if(!document.fullscreenElement&&document.documentElement.requestFullscreen)h+='<button type="button" class="btFs" data-bt="full" aria-label="Tela cheia">⛶</button>';
+  // adversários: mãos (vistas de frente ou de lado, cartas de costas), placa e fichas
+  c.seats.forEach(u=>{if(u===BF.uid)return;const p=pos[u],k=cnt(u),off=btB(u).gone||btB(u).rid!==c.rid,out=!s.players.includes(u);
+    if(k>0)h+='<i class="btOH btOH'+p+(out?' out':'')+'" aria-hidden="true"></i>';
+    h+='<div class="btPlate p'+p+(out?' out':'')+'" style="'+PL[p]+'">'+btAv(u,26)+'<span><b>'+esc(btNick(u))+(off?' 💤':'')+'</b><small>'+(sc[u]||0)+' pts</small></span></div>'});
+  // fichas = cartas na mão de cada um
+  BT.chips=BT.chips||{};
+  c.seats.forEach(u=>{const p=pos[u],k=cnt(u),[x,y]=CH[p],key=c.rid+':'+u,prev=BT.chips[key];
+    if(k>0)h+='<div class="btChips" style="left:'+x+'%;top:'+y+'%;--n:'+(Math.min(14,k)-1)+'" title="'+k+' carta(s) na mão"><em>'+k+'</em></div>';
+    if(prev!=null&&k<prev){const sl=SL[p],dx=(sl[0]+sl[2]/2)-x,dy=((sl[1]+sl[3]/2)-y)*.5625;h+='<i class="btFly" style="left:'+x+'%;top:'+y+'%;--dx:'+dx.toFixed(2)+';--dy:'+dy.toFixed(2)+'" aria-hidden="true"></i>'}
+    BT.chips[key]=k});
+  // marcações do centro: cartas jogadas viradas para cima na revelação
+  BT.land=BT.land||{};
+  ord.forEach((u,k)=>{const p=pos[u],sl=SL[p],played=s.pl[u]!=null,card=played?dk[u][s.pl[u]]:null,win=D.rev&&s.win&&s.win.includes(u),lk=c.rid+':'+s.i+':'+u,first=played&&!BT.land[lk];if(played)BT.land[lk]=1;
     let inner;
     if(D.rev&&card)inner='<div class="btflip" style="animation-delay:'+(k*0.55-el).toFixed(2)+'s"><div class="btfb">'+tback()+'</div><div class="btff">'+btMini(card,win?'win':'')+'</div></div>'+(win?'<span class="btWin" style="animation-delay:'+(ord.length*0.55-el+.2).toFixed(2)+'s">'+(s.kind==='last'?'+2':s.kind==='tie'?'✓':'+1')+'</span>':'');
     else if(played)inner=u===BF.uid?btMini(card,'mine'):'<div class="btbk2">'+tback()+'</div>';
-    else inner='<div class="btEmpty">'+(u===BF.uid?'Sua vez':'…')+'</div>';
-    h+='<div class="btSlot">'+inner+'<span class="btSl">'+esc(u===BF.uid?'Você':btNick(u))+'</span></div>'});
-  h+='</div><div class="btScore">'+c.seats.map(u=>'<span'+(u===BF.uid?' class="me"':'')+'>'+esc(u===BF.uid?'Você':btNick(u))+' <b>'+(sc[u]||0)+'</b></span>').join('')+'</div></div>';
-  const myTurn=!D.rev&&s.miss.includes(BF.uid),inHand=s.players.includes(BF.uid),sa=s.attr==='all'?null:s.attr,H=handOf(BF.uid).sort((x,y)=>sa?btVal(dk[BF.uid][x],sa)-btVal(dk[BF.uid][y],sa):btStr(dk[BF.uid][x])-btStr(dk[BF.uid][y]));
+    else inner='';
+    h+='<div class="btSl2 s'+p+(first&&!D.rev?' land':'')+'" style="left:'+sl[0]+'%;top:'+sl[1]+'%;width:'+sl[2]+'%;height:'+sl[3]+'%">'+inner+'</div>'});
+  h+='<div class="btMid">'+(D.rev?'Revelando as cartas…':myTurn&&inHand?(BT.sel>=0?'Toque de novo para jogar':'Escolha sua carta'):!inHand?'Desempate entre os outros':'Esperando os outros…')+'</div>';
+  // sua mão: leque de cartas seguro pelas duas mãos, que se aproximam conforme as cartas saem
+  const sa=s.attr==='all'?null:s.attr,H=(cnt(BF.uid)>0||(inHand&&!D.rev)?handOf(BF.uid):[]).sort((x,y)=>sa?btVal(dk[BF.uid][x],sa)-btVal(dk[BF.uid][y],sa):btStr(dk[BF.uid][x])-btStr(dk[BF.uid][y]));
   if(BT.sel>=0&&!H.includes(BT.sel))BT.sel=-1;
-  const m=H.length,vw=(($('#v-batalha')||{}).clientWidth||360),cw=innerWidth>=640?92:70,HT=Math.min(560,vw-8),tw=BT_HAND?Math.round(HT*.74):Math.min(560,vw)-30,ov=m>1?Math.min(6,(tw-cw)/(m-1)-cw):0,fw=m*cw+Math.max(0,m-1)*ov,hw=Math.round(HT*.42),hb=Math.round(.3*cw*4/3-.703*hw*370/300),hx=Math.round(Math.min(HT/2-.85*hw,(HT-fw)/2+.2*cw-.70*hw)),hxr=Math.round(Math.min(HT/2-.85*hw,(HT-fw)/2+.2*cw-.717*hw));
-  h+='<div class="btH'+(myTurn?' turn':'')+'">'+(BT_HAND?'<div class="btHands" style="width:'+HT+'px">'+['L','R'].map(x=>{const st='width:'+hw+'px;bottom:'+hb+'px;'+(x==='L'?'left:'+hx:'right:'+hxr)+'px';return '<i class="bth bth'+x+'" style="'+st+'" aria-hidden="true"></i><i class="bth bth'+x+'f" style="'+st+'" aria-hidden="true"></i>'}).join('')+'</div>':'')+'<div class="btFanH">'+H.map((j,k)=>{const a=(k-(m-1)/2)*(m>8?4:6),y=Math.abs(k-(m-1)/2)*(m>8?2:3);
-    return '<button type="button" class="btHc'+(BT.sel===j?' sel':'')+'" data-bt="pick" data-i="'+j+'"'+(myTurn&&inHand?'':' disabled')+' style="margin-left:'+(k?ov:0)+'px;transform:translateY('+(BT.sel===j?-22:y)+'px) rotate('+a+'deg);z-index:'+(BT.sel===j?40:k+1)+'" aria-label="'+esc(dk[BF.uid][j].nm)+'">'+btMini(dk[BF.uid][j])+'</button>'}).join('')+'</div></div>';
-  h+='<div class="btAct">'+(myTurn&&inHand?'<button type="button" class="bfbtn pri" data-bt="play"'+(BT.sel>=0?'':' disabled')+'>'+(BT.sel>=0?'🃏 Jogar '+esc(dk[BF.uid][BT.sel].nm):'Escolha uma carta')+'</button>':'<span class="note">'+(D.rev?'Revelando as cartas…':!inHand?'Desempate entre os outros jogadores: assista ou saia.':'Esperando os outros jogadores…')+'</span>')+'<button type="button" class="bfbtn" data-bt="leave">Sair</button></div>';
-  return h+'</div>'}
+  const SW=Math.max(320,Math.min(innerWidth,innerHeight*16/9)),cw=Math.round(Math.max(52,Math.min(118,SW*.078))),m=H.length,tw=Math.round(SW*.34),ov=m>1?Math.min(6,(tw-cw)/(m-1)-cw):0,fw=m*cw+Math.max(0,m-1)*ov,hw=Math.round(cw*2.05),hb=Math.round(.3*cw*4/3-.703*hw*370/300),
+    hx=Math.round(Math.min(SW/2-.85*hw,(SW-fw)/2+.2*cw-.70*hw)),hxr=Math.round(Math.min(SW/2-.85*hw,(SW-fw)/2+.2*cw-.717*hw));
+  h+='<div class="btH2'+(myTurn?' turn':'')+'" style="--cw:'+cw+'px;bottom:'+Math.round(SW*9/16*.02)+'px">';
+  if(m)h+='<div class="btHands2">'+['L','R'].map(x=>{const st='width:'+hw+'px;bottom:'+hb+'px;'+(x==='L'?'left:'+hx:'right:'+hxr)+'px';return '<i class="bth bth'+x+'" style="'+st+'" aria-hidden="true"></i><i class="bth bth'+x+'f" style="'+st+'" aria-hidden="true"></i>'}).join('')+'</div>';
+  h+='<div class="btFanH">'+H.map((j,k)=>{const a=(k-(m-1)/2)*(m>8?4:6),y=Math.abs(k-(m-1)/2)*(m>8?2:3);
+    return '<button type="button" class="btHc'+(BT.sel===j?' sel':'')+'" data-bt="pick" data-i="'+j+'"'+(myTurn&&inHand?'':' disabled')+' style="margin-left:'+(k?ov:0)+'px;transform:translateY('+(BT.sel===j?-Math.round(cw*.45):y)+'px) rotate('+a+'deg);z-index:'+(BT.sel===j?40:k+1)+'" aria-label="'+esc(dk[BF.uid][j].nm)+'">'+btMini(dk[BF.uid][j])+'</button>'}).join('')+'</div></div>';
+  h+='<div class="btPlate pb" style="left:1.6%;bottom:2%">'+btAv(BF.uid,24)+'<span><b>Você</b><small>'+(sc[BF.uid]||0)+' pts</small></span></div><button type="button" class="btExit" data-bt="leave">⏏ Sair</button>';
+  if(myTurn&&inHand&&BT.sel>=0)h+='<button type="button" class="btGo" data-bt="play">🃏 Jogar</button>';
+  return h+'</div></div>'}
+// tela cheia + paisagem (quando o aparelho deixa); no iPhone fica o aviso para virar
+function btFull(){try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen){const p=d.requestFullscreen({navigationUI:'hide'});if(p&&p.then)p.then(()=>{try{const q=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');if(q&&q.catch)q.catch(()=>{})}catch(e){}btRender(true)}).catch(()=>{})}else{const q=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');if(q&&q.catch)q.catch(()=>{})}}catch(e){}}
+function btFullExit(){try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}catch(e){}}
 function btResHTML(c,g){const n=c.seats.length,O=g.order||[];
   let h='<div class="card btRes"><h3>🏁 Resultado</h3>'+O.map((u,i)=>'<div class="btPod p'+(i+1)+(u===BF.uid?' me':'')+'"><span class="btPos">'+['🥇','🥈','🥉','4º'][i]+'</span>'+btAv(u,40)+'<span><b>'+esc(btNick(u))+'</b><small>'+(g.score[u]||0)+' pontos na partida · +'+btPts(i+1,n)+' pontos de batalha</small></span></div>').join('')+
    '<div class="bfbtns"><button type="button" class="bfbtn pri" data-bt="leave">Voltar ao lobby</button></div></div>';return h}
@@ -5258,11 +5326,14 @@ $('#v-batalha').addEventListener('click',e=>{const b=e.target.closest('[data-bt]
   else if(a==='ready')btReady();else if(a==='bot')tbAdd();else if(a==='nobot')tbClear();else if(a==='start')btStart();else if(a==='back')btUp({gone:0});
   else if(a==='bf'){BF.tab='bf';$('#skinBtn').click()}
   else if(a==='copy'){const i=$('.btInv input');try{navigator.clipboard.writeText(i.value);toast('🔗 Link copiado','#2b8a3e')}catch(er){i.select()}}
-  else if(a==='pick'){const j=+b.dataset.i;BT.sel=BT.sel===j?-1:j;btRender(true);if(BT.sel===-1&&j>=0){}}
+  else if(a==='pick'){const j=+b.dataset.i;if(BT.sel===j){btPlay(j);return}BT.sel=j;btRender(true)}else if(a==='full')btFull();
   else if(a==='play'){if(BT.sel>=0)btPlay(BT.sel)}
   else if(a==='tog'){const d=btDeck(),k=b.dataset.k,r=CARDS.f[k].r,ks=d.k.slice(),i=ks.indexOf(k);if(i>=0)ks.splice(i,1);else{const q=btQr(d.n,r),n=ks.filter(x=>CARDS.f[x]&&CARDS.f[x].r===r).length;if(n>=q){toast('Com '+d.n+' cartas, o limite de '+RAR[r][1]+'s é '+q+'.','#e8590c');return}ks.push(k)}BT.deckOpen=true;btSetDeck({n:d.n,k:ks});btRender(true)}
   else if(a==='auto'){const d=btDeck(),own=btOwn().map(k=>btCard(k)).sort((x,y)=>btStr(y)-btStr(x)),ks=[];[3,2,1,0].forEach(r=>own.filter(x=>x.r===r).slice(0,btQr(d.n,r)).forEach(x=>ks.push(x.key)));BT.deckOpen=true;btSetDeck({n:d.n,k:ks});btRender(true)}
   else if(a==='clear'){const d=btDeck();BT.deckOpen=true;btSetDeck({n:d.n,k:[]});btRender(true)}});
+window.addEventListener('resize',()=>{if(document.body.classList.contains('btPlay'))btRender(true)});
+document.addEventListener('fullscreenchange',()=>{if(document.body.classList.contains('btPlay'))btRender(true)});
+$('#v-batalha').addEventListener('pointerdown',()=>{if(document.body.classList.contains('btPlay')&&!BT.fsAuto&&!document.fullscreenElement&&matchMedia('(pointer:coarse)').matches){BT.fsAuto=1;btFull()}});
 $('#v-batalha').addEventListener('dblclick',e=>{const b=e.target.closest('[data-bt=pick]');if(b&&!b.disabled)btPlay(+b.dataset.i)});
 $('#v-batalha').addEventListener('change',e=>{const s=e.target.closest('[data-btf]');if(!s)return;const f=s.dataset.btf;BT.deckOpen=true;
   if(f==='n'){const d=btDeck(),n=+s.value,ks=[];[3,2,1,0].forEach(r=>d.k.filter(k=>CARDS.f[k]&&CARDS.f[k].r===r).slice(0,btQr(n,r)).forEach(k=>ks.push(k)));btSetDeck({n,k:ks})}else BT.f[f]=s.value;btRender(true)});

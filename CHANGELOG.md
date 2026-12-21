@@ -2,6 +2,26 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.21.11
+
+**Batalha: mesa nova em tela cheia, mãos dos adversários e fichas**
+- **Mesa:** usa a imagem do usuário (`img/mesa.webp`, limpa por `tools/batalha_mesa.py`: sem os rótulos de exemplo nem as fichas soltas). A quadra ocupa a tela inteira em 16:9 e tudo é posicionado em %, igual no celular e no computador.
+  - As cartas jogadas caem nas marcações tracejadas do centro e são reveladas de frente, com o atributo destacado.
+- **Tela cheia e paisagem:** ao tocar em Jogar, o app pede tela cheia e tenta travar o celular deitado.
+  - Onde não dá (iPhone, por exemplo), aparece o aviso "Vire o celular na horizontal".
+  - Quem entra como convidado ativa no primeiro toque ou no botão ⛶.
+  - Ao sair ou quando aparece o resultado, a tela cheia e a rotação são liberadas.
+- **Lugares fixos:** você embaixo, o 2º jogador à direita, o 3º em cima e o 4º à esquerda.
+  - As mãos dos adversários vêm da imagem de referência (`img/maos_adv.webp`): de frente em cima e de perfil nas laterais, sempre com as cartas de costas.
+- **Fichas de basquete** (`img/fichas.webp`, pilhas de 1 a 14 da imagem do usuário):
+  - ficam na frente de cada jogador e mostram exatamente quantas cartas ele tem na mão;
+  - a cada carta jogada, uma ficha voa girando para o centro;
+  - as pilhas têm brilho passando, como no GIF de referência.
+- **Suas mãos:** acompanham o leque e se aproximam conforme as cartas saem. Somem na tela de resultado.
+- **Jogar:** toque numa carta para escolher e toque de novo (ou em "🃏 Jogar") para lançar no centro. O botão **Sair** fica no canto superior direito, como pedido.
+- **Correção:** no desempate, quando o baralho já tinha acabado, a mão aparecia vazia; agora mostra as cartas de novo.
+- Ajuda e regras da Batalha atualizadas.
+
 ## 2026.12.21.10
 
 **Novo nome, Modo Teste e bots**
