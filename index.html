@@ -41,18 +41,52 @@ button,select{font:inherit;color:inherit}
     <div id="gateBody"><p class="note">Carregando…</p></div>
   </div>
 </div>
-<header class="top">
+<style id="hdr2">
+header.top.v2{padding:calc(6px + env(safe-area-inset-top)) 0 0}
+header.top.v2 .wrap{display:flex;flex-direction:column;gap:6px}
+header.top.v2 .tttl{margin:0;text-align:center;font-size:21px;line-height:1.15;white-space:nowrap}
+header.top.v2 .tcur{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center}
+header.top.v2.cur .tcur{display:none}
+header.top.v2 .skinbtn{width:50px;height:50px}
+header.top.v2 .skinbtn svg{width:50px;height:50px}
+header.top.v2 .tinfo{min-width:0;display:flex;flex-direction:column;gap:5px}
+header.top.v2 .prog{display:flex;align-items:center;gap:8px;margin:0;flex-wrap:nowrap;min-width:0;white-space:nowrap;font-size:13.5px;row-gap:0}
+header.top.v2 .prog .plvn{flex:none;font-weight:800}
+header.top.v2 .prog .pbar{flex:1 1 70px;min-width:60px;max-width:190px;width:auto;height:16px;margin:0;border-radius:8px;display:block}
+header.top.v2 .prog .pbar em{font-size:11px;line-height:16px}
+header.top.v2 .prog .pttl{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+header.top.v2 .tstats{display:flex;gap:3px 12px;flex-wrap:wrap;font-size:13px;line-height:1.2;color:var(--mut);cursor:pointer}
+header.top.v2 .tstats span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+header.top.v2 .tstats b{font-weight:800;color:var(--ink)}
+header.top.v2 .fav{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;font-size:13px;font-weight:700;margin:0;flex:initial}
+header.top.v2 .fav span{flex:none}
+header.top.v2 .fav select{flex:1 1 auto;width:auto;min-width:0;max-width:none;min-height:38px;padding:4px 12px;font-size:15px}
+header.top.v2 .subbar{margin-top:0}
+header.top.v2 .tcurt{display:block;margin:0 auto;width:64px;height:20px;border:0;border-radius:12px 12px 0 0;background:color-mix(in srgb,currentColor 14%,transparent);color:inherit;font:900 15px/22px Barlow,sans-serif;cursor:pointer;padding:0}
+header.top.v2.cur .tcurt{transform:none}
+header.top.v2 .tcurt:hover{background:color-mix(in srgb,currentColor 24%,transparent)}
+header.top.v2 .tcurt:focus-visible{outline:3px solid var(--org);outline-offset:-3px}
+header.top.tbar.v2 .prog .pbar em{color:var(--tb-bg);text-shadow:0 0 3px var(--tb-fg),0 0 2px var(--tb-fg)}
+header.top.tbar.v2 .tstats,header.top.tbar.v2 .tstats b,header.top.tbar.v2 .prog .pttl{color:var(--tb-fg)}
+@media(max-width:360px){header.top.v2 .tstats{gap:3px 9px;font-size:12px}header.top.v2 .prog .pttl{max-width:34vw}}
+@media(min-width:640px){header.top.v2 .tcur{grid-template-columns:auto minmax(0,1fr) auto}header.top.v2 .fav{grid-column:3;margin:0}header.top.v2 .fav select{min-width:210px;max-width:280px}}
+@media(min-width:1000px){header.top.v2 .tttl{font-size:26px}}
+</style>
+<header class="top v2" id="topHd">
   <div class="wrap">
-    <div class="row">
-      <div class="brand"><button class="skinbtn" id="skinBtn" type="button" aria-label="Personalizar o seu jogador"></button><div>
-        <h1>🏀 NBA no bolso</h1>
-        <div class="prog" id="prog" role="button" tabindex="0" aria-label="Seu nível, dias seguidos e jogos assistidos"></div>
-      </div></div>
-      <label class="fav">⭐ Meu time
+    <h1 class="tttl">🏀 NBA no bolso</h1>
+    <div class="tcur" id="tcur">
+      <button class="skinbtn" id="skinBtn" type="button" aria-label="Personalizar o seu jogador"></button>
+      <div class="tinfo">
+        <div class="prog" id="prog" role="button" tabindex="0" aria-label="Seu nível"></div>
+        <div class="tstats" id="tstats" role="button" tabindex="0" aria-label="Seu resumo"></div>
+      </div>
+      <label class="fav"><span>⭐ Meu time</span>
         <select id="fav" aria-label="Escolher meu time"><option value="">Nenhum</option></select>
       </label>
     </div>
     <div class="subbar" id="subbar" aria-label="Temporada atual"></div>
+    <button type="button" class="tcurt" id="tcurt" aria-controls="tcur" aria-expanded="true" aria-label="Recolher o topo" title="Recolher o topo">⌃</button>
   </div>
 </header>
 <div class="idlg" id="instDlg" hidden role="dialog" aria-modal="true" aria-labelledby="instT"><div class="card"><h3 id="instT">📲 Instalar o NBA no bolso</h3><div id="instBody"></div><div class="sbtns"><button type="button" class="pri" data-i="close">Entendi</button></div></div></div>
@@ -62,7 +96,7 @@ button,select{font:inherit;color:inherit}
     <div class="shHead"><div class="mtabs three" role="tablist" aria-label="Menu do jogador"><button type="button" role="tab" id="tbCt" aria-selected="true" aria-controls="tabCt">⚙️ Conta</button><button type="button" role="tab" id="tbMe" aria-selected="false" aria-controls="tabMe">Meu jogador</button><button type="button" role="tab" id="tbBF" aria-selected="false" aria-controls="tabBF">Basketball Friends</button><button type="button" role="tab" id="tbAd" aria-selected="false" aria-controls="tabAd" hidden>🔑 Acessos</button></div><button type="button" class="shX" id="sheetClose" aria-label="Fechar">✕</button></div>
     <div id="tabCt" role="tabpanel" aria-labelledby="tbCt" hidden>
       <div class="cats ctNav" id="ctNav" role="group" aria-label="Seções da conta"><button type="button" data-csec="conta">👤 Conta</button><button type="button" data-csec="visual">🎨 Visual</button><button type="button" data-csec="avisos">🔔 Avisos<i id="bellN"></i></button><button type="button" data-csec="emblemas">🏅 Emblemas</button><button type="button" data-csec="niveis">⭐ Níveis e itens</button><button type="button" data-csec="ajuda">🧭 Ajuda</button><button type="button" data-csec="app" id="ctNavApp" hidden>📲 Instalar app</button><button type="button" data-csec="admin" id="ctNavAdm" hidden>🔑 Administração</button></div>
-      <section class="ctS" data-sec="conta"><h4>👤 Conta</h4><div id="ctAcc"></div><div class="bfbtns"><button type="button" class="bfbtn" id="acct" hidden></button></div><p class="note appver">NBA no bolso · versão <b id="appVer"></b> · <a href="https://github.com/HMHenri/nba-no-bolso/blob/main/CHANGELOG.md" target="_blank" rel="noopener">o que mudou</a></p></section>
+      <section class="ctS" data-sec="conta"><h4>👤 Conta</h4><div id="ctAcc"></div><div class="bfbtns"><button type="button" class="bfbtn" id="acct" hidden></button></div><div class="bfbtns"><button type="button" class="bfbtn" id="appRef" title="Baixa a versão mais nova do app e limpa os arquivos guardados no aparelho. Sua conta e seus dados continuam salvos.">🔄 Atualizar app / limpar cache</button></div><p class="note">O app já se atualiza sozinho quando sai versão nova. Use o botão só se algo parecer desatualizado: sua conta e seus dados continuam salvos.</p><p class="note appver">NBA no bolso · versão <b id="appVer"></b> · <a href="https://github.com/HMHenri/nba-no-bolso/blob/main/CHANGELOG.md" target="_blank" rel="noopener">o que mudou</a></p></section>
       <section class="ctS" data-sec="visual" hidden><h4>🎨 Visual</h4><div class="seg3" id="thSeg" role="group" aria-label="Visual do app"><button type="button" data-th="auto">🌓 Automático</button><button type="button" data-th="light">☀️ Claro</button><button type="button" data-th="dark">🌙 Escuro</button></div><p class="note">Automático segue o modo claro ou escuro do seu celular ou computador e, com o Meu time escolhido, pinta a barra do topo com as cores do time. Com a conta Google, a escolha vale em todos os seus aparelhos ao mesmo tempo.</p></section>
       <section class="ctS" data-sec="avisos" hidden><h4>🔔 Avisos</h4><div id="ntfPerm"></div><div id="ntfList"></div></section>
       <section class="ctS" data-sec="emblemas" hidden><div id="ctBdg"></div></section>
@@ -70,6 +104,7 @@ button,select{font:inherit;color:inherit}
       <section class="ctS" data-sec="ajuda" hidden><h4>🧭 Ajuda</h4><div class="swl">Dicas em cada tela</div><div class="seg3 two" id="hlpSeg" role="group" aria-label="Dicas em cada tela"><button type="button" data-hl="1">✅ Ligadas</button><button type="button" data-hl="0">Desligadas</button></div><p class="note">Ligadas: toda vez que você abrir uma tela (Jogos, Tabela, Meu jogador…), aparece um guia rápido mostrando o que dá para fazer nela.</p><div class="bfbtns"><button type="button" class="bfbtn" data-tour="1">▶️ Ver o guia de boas-vindas de novo</button></div>
       <details class="hlpG"><summary>📖 O que tem em cada tela</summary>
       <p><b>Topo</b> · ⭐ nível com a barra até o próximo, 🔥 dias seguidos e 📺 jogos assistidos (toque para ver os níveis). Embaixo, a temporada fica fixa à esquerda e uma esteira mostra o Meu time no dia escolhido em Jogos (hoje, por padrão): jogo ou resultado, chance de vitória, ginásio e TV, último e próximo jogo, campanha, sequência, casa e fora, pontos e cestinhas. Toque na esteira para pausar e toque de novo para continuar. Ela fica girando as mesmas informações e só troca quando surge algo novo do dia (no fim da volta) ou quando você escolhe outro dia. ⭐ Meu time pinta o app nas cores do time.</p>
+      <p><b>Topo</b> · seu nível com a barra e o título; embaixo 📅 dias com o app aberto, 📺 jogos assistidos, 🏆 1º lugares nos grupos, 🎯 palpites certos e 🃏 cartas completas (toque para ver os níveis); ⭐ Meu time; temporada e notícias do seu time passando. A seta ⌃ no fim do topo recolhe tudo, deixando só o nome e as notícias; ⌄ mostra de novo.</p>
       <p><b>Jogos</b> · dias da semana, jogos de hoje (toque para o placar por quarto; antes do jogo, a chance de vitória), 📺 "Assisti?" (vale XP e moedas; mais de um jogo no mesmo dia só se não forem no mesmo horário) e resultados de ontem.</p>
       <p><b>Cartas</b> · abra a 🎁 caixa diária (grátis) e as caixas da loja para ganhar partes das cartas dos jogadores; complete cartas Comuns (3 partes), Raras (4), Épicas (5) e Lendárias (6). Moedas 🪙 vêm de tudo o que você faz, inclusive do que já tinha feito antes: palpite certo (3), margem certa (2), acerto contra a estatística (5), dia perfeito (20), 1º/2º/3º do dia no grupo (30/15/8), 1º da semana no grupo (100), jogo assistido (3), cada nível (100), nível de emblema (50), primeira vez (10), missões diárias e cartas completas. O extrato completo fica em Cartas › Regras. Emblema 🃏 Colecionador de cartas.</p>
       <p><b>Lances</b> · vídeos oficiais, com filtros. <b>Rodadas</b> · resultados, cestinhas e gráfico de um time. <b>Tabela</b> · Costa Leste e Oeste; toque num time para o elenco; Um por vez, Abrir todos e Recolher todos. <b>Líderes</b> e <b>Recordes</b> · escolha a estatística. <b>Comparar</b> · escolha time e jogador dos dois lados; Comparação da temporada (com Temporada X e Temporada Y, uma para cada jogador) ou Pontos totais da carreira (com "Todos os jogadores existentes?": Sim traz todos que já jogaram pelo time, com busca pelo nome); cartas nas cores dos times, barras com quem leva vantagem em cada estatística e 👑 coroa para o vencedor da comparação. <b>Guia</b> · índice de tópicos no topo, com regras, pontos, faltas, posições, temporada, tabela, estatísticas, termos, draft e horários, sempre com exemplos. No celular, arraste a barra de abas para ver todas.</p>
@@ -2689,7 +2724,7 @@ function pwaInit(){
   const add=(tag,at)=>{const el=document.createElement(tag);Object.keys(at).forEach(k=>el.setAttribute(k,at[k]));document.head.appendChild(el)};
   add('link',{rel:'manifest',href:'manifest.webmanifest'});add('link',{rel:'apple-touch-icon',href:'icons/apple-touch-icon.png'});add('link',{rel:'icon',href:'icons/favicon-48.png'});
   add('meta',{name:'theme-color',content:'#e8590c'});add('meta',{name:'apple-mobile-web-app-capable',content:'yes'});add('meta',{name:'mobile-web-app-capable',content:'yes'});add('meta',{name:'apple-mobile-web-app-title',content:'NBA no bolso'});
-  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if('serviceWorker' in navigator)setTimeout(()=>navigator.serviceWorker.register('sw.js?v='+encodeURIComponent(APP_VER)).catch(()=>{}),0);
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;instUI()});
   addEventListener('appinstalled',()=>{instEvt=null;instUI()});
   instUI();
@@ -2709,7 +2744,23 @@ let syncAt=0,syncBusy=false;
 const fmtD=(ms,tz)=>new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms));
 const fmtT=ms=>new Intl.DateTimeFormat('pt-BR',{timeZone:BTZ,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(ms));
 const ab2=x=>(typeof ESPN_AB!=='undefined'&&ESPN_AB[x])||x;
-function slateDate(){const now=Date.now(),bd=fmtD(now,BTZ),h=+new Intl.DateTimeFormat('en-GB',{timeZone:BTZ,hour:'2-digit',hour12:false}).format(new Date(now));return h<10?addD(bd,-1):bd}
+
+// Dia atual: se os dados guardados são de um dia anterior (ex.: link do Claude sem atualização ou ESPN ainda carregando),
+// o app passa sozinho para hoje: jogos de hoje pela agenda (WEEK) e resultados de ontem pelo histórico (GAMES).
+function rollDay(){
+  try{const s=slateDate();if(!META.dia||META.dia>=s)return false;
+    const y=addD(s,-1),W=(typeof WEEK!=='undefined'?WEEK:[]),fin=(d,a,h)=>GAMES.find(x=>x[0]===d&&x[1]===a&&x[3]===h);
+    let td=W.filter(w=>w[0]===s).map(w=>{const g={t:w[1],a:w[2],h:w[3],arena:'—',tv:'—',info:''};if(w[4])g.d=addD(s,1);const f=fin(s,w[2],w[3]);if(f)g.fin={a:f[2],h:f[4]};return g});
+    if(!td.length)td=GAMES.filter(x=>x[0]===s).map(x=>({t:'',a:x[1],h:x[3],arena:'—',tv:'—',info:'',fin:{a:x[2],h:x[4]}}));
+    TODAY.splice(0,TODAY.length,...td);
+    YDAY.splice(0,YDAY.length,...GAMES.filter(x=>x[0]===y).map(x=>({a:x[1],h:x[3],as:x[2],hs:x[4],q:null,top:['Destaques indisponíveis'],info:''})));
+    Object.keys(G12).forEach(k=>delete G12[k]);
+    const lab=d=>WD[new Date(d+'T12:00:00').getDay()]+', '+fd(d);
+    META.dia=s;META.ontemDia=y;META.hoje=lab(s);META.ontem=lab(y);
+    META.nota='Agenda de hoje e resultados de ontem do histórico guardado. Toque num jogo para ver detalhes.';
+    wsel=null;if(typeof bfMemo!=='undefined')bfMemo={};return true}catch(e){return false}
+}
+function slateDate(){const now=Date.now(),bd=fmtD(now,BTZ),h=+new Intl.DateTimeFormat('en-GB',{timeZone:BTZ,hour:'2-digit',hour12:false}).format(new Date(now));return h<5?addD(bd,-1):bd}
 function stampUI(){const s=$('#stamp');if(!s)return;const last=Math.max(liveAt||0,syncAt||0);s.textContent=last?'ESPN: atualizado às '+new Date(last).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · textos e vídeos: '+META.stamp.replace(/^Dados de /,''):META.stamp}
 function topOf(L,t){
   const r=L.rating||L.points;if(!r||!r.athlete)return null;const n=r.athlete.displayName,v=String(r.displayValue||'');
@@ -4067,9 +4118,9 @@ const EXPF=[['v_jogos','Abrir a tela Jogos'],['v_lances','Abrir a tela Lances'],
  ['a_fav','Escolher o Meu time'],['a_tema','Trocar o visual'],['a_som','Ajustar o som da torcida'],['a_notif','Ativar as notificações'],['a_jogo','Abrir um jogo'],['a_assisti','Usar o "Assisti?"'],['a_dia','Ver outro dia da semana'],
  ['a_costa','Trocar de costa na Tabela'],['a_elenco','Abrir o elenco de um time'],['a_stmode','Usar Abrir todos ou Recolher todos'],['a_lider','Trocar a estatística dos Líderes'],['a_recorde','Trocar o tipo de recorde'],['a_video','Filtrar os Lances'],['a_rodada','Ver outra rodada'],['a_grafico','Ver o gráfico de outro time'],
  ['j_nome','Pôr nome na camisa'],['j_num','Escolher o número'],['j_pele','Escolher o tom de pele'],['j_cabelo','Escolher o penteado'],['j_cor','Escolher a cor do cabelo'],['j_sexo','Escolher o sexo do jogador'],['j_vista','Girar o jogador'],['j_rosto','Escolher a expressão do rosto'],['j_tenis','Escolher o tênis'],['j_bola','Escolher a bola'],['j_aleatorio','Usar o jogador aleatório'],
- ['b_grupo','Criar ou entrar num grupo'],['b_palpite','Fazer um palpite'],['b_convite','Compartilhar um convite'],['a_prog','Tocar no seu progresso, no topo'],['v_cartas','Abrir a tela Cartas'],['a_caixa','Abrir uma caixa de presente'],['a_missao','Resgatar uma missão'],['v_comp','Abrir a tela Comparar'],['a_guia','Usar o índice do Guia'],['a_comp','Comparar dois jogadores'],['a_cmpsea','Comparar outra temporada (Temporada X vs. Y)'],['a_cmptot','Comparar Pontos totais da carreira'],['a_cmpall','Ver todos os jogadores da história no Comparar'],['a_misgo','Ir direto para uma missão (A fazer)'],['g_tour','Fazer o guia de boas-vindas']];
+ ['b_grupo','Criar ou entrar num grupo'],['b_palpite','Fazer um palpite'],['b_convite','Compartilhar um convite'],['a_prog','Tocar no seu progresso, no topo'],['v_cartas','Abrir a tela Cartas'],['a_caixa','Abrir uma caixa de presente'],['a_missao','Resgatar uma missão'],['v_comp','Abrir a tela Comparar'],['a_guia','Usar o índice do Guia'],['a_comp','Comparar dois jogadores'],['a_cmpsea','Comparar outra temporada (Temporada X vs. Y)'],['a_cmptot','Comparar Pontos totais da carreira'],['a_cmpall','Ver todos os jogadores da história no Comparar'],['a_cortina','Recolher ou mostrar o topo'],['a_atualizar','Atualizar o app pela Conta'],['a_misgo','Ir direto para uma missão (A fazer)'],['g_tour','Fazer o guia de boas-vindas']];
 const EXPK=new Map(EXPF);const expPts=k=>k==='g_tour'?20:5;
-const tryK=k=>/^(ts|bs|cp|hs|ha)_[a-z0-9]+$/.test(k);
+const tryK=k=>/^(ts|bs|cp|hs|ha|vd)_[a-z0-9]+$/.test(k);
 const expCount=(X,p)=>Object.keys(X||{}).filter(k=>EXPK.has(k)&&(!p||k.startsWith(p))).length;
 // Emblemas com níveis (até 8): Bronze, Prata, Ouro, Platina, Diamante, Rubi, Esmeralda e Lenda. Os de dias seguidos vão até 365.
 const BDG=[['cesta','🏀','Cesta certa','Vencedores certos nos palpites',[1,10,50,100,250,500,1000]],['buzzer','⏱️','Buzzer Beater','Acertos em jogos decididos por até 3 pontos ou na prorrogação',[1,5,15,30,60,100]],['zebra','🦓','Caçador de Zebras','Acertos contra a estatística (time com menos chance)',[3,10,25,50,100,200]],['quente','🔥','Mão Quente','Vencedores certos em sequência',[5,10,15,20,30,40]],['perfeito','💯','Jogo Perfeito','Dias perfeitos com 5 jogos ou mais',[1,3,10,20,40,80]],['ferro','🛡️','Homem de Ferro','Dias seguidos com palpite',[7,30,60,100,180,270,365]],['rei','👑','Rei da Rodada','1º lugar do dia num grupo com 3 ou mais',[1,10,30,60,100,200]],['dinastia','🏆','Dinastia','Vezes em 1º lugar do dia 3 dias seguidos no mesmo grupo',[1,3,5,10,20]],['fiel','❤️','Torcedor Fiel','Vitórias do Meu time acertadas',[5,20,50,82,120,164]],['anfitriao','🤝','Anfitrião','Amigos que entraram pelo seu convite',[1,5,15,30,50]],['convidado','🎟️','Chegou de convite','Entrou num grupo pelo convite de um amigo',[1]],['maratona','📺','Maratonista','Jogos que você assistiu',[5,25,82,150,250,365,500,1000]],['pipoca','🍿','Sequência de pipoca','Dias seguidos assistindo jogos',[3,7,30,60,100,180,365]],['coruja','🦉','Coruja','Jogos assistidos que começam depois da meia-noite',[1,5,15,30,60,100]],['sofa','🛋️','Torcedor de sofá','Jogos do Meu time assistidos',[5,20,50,82,120,164]]];
@@ -4081,7 +4132,21 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.21';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.21.2';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+// Versão nova: limpa caches antigos sozinho (sem sair da conta nem apagar dados) e, ao voltar para o app, confere se há versão publicada mais nova.
+async function cacheClear(){try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
+  try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}}catch(e){}}
+async function appRefresh(manual){if(manual)toast('🔄 Atualizando o app…<small>Seus dados e a sua conta continuam salvos.</small>','#e8590c',{ms:2500});await cacheClear();
+  setTimeout(()=>location.replace(location.pathname+'?r='+Date.now()+location.hash),manual?500:1500)}
+(()=>{let old='';try{old=localStorage.getItem('nba-ver')||''}catch(e){}
+  if(old!==APP_VER){try{localStorage.setItem('nba-ver',APP_VER)}catch(e){}if(old){cacheClear();setTimeout(()=>toast('✅ App atualizado<small>Versão '+APP_VER+'</small>','#2e7d32',{ms:3000}),2500)}}})();
+let verAt=0;
+async function verCheck(){if(!WEB||Date.now()-verAt<5*60000)return;verAt=Date.now();
+  try{const t=await fetch('./?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_VER='([^']+)'/);
+    if(m&&m[1]!==APP_VER){toast('🔄 Nova versão '+esc(m[1])+'<small>Atualizando o app…</small>','#e8590c',{ms:2500});appRefresh(false)}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;verCheck();
+  if(rollDay()){try{labels();today();yday();week();subbarUI();bfRender()}catch(e){}}});
+setTimeout(verCheck,8000);
 // ===== Dados guardados no repositório (data/nba.json), atualizados sozinhos pela GitHub Action =====
 let GH=null;
 async function ghData(){
@@ -4099,7 +4164,7 @@ async function ghData(){
       if(Array.isArray(j.week)&&j.week.length&&j.week[j.week.length-1][0]>=META.dia)WEEK.splice(0,WEEK.length,...j.week);
     }
     if(j.elenco&&!rostLive){ROST=rostParse(j.elenco);if(j.atualizado)ELENCO.data=j.atualizado}
-    probMemo=null;labels();today();yday();table();leaders();cestJ();week();rounds();
+    probMemo=null;rollDay();labels();today();yday();table();leaders();cestJ();week();rounds();
     if(typeof bfMemo!=='undefined'){bfMemo={};bfRender()}
   }catch(e){}
 }
@@ -4247,10 +4312,18 @@ function myProg(){
   let lv=0;LVL.forEach((l,i)=>{if(xp>=l[0])lv=i});const cur=LVL[lv][0],nx=LVL[lv+1]?LVL[lv+1][0]:null;
   return {xp,lv:lv+1,name:LVL[lv][1],pct:nx?Math.max(0,Math.min(100,Math.round((xp-cur)/(nx-cur)*100))):100,nx,streak,wN,me:!!me};
 }
+// dias em que o app foi aberto (chaves vd_AAAAMMDD; no Basketball Friends vão para a conta junto com as primeiras vezes)
+function visitMark(){try{const k='vd_'+todayBR().replace(/-/g,'');if(!EXP[k]){EXP[k]=Date.now();localStorage.setItem('nba-exp',JSON.stringify(EXP));if(typeof expSync==='function')setTimeout(()=>{try{expSync()}catch(e){}},3000)}}catch(e){}}
+function visitDays(){const s=new Set(Object.keys(EXP).filter(k=>k.startsWith('vd_')));try{if(BF.ok&&BF.uid&&BF.players[BF.uid])Object.keys(career(BF.uid).X||{}).forEach(k=>{if(k.startsWith('vd_'))s.add(k)})}catch(e){}return s.size}
 function progUI(){
   try{const el=$('#prog');if(!el)return;const p=myProg();
-    el.innerHTML='<span class="plv" title="'+p.xp+' XP'+(p.nx?' · faltam '+(p.nx-p.xp)+' XP para o próximo nível':'')+'"><b>⭐ Nv '+p.lv+'</b> '+esc(p.name)+'<i class="pbar"><i style="width:'+p.pct+'%"></i><em>'+p.pct+'%</em></i></span><span title="'+(p.me?'Dias seguidos com palpite':'Dias seguidos assistindo jogos')+'">🔥 '+p.streak+' '+(p.streak===1?'dia':'dias')+'</span><span title="Jogos assistidos">📺 '+p.wN+'</span>';
-    el.setAttribute('aria-label','Nível '+p.lv+', '+p.name+', '+p.xp+' XP. '+p.streak+' dias seguidos. '+p.wN+' jogos assistidos. Toque para ver os níveis.')}catch(e){}
+    el.innerHTML='<b class="plvn">⭐ Nv '+p.lv+'</b><i class="pbar" aria-hidden="true"><i style="width:'+p.pct+'%"></i><em>'+p.pct+'%</em></i><span class="pttl">'+esc(p.name)+'</span>';
+    el.title=p.xp+' XP'+(p.nx?' · faltam '+(p.nx-p.xp)+' XP para o próximo nível':'');
+    el.setAttribute('aria-label','Nível '+p.lv+', '+p.name+', '+p.pct+'% do caminho para o próximo nível, '+p.xp+' XP. Toque para ver os níveis.');
+    const st=$('#tstats');if(st){let rk=0,ac=0,cd=0;try{if(p.me){const k=coinBF(BF.uid);rk=k.rank1+k.semana;ac=k.acerto}}catch(e){}try{cd=cardsDone()}catch(e){}
+      const vd=visitDays(),it=[['📅',vd,'dias com o app aberto · 🔥 '+p.streak+(p.streak===1?' dia seguido':' dias seguidos')+(p.me?' com palpite':' assistindo')],['📺',p.wN,'jogos assistidos'],['🏆',rk,'1º lugares nos grupos (dia e semana)'],['🎯',ac,'palpites certos'],['🃏',cd,'cartas completas']];
+      st.innerHTML=it.map(([ic,n,t])=>'<span title="'+t+'">'+ic+' <b>'+n.toLocaleString('pt-BR')+'</b></span>').join('');
+      st.setAttribute('aria-label',it.map(([ic,n,t])=>n+' '+t).join(', ')+'. Toque para ver os níveis.')}}catch(e){}
   coinWatch();
 }
 function seasonPhase(d){return d<'2026-10-21'?'Pré-temporada':d<='2027-04-12'?'Temporada regular':d<='2027-04-17'?'Play-in':d<='2027-06-25'?'Playoffs':'Fora de temporada'}
@@ -4437,7 +4510,7 @@ function rankHTML(gid){
   mem.forEach(u=>Object.keys((((BF.picks[u]||{}).r)||{})).forEach(d=>cand.add(d)));
   const lim=openRounds()[0]||META.dia;let ds=[...cand].filter(d=>d<=lim&&roundGames(d).length).sort().reverse().slice(0,14);
   if(!ds.length)ds=[META.dia];if(!ds.includes(BF.rd))BF.rd=ds.includes(META.dia)&&roundGames(META.dia).some(locked)?META.dia:ds.find(d=>roundGames(d).some(locked))||ds[0];
-  const d=BF.rd,ph=phase(d),rows=rankRows(gid,d,per),kg=king(gid);
+  const d=per==='t'?ds[0]:BF.rd,ph=phase(d),rows=rankRows(gid,d,per),kg=king(gid);
   let vr={};if(per==='d'&&ph==='live'){const last=roundGames(d).filter(g=>g.res).sort((a,b)=>b.lock-a.lock)[0];if(last)rankRows(gid,d,'d',last.k).forEach(x=>vr[x.u]=x.rank)}
   const lab=per==='d'?(d===META.dia?'hoje':WD[new Date(d+'T12:00:00').getDay()]+', '+fd(d))+(ph==='closed'?' · final':ph==='live'?' · ao vivo':''):per==='w'?'semana de '+fd(weekOf(d)[0]):'temporada';
   let h=`<h4>Ranking <small>${lab}</small></h4><div class="seg3" role="group" aria-label="Período do ranking">${[['d','Dia'],['w','Semana'],['t','Temporada']].map(([v,t])=>`<button type="button" data-act="per" data-v="${v}" aria-pressed="${per===v}">${t}</button>`).join('')}</div>`;
@@ -4745,7 +4818,11 @@ $('#tabCt').addEventListener('click',e=>{const b=e.target.closest('[data-n],[dat
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&WEB){if(Date.now()-liveAt>25000)livePoll();if(Date.now()-syncAt>5*60000)espnSync(Date.now()-syncAt>20*60000)}});
 acctUI();if(WEB){try{GUEST=localStorage.getItem('nba-guest')==='1';ACCH=localStorage.getItem('nba-acc')==='1'}catch(e){}gateRender();fbStart();pwaInit();livePoll();ghData().finally(()=>espnSync(true));setInterval(()=>espnSync(false),5*60000);setInterval(()=>espnSync(true),20*60000)}
 document.querySelectorAll('.thBtn').forEach(b=>b.addEventListener('click',()=>{theme=theme==='auto'?'light':theme==='light'?'dark':'auto';try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme();savePrefs()}));applyTheme();
-genUI();somUI();favSel();fixNum();tmSel();skinIcon();subbarUI();progUI();today();week();prefsInit();cardsInit();horLoad();bfInit();yday();table();leaders();feed();cestJ();rounds();route();
+rollDay();visitMark();try{const ts=$('#tstats'),pg=$('#prog');if(ts&&pg){ts.addEventListener('click',()=>pg.click());ts.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pg.click()}})}}catch(e){}
+try{const hd=$('#topHd'),bt=$('#tcurt'),set=c=>{hd.classList.toggle('cur',c);bt.textContent=c?'⌄':'⌃';bt.setAttribute('aria-expanded',String(!c));const l=c?'Mostrar o topo':'Recolher o topo';bt.setAttribute('aria-label',l);bt.title=l};
+  let c0=false;try{c0=localStorage.getItem('nba-curt')==='1'}catch(e){}set(c0);
+  bt.addEventListener('click',()=>{const c=!hd.classList.contains('cur');set(c);try{localStorage.setItem('nba-curt',c?'1':'0')}catch(e){}expHit('a_cortina')})}catch(e){}
+try{$('#appRef').addEventListener('click',()=>{expHit('a_atualizar');appRefresh(true)})}catch(e){}genUI();somUI();favSel();fixNum();tmSel();skinIcon();subbarUI();progUI();today();week();prefsInit();cardsInit();horLoad();bfInit();yday();table();leaders();feed();cestJ();rounds();route();
 setTimeout(()=>{if($('#v-jogos').classList.contains('on'))celebrate(META.dia,1)},700);
 setTimeout(()=>{expBackfill();lookTry()},1200);setTimeout(tourMaybe,2600);
 if(fav){const inW=WEST.some(r=>r[0]===fav);if(inW){conf='W';table()}}

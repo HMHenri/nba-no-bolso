@@ -2,6 +2,29 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.21.2
+
+**Etapa 1 do plano: dia atual, contas iguais, cache automático e topo novo**
+- **1.1 Sempre o dia de hoje:**
+  - A virada do dia passou das 10h para as 5h de Brasília (os jogos da noite acabam até ~2h30).
+  - Se os dados guardados forem de um dia anterior (link do Claude sem atualização, ou ESPN ainda carregando), o app passa sozinho para hoje: jogos de hoje pela agenda e resultados de ontem pelo histórico (`rollDay`).
+  - O mesmo acontece ao voltar para o app depois da meia-noite com ele aberto.
+  - Nenhuma data escolhida fica guardada entre aberturas.
+- **1.2 Dia, Semana e Temporada com a mesma base:** no ranking, Temporada somava só até o dia escolhido no filtro de Dia; agora soma até o dia mais recente. Pontos, acertos, barra de preenchimento e moedas continuam vindo da mesma função (`scoreRound`).
+- **1.2 Cache automático:**
+  - O service worker (`sw.js?v=APP_VER`) usa um cache com o nome da versão, apaga os antigos e busca página e dados sem o cache do navegador.
+  - Ao abrir uma versão nova, o app limpa os caches antigos sozinho, sem sair da conta nem apagar dados, e avisa "✅ App atualizado".
+  - Ao voltar para o app, confere se há versão publicada mais nova e se atualiza.
+  - Novo botão em Conta: **🔄 Atualizar app / limpar cache**.
+- **1.3 Topo novo:**
+  - Nome do app centralizado; avatar à esquerda com **Nv + barra com % + título do nível**, sem sobreposição.
+  - Linha de ícones: 📅 dias com o app aberto, 📺 jogos assistidos, 🏆 1º lugares nos grupos, 🎯 palpites certos, 🃏 cartas completas.
+  - ⭐ Meu time logo abaixo; temporada e esteira de notícias, com a mesma animação e as mesmas regras.
+  - Seta **⌃/⌄ de cortina**: recolhida, mostra só o nome e as notícias. A escolha fica guardada no aparelho (`nba-curt`).
+- Dias com o app aberto são contados por chaves `vd_AAAAMMDD` (no Basketball Friends vão para a conta).
+- Novas primeiras vezes: recolher o topo e atualizar o app. Ajuda atualizada.
+- A tarefa de hora em hora do Claude foi desligada a pedido do usuário (falhava por limite de uso). O site se atualiza sozinho pela ESPN e pelo GitHub; o link do Claude fica com os dados de 17/12, mas abre no dia de hoje pela agenda guardada.
+
 ## 2026.12.21
 
 **Correções visuais (itens 1.4 e 1.5 do plano)**

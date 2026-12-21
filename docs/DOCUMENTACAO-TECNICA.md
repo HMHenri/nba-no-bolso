@@ -1,6 +1,6 @@
 # NBA no bolso — Documentação técnica
 
-Versão do app: **2026.12.21** · Atualizado em 16/12/2026
+Versão do app: **2026.12.21.2** · Atualizado em 16/12/2026
 
 Este documento explica como o NBA no bolso funciona e como montar tudo do zero, à mão ou com outra IA, **sem depender do Claude**. O histórico de versões fica em [`CHANGELOG.md`](../CHANGELOG.md).
 
@@ -225,8 +225,19 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
   - `wValid(d,o)` devolve os jogos marcados que contam no dia (em ordem de início, pula o que começa no mesmo horário de um já aceito; horário desconhecido não bloqueia); `wClash(d,k)` marca o botão "⚠️ Mesmo horário".
   - Usado em `career()`, `myProg()` e `coinsEarned()`.
   - Horários: `horLoad()` lê `data/horarios.json` (`{v, tips:{'AAAA-MM-DD|VIS-MAN': ms}}`, data dos EUA) para o `TIPS`. A coleta (`scripts/nba-dados.mjs`, `REV` 3) guarda `tips` no `nba.json`, e `scripts/atualizar-dados.mjs` grava o `horarios.json`.
+- Dia atual (desde 2026.12.21.2): `slateDate()` vira às 5h de Brasília; `rollDay()` (na abertura, depois do `ghData` e ao voltar para o app) troca `META.dia` para hoje quando os dados estão atrasados, montando `TODAY` pela `WEEK` e `YDAY` pelos `GAMES`.
+- Cache (desde 2026.12.21.2):
+  - `sw.js?v=APP_VER`: o cache tem o nome da versão; página e JSON são buscados com `cache:'no-cache'`.
+  - `nba-ver` no aparelho: troca de versão chama `cacheClear()`.
+  - `verCheck()`: ao voltar para o app (no máximo a cada 5 min) lê o `APP_VER` publicado e chama `appRefresh()`.
+  - Botão `#appRef` em Conta.
+- Topo (desde 2026.12.21.2):
+  - `header.top.v2#topHd` com `.tttl`, `.tcur` (`#skinBtn`, `#prog`, `#tstats`, `.fav`), `#subbar` e `#tcurt` (cortina, classe `.cur`, aparelho `nba-curt`). CSS em `<style id="hdr2">`.
+  - `progUI()` preenche `#prog` e `#tstats`; `visitMark()`/`visitDays()` contam os dias com chaves `vd_`.
+- Ranking: em Temporada, `rankHTML` usa o dia mais recente (`ds[0]`), não o dia escolhido no filtro de Dia.
 - Versão das imagens (desde 2026.12.21): `IMGV` (`{tenis:2, jogadores:2}`) acrescenta `?v=N` em `img/tenis.webp` e `img/jogadores.webp` (no CSS `--faces` e `.tth` também). Suba o número sempre que trocar a imagem.
 - Tênis: na vista de lado o bico aponta para a direita (`tools/espelhar_tenis.py` confere e corrige). Rostos dos elencos: `tools/recentralizar_rostos.py` (precisa das imagens originais de elenco).
+- Tarefa agendada do Claude "Atualizar NBA no bolso" desligada em 21/12/2026; o `index.html` do repositório é mantido nas versões, e os dados ao vivo do site vêm da ESPN e do `data/*.json` (GitHub Actions).
 - Missões, "A fazer": `MISGO` (missão → [tela ou @bf/@me, seletor a destacar, dica]) e `misGo(k)` (classe `.cdflash`).
 - Cartas (`#v-cartas`, rota `#cartas`):
   - Constantes: `RAR` [id, nome, partes, cor], `BOXES` (preço, nº de partes, chances, mínimo garantido), `MIS` (missões), `DUPC`/`DONEC` (moedas por repetida e por carta completa), `COIN_LV`=50, `COIN_EXP`=10.
