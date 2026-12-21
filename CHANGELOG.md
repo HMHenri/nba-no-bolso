@@ -2,6 +2,16 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.21.8
+
+**Semana de domingo a sábado e pontos só da semana** (pedido do usuário)
+- A semana agora começa no domingo e termina no sábado em todo o app (`weekOf`).
+  - Vale para o Ranking › Semana do Basketball Friends (o título mostra "semana de 20/12 a 26/12"), para as moedas de 1º da semana no grupo e para o prêmio semanal da Batalha.
+  - As moedas de 1º da semana são recalculadas com as semanas novas; o saldo pode mudar um pouco. Nenhum palpite ou partida se perde.
+- **Batalha:** pontos de batalha, vitórias, derrotas e o Top 10 mostram só a semana atual e recomeçam do zero quando ela vira.
+  - O rank (Calouro … Hall da Fama) continua somando todas as semanas (decisão do usuário) e aparece com o total.
+- Regras, guia da tela e Ajuda atualizados.
+
 ## 2026.12.21.7
 
 **Nova leva de ajustes (bugs e interface)**
