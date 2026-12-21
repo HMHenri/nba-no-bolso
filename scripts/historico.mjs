@@ -63,6 +63,39 @@ export function parseAthlete(j) {
   return out;
 }
 
+
+// ===== Nacionalidade (bandeira das cartas): cidadania da ESPN, senão o país de nascimento =====
+const ATHI = id => 'https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/' + id + '?region=us&lang=en&contentorigin=espn';
+const US_ST = new Set('AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC'.split(' '));
+const CA_PR = new Set('ON BC QC AB MB NS SK NB NL PE NT YT NU'.split(' '));
+export const PAIS = {
+  'usa': 'us', 'united states': 'us', 'united states of america': 'us', 'canada': 'ca', 'france': 'fr', 'australia': 'au', 'serbia': 'rs', 'slovenia': 'si', 'greece': 'gr', 'germany': 'de',
+  'spain': 'es', 'croatia': 'hr', 'lithuania': 'lt', 'latvia': 'lv', 'italy': 'it', 'turkey': 'tr', 'türkiye': 'tr', 'nigeria': 'ng', 'cameroon': 'cm', 'south sudan': 'ss', 'sudan': 'sd',
+  'senegal': 'sn', 'democratic republic of the congo': 'cd', 'dr congo': 'cd', 'congo': 'cg', 'republic of the congo': 'cg', 'brazil': 'br', 'argentina': 'ar', 'dominican republic': 'do',
+  'puerto rico': 'pr', 'mexico': 'mx', 'bahamas': 'bs', 'the bahamas': 'bs', 'jamaica': 'jm', 'japan': 'jp', 'china': 'cn', 'israel': 'il', 'georgia': 'ge', 'montenegro': 'me',
+  'bosnia and herzegovina': 'ba', 'bosnia': 'ba', 'ukraine': 'ua', 'russia': 'ru', 'czech republic': 'cz', 'czechia': 'cz', 'poland': 'pl', 'finland': 'fi', 'sweden': 'se', 'norway': 'no',
+  'denmark': 'dk', 'netherlands': 'nl', 'the netherlands': 'nl', 'belgium': 'be', 'switzerland': 'ch', 'austria': 'at', 'united kingdom': 'gb', 'great britain': 'gb', 'england': 'gb-eng',
+  'scotland': 'gb-sct', 'new zealand': 'nz', 'philippines': 'ph', 'venezuela': 've', 'saint lucia': 'lc', 'st. lucia': 'lc', 'haiti': 'ht', 'egypt': 'eg', 'mali': 'ml', 'guinea': 'gn',
+  'cape verde': 'cv', 'cabo verde': 'cv', 'angola': 'ao', 'gabon': 'ga', "cote d'ivoire": 'ci', 'ivory coast': 'ci', 'ghana': 'gh', 'kenya': 'ke', 'uganda': 'ug', 'tanzania': 'tz', 'tunisia': 'tn',
+  'morocco': 'ma', 'algeria': 'dz', 'uruguay': 'uy', 'colombia': 'co', 'panama': 'pa', 'u.s. virgin islands': 'vi', 'us virgin islands': 'vi', 'virgin islands': 'vi', 'portugal': 'pt', 'estonia': 'ee',
+  'iceland': 'is', 'ireland': 'ie', 'north macedonia': 'mk', 'macedonia': 'mk', 'bulgaria': 'bg', 'romania': 'ro', 'belarus': 'by', 'kazakhstan': 'kz', 'hungary': 'hu', 'slovakia': 'sk', 'taiwan': 'tw',
+  'south korea': 'kr', 'korea': 'kr', 'india': 'in', 'lebanon': 'lb', 'iran': 'ir', 'cuba': 'cu', 'trinidad and tobago': 'tt', 'barbados': 'bb', 'saint vincent and the grenadines': 'vc',
+  'guinea-bissau': 'gw', 'burkina faso': 'bf', 'chad': 'td', 'central african republic': 'cf', 'niger': 'ne', 'mozambique': 'mz', 'zimbabwe': 'zw', 'south africa': 'za', 'eswatini': 'sz',
+  'eritrea': 'er', 'ethiopia': 'et', 'gambia': 'gm', 'sierra leone': 'sl', 'liberia': 'lr', 'benin': 'bj', 'togo': 'tg', 'madagascar': 'mg', 'costa rica': 'cr', 'guatemala': 'gt', 'honduras': 'hn',
+  'el salvador': 'sv', 'nicaragua': 'ni', 'bolivia': 'bo', 'chile': 'cl', 'peru': 'pe', 'ecuador': 'ec', 'paraguay': 'py', 'yugoslavia': 'rs', 'west germany': 'de', 'soviet union': 'ru', 'ussr': 'ru'
+};
+export function natOf(a) {
+  if (!a) return '';
+  const c = String(a.citizenship || '').trim().toLowerCase();
+  if (c && PAIS[c]) return PAIS[c];
+  const bp = String(a.displayBirthPlace || '').split(',').map(x => x.trim()).filter(Boolean);
+  if (!bp.length) return '';
+  const last = bp[bp.length - 1];
+  if (US_ST.has(last.toUpperCase()) && last.length === 2) return 'us';
+  if (CA_PR.has(last.toUpperCase()) && last.length === 2) return 'ca';
+  return PAIS[last.toLowerCase()] || '';
+}
+
 async function main() {
   let prev = null; try { prev = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (e) { }
   const L = await getJson(LIST);
@@ -72,9 +105,12 @@ async function main() {
   const work = async () => {
     while (i < ath.length) {
       const a = ath[i++]; const j = await getJson(ATH(a.id)); const s = parseAthlete(j);
-      const k = nkey(a.displayName);
-      if (s.length) { p[k] = { id: String(a.id), n: a.displayName, s }; ok++; }
-      else { falhou++; if (prev && prev.p && prev.p[k]) p[k] = prev.p[k]; }
+      const k = nkey(a.displayName), old = prev && prev.p && prev.p[k];
+      // nacionalidade: busca uma vez (fica guardada); tenta de novo para quem ainda não tem
+      let c = old && old.c;
+      if (!c) { const bio = await getJson(ATHI(a.id)); c = natOf(bio && (bio.athlete || bio)); }
+      if (s.length) { p[k] = { id: String(a.id), n: a.displayName, s }; if (c) p[k].c = c; ok++; }
+      else { falhou++; if (old) p[k] = old; }
       await sleep(120);
     }
   };
