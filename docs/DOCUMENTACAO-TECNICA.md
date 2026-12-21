@@ -1,6 +1,6 @@
 # NBA no bolso — Documentação técnica
 
-Versão do app: **2026.12.21.5** · Atualizado em 16/12/2026
+Versão do app: **2026.12.21.6** · Atualizado em 16/12/2026
 
 Este documento explica como o NBA no bolso funciona e como montar tudo do zero, à mão ou com outra IA, **sem depender do Claude**. O histórico de versões fica em [`CHANGELOG.md`](../CHANGELOG.md).
 
@@ -257,7 +257,10 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
   - **Resultado:** `picks/<id>.bh.<sala>` = `{d, p, n, s}`; o anfitrião grava também `all`. A função `btHist` junta tudo.
     - Pontos de batalha: `btPts`; níveis: `BT_LV`; prêmio semanal: `btWeekly`, linha `batalha` do `COINR`; emblema `duelista`.
   - **Baralho:** `CARDS.deck = {n, k}`, salvo com as cartas. Distribuição em `BT_Q(n)`; `btSnap` completa as vagas e pega emprestadas.
-  - **Mão desenhada:** `BT_HAND=false`. Com a imagem `img/mao.webp` (prompt para o Gemini no CHANGELOG/conversa), mudar para `true`.
+  - **Mãos:** `BT_HAND=true`, desde 2026.12.21.6.
+    - Imagem: `img/maos.webp`, gerada por `tools/batalha_maos.py` a partir das duas imagens do usuário. Cópias na pasta do PC, em `imagens\Batalha`.
+    - Camadas `.bthL/.bthR` ficam atrás do leque (z 0) e `.bthLf/.bthRf` (polegares) ficam na frente (z 2).
+    - Largura de cada mão = 42% da mesa. A posição é calculada em `btTableHTML` (`hw`, `hb`, `hx`, `hxr`) para o polegar cair na carta da ponta do leque.
 - Rotinas permanentes e agentes: `docs/ROTINAS.md` e `.claude/agents/*.md`.
 - Tênis e bolas nas caixas (desde 2026.12.21.4):
   - Constantes: `COS_R` (raridade por id; o que não está na lista é Comum), `COS_START` (liberados: `aj1`, `wilson`), `COS_P` = 15%.

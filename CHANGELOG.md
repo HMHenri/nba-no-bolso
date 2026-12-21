@@ -2,6 +2,18 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.21.6
+
+**Batalha de Cartas: mãos segurando o leque**
+- As mãos das imagens enviadas pelo usuário seguram o leque de cartas na mesa. É a pose de duas mãos, com punho branco.
+  - Gerado por `tools/batalha_maos.py`. A imagem só com as mãos virou a camada de trás; os polegares (as partes que aparecem por cima das cartas na imagem com cartas) viraram a camada da frente.
+  - Ficam em `img/maos.webp`, um sprite de 1200×370 com mão esquerda, polegar esquerdo, mão direita e polegar direito.
+- As mãos acompanham as pontas do leque e se aproximam quando sobram poucas cartas.
+- A mesa foi reorganizada para caber tudo no celular:
+  - placar embaixo do selo da rodada;
+  - botões Jogar/Sair logo acima da mão;
+  - cartas da mão com 70 px no celular.
+
 ## 2026.12.21.5
 
 **Etapas 4 e 5 do plano: Batalha de Cartas e rotinas**

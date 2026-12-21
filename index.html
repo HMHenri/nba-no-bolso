@@ -70,12 +70,16 @@ button,select{font:inherit;color:inherit}
 .btHc{width:78px;flex:0 0 78px;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 120%;transition:transform .18s;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
 .btHc:disabled{cursor:default}@media (hover:hover){.btH.turn .btHc:not(:disabled):hover{transform:translateY(-10px)!important}}
 .btHc.sel .btcd{box-shadow:0 0 0 3px #ffd43b;border-radius:6px}
-.btHandImg{position:absolute;bottom:-40px;left:50%;width:220px;height:170px;transform:translateX(-50%);background:url("img/mao.webp") center/contain no-repeat;z-index:5;pointer-events:none}
+/* mãos segurando o leque: imagem do usuário (img/maos.webp = mão esq., polegar esq., mão dir., polegar dir.); os polegares ficam por cima das cartas */
+.btFanH{position:relative;z-index:1}.btHands{position:absolute;left:0;right:0;margin:0 auto;bottom:0;height:100%;pointer-events:none}
+.bth{position:absolute;aspect-ratio:300/370;background:url("img/maos.webp?v=1") 0 0/400% 100% no-repeat;z-index:0}
+.bthLf{background-position:33.333% 0;z-index:2}.bthR{background-position:66.667% 0}.bthRf{background-position:100% 0;z-index:2}
+.btT .btH{bottom:84px}.btT .btHc{width:70px;flex-basis:70px}.btT .btAct{bottom:206px}.btT .btAct .bfbtn{padding:7px 14px;font-size:14px;min-height:0}.btT .btc{top:112px;bottom:250px;grid-template-rows:auto auto 1fr}.btT .btScore{position:static;margin:4px 0 2px}.btT .btSlot{width:64px}.btT .n3 .btSlot{width:58px}.btT .n4 .btSlot{width:50px}
 .btAct{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:8px;justify-content:center;align-items:center;z-index:6}.btAct .note{color:#fff;margin:0;text-shadow:0 1px 2px #000;flex:1;text-align:center}
 .at-p .btHc .tcs b:nth-child(1),.at-b .btHc .tcs b:nth-child(2),.at-a .btHc .tcs b:nth-child(3),.at-p .btSlot .tcs b:nth-child(1),.at-b .btSlot .tcs b:nth-child(2),.at-a .btSlot .tcs b:nth-child(3){color:#ffd43b;text-shadow:0 0 6px #000,0 0 2px #000}
 .btRes .btPod{display:flex;gap:10px;align-items:center;padding:8px;border-radius:12px;margin:6px 0;border:1px solid var(--line)}.btRes .btPod>span:nth-child(3){display:grid}.btRes small{color:var(--mut)}
 .btPod.p1{border-color:#f5c242;background:rgba(245,194,66,.12)}.btPod.me{box-shadow:inset 0 0 0 2px #e8590c}.btPos{font-size:24px;width:34px;text-align:center}
-@media (min-width:640px){.btSlot{width:88px}.n4 .btSlot{width:76px}.btHc{width:92px;flex-basis:92px}.btc{left:22%;right:22%}}
+@media (min-width:640px){.btT .btHc{width:92px;flex-basis:92px}.btT .btSlot{width:88px}.btT .n4 .btSlot{width:76px}.btT .btAct{bottom:236px}.btT .btc{bottom:276px}.btSlot{width:88px}.n4 .btSlot{width:76px}.btHc{width:92px;flex-basis:92px}.btc{left:22%;right:22%}}
 @media (prefers-reduced-motion:reduce){.btflip{animation-duration:.01s}.btTimer.hot{animation:none}}
 .tc{position:relative;width:100%;aspect-ratio:3/4;container-type:inline-size;border-radius:4.6%/3.45%;overflow:hidden;user-select:none;-webkit-user-select:none;background:#14161a}
 .tc>*{position:absolute;margin:0}
@@ -4389,7 +4393,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.21.5';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.21.6';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // Versão nova: limpa caches antigos sozinho (sem sair da conta nem apagar dados) e, ao voltar para o app, confere se há versão publicada mais nova.
 async function cacheClear(){try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
   try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}}catch(e){}}
@@ -4983,7 +4987,7 @@ function tourWelcome(force){
 // dk = baralho congelado (valores reais na hora do "Pronto"), mv = carta jogada em cada passo (-1 = ainda não), au = jogadas automáticas
 // por tempo ("passo:jogador:carta") que qualquer um grava por quem estourou o tempo, room = sala (só no anfitrião).
 // O jogo é recalculado igual em todos os aparelhos a partir da semente da sala (btSim). Resultado em picks/<id>.bh.<sala>.
-const BT_MAX=4,BT_T=15000,BT_GRACE=5000,BT_REV=3800,BT_LIVE=120000,BT_HB=30000,BT_HAND=false;
+const BT_MAX=4,BT_T=15000,BT_GRACE=5000,BT_REV=3800,BT_LIVE=120000,BT_HB=30000,BT_HAND=true;
 const BT_AT=[['p','PTS','Pontos'],['b','REB','Rebotes'],['a','AST','Assistências']];
 const BT_LV=[0,30,80,160,280,450,700,1000,1400,2000],BT_PRIZE=[150,90,50];
 // distribuição do baralho: 14 cartas = 2 Lendárias, 3 Épicas, 4 Raras, 5 Comuns; de 5 a 13, proporcional (maiores restos)
@@ -5202,12 +5206,11 @@ function btTableHTML(c,g){
     else if(played)inner=u===BF.uid?btMini(card,'mine'):'<div class="btbk2">'+tback()+'</div>';
     else inner='<div class="btEmpty">'+(u===BF.uid?'Sua vez':'…')+'</div>';
     h+='<div class="btSlot">'+inner+'<span class="btSl">'+esc(u===BF.uid?'Você':btNick(u))+'</span></div>'});
-  h+='</div></div>';
-  h+='<div class="btScore">'+c.seats.map(u=>'<span'+(u===BF.uid?' class="me"':'')+'>'+esc(u===BF.uid?'Você':btNick(u))+' <b>'+(sc[u]||0)+'</b></span>').join('')+'</div>';
+  h+='</div><div class="btScore">'+c.seats.map(u=>'<span'+(u===BF.uid?' class="me"':'')+'>'+esc(u===BF.uid?'Você':btNick(u))+' <b>'+(sc[u]||0)+'</b></span>').join('')+'</div></div>';
   const myTurn=!D.rev&&s.miss.includes(BF.uid),inHand=s.players.includes(BF.uid),sa=s.attr==='all'?null:s.attr,H=handOf(BF.uid).sort((x,y)=>sa?btVal(dk[BF.uid][x],sa)-btVal(dk[BF.uid][y],sa):btStr(dk[BF.uid][x])-btStr(dk[BF.uid][y]));
   if(BT.sel>=0&&!H.includes(BT.sel))BT.sel=-1;
-  const m=H.length,tw=Math.min(560,(($('#v-batalha')||{}).clientWidth||360))-30,cw=innerWidth>=640?92:78,ov=m>1?Math.min(6,(tw-cw)/(m-1)-cw):0;
-  h+='<div class="btH'+(myTurn?' turn':'')+'">'+(BT_HAND?'<i class="btHandImg" aria-hidden="true"></i>':'')+'<div class="btFanH">'+H.map((j,k)=>{const a=(k-(m-1)/2)*(m>8?4:6),y=Math.abs(k-(m-1)/2)*(m>8?2:3);
+  const m=H.length,vw=(($('#v-batalha')||{}).clientWidth||360),cw=innerWidth>=640?92:70,HT=Math.min(560,vw-8),tw=BT_HAND?Math.round(HT*.74):Math.min(560,vw)-30,ov=m>1?Math.min(6,(tw-cw)/(m-1)-cw):0,fw=m*cw+Math.max(0,m-1)*ov,hw=Math.round(HT*.42),hb=Math.round(.3*cw*4/3-.703*hw*370/300),hx=Math.round(Math.min(HT/2-.85*hw,(HT-fw)/2+.2*cw-.70*hw)),hxr=Math.round(Math.min(HT/2-.85*hw,(HT-fw)/2+.2*cw-.717*hw));
+  h+='<div class="btH'+(myTurn?' turn':'')+'">'+(BT_HAND?'<div class="btHands" style="width:'+HT+'px">'+['L','R'].map(x=>{const st='width:'+hw+'px;bottom:'+hb+'px;'+(x==='L'?'left:'+hx:'right:'+hxr)+'px';return '<i class="bth bth'+x+'" style="'+st+'" aria-hidden="true"></i><i class="bth bth'+x+'f" style="'+st+'" aria-hidden="true"></i>'}).join('')+'</div>':'')+'<div class="btFanH">'+H.map((j,k)=>{const a=(k-(m-1)/2)*(m>8?4:6),y=Math.abs(k-(m-1)/2)*(m>8?2:3);
     return '<button type="button" class="btHc'+(BT.sel===j?' sel':'')+'" data-bt="pick" data-i="'+j+'"'+(myTurn&&inHand?'':' disabled')+' style="margin-left:'+(k?ov:0)+'px;transform:translateY('+(BT.sel===j?-22:y)+'px) rotate('+a+'deg);z-index:'+(BT.sel===j?40:k+1)+'" aria-label="'+esc(dk[BF.uid][j].nm)+'">'+btMini(dk[BF.uid][j])+'</button>'}).join('')+'</div></div>';
   h+='<div class="btAct">'+(myTurn&&inHand?'<button type="button" class="bfbtn pri" data-bt="play"'+(BT.sel>=0?'':' disabled')+'>'+(BT.sel>=0?'🃏 Jogar '+esc(dk[BF.uid][BT.sel].nm):'Escolha uma carta')+'</button>':'<span class="note">'+(D.rev?'Revelando as cartas…':!inHand?'Desempate entre os outros jogadores: assista ou saia.':'Esperando os outros jogadores…')+'</span>')+'<button type="button" class="bfbtn" data-bt="leave">Sair</button></div>';
   return h+'</div>'}
