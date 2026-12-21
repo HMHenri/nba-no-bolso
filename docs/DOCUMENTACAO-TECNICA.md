@@ -1,6 +1,6 @@
 # NBA no bolso — Documentação técnica
 
-Versão do app: **2026.12.21.4** · Atualizado em 16/12/2026
+Versão do app: **2026.12.21.5** · Atualizado em 16/12/2026
 
 Este documento explica como o NBA no bolso funciona e como montar tudo do zero, à mão ou com outra IA, **sem depender do Claude**. O histórico de versões fica em [`CHANGELOG.md`](../CHANGELOG.md).
 
@@ -243,6 +243,22 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
   - `cardZoom(key,src)` abre a ampliada (`.tcz`), com inclinação por `--rx/--ry` e reflexo por `--gx/--gy`.
   - Nacionalidade: `HIST[nome].c` (código ISO; `natOf`), vindo de `data/historico.json`.
 - Scripts que geram as imagens (precisam das imagens originais): `tools/cartas_molduras.py`, `tools/cartas_pecas.py` (usa `tools/comum_top.npy`), `tools/cartas_bustos.py` e `tools/cartas_bandeiras.py`.
+- Batalha de Cartas (desde 2026.12.21.5, aba `#batalha`, código entre `// ===== Batalha de Cartas` e `function helpScreen`):
+  - **Estado:** cada jogador grava só o próprio `picks/<id>.bt`:
+    - `rid` (sala), `j` (entrada), `ts` (sinal de vida a cada 30 s), `v` (versão local);
+    - `rd` (pronto), `dk` (baralho congelado: key, nm, k, r, p, b, a, bor);
+    - `mv` (carta jogada em cada passo, `-1` = ainda não), `au` (jogadas por tempo, `"passo:jogador:carta"`), `gone` (saiu da partida);
+    - `room` (só no anfitrião): `pub`, `st` (lobby/play), `seats`, `seed`, `t`, `dk` (cópia dos baralhos).
+    - Gravado inteiro a cada mudança (`btSave`), então a mesclagem do Firestore não deixa restos.
+  - **Partida:** `btSim` recalcula a partida igual em todos os aparelhos a partir da semente (mulberry32), dos baralhos e das jogadas.
+    - Quem não jogar em 15 s recebe uma carta sorteada por `btHash` (a mesma em todos os aparelhos). O próprio aparelho joga por ele, e os outros gravam em `au` depois de mais 5 s.
+    - Desempates em pilha, só entre os empatados; depois de 6 empates seguidos, decide a semente.
+  - **Tempo real:** o `onSnapshot` de `picks` do Basketball Friends chama `btData()`. `btTick` roda a cada 0,5 s com a tela aberta.
+  - **Resultado:** `picks/<id>.bh.<sala>` = `{d, p, n, s}`; o anfitrião grava também `all`. A função `btHist` junta tudo.
+    - Pontos de batalha: `btPts`; níveis: `BT_LV`; prêmio semanal: `btWeekly`, linha `batalha` do `COINR`; emblema `duelista`.
+  - **Baralho:** `CARDS.deck = {n, k}`, salvo com as cartas. Distribuição em `BT_Q(n)`; `btSnap` completa as vagas e pega emprestadas.
+  - **Mão desenhada:** `BT_HAND=false`. Com a imagem `img/mao.webp` (prompt para o Gemini no CHANGELOG/conversa), mudar para `true`.
+- Rotinas permanentes e agentes: `docs/ROTINAS.md` e `.claude/agents/*.md`.
 - Tênis e bolas nas caixas (desde 2026.12.21.4):
   - Constantes: `COS_R` (raridade por id; o que não está na lista é Comum), `COS_START` (liberados: `aj1`, `wilson`), `COS_P` = 15%.
   - Funções: `cosList()`, `cosOwned(kind,id)`, `cosCount(kind)`, `cosDraw(r)`, `cosComp()` (compensação), `tcos()` (carta de tênis ou bola), `cosHTML()`.

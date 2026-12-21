@@ -2,6 +2,22 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.21.5
+
+**Etapas 4 e 5 do plano: Batalha de Cartas e rotinas**
+- Nova aba **⚔️ Batalha** logo depois de Cartas (`#batalha`). É uma batalha de cartas online com os amigos do Basketball Friends.
+  - **Salas:** pública (aparece na lista) ou privada (link `#batalha=CÓDIGO` ou código de 6 letras); 2 a 4 jogadores; cada um marca "Estou pronto" e o anfitrião toca em Jogar.
+  - **Baralho:** de 5 a 14 cartas completas. Com 14: 2 Lendárias, 3 Épicas, 4 Raras e 5 Comuns; com menos, a mesma proporção (tabela nas Regras). Vaga vazia é preenchida com outra carta completa da raridade e, se faltar, com uma carta emprestada aleatória 🔁. Filtros de raridade, time e força (PTS + REB + AST) e botão "Montar com as mais fortes". O baralho fica salvo na conta.
+  - **Mesa:** sua mão embaixo, em leque; com 2 jogadores o adversário fica em cima, com 3 ou 4 nas laterais; as cartas dos outros aparecem de costas (verso das cartas) e as jogadas vão para o centro.
+  - **Rodadas:** primeiro jogador e atributo (PTS, REB ou AST) sorteados, com os valores reais congelados na hora do "Pronto". Cada um tem 15 s para escolher; quem estoura joga uma carta aleatória da mão (decisão do usuário). As cartas são reveladas no sentido horário e o maior valor ganha 1 ponto. A última rodada compara os 3 atributos (melhor de 3) e vale 2. Empate no total vai para rodadas extras só entre os empatados.
+  - **Resultado:** do 1º ao 4º lugar. Pontos de batalha = 10 por adversário atrás + 5 por partida. Os ranks usam os nomes dos níveis do jogador (Calouro 0 … Hall da Fama 2.000).
+  - **Top 10** com vitórias, derrotas e rank. O top 3 de cada semana (segunda a domingo) ganha 150, 90 e 50 moedas, mais 10 por nível de rank; aparece no extrato de moedas.
+  - Novo emblema ⚔️ Duelista (batalhas vencidas), 3 primeiras vezes novas, guia da tela e Ajuda.
+  - Funciona no site e no link do Claude, mas as salas de um não aparecem no outro.
+- **Etapa 5:**
+  - `docs/ROTINAS.md` com o checklist permanente: Ajuda, itens novos, entrega de cada versão e economia;
+  - definições dos agentes por responsabilidade em `.claude/agents/` (tech-lead, front-end, design-ux, dados-firestore, qa).
+
 ## 2026.12.21.4
 
 **Etapa 3 do plano: tênis e bolas nas caixas**

@@ -20,6 +20,63 @@ button,select{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ===== cartas no modelo do usuário ===== */
+/* Batalha de Cartas */
+.btMsg{display:grid;gap:8px;justify-items:start}.btMsg p{margin:0}
+.btTop{display:flex;gap:12px;align-items:center}.btTop>div{display:grid;gap:2px}.btTop span{font-size:13px;color:var(--mut)}
+.btRooms h3,.btRank h3,.btRoom h3{margin:0 0 8px}
+.btJoin,.btInv{display:flex;gap:8px;margin:10px 0}.btJoin input,.btInv input{flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px system-ui;text-transform:uppercase;letter-spacing:.08em}
+.btInv input{text-transform:none;letter-spacing:0;font-size:13px}
+.btList{display:grid;gap:8px}.btRow{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px}.btRow>span:nth-child(2){flex:1;display:grid}.btRow small{color:var(--mut)}
+.btDeck summary,.btRules summary{font-weight:800;cursor:pointer}
+.btDq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.btDq label{font-weight:700;margin-right:6px}.btDq select{margin-left:4px}
+.btq{display:inline-block;padding:3px 9px;border-radius:99px;border:2px solid var(--rc,#888);font:700 12px system-ui;margin:2px}
+.btGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px;margin-top:10px}
+.btPick{position:relative;padding:4px;border:2px solid transparent;border-radius:12px;background:none;cursor:pointer;display:grid;gap:3px}
+.btPick.on{border-color:#2b8a3e;background:rgba(43,138,62,.12)}.btPick.on::after{content:"✓";position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:#2b8a3e;color:#fff;display:grid;place-items:center;font:800 13px system-ui}
+.btSt{font:800 11px system-ui;color:var(--mut)}
+.btcd{position:relative;width:100%}.btbor{position:absolute;top:2px;left:2px;font-size:11px;font-style:normal;background:rgba(0,0,0,.6);border-radius:6px;padding:0 3px}
+.btQt{display:flex;flex-wrap:wrap;gap:6px}.btQt span{padding:3px 8px;border-radius:8px;background:var(--bg2,rgba(127,127,127,.12));font-size:12px}
+.btTab{display:grid;gap:2px}.btTab>div{display:grid;grid-template-columns:26px 1fr 34px 34px 46px;align-items:center;gap:4px;padding:5px 4px;border-radius:8px}.btTab>div.me{background:rgba(232,89,12,.12)}
+.btTab .bth{font:800 12px system-ui;color:var(--mut)}.btTab>div>span:not(.btn){text-align:center}.btTab .btn{display:flex;gap:6px;align-items:center;min-width:0}.btTab .btn>span{display:grid;min-width:0}.btTab small{color:var(--mut);font-size:11px}
+.btCode{font:800 18px "Barlow Condensed",system-ui;letter-spacing:.12em}
+.btSeats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.btSeat{display:flex;gap:8px;align-items:center;padding:8px;border:2px solid var(--line);border-radius:12px;min-width:0}.btSeat>span:nth-child(2){flex:1;display:grid;min-width:0}.btSeat b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btSeat.rd{border-color:#2b8a3e}.btSeat.me{box-shadow:inset 0 0 0 1px #e8590c}.btSeat small{color:var(--mut);font-size:11px}.btSeat.rd .btRd{color:#2b8a3e;font-weight:700}.btSeat.empty{opacity:.55;border-style:dashed}.btE{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-weight:800}
+.btRd{font:700 12px system-ui}.btrk{font-size:11px;color:var(--mut)}
+/* mesa */
+.btT{position:relative;height:620px;margin:6px 0 4px;border-radius:22px;background:radial-gradient(ellipse at 50% 42%,#2a7d46,#11482a 72%);box-shadow:inset 0 0 0 3px #c9a227,inset 0 0 50px rgba(0,0,0,.55);overflow:hidden;color:#fff;touch-action:manipulation}
+.bto{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2px;z-index:3;max-width:90px;text-align:center}
+.bto.ps-top{top:8px;left:50%;transform:translateX(-50%)}.bto.ps-lft{left:6px;top:8px}.bto.ps-rgt{right:6px;top:8px}.bto.out{opacity:.5}
+.btnk{font:800 12px system-ui;max-width:88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 2px #000}.btsc{font:800 12px system-ui;color:#ffd43b}
+.btfan{display:flex;margin-top:2px}.btbk{width:20px;margin-left:-12px}.btbk:first-child{margin-left:0}
+.btc{position:absolute;left:15%;right:15%;top:118px;bottom:214px;display:grid;grid-template-rows:auto 1fr;justify-items:center;z-index:2}
+.btChip{padding:5px 12px;border-radius:99px;background:rgba(0,0,0,.45);font:800 13px system-ui;text-align:center;box-shadow:0 0 0 2px rgba(255,212,59,.6)}
+.btChip{display:flex;align-items:center;gap:8px}.btTimer{--p:1;flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 13px system-ui;font-style:normal;background:conic-gradient(#ffd43b calc(var(--p)*360deg),rgba(255,255,255,.15) 0);box-shadow:inset 0 0 0 4px #1d5e35}
+.btTimer.hot{background:conic-gradient(#ff6b6b calc(var(--p)*360deg),rgba(255,255,255,.15) 0);animation:btPulse .5s infinite alternate}
+@keyframes btPulse{to{transform:scale(1.1)}}
+.btSlots{display:flex;justify-content:center;align-items:center;gap:6px;width:100%;height:100%}
+.btSlot{position:relative;width:72px;display:grid;gap:3px;justify-items:center}.n3 .btSlot{width:64px}.n4 .btSlot{width:52px}.btSlot>div{width:100%}.btSl{font:700 11px system-ui;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 2px #000}
+.btEmpty{aspect-ratio:3/4;border:2px dashed rgba(255,255,255,.4);border-radius:8px;display:grid;place-items:center;font:700 11px system-ui;color:rgba(255,255,255,.75)}
+.btflip{position:relative;aspect-ratio:3/4;transform-style:preserve-3d;animation:btFlip .5s ease both}
+.btflip>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.btff{transform:rotateY(180deg)}
+@keyframes btFlip{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+.btcd.win{box-shadow:0 0 0 3px #ffd43b,0 0 18px #ffd43b;border-radius:6px}
+.btWin{position:absolute;top:-14px;right:-10px;background:#ffd43b;color:#111;border-radius:99px;padding:2px 7px;font:900 13px system-ui;animation:btPop .4s ease both}
+@keyframes btPop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.btcd.mine{outline:2px solid #4dabf7;border-radius:6px}
+.btScore{position:absolute;left:0;right:0;bottom:190px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;z-index:2}.btScore span{padding:2px 9px;border-radius:99px;background:rgba(0,0,0,.4);font:700 12px system-ui}.btScore .me{background:rgba(232,89,12,.7)}
+.btH{position:absolute;left:0;right:0;bottom:52px;height:150px;display:flex;justify-content:center;align-items:flex-end;z-index:4}
+.btFanH{display:flex;align-items:flex-end;padding:0 8px}
+.btHc{width:78px;flex:0 0 78px;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 120%;transition:transform .18s;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.btHc:disabled{cursor:default}@media (hover:hover){.btH.turn .btHc:not(:disabled):hover{transform:translateY(-10px)!important}}
+.btHc.sel .btcd{box-shadow:0 0 0 3px #ffd43b;border-radius:6px}
+.btHandImg{position:absolute;bottom:-40px;left:50%;width:220px;height:170px;transform:translateX(-50%);background:url("img/mao.webp") center/contain no-repeat;z-index:5;pointer-events:none}
+.btAct{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:8px;justify-content:center;align-items:center;z-index:6}.btAct .note{color:#fff;margin:0;text-shadow:0 1px 2px #000;flex:1;text-align:center}
+.at-p .btHc .tcs b:nth-child(1),.at-b .btHc .tcs b:nth-child(2),.at-a .btHc .tcs b:nth-child(3),.at-p .btSlot .tcs b:nth-child(1),.at-b .btSlot .tcs b:nth-child(2),.at-a .btSlot .tcs b:nth-child(3){color:#ffd43b;text-shadow:0 0 6px #000,0 0 2px #000}
+.btRes .btPod{display:flex;gap:10px;align-items:center;padding:8px;border-radius:12px;margin:6px 0;border:1px solid var(--line)}.btRes .btPod>span:nth-child(3){display:grid}.btRes small{color:var(--mut)}
+.btPod.p1{border-color:#f5c242;background:rgba(245,194,66,.12)}.btPod.me{box-shadow:inset 0 0 0 2px #e8590c}.btPos{font-size:24px;width:34px;text-align:center}
+@media (min-width:640px){.btSlot{width:88px}.n4 .btSlot{width:76px}.btHc{width:92px;flex-basis:92px}.btc{left:22%;right:22%}}
+@media (prefers-reduced-motion:reduce){.btflip{animation-duration:.01s}.btTimer.hot{animation:none}}
 .tc{position:relative;width:100%;aspect-ratio:3/4;container-type:inline-size;border-radius:4.6%/3.45%;overflow:hidden;user-select:none;-webkit-user-select:none;background:#14161a}
 .tc>*{position:absolute;margin:0}
 .tcb{inset:0;background:url("img/cartas.webp?v=1") 0 0/600% 100% no-repeat}
@@ -186,6 +243,7 @@ header.top.tbar.v2 .tstats,header.top.tbar.v2 .tstats b,header.top.tbar.v2 .prog
       <p><b>Topo</b> · seu nível com a barra e o título; embaixo 📅 dias com o app aberto, 📺 jogos assistidos, 🏆 1º lugares nos grupos, 🎯 palpites certos e 🃏 cartas completas (toque para ver os níveis); ⭐ Meu time; temporada e notícias do seu time passando. A seta ⌃ no fim do topo recolhe tudo, deixando só o nome e as notícias; ⌄ mostra de novo.</p>
       <p><b>Jogos</b> · dias da semana, jogos de hoje (toque para o placar por quarto; antes do jogo, a chance de vitória), 📺 "Assisti?" (vale XP e moedas; mais de um jogo no mesmo dia só se não forem no mesmo horário) e resultados de ontem.</p>
       <p><b>Cartas</b> · as cartas seguem os modelos de cada raridade (Comum, Rara, Épica e Lendária) com a bandeira do país do jogador no topo; as partes que faltam ficam cobertas por peças com cadeado. Toque numa carta para ampliar, com reflexo de luz. Abra a 🎁 caixa diária (grátis) e as caixas da loja para ganhar partes das cartas dos jogadores; complete cartas Comuns (3 partes), Raras (4), Épicas (5) e Lendárias (6). Tênis e bolas também saem nas caixas (Comum a Lendária) e liberam no Meu jogador quando completos. Moedas 🪙 vêm de tudo o que você faz, inclusive do que já tinha feito antes: palpite certo (3), margem certa (2), acerto contra a estatística (5), dia perfeito (20), 1º/2º/3º do dia no grupo (30/15/8), 1º da semana no grupo (100), jogo assistido (3), cada nível (100), nível de emblema (50), primeira vez (10), missões diárias e cartas completas. O extrato completo fica em Cartas › Regras. Emblema 🃏 Colecionador de cartas.</p>
+      <p><b>Batalha</b> · ⚔️ Batalha de Cartas online com os amigos do Basketball Friends: salas públicas ou privadas (link), 2 a 4 jogadores, baralho de 5 a 14 cartas completas (2 Lendárias, 3 Épicas, 4 Raras e 5 Comuns em 14), atributo sorteado a cada rodada, 15 s para escolher (senão sai uma carta aleatória), última rodada com os 3 atributos valendo 2, desempate só entre os empatados, rank, Top 10 e prêmio semanal em moedas.</p>
       <p><b>Lances</b> · vídeos oficiais, com filtros. <b>Rodadas</b> · resultados, cestinhas e gráfico de um time. <b>Tabela</b> · Costa Leste e Oeste; toque num time para o elenco; Um por vez, Abrir todos e Recolher todos. <b>Líderes</b> e <b>Recordes</b> · escolha a estatística. <b>Comparar</b> · escolha time e jogador dos dois lados; Comparação da temporada (com Temporada X e Temporada Y, uma para cada jogador) ou Pontos totais da carreira (com "Todos os jogadores existentes?": Sim traz todos que já jogaram pelo time, com busca pelo nome); cartas nas cores dos times, barras com quem leva vantagem em cada estatística e 👑 coroa para o vencedor da comparação. <b>Guia</b> · índice de tópicos no topo, com regras, pontos, faltas, posições, temporada, tabela, estatísticas, termos, draft e horários, sempre com exemplos. No celular, arraste a barra de abas para ver todas.</p>
       <p><b>Meu jogador</b> · nome, número (joinha), cor do cabelo (olha para cima), rosto com 10 expressões (cada uma com a sua reação), pele (dois joinhas), 👟 30 tênis e 🏀 14 bolas (arraste; 🎲 Aleatório diário troca todo dia sem repetir), Frente/Costas/Lado, sexo, 🎲 Aleatório, penteado e som da torcida. Vitória e derrota usam o seu visual, o tênis e a bola.</p>
       <p><b>Basketball Friends</b> · grupos e convites, palpites antes do jogo, Ficha de Ouro e bônus contra a estatística, ranking por dia, semana e temporada.</p>
@@ -314,6 +372,7 @@ section.view.on{display:block}
 .court{position:absolute;inset:0;opacity:.18}
 </style>
 <section class="view" id="v-cartas" aria-label="Cartas"></section>
+<section class="view" id="v-batalha" aria-label="Batalha de Cartas"></section>
 <section class="view" id="v-lances" aria-label="Lances">
   <div class="h2"><h2>🎬 Lances em vídeo</h2><span>mais recentes primeiro</span></div>
   <div class="cats" id="vf" role="group" aria-label="Filtro de vídeos"></div>
@@ -846,6 +905,7 @@ nav.tabs a[aria-current=page]{color:var(--org)}
   <div class="in">
     <a href="#jogos" data-v="jogos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8"/></svg>Jogos</a>
     <a href="#cartas" data-v="cartas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M2.5 9h19M12 9v11.5M12 9c-2-4-6.5-4-6.5-1.5S9.5 9 12 9zm0 0c2-4 6.5-4 6.5-1.5S14.5 9 12 9z"/></svg>Cartas</a>
+    <a href="#batalha" data-v="batalha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3l9.5 9.5M4 3h3.5L15 10.5M4 3v3.5L11.5 14"/><path d="M20 3l-9.5 9.5M20 3h-3.5L9 10.5M20 3v3.5L12.5 14"/><path d="M6.5 15.5l2 2M17.5 15.5l-2 2M5 19l2.5-2.5M19 19l-2.5-2.5"/></svg>Batalha</a>
     <a href="#lances" data-v="lances"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>Lances</a>
     <a href="#rodadas" data-v="rodadas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Rodadas</a>
     <a href="#tabela" data-v="tabela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Tabela</a>
@@ -3935,7 +3995,7 @@ const COINR=[
   ['convite','🤝 Amigo que entrou pelo seu convite',50],['convidado','💌 Entrou num grupo por convite',20],
   ['assisti','📺 Jogo assistido',3],['sofa','🛋️ Jogo do Meu time assistido',2],['coruja','🦉 Jogo assistido depois da meia-noite',2],['seqW','🍿 Dias seguidos assistindo (10 no 3º dia, 25 no 7º, 50 a cada 15)',1],
   ['nivel','⭐ Nível alcançado (cada um acima do 1)',100],['emblema','🏅 Nível de emblema',COIN_LV],['primeira','🧭 Primeira vez',COIN_EXP],
-  ['bonus','🎁 Missões, cartas completas e partes repetidas',1],['troca','♻️ Compensação: tênis e bolas foram para as caixas (50 por modelo usado + níveis de emblema perdidos)',1]];
+  ['bonus','🎁 Missões, cartas completas e partes repetidas',1],['troca','♻️ Compensação: tênis e bolas foram para as caixas (50 por modelo usado + níveis de emblema perdidos)',1],['batalha','⚔️ Batalha de Cartas: prêmio semanal do top 3 (150 / 90 / 50 + 10 por nível de rank)',1]];
 // conta, para quem está no Basketball Friends, acertos, ranking do dia e da semana em cada grupo etc.
 function coinBF(uid){
   const key='k'+uid;if(bfMemo[key])return bfMemo[key];
@@ -3962,6 +4022,7 @@ function coinsEarned(){
   try{n.primeira=expCount(EXP)}catch(e){}
   n.bonus=CARDS.bonus||0;
   try{n.troca=cosComp().total}catch(e){}
+  try{if(BF.uid)n.batalha=btWeekly(BF.uid).c}catch(e){}
   const items=COINR.map(([id,lb,each])=>({id,lb,each,n:n[id]||0,c:(n[id]||0)*each}));
   const total=items.reduce((a,x)=>a+x.c,0);
   return {items,total,bonus:n.bonus,lv:n.emblema,ex:n.primeira};
@@ -3987,7 +4048,7 @@ function cardsSave(){
 function cardsMerge(d){
   if(!d||!d.f)return;Object.keys(d.f).forEach(k=>{const a=CARDS.f[k],b=d.f[k];if(!a||(b&&b.n>a.n))CARDS.f[k]=b});
   CARDS.spent=Math.max(CARDS.spent||0,d.spent||0);CARDS.bonus=Math.max(CARDS.bonus||0,d.bonus||0);CARDS.opened=Math.max(CARDS.opened||0,d.opened||0);
-  if((d.daily||'')>(CARDS.daily||''))CARDS.daily=d.daily;Object.assign(CARDS.mc,d.mc||{});
+  if((d.daily||'')>(CARDS.daily||''))CARDS.daily=d.daily;Object.assign(CARDS.mc,d.mc||{});if(d.deck&&d.deck.k&&!(CARDS.deck&&CARDS.deck.k&&CARDS.deck.k.length))CARDS.deck=d.deck;
 }
 async function cardsInit(){
   try{const A=await useAcct();if(!A)return;const id=await A.user.id();if(!id)return;const ref=A.db.doc('data/users/'+id+'/cartas');
@@ -4234,8 +4295,8 @@ function favSel(){
 }
 
 function route(){
-  const v=(location.hash||'#jogos').slice(1);
-  const ok=['jogos','cartas','lances','rodadas','tabela','lideres','recordes','comp','copa','guia'].includes(v)||(v==='admin'&&IS_ADMIN)?v:'jogos';
+  let v=(location.hash||'#jogos').slice(1),barg='';if(v.startsWith('batalha=')){barg=v.slice(8);v='batalha'}
+  const ok=['jogos','cartas','batalha','lances','rodadas','tabela','lideres','recordes','comp','copa','guia'].includes(v)||(v==='admin'&&IS_ADMIN)?v:'jogos';
   const nv=ok==='copa'?'rodadas':ok;
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
   document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -4243,7 +4304,7 @@ function route(){
   if(ok==='rodadas')chart();
   if(ok==='admin'&&!$('#adEm'))adPanel();
   if(ok==='comp'){cmpInit();rostLoad();histLoad()}
-  if(ok==='cartas'){cardsUI();histLoad()}if(nv==='lances')dayAct('lances');
+  if(ok==='cartas'){cardsUI();histLoad()}if(ok==='batalha'){rostLoad();histLoad();btOpen(barg)}else clearInterval(BT.tk);if(nv==='lances')dayAct('lances');
   {const a=document.querySelector('nav.tabs a[data-v="'+nv+'"]'),inr=document.querySelector('nav.tabs .in');if(a&&inr&&inr.scrollWidth>inr.clientWidth+4){const l=a.offsetLeft-inr.clientWidth/2+a.clientWidth/2;inr.scrollTo({left:Math.max(0,l),behavior:'smooth'})}}
   if(ok!=='admin'){expHit('v_'+nv);helpScreen('v_'+nv)}
 }
@@ -4314,13 +4375,13 @@ const EXPF=[['v_jogos','Abrir a tela Jogos'],['v_lances','Abrir a tela Lances'],
  ['a_fav','Escolher o Meu time'],['a_tema','Trocar o visual'],['a_som','Ajustar o som da torcida'],['a_notif','Ativar as notificações'],['a_jogo','Abrir um jogo'],['a_assisti','Usar o "Assisti?"'],['a_dia','Ver outro dia da semana'],
  ['a_costa','Trocar de costa na Tabela'],['a_elenco','Abrir o elenco de um time'],['a_stmode','Usar Abrir todos ou Recolher todos'],['a_lider','Trocar a estatística dos Líderes'],['a_recorde','Trocar o tipo de recorde'],['a_video','Filtrar os Lances'],['a_rodada','Ver outra rodada'],['a_grafico','Ver o gráfico de outro time'],
  ['j_nome','Pôr nome na camisa'],['j_num','Escolher o número'],['j_pele','Escolher o tom de pele'],['j_cabelo','Escolher o penteado'],['j_cor','Escolher a cor do cabelo'],['j_sexo','Escolher o sexo do jogador'],['j_vista','Girar o jogador'],['j_rosto','Escolher a expressão do rosto'],['j_tenis','Escolher o tênis'],['j_bola','Escolher a bola'],['j_aleatorio','Usar o jogador aleatório'],
- ['b_grupo','Criar ou entrar num grupo'],['b_palpite','Fazer um palpite'],['b_convite','Compartilhar um convite'],['a_prog','Tocar no seu progresso, no topo'],['v_cartas','Abrir a tela Cartas'],['a_caixa','Abrir uma caixa de presente'],['a_missao','Resgatar uma missão'],['v_comp','Abrir a tela Comparar'],['a_guia','Usar o índice do Guia'],['a_comp','Comparar dois jogadores'],['a_cmpsea','Comparar outra temporada (Temporada X vs. Y)'],['a_cmptot','Comparar Pontos totais da carreira'],['a_cmpall','Ver todos os jogadores da história no Comparar'],['a_cortina','Recolher ou mostrar o topo'],['a_cartazoom','Ampliar uma carta do álbum'],['a_todostimes','Ver todos os times juntos na Tabela'],['a_setas','Usar as setas do Meu jogador'],['a_cosm','Liberar um tênis ou bola nas caixas'],['a_atualizar','Atualizar o app pela Conta'],['a_misgo','Ir direto para uma missão (A fazer)'],['g_tour','Fazer o guia de boas-vindas']];
+ ['b_grupo','Criar ou entrar num grupo'],['b_palpite','Fazer um palpite'],['b_convite','Compartilhar um convite'],['a_prog','Tocar no seu progresso, no topo'],['v_cartas','Abrir a tela Cartas'],['a_caixa','Abrir uma caixa de presente'],['a_missao','Resgatar uma missão'],['v_comp','Abrir a tela Comparar'],['a_guia','Usar o índice do Guia'],['a_comp','Comparar dois jogadores'],['a_cmpsea','Comparar outra temporada (Temporada X vs. Y)'],['a_cmptot','Comparar Pontos totais da carreira'],['a_cmpall','Ver todos os jogadores da história no Comparar'],['a_cortina','Recolher ou mostrar o topo'],['a_cartazoom','Ampliar uma carta do álbum'],['a_todostimes','Ver todos os times juntos na Tabela'],['a_setas','Usar as setas do Meu jogador'],['a_cosm','Liberar um tênis ou bola nas caixas'],['a_atualizar','Atualizar o app pela Conta'],['a_misgo','Ir direto para uma missão (A fazer)'],['v_batalha','Abrir a tela Batalha de Cartas'],['a_btdeck','Montar o baralho da Batalha'],['a_btjogo','Terminar uma Batalha de Cartas'],['g_tour','Fazer o guia de boas-vindas']];
 const EXPK=new Map(EXPF);const expPts=k=>k==='g_tour'?20:5;
 const tryK=k=>/^(ts|bs|cp|hs|ha|vd)_[a-z0-9]+$/.test(k);
 const expCount=(X,p)=>Object.keys(X||{}).filter(k=>EXPK.has(k)&&(!p||k.startsWith(p))).length;
 // Emblemas com níveis (até 8): Bronze, Prata, Ouro, Platina, Diamante, Rubi, Esmeralda e Lenda. Os de dias seguidos vão até 365.
 const BDG=[['cesta','🏀','Cesta certa','Vencedores certos nos palpites',[1,10,50,100,250,500,1000]],['buzzer','⏱️','Buzzer Beater','Acertos em jogos decididos por até 3 pontos ou na prorrogação',[1,5,15,30,60,100]],['zebra','🦓','Caçador de Zebras','Acertos contra a estatística (time com menos chance)',[3,10,25,50,100,200]],['quente','🔥','Mão Quente','Vencedores certos em sequência',[5,10,15,20,30,40]],['perfeito','💯','Jogo Perfeito','Dias perfeitos com 5 jogos ou mais',[1,3,10,20,40,80]],['ferro','🛡️','Homem de Ferro','Dias seguidos com palpite',[7,30,60,100,180,270,365]],['rei','👑','Rei da Rodada','1º lugar do dia num grupo com 3 ou mais',[1,10,30,60,100,200]],['dinastia','🏆','Dinastia','Vezes em 1º lugar do dia 3 dias seguidos no mesmo grupo',[1,3,5,10,20]],['fiel','❤️','Torcedor Fiel','Vitórias do Meu time acertadas',[5,20,50,82,120,164]],['anfitriao','🤝','Anfitrião','Amigos que entraram pelo seu convite',[1,5,15,30,50]],['convidado','🎟️','Chegou de convite','Entrou num grupo pelo convite de um amigo',[1]],['maratona','📺','Maratonista','Jogos que você assistiu',[5,25,82,150,250,365,500,1000]],['pipoca','🍿','Sequência de pipoca','Dias seguidos assistindo jogos',[3,7,30,60,100,180,365]],['coruja','🦉','Coruja','Jogos assistidos que começam depois da meia-noite',[1,5,15,30,60,100]],['sofa','🛋️','Torcedor de sofá','Jogos do Meu time assistidos',[5,20,50,82,120,164]]];
-BDG.push(['colecao','👟','Colecionador de tênis','Tênis liberados (ganhos nas caixas da aba Cartas)',[3,10,20,30]],['bolas','🏀','Dono da bola','Bolas liberadas (ganhas nas caixas da aba Cartas)',[3,7,10,14]],['olheiro','🔎','Olheiro','Jogadores diferentes que você já comparou',[2,10,25,50,100,200]],['historiador','📜','Historiador','Temporadas passadas de jogadores que você já comparou (Temporada X vs. Y)',[1,5,15,30,60,100,200]],['arqueologo','🏛️','Arqueólogo','Jogadores fora dos elencos atuais (lendas e ex-jogadores) que você já comparou em Todos os jogadores',[1,5,15,30,60,100,200]],['cartas','🃏','Colecionador de cartas','Cartas de jogadores completas no álbum',[1,5,15,30,60,100,200]]);
+BDG.push(['colecao','👟','Colecionador de tênis','Tênis liberados (ganhos nas caixas da aba Cartas)',[3,10,20,30]],['bolas','🏀','Dono da bola','Bolas liberadas (ganhas nas caixas da aba Cartas)',[3,7,10,14]],['olheiro','🔎','Olheiro','Jogadores diferentes que você já comparou',[2,10,25,50,100,200]],['historiador','📜','Historiador','Temporadas passadas de jogadores que você já comparou (Temporada X vs. Y)',[1,5,15,30,60,100,200]],['arqueologo','🏛️','Arqueólogo','Jogadores fora dos elencos atuais (lendas e ex-jogadores) que você já comparou em Todos os jogadores',[1,5,15,30,60,100,200]],['cartas','🃏','Colecionador de cartas','Cartas de jogadores completas no álbum',[1,5,15,30,60,100,200]],['duelista','⚔️','Duelista','Batalhas de Cartas vencidas (1º lugar)',[1,5,15,30,60,100,200]]);
 BDG.push(['explorador','🧭','Explorador','Telas e opções usadas pela primeira vez',[10,20,30,EXPF.length]],['estilista','🎨','Estilista','Itens do Meu jogador personalizados',[2,5,8,EXPF.filter(f=>f[0].startsWith('j_')).length]],['aluno','🎓','Aluno aplicado','Fez o guia de boas-vindas',[1]]);
 // Colecionador de emblemas: soma dos níveis conquistados em todos os outros emblemas
 {const tot=BDG.reduce((a,b)=>a+b[4].length,0);BDG.push(['emblemas','🎖️','Colecionador de emblemas','Níveis conquistados somando todos os emblemas',[5,15,30,50,70,90,tot]])}
@@ -4328,7 +4389,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.21.4';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.21.5';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // Versão nova: limpa caches antigos sozinho (sem sair da conta nem apagar dados) e, ao voltar para o app, confere se há versão publicada mais nova.
 async function cacheClear(){try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
   try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}}catch(e){}}
@@ -4446,7 +4507,7 @@ function badges(uid){
   let rei=0,din=0;
   (((BF.players[uid]||{}).groups)||[]).forEach(gid=>{let r3=0;allDates().filter(d=>d<=META.dia).forEach(d=>{const gs=roundGames(d);if(!gs.length||!gs.every(g=>g.res))return;const rows=rankRows(gid,d,'d').filter(r=>r.made);if(rows.length<3)return;const me=rows.find(r=>r.u===uid);if(me&&me.rank===1&&me.pts>0){rei++;r3++;if(r3===3)din++}else r3=0})});
   const host=Object.keys(BF.players).filter(u=>u!==uid&&Object.values(BF.players[u].by||{}).includes(uid)).length;
-  const V={cesta:hits,buzzer:buzz,zebra:zeb,quente:hot,perfeito:perf,ferro:career(uid).best,rei,dinastia:din,fiel,anfitriao:host,convidado:Object.keys((BF.players[uid]||{}).by||{}).length?1:0,maratona:career(uid).wN,pipoca:career(uid).wBest,coruja:career(uid).wNight,sofa:career(uid).wFav,explorador:expCount(career(uid).X),colecao:uid===BF.uid?cosCount('t'):0,bolas:uid===BF.uid?cosCount('b'):0,olheiro:Object.keys(career(uid).X).filter(k=>k.startsWith('cp_')).length,historiador:Object.keys(career(uid).X).filter(k=>k.startsWith('hs_')).length,arqueologo:Object.keys(career(uid).X).filter(k=>k.startsWith('ha_')).length,cartas:uid===BF.uid?cardsDone():0,estilista:expCount(career(uid).X,'j_'),aluno:career(uid).X.g_tour?1:0};
+  const V={cesta:hits,buzzer:buzz,zebra:zeb,quente:hot,perfeito:perf,ferro:career(uid).best,rei,dinastia:din,fiel,anfitriao:host,convidado:Object.keys((BF.players[uid]||{}).by||{}).length?1:0,maratona:career(uid).wN,pipoca:career(uid).wBest,coruja:career(uid).wNight,sofa:career(uid).wFav,explorador:expCount(career(uid).X),colecao:uid===BF.uid?cosCount('t'):0,bolas:uid===BF.uid?cosCount('b'):0,olheiro:Object.keys(career(uid).X).filter(k=>k.startsWith('cp_')).length,historiador:Object.keys(career(uid).X).filter(k=>k.startsWith('hs_')).length,arqueologo:Object.keys(career(uid).X).filter(k=>k.startsWith('ha_')).length,cartas:uid===BF.uid?cardsDone():0,duelista:(()=>{try{return btWins(uid)}catch(e){return 0}})(),estilista:expCount(career(uid).X,'j_'),aluno:career(uid).X.g_tour?1:0};
   const L=BDG.filter(b=>b[0]!=='emblemas').map(([id,ic,nm,ds,th])=>{const v=V[id]||0;let t=0;th.forEach(x=>{if(v>=x)t++});return {id,ic,nm,ds,v,t,n:th.length,th,next:th[t],prev:t?th[t-1]:0}});
   const sum=L.reduce((a,b)=>a+b.t,0),E=BDG.find(b=>b[0]==='emblemas');let et=0;E[4].forEach(x=>{if(sum>=x)et++});
   L.push({id:'emblemas',ic:E[1],nm:E[2],ds:E[3],v:sum,t:et,n:E[4].length,th:E[4],next:E[4][et],prev:et?E[4][et-1]:0});
@@ -4758,7 +4819,7 @@ async function bfInit(){
     const id=await u.id();if(!id)return fail();
     BF.db=db;BF.uid=id;
     try{if((await u.can('data.write'))===false)BF.ro='Você pode ver os rankings, mas sua conta não pode salvar palpites nesta página. Peça a quem compartilhou o app para te dar acesso de Contribuidor (Contributor).'}catch(e){}
-    const sub=name=>db.collection(name).onSnapshot(s=>{const o={};s.docs.forEach(x=>{const v=x.data();if(v)o[x.id]=v});BF[name]=o;BF.ld[name]=s.metadata.fromCache?Math.max(BF.ld[name],1):2;BF.ok=true;bfRender();bfCheck()},()=>{BF.msg='O Basketball Friends perdeu a conexão. Feche e abra o app de novo.';bfRender()});
+    const sub=name=>db.collection(name).onSnapshot(s=>{const o={};s.docs.forEach(x=>{const v=x.data();if(v)o[x.id]=v});BF[name]=o;BF.ld[name]=s.metadata.fromCache?Math.max(BF.ld[name],1):2;BF.ok=true;bfRender();bfCheck();if(name!=='groups')try{btData()}catch(e){}},()=>{BF.msg='O Basketball Friends perdeu a conexão. Feche e abra o app de novo.';bfRender()});
     sub('players');sub('picks');sub('groups');
     setTimeout(()=>{if(!BF.ok){BF.slow=true;bfRender()}},10000);
   }catch(e){fail()}
@@ -4899,6 +4960,7 @@ const GUIDE={
  v_recordes:[['#rcats','📜 Tipo de recorde','Escolha o tipo de pontuação.'],['#rscope','🔎 Onde vale','Troque entre os recordes disponíveis.']],
  v_guia:[['.gidx','📑 Tópicos','Toque num tópico para ir direto à explicação: regras, pontos, faltas, posições, temporada, tabela, estatísticas, termos e mais, sempre com exemplos.'],['.gtour','▶️ Tutorial do app','Já sabe o básico? Veja onde fica cada coisa no app.']],
  v_cartas:[['#cdAlb','🃏 Álbum','Cada carta segue o modelo da raridade: bandeira do país do jogador no topo, foto, nome e pontos, rebotes e assistências por jogo. As partes que faltam ficam cobertas por peças com cadeado. Toque numa carta para ampliar e incline o aparelho ou passe o dedo para ver o reflexo.'],['.cdHead','🪙 Moedas e coleção','Suas moedas e quantas cartas você já completou em cada raridade. Moedas vêm de tudo: palpites certos, ranking do dia e da semana nos grupos, jogos assistidos, níveis, emblemas, primeiras vezes e missões. Em Regras você vê o extrato.'],['.cdDaily','🎁 Caixa diária','Grátis, uma por dia: 3 partes de cartas de jogadores.'],['.cdShop','🛒 Loja','Troque moedas por caixas comum, rara ou lendária. As melhores garantem cartas mais raras.'],['.cdMis','🎯 Missões','3 por dia. Toque em "A fazer" para ir direto à tela da missão; quando cumprir, volte e toque em Resgatar.'],['.cdAlbH','🃏 Álbum','Todas as suas cartas. As partes que faltam ficam cobertas; filtre por raridade, time ou situação.']],
+ v_batalha:[['#btTop','⭐ Seu rank','Pontos de batalha: 10 por adversário que ficou atrás de você + 5 por partida. Os ranks seguem os níveis do jogador (Calouro a Hall da Fama).'],['#btRooms','🏟️ Salas','Crie uma sala pública (aparece para os amigos) ou privada (só com o link ou o código). De 2 a 4 jogadores; todos marcam Pronto e o anfitrião toca em Jogar.'],['#btDeck','🃏 Meu baralho','De 5 a 14 cartas completas, com 2 Lendárias, 3 Épicas, 4 Raras e 5 Comuns em 14 (proporcional com menos). Filtre por raridade, time e força (PTS + REB + AST).'],['#btRank','🏆 Top 10','Vitórias, derrotas e rank. Toda semana o top 3 ganha moedas.']],
  v_comp:[['.cmpMode','📅 Tipo de comparação','Comparação da temporada (médias por jogo de uma temporada) ou Σ Pontos totais (tudo o que cada um fez na carreira).'],['.cmpAll','🏛️ Todos os jogadores existentes?','Só em Pontos totais. Sim: a lista do time traz todos que já jogaram pela franquia desde 1946-47, com uma busca pelo nome no topo da lista. Não: só o elenco atual. Cada lenda comparada conta para o emblema 🏛️ Arqueólogo.'],['.cmpF','⚖️ Escolha os jogadores','Para cada lado, o time, o jogador e a temporada: Temporada X para o jogador 1 e Temporada Y para o jogador 2. Dá para comparar anos diferentes, como um novato hoje contra um astro no ano de estreia. Cada temporada passada vista conta para o emblema 📜 Historiador.'],['#cmpCards','🃏 Cartas','Cada jogador vira uma carta colecionável nas cores do time dele.'],['#cmpTab','📊 Comparativo','Números de cada um e barras com a fatia de cada jogador. Quem vence mais estatísticas ganha a 👑 coroa na carta. Cada jogador novo comparado conta para o emblema 🔎 Olheiro.']],
  m_ct:[['#ctNav','⚙️ Sua conta','Visual (claro, escuro ou automático), Avisos, Emblemas (cada um com até 8 níveis, mais o Colecionador de emblemas), Níveis e itens e Ajuda, onde você liga ou desliga estas dicas.']],
  m_me:[['#pname','✍️ Nome na camisa','Até 12 letras.'],['#wheel','🔢 Número','A roleta mostra só os números disponíveis no seu time. Trocou? Ele faz joinha.'],['#faces','😊 Rosto','10 expressões, cada uma com a sua reação: feliz pula, triste abaixa a cabeça, bravo cruza os braços, determinado bate bola…'],['#sw','🎨 Tom de pele','Escolha um dos 6 tons.'],['#shoeW','👟 Tênis','Arraste para escolher. No 🎲 Aleatório diário ele troca de tênis todo dia, sem repetir o do dia anterior.'],['#ballW','🏀 Bola','Com uma bola escolhida, o jogador segura e usa a bola nas reações e na comemoração.'],['#rndBtn','🎲 Aleatório','Sorteia tudo de uma vez.'],['#hcats','💇 Penteado','Escolha o cabelo. A cor fica na roleta ao lado do número.']],
@@ -4908,7 +4970,7 @@ function tourWelcome(force){
   if(TOUR)return;
   const st=[[null,'Bem-vindo ao NBA no bolso! 🏀','Em menos de 1 minuto eu mostro onde fica cada coisa. Dá para pular quando quiser.'],
    ['#fav','⭐ Meu time','Escolha o seu time do coração. As cores dele aparecem no app e os jogos dele ganham destaque.'],
-   ['nav.tabs','📱 As telas do app','Jogos, Cartas (caixas de presente com cartas dos jogadores), Lances (vídeos oficiais), Rodadas, Tabela, Líderes, Recordes, Comparar (jogador × jogador) e Guia, que explica o basquete do zero. No celular, arraste a barra para ver todas.'],
+   ['nav.tabs','📱 As telas do app','Jogos, Cartas (caixas de presente com cartas dos jogadores), Batalha (cartas contra os amigos, online), Lances (vídeos oficiais), Rodadas, Tabela, Líderes, Recordes, Comparar (jogador × jogador) e Guia, que explica o basquete do zero. No celular, arraste a barra para ver todas.'],
    ['#wk','📅 Dias da semana','Toque num dia para ver os jogos dele.'],
    ['#today','🏀 Jogos','Toque num jogo para ver o placar por quarto. A TV com pipoca marca "Assisti?" e dá XP. Dois jogos que começam no mesmo horário não contam juntos (21:00 e 21:30 pode).'],
    ['#skinBtn','🧑 Seu jogador e sua conta','Monte o seu jogador, mude o visual, veja avisos, emblemas e níveis e jogue o Basketball Friends com os amigos.'],
@@ -4916,6 +4978,260 @@ function tourWelcome(force){
    [null,'🧭 Explore e ganhe XP','A primeira vez que você usa cada tela ou opção vale +5 XP e conta para o emblema Explorador. Este guia vale +20 XP.<br><br><b>Quer um guia rápido toda vez que abrir uma tela?</b> Você pode mudar isso depois em Conta › 🧭 Ajuda.','fim']];
   tourRun(st,{kind:'welcome',onEnd:done=>{TOURD=true;try{localStorage.setItem('nba-tour','1')}catch(e){}if(done)expHit('g_tour');savePrefs();helpUI()}});
 }
+// ===== Batalha de Cartas: online, 2 a 4 jogadores, com as cartas completas do álbum =====
+// Cada jogador grava só o próprio picks/<id>.bt (regra do banco): rid = sala, j = quando entrou, ts = sinal de vida, rd = pronto,
+// dk = baralho congelado (valores reais na hora do "Pronto"), mv = carta jogada em cada passo (-1 = ainda não), au = jogadas automáticas
+// por tempo ("passo:jogador:carta") que qualquer um grava por quem estourou o tempo, room = sala (só no anfitrião).
+// O jogo é recalculado igual em todos os aparelhos a partir da semente da sala (btSim). Resultado em picks/<id>.bh.<sala>.
+const BT_MAX=4,BT_T=15000,BT_GRACE=5000,BT_REV=3800,BT_LIVE=120000,BT_HB=30000,BT_HAND=false;
+const BT_AT=[['p','PTS','Pontos'],['b','REB','Rebotes'],['a','AST','Assistências']];
+const BT_LV=[0,30,80,160,280,450,700,1000,1400,2000],BT_PRIZE=[150,90,50];
+// distribuição do baralho: 14 cartas = 2 Lendárias, 3 Épicas, 4 Raras, 5 Comuns; de 5 a 13, proporcional (maiores restos)
+const BT_Q=n=>{const w=[2,3,4,5],x=w.map(v=>v*n/14),f=x.map(Math.floor);let s=f.reduce((a,b)=>a+b,0);x.map((v,i)=>[v-f[i],i]).sort((a,b)=>b[0]-a[0]||b[1]-a[1]).forEach(([,i])=>{if(s<n){f[i]++;s++}});return f};// [L,E,R,C]
+const btQr=(n,r)=>BT_Q(n)[3-r];
+const btPts=(p,n)=>10*(n-p)+5;// pontos de batalha: 10 por adversário atrás de você + 5 por partida
+let BT={me:null,view:'',sel:-1,f:{r:'all',t:'all',s:'all'},seen:{},done:{},rec:{},auto:{},sig:'',tk:0,pend:'',last:null,deckOpen:false};
+function btDeck(){const d=CARDS.deck;return d&&d.n>=5&&d.n<=14&&Array.isArray(d.k)?d:{n:14,k:[]}}
+function btSetDeck(d){CARDS.deck={n:d.n,k:d.k.slice(0,14)};cardsSave();expHit('a_btdeck')}
+let btPM=null,btPMs=null;
+function btPool(){const P=cardPool();if(btPMs===P&&btPM)return btPM;const m={};P.forEach(x=>m[x.key]=x);btPMs=P;return btPM=m}
+function btOwn(){return Object.keys(CARDS.f).filter(k=>k.startsWith('c_')&&cardDone(CARDS.f[k]))}
+function btCard(key,bor){const f=CARDS.f[key],pe=btPool()[key],s=pe?pe.p:(f&&f.s)||{};
+  return {key,nm:pe?pe.p.n:(f?f.nm:key),k:pe?pe.k:(f?f.k:''),r:f&&!bor?f.r:(pe?pe.r:0),p:+s.ppg||0,b:+s.rpg||0,a:+s.apg||0,bor:bor?1:0}}
+const btStr=c=>Math.round(((+c.p||0)+(+c.b||0)+(+c.a||0))*10)/10;
+// baralho final: escolhidas → outras completas da mesma raridade (mais fortes) → emprestadas aleatórias da raridade que falta
+function btSnap(){
+  const d=btDeck(),own=btOwn(),ownS=new Set(own),sel=d.k.filter(k=>ownS.has(k)),out=[];
+  for(let r=3;r>=0;r--){const q=btQr(d.n,r);let L=sel.filter(k=>CARDS.f[k].r===r).slice(0,q);
+    if(L.length<q)L=L.concat(own.filter(k=>CARDS.f[k].r===r&&!L.includes(k)).map(k=>btCard(k)).sort((a,b)=>btStr(b)-btStr(a)).slice(0,q-L.length).map(c=>c.key));
+    L.forEach(k=>out.push(btCard(k)));
+    if(L.length<q){const P=cardPool().filter(x=>x.r===r&&!ownS.has(x.key)&&!out.some(c=>c.key===x.key));for(let i=L.length;i<q&&P.length;i++){const x=P.splice(Math.floor(Math.random()*P.length),1)[0];out.push(btCard(x.key,1))}}}
+  return out}
+function btRng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function btHash(s){let h=2166136261;for(const ch of String(s)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return(h>>>0)/4294967296}
+const btVal=(c,a)=>+(c&&c[a])||0;
+// recalcula a partida inteira: rodadas normais (atributo sorteado), última com os 3 atributos (vale 2) e desempates só entre os empatados
+function btSim(G){
+  const S=G.seats,n=S.length,D=G.dk,rng=btRng(G.seed),N=Math.min(...S.map(u=>(D[u]||[]).length));
+  const used={},score={};S.forEach(u=>{used[u]=new Set();score[u]=0});
+  const steps=[],first=Math.floor(rng()*n);
+  const hand=u=>{const all=(D[u]||[]).map((_,j)=>j),rest=all.filter(j=>!used[u].has(j));return rest.length?rest:all};
+  const run=(i,players,attr,lead,kind)=>{const pl={},miss=[],auto={};
+    players.forEach(u=>{const h=hand(u);let m=(G.mv[u]||[])[i];const a=G.au[i+':'+u];if(a!=null&&h.includes(a))m=a;else if(m==null||m<0||!h.includes(m))m=null;
+      if(m==null){miss.push(u);auto[u]=h[Math.floor(btHash(G.seed+':'+i+':'+u)*h.length)]}else pl[u]=m});
+    const st={i,players,attr,lead,kind,pl,miss,auto};if(miss.length)return st;
+    players.forEach(u=>used[u].add(pl[u]));
+    if(attr==='all'){const w={};players.forEach(u=>w[u]=0);BT_AT.forEach(([a])=>{const mx=Math.max(...players.map(u=>btVal(D[u][pl[u]],a)));players.forEach(u=>{if(btVal(D[u][pl[u]],a)===mx)w[u]++})});const mw=Math.max(...players.map(u=>w[u]));st.win=players.filter(u=>w[u]===mw);st.wins=w}
+    else{const mx=Math.max(...players.map(u=>btVal(D[u][pl[u]],attr)));st.win=players.filter(u=>btVal(D[u][pl[u]],attr)===mx)}
+    return st};
+  for(let i=0;i<N;i++){const last=i===N-1,lead=S[(first+i)%n],attr=last?'all':BT_AT[Math.floor(rng()*3)][0],st=run(i,S,attr,lead,last?'last':'main');steps.push(st);
+    if(st.miss.length)return {steps,score,N,cur:st,done:false};st.win.forEach(u=>score[u]+=last?2:1)}
+  const grp={};S.forEach(u=>(grp[score[u]]=grp[score[u]]||[]).push(u));
+  const stack=Object.keys(grp).map(Number).sort((a,b)=>a-b).map(s=>({g:grp[s],k:0})),order=[];let i=N;
+  while(stack.length){const t=stack.pop();if(t.g.length===1){order.push(t.g[0]);continue}
+    if(t.k>=6){order.push(...t.g.slice().sort((a,b)=>btHash(G.seed+a)-btHash(G.seed+b)));continue}
+    const attr=BT_AT[Math.floor(rng()*3)][0],lead=S.find(u=>t.g.includes(u)),st=run(i,S.filter(u=>t.g.includes(u)),attr,lead,'tie');steps.push(st);
+    if(st.miss.length)return {steps,score,N,cur:st,done:false,order};i++;
+    if(st.win.length===t.g.length){stack.push({g:t.g,k:t.k+1});continue}
+    stack.push({g:t.g.filter(u=>!st.win.includes(u)),k:0});stack.push({g:st.win,k:0})}
+  return {steps,score,N,order,done:true}}
+// ----- dados -----
+function btMe(){const s=((BF.picks||{})[BF.uid]||{}).bt||null;if(!BT.me||(s&&(s.v||0)>(BT.me.v||0)))BT.me=s;return BT.me}
+function btSave(o,quiet){if(!bfReady()||BF.ro)return;o=Object.assign({rid:'',j:0,rd:0,dk:[],mv:[],au:[],room:null,gone:0},o);o.v=Date.now();o.ts=o.v;BT.me=o;
+  try{const r=writePick(null,{bt:JSON.parse(JSON.stringify(o))});if(r&&r.catch)r.catch(()=>{})}catch(e){}if(!quiet)btRender(true)}
+const btUp=(p,quiet)=>btSave(Object.assign({},btMe()||{},p),quiet);
+const btB=u=>u===BF.uid?(btMe()||{}):(((BF.picks||{})[u]||{}).bt||{});
+const btNick=u=>((BF.players||{})[u]||{}).nick||'Jogador';
+function btCtx(){
+  const me=btMe();if(!me||!me.rid)return null;const P=BF.picks||{},now=Date.now();let host=null;
+  if(me.room)host=BF.uid;else for(const u in P){const b=P[u]&&P[u].bt;if(u!==BF.uid&&b&&b.room&&b.rid===me.rid){host=u;break}}
+  if(!host)return {rid:me.rid,gone:1};
+  const room=btB(host).room,hb=btB(host);
+  if(room.st==='lobby'&&host!==BF.uid&&now-(hb.ts||0)>BT_LIVE)return {rid:me.rid,gone:1};
+  let seats,dk={};
+  if(room.st==='lobby'){const ids=new Set(Object.keys(P).concat([BF.uid]));seats=[...ids].filter(u=>u!==host&&btB(u).rid===me.rid&&(u===BF.uid||now-(btB(u).ts||0)<BT_LIVE)).sort((a,b)=>(btB(a).j||0)-(btB(b).j||0));seats=[host].concat(seats)}
+  else{seats=room.seats||[];(room.dk||[]).forEach(x=>{if(x&&x.u)dk[x.u]=x.c||[]})}
+  return {rid:me.rid,host,room,seats,dk,isHost:host===BF.uid,full:room.st==='lobby'&&seats.indexOf(BF.uid)>=BT_MAX}}
+function btGame(c){if(BT.last&&BT.last.c.rid===c.rid)return BT.last.g;const rs=c.room&&c.room.res;if(rs&&rs.o){const score={};rs.o.forEach((u,i)=>score[u]=(rs.s||[])[i]||0);return {steps:[],score,N:0,order:rs.o,done:true}}const mv={},au={};c.seats.forEach(u=>{const b=btB(u);if(b.rid===c.rid){mv[u]=b.mv||[];(b.au||[]).forEach(s=>{const p=String(s).split(':');if(p.length>=3)au[p[0]+':'+p.slice(1,-1).join(':')]=+p[p.length-1]})}});
+  return btSim({seats:c.seats,seed:c.room.seed,dk:c.dk,mv,au})}
+let btHM=null,btHP=null;
+function btHist(){const P=BF.picks||{};if(btHP===P&&btHM)return btHM;const H={};
+  Object.keys(P).forEach(u=>{const bh=P[u]&&P[u].bh;if(!bh)return;Object.keys(bh).forEach(rid=>{const e=bh[rid];if(!e||!e.d)return;H[u]=H[u]||{};H[u][rid]={d:e.d,p:e.p,n:e.n,s:e.s};
+    (e.all||[]).forEach(a=>{if(a&&a.u){H[a.u]=H[a.u]||{};if(!H[a.u][rid])H[a.u][rid]={d:e.d,p:a.p,n:e.n,s:a.s}}})})});
+  const own={};Object.keys(P).forEach(u=>{const bh=P[u]&&P[u].bh;if(bh)Object.keys(bh).forEach(rid=>{if(bh[rid]&&bh[rid].d)own[rid]=(own[rid]||0)+1})});
+  Object.keys(H).forEach(u=>Object.keys(H[u]).forEach(rid=>{if((own[rid]||0)<2)delete H[u][rid]}));
+  Object.keys(H).forEach(u=>{Object.keys(H[u]).forEach(rid=>{const P2=(P[u]||{}).bh;if(P2&&P2[rid])H[u][rid]=Object.assign({},H[u][rid],{p:P2[rid].p,s:P2[rid].s})})});
+  btHP=P;return btHM=H}
+function btStats(u,H,maxD){const L=Object.values((H||btHist())[u]||{}).filter(e=>!maxD||e.d<=maxD);let bp=0,w=0,l=0;L.forEach(e=>{bp+=btPts(e.p,e.n);if(e.p===1)w++;else l++});let lv=0;BT_LV.forEach((x,i)=>{if(bp>=x)lv=i});return {bp,w,l,m:L.length,lv,nm:LVL[lv][1]}}
+// prêmio semanal (semanas já fechadas): top 3 em pontos de batalha recebe 150/90/50 moedas + 10 por nível de rank no fim da semana
+function btWeekly(u){const H=btHist(),W={},t=todayBR();
+  Object.keys(H).forEach(x=>Object.values(H[x]).forEach(e=>{const s=weekOf(e.d)[6];if(s>=t)return;(W[s]=W[s]||{})[x]=(W[s][x]||0)+btPts(e.p,e.n)}));
+  let c=0,n=0;Object.keys(W).forEach(s=>{const R=Object.entries(W[s]).sort((a,b)=>b[1]-a[1]);const i=R.findIndex(r=>r[0]===u);if(i>=0&&i<3&&R.length>=2){c+=BT_PRIZE[i]+10*btStats(u,H,s).lv;n++}});return {c,n}}
+const btWins=u=>btStats(u).w;
+// ----- ações -----
+function btOk(){if(!BF.ok||!BF.uid||!(BF.players||{})[BF.uid])return 'bf';if(!bfReady())return 'load';if(BF.ro)return 'ro';if(btOwn().length<5)return 'cards';return ''}
+function btBusy(){const me=btMe();if(!me||!me.rid)return false;const c=btCtx();if(!c||c.gone)return false;if(c.room.st!=='play'||!c.seats.includes(BF.uid))return false;
+  if(BT.rec[c.rid]||c.room.res)return false;try{return !btGame(c).done&&Date.now()-(c.room.t||0)<3600000}catch(e){return false}}
+function btNew(pub){if(btOk())return;if(btBusy()){toast('⚔️ Sua partida ainda está rolando. Volte para ela ou espere terminar.','#e8590c');return}
+  const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let rid='';for(let i=0;i<6;i++)rid+=A[Math.floor(Math.random()*A.length)];
+  btSave({rid,j:Date.now(),room:{pub:pub?1:0,st:'lobby',seats:[],seed:0,t:0,dk:[]}});BT.sel=-1}
+function btJoin(rid){rid=String(rid||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(rid.length!==6){toast('Código da sala inválido: são 6 letras e números.','#c92a2a');return}
+  if(btOk()){BT.pend=rid;btRender(true);return}const me=btMe();if(me&&me.rid===rid&&!me.gone)return;
+  if(btBusy()){toast('⚔️ Sua partida ainda está rolando. Volte para ela ou espere terminar.','#e8590c');return}btSave({rid,j:Date.now()});BT.sel=-1;BT.pend=''}
+function btLeave(){const c=btCtx(),me=btMe();if(c&&!c.gone&&c.room.st==='play'&&c.seats.includes(BF.uid)){try{if(btGame(c).done&&!c.isHost){btUp({gone:1});BT.sel=-1;return}if(!btGame(c).done){if(BT.leaveArm!==c.rid){BT.leaveArm=c.rid;toast('Toque de novo em Sair: a partida continua e o tempo joga cartas aleatórias por você.','#e8590c');setTimeout(()=>BT.leaveArm='',4000);return}btUp({gone:1});return}}catch(e){}}
+  btSave({});BT.sel=-1}
+function btReady(){const me=btMe()||{};if(me.rd){btUp({rd:0,dk:[]});return}if(btOwn().length<5){toast('Você precisa de pelo menos 5 cartas completas.','#c92a2a');return}
+  const dk=btSnap();if(dk.length<5){toast('Não deu para montar o baralho.','#c92a2a');return}btUp({rd:1,dk});expHit('a_btdeck')}
+function btStart(){const c=btCtx();if(!c||!c.isHost||c.room.st!=='lobby')return;const S=c.seats.slice(0,BT_MAX);
+  if(S.length<2||!S.every(u=>btB(u).rd&&(btB(u).dk||[]).length>=5)){toast('Precisa de 2 a 4 jogadores, todos prontos.','#e8590c');return}
+  btUp({mv:[],au:[],room:Object.assign({},c.room,{st:'play',seats:S,seed:Math.floor(Math.random()*2147483647)+1,t:Date.now(),dk:S.map(u=>({u,c:(btB(u).dk||[]).slice(0,14).map(x=>{const pe=btPool()[x.key];return pe?Object.assign({},x,{p:+pe.p.ppg||0,b:+pe.p.rpg||0,a:+pe.p.apg||0}):x})}))})})}
+function btPlay(idx){const c=btCtx();if(!c||c.gone)return;const g=btGame(c),s=g.cur;if(!s||!s.miss.includes(BF.uid))return;
+  const me=btMe(),mv=(me.mv||[]).slice();while(mv.length<s.i)mv.push(-1);mv[s.i]=idx;BT.sel=-1;btUp({mv,gone:0});try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}}
+// ----- relógio: tempo de cada passo, jogada automática e sinal de vida -----
+function btTick(){
+  if(!$('#v-batalha')||!$('#v-batalha').classList.contains('on'))return;const me=btMe();
+  const c=btCtx();if(me&&me.rid&&Date.now()-(me.ts||0)>BT_HB&&!me.gone&&c&&!c.gone&&c.room.st==='lobby')btUp({},true);if(c&&!c.gone&&c.room.st==='play'&&c.seats.includes(BF.uid)){try{const g=btGame(c),s=g.cur;
+    if(s){const key=c.rid+':'+s.i,now=Date.now();if(!BT.seen[key])BT.seen[key]=now+(s.i>0?BT_REV:0);const dl=BT.seen[key]+BT_T,left=Math.max(0,Math.ceil((dl-now)/1000));
+      const tm=$('#btTimer');if(tm){tm.textContent=now<BT.seen[key]?'':left;tm.style.setProperty('--p',now<BT.seen[key]?1:Math.max(0,(dl-now)/BT_T));tm.classList.toggle('hot',left<=5&&now>=BT.seen[key])}
+      if(s.miss.includes(BF.uid)&&now>dl)btPlay(s.auto[BF.uid]);
+      {const away=u=>btB(u).rid!==c.rid,add=s.miss.filter(u=>u!==BF.uid&&!BT.auto[key+':'+u]&&(now>dl+BT_GRACE||away(u))).map(u=>{BT.auto[key+':'+u]=1;return s.i+':'+u+':'+s.auto[u]});if(add.length)btUp({au:(me.au||[]).concat(add)})}}
+    if(g.done&&btDisp(c,g).end)btRecord(c,g)}catch(e){}}
+  btRender()}
+function btRecord(c,g){if(BT.rec[c.rid]||!bfReady()||BF.ro)return;BT.rec[c.rid]=1;const pos=g.order.indexOf(BF.uid)+1;if(!pos)return;
+  BT.last={c,g,at:Date.now()};if(c.isHost&&!c.room.res)btUp({room:Object.assign({},c.room,{res:{o:g.order,s:g.order.map(u=>g.score[u]||0)}})},true);const P=BF.picks[BF.uid]||{};if(P.bh&&P.bh[c.rid])return;
+  const d0=new Date(c.room.t||Date.now()).toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'}),e={d:/^\d{4}-\d\d-\d\d$/.test(d0)?d0:todayBR(),p:pos,n:c.seats.length,s:g.score[BF.uid]||0};if(c.isHost)e.all=g.order.map((u,i)=>({u,p:i+1,s:g.score[u]||0}));
+  try{const r=writePick(null,{bh:{[c.rid]:e}});if(r&&r.catch)r.catch(()=>{})}catch(er){}
+  BF.picks[BF.uid]=Object.assign({},P,{bh:Object.assign({},P.bh,{[c.rid]:e})});btHM=null;expHit('a_btjogo');
+  if(pos===1)toast('🏆 Você venceu a Batalha de Cartas! +'+btPts(1,c.seats.length)+' pontos de batalha','#2b8a3e',{ms:4200});else toast('⚔️ Você ficou em '+pos+'º · +'+btPts(pos,c.seats.length)+' pontos de batalha','#1c7ed6',{ms:3600})}
+function btData(){btMe();btHM=null;btRender()}
+// ----- desenho -----
+function btMini(c,cls){return '<div class="btcd'+(cls?' '+cls:'')+'">'+tcard({r:c.r,n:needOf(c.r),nm:c.nm,k:c.k,s:{ppg:c.p,rpg:c.b,apg:c.a}})+(c.bor?'<i class="btbor" title="Carta emprestada">🔁</i>':'')+'</div>'}
+const btAtN=a=>a==='all'?'3 atributos':BT_AT.find(x=>x[0]===a)[1];
+function btAv(u,sz){const pl=(BF.players||{})[u]||{};let lv=1;try{lv=career(u).lv||1}catch(e){}return bust(pl,lv,false,sz)}
+function btRankChip(u){const s=btStats(u);return '<span class="btrk">⭐ '+esc(s.nm)+'</span>'}
+function btRender(force){
+  const root=$('#v-batalha');if(!root||!root.classList.contains('on'))return;
+  const ok=btOk(),c=ok||(btMe()||{}).gone?null:btCtx();let sig='',h='';
+  try{
+    if(c&&!c.gone&&c.room.st==='play'&&c.seats.includes(BF.uid)&&!(btMe()||{}).gone){const g=btGame(c);sig='g'+JSON.stringify([c.seats.map(u=>btB(u).gone||btB(u).rid!==c.rid),c.rid,g.steps.map(s=>[s.miss.length,Object.keys(s.pl).length]),btDisp(c,g).i,btDisp(c,g).rev,BT.sel]);if(!force&&sig===BT.sig)return;h=btTableHTML(c,g)}
+    else if(c&&!c.gone&&c.room.st==='play'&&!c.seats.includes(BF.uid)){sig='x'+c.rid;if(!force&&sig===BT.sig)return;h='<div class="card btMsg"><b>⏳ A partida dessa sala já começou.</b><p>Espere a próxima ou crie a sua sala.</p><button type="button" class="bfbtn pri" data-bt="leave">Voltar</button></div>'}
+    else if(c&&c.gone){if(BT.last&&BT.last.c.rid===c.rid){sig='r'+c.rid;if(!force&&sig===BT.sig)return;h=btResHTML(BT.last.c,BT.last.g)}
+      else{sig='gone'+c.rid;if(!force&&sig===BT.sig)return;h='<div class="card btMsg"><b>🚪 Sala '+esc(c.rid)+' não encontrada ou fechada.</b><p>O anfitrião saiu ou o código está errado.</p><button type="button" class="bfbtn pri" data-bt="leave">Voltar</button></div>'}}
+    else if(c&&c.full){sig='full';if(!force&&sig===BT.sig)return;h='<div class="card btMsg"><b>🈵 Sala cheia (4 jogadores).</b><button type="button" class="bfbtn pri" data-bt="leave">Voltar</button></div>'}
+    else if(c){sig='l'+JSON.stringify([c.seats.map(u=>[u,btB(u).rd]),c.room.pub,BT.deckOpen,BT.f,btDeck()]);if(!force&&sig===BT.sig)return;h=btRoomHTML(c)}
+    else{sig='h'+JSON.stringify([ok,btPublic().map(r=>r.rid+r.n),BT.deckOpen,BT.f,btDeck(),Object.values(btHist()).map(x=>Object.keys(x).length),(btMe()||{}).gone,BT.pend,btBusy()]);if(!force&&sig===BT.sig)return;h=btHomeHTML(ok)}
+  }catch(e){h='<div class="card btMsg"><b>Algo deu errado na Batalha.</b><p class="note">'+esc(String(e&&e.message||e))+'</p><button type="button" class="bfbtn" data-bt="leave">Voltar</button></div>';sig='err'}
+  BT.sig=sig;const sy=window.scrollY;root.innerHTML='<div class="h2"><h2>⚔️ Batalha de Cartas</h2><span>online · 2 a 4 jogadores</span></div>'+h;
+  window.scrollTo(0,sy);
+  const t=$('#btTable');if(t){const hd=document.querySelector('header.top'),nv=document.querySelector('nav.tabs'),hh=hd&&getComputedStyle(hd).position!=='static'?hd.getBoundingClientRect().height:0,nb=nv&&getComputedStyle(nv).position==='fixed'&&nv.getBoundingClientRect().top>innerHeight/2?nv.getBoundingClientRect().height:0;
+    t.style.height=Math.max(500,Math.min(820,innerHeight-hh-nb-12))+'px';const k=sig.slice(0,12);if(BT.scr!==k){BT.scr=k;window.scrollTo(0,t.getBoundingClientRect().top+scrollY-hh-6)}}}
+function btPublic(){const P=BF.picks||{},now=Date.now(),L=[];Object.keys(P).forEach(u=>{const b=P[u]&&P[u].bt;if(b&&b.room&&b.room.pub&&b.room.st==='lobby'&&/^[A-Z0-9]{6}$/.test(String(b.rid))&&now-(b.ts||0)<BT_LIVE){const n=Object.keys(P).filter(x=>{const y=P[x]&&P[x].bt;return y&&y.rid===b.rid&&now-(y.ts||0)<BT_LIVE}).length;L.push({rid:b.rid,host:u,n})}});return L}
+function btHomeHTML(ok){
+  const me=BF.uid,st=me?btStats(me):null;let h='';
+  if(ok==='load')h+='<div class="card btMsg"><b>⏳ Carregando os dados dos amigos…</b></div>';
+  if(ok==='ro')h+='<div class="card btMsg"><b>Sua conta só pode ver nesta página.</b><p>Peça acesso de Contribuidor para jogar.</p></div>';
+  if(ok==='bf')h+='<div class="card btMsg"><b>🤝 Para jogar online, entre no Basketball Friends.</b><p>'+(WEB?'Entre com Google e crie o seu apelido':'Crie o seu apelido')+' no Basketball Friends (menu do seu jogador). Os amigos de lá são os seus adversários.</p><button type="button" class="bfbtn pri" data-bt="bf">Abrir o Basketball Friends</button></div>';
+  else if(ok==='cards')h+='<div class="card btMsg"><b>🃏 Você tem '+btOwn().length+' carta(s) completa(s). Precisa de 5 para jogar.</b><p>Abra caixas na aba Cartas para completar mais.</p><a class="bfbtn pri" href="#cartas">Ir para Cartas</a></div>';
+  if(BT.pend&&!ok)h+='<div class="card btMsg"><b>Convite para a sala '+esc(BT.pend)+'</b><button type="button" class="bfbtn pri" data-bt="join" data-rid="'+esc(BT.pend)+'">Entrar na sala</button></div>';
+  const m=btMe();if(m&&m.gone&&m.rid&&btBusy())h+='<div class="card btMsg"><b>⚔️ Você saiu de uma partida em andamento.</b><button type="button" class="bfbtn pri" data-bt="back">Voltar para a partida</button></div>';
+  if(st)h+='<div class="card btTop" id="btTop">'+btAv(me,44)+'<div><b>'+esc(btNick(me))+'</b><span>⭐ Rank <b>'+esc(st.nm)+'</b> · '+st.bp+' pontos de batalha'+(st.lv<9?' · faltam '+(BT_LV[st.lv+1]-st.bp)+' para '+esc(LVL[st.lv+1][1]):'')+'</span><span>🏆 '+st.w+' vitórias · '+st.l+' derrotas</span></div></div>';
+  if(!ok){h+='<div class="card btRooms" id="btRooms"><h3>🏟️ Salas</h3><div class="bfbtns"><button type="button" class="bfbtn pri" data-bt="new" data-pub="1">🌐 Criar sala pública</button><button type="button" class="bfbtn" data-bt="new" data-pub="0">🔒 Criar sala privada</button></div>'+
+    '<div class="btJoin"><input id="btCode" maxlength="6" placeholder="Código da sala" autocomplete="off" aria-label="Código da sala"><button type="button" class="bfbtn" data-bt="code">Entrar</button></div>';
+    const L=btPublic().filter(r=>r.host!==me);h+=L.length?'<div class="btList">'+L.map(r=>'<div class="btRow">'+btAv(r.host,30)+'<span><b>Sala de '+esc(btNick(r.host))+'</b><small>'+r.n+' de 4 jogadores · código '+esc(r.rid)+'</small></span><button type="button" class="bfbtn pri" data-bt="join" data-rid="'+esc(r.rid)+'"'+(r.n>=4?' disabled':'')+'>'+(r.n>=4?'Cheia':'Entrar')+'</button></div>').join('')+'</div>':'<p class="note">Nenhuma sala pública aberta agora. Crie uma e chame os amigos!</p>';h+='</div>'}
+  h+=btDeckHTML(!!ok);
+  h+=btTop10HTML();
+  h+=btRulesHTML();
+  return h}
+function btDeckHTML(dis){
+  const d=btDeck(),q=BT_Q(d.n),own=btOwn(),ownS=new Set(own),sel=d.k.filter(k=>ownS.has(k)),cnt=[0,1,2,3].map(r=>sel.filter(k=>CARDS.f[k].r===r).length);
+  const teams=Object.keys(T).sort((a,b)=>T[a][0].localeCompare(T[b][0]));
+  let h='<details class="card btDeck" id="btDeck"'+(BT.deckOpen?' open':'')+'><summary>🃏 Meu baralho · '+d.n+' cartas ('+sel.length+' escolhidas)</summary>';
+  h+='<div class="btDq"><label>Cartas no baralho <select data-btf="n">'+[5,6,7,8,9,10,11,12,13,14].map(n=>'<option value="'+n+'"'+(n===d.n?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
+    [3,2,1,0].map(r=>'<span class="btq" style="--rc:'+RAR[r][3]+'">'+RAR[r][1]+' '+cnt[r]+'/'+q[3-r]+'</span>').join('')+'</div>';
+  h+='<p class="note">Vagas vazias são completadas na hora do "Pronto" com as suas outras cartas completas da raridade (as mais fortes) e, se faltar, com cartas emprestadas aleatórias 🔁. Os valores (PTS, REB, AST) são os reais da temporada nesse momento.</p>';
+  h+='<div class="cdFil"><select data-btf="r" aria-label="Raridade"><option value="all">Todas as raridades</option>'+RAR.map((x,r)=>'<option value="'+r+'"'+(String(r)===BT.f.r?' selected':'')+'>'+x[1]+'</option>').join('')+'</select><select data-btf="t" aria-label="Time"><option value="all">Todos os times</option>'+teams.map(k=>'<option value="'+k+'"'+(k===BT.f.t?' selected':'')+'>'+esc(T[k][0])+'</option>').join('')+'</select><select data-btf="s" aria-label="Força"><option value="all">Qualquer força</option><option value="35"'+(BT.f.s==='35'?' selected':'')+'>Força 35+</option><option value="25"'+(BT.f.s==='25'?' selected':'')+'>Força 25 a 34,9</option><option value="15"'+(BT.f.s==='15'?' selected':'')+'>Força 15 a 24,9</option><option value="0"'+(BT.f.s==='0'?' selected':'')+'>Força abaixo de 15</option></select></div>';
+  h+='<div class="bfbtns"><button type="button" class="bfbtn" data-bt="auto">⚡ Montar com as mais fortes</button><button type="button" class="bfbtn" data-bt="clear">Limpar</button></div>';
+  const rng={'35':[35,1e9],'25':[25,35],'15':[15,25],'0':[-1,15]}[BT.f.s];
+  const L=own.map(k=>btCard(k)).filter(c=>(BT.f.r==='all'||String(c.r)===BT.f.r)&&(BT.f.t==='all'||c.k===BT.f.t)&&(!rng||(btStr(c)>=rng[0]&&btStr(c)<rng[1]))).sort((a,b)=>btStr(b)-btStr(a));
+  h+=L.length?'<div class="btGrid">'+L.map(c=>{const on=sel.includes(c.key);return '<button type="button" class="btPick'+(on?' on':'')+'" data-bt="tog" data-k="'+esc(c.key)+'" aria-pressed="'+on+'"'+(dis?' disabled':'')+'><span class="btSt">💪 '+String(btStr(c)).replace('.',',')+'</span>'+btMini(c)+'</button>'}).join('')+'</div>':'<p class="note">'+(own.length?'Nenhuma carta completa com esse filtro.':'Você ainda não tem cartas completas.')+'</p>';
+  h+='<p class="note">💪 Força = PTS + REB + AST por jogo.</p></details>';return h}
+function btTop10HTML(){const H=btHist(),L=Object.keys(H).map(u=>Object.assign({u},btStats(u,H))).filter(x=>x.m).sort((a,b)=>b.bp-a.bp||b.w-a.w).slice(0,10);
+  return '<div class="card btRank" id="btRank"><h3>🏆 Top 10 da Batalha</h3>'+(L.length?'<div class="btTab" role="table"><div class="bth" role="row"><span>#</span><span>Jogador</span><span title="Vitórias">V</span><span title="Derrotas">D</span><span title="Pontos de batalha">Pts</span></div>'+L.map((x,i)=>'<div role="row"'+(x.u===BF.uid?' class="me"':'')+'><span>'+(i+1)+'</span><span class="btn">'+btAv(x.u,26)+'<span><b>'+esc(btNick(x.u))+'</b><small>⭐ '+esc(x.nm)+'</small></span></span><span>'+x.w+'</span><span>'+x.l+'</span><span><b>'+x.bp+'</b></span></div>').join('')+'</div>':'<p class="note">Ninguém jogou ainda. Seja o primeiro!</p>')+
+   '<p class="note">🗓️ Prêmio semanal (segunda a domingo): 1º lugar 150, 2º 90 e 3º 50 moedas, mais 10 por nível de rank. Entra no seu saldo da aba Cartas quando a semana fecha.</p></div>'}
+function btRulesHTML(){return '<details class="card btRules"><summary>📜 Regras da Batalha</summary>'+
+  '<p><b>Sala</b>: pública (aparece na lista) ou privada (só com o link ou o código). De 2 a 4 jogadores. Cada um marca "Estou pronto" e o anfitrião toca em Jogar.</p>'+
+  '<p><b>Baralho</b>: de 5 a 14 cartas completas. Com 14: 2 Lendárias, 3 Épicas, 4 Raras e 5 Comuns. Com menos, a mesma proporção:</p><div class="btQt">'+[5,6,7,8,9,10,11,12,13,14].map(n=>{const q=BT_Q(n);return '<span><b>'+n+'</b> '+q.join('·')+'</span>'}).join('')+'</div><p class="note">Lendária · Épica · Rara · Comum. Faltou carta de uma raridade? Entra uma emprestada aleatória 🔁.</p>'+
+  '<p><b>Rodadas</b>: o primeiro jogador é sorteado e o atributo (PTS, REB ou AST) também. Cada um tem 15 segundos para escolher uma carta; quem não escolher joga uma carta aleatória da mão. As cartas são reveladas no sentido horário e o maior valor ganha 1 ponto (empate: todos os empatados ganham). As rodadas são tantas quanto o menor baralho da mesa.</p>'+
+  '<p><b>Última rodada</b>: compara os 3 atributos (melhor de 3) e vale 2 pontos.</p>'+
+  '<p><b>Empate no total</b>: rodadas extras só entre os empatados, até sair a ordem. Os outros assistem ou saem.</p>'+
+  '<p><b>Rank</b>: pontos de batalha = 10 por adversário que ficou atrás de você + 5 por partida. Os ranks seguem os níveis do jogador: '+BT_LV.map((x,i)=>LVL[i][1]+' '+x).join(' · ')+'.</p></details>'}
+function btRoomHTML(c){
+  const me=btMe()||{},S=c.seats.slice(0,BT_MAX),all=S.length>=2&&S.every(u=>btB(u).rd),link=location.origin+location.pathname+'#batalha='+c.rid;
+  let h='<div class="card btRoom"><h3>'+(c.room.pub?'🌐 Sala pública':'🔒 Sala privada')+' de '+esc(btNick(c.host))+'</h3><p class="note">Código <b class="btCode">'+esc(c.rid)+'</b>'+(WEB?'':' · funciona entre quem usa este link do Claude')+'</p>'+
+   '<div class="btInv"><input readonly value="'+esc(link)+'" aria-label="Link de convite"><button type="button" class="bfbtn" data-bt="copy">Copiar link</button><a class="bfbtn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('⚔️ Bora uma Batalha de Cartas no NBA no bolso? Sala '+c.rid+': '+link)+'">WhatsApp</a></div>';
+  h+='<div class="btSeats">'+[0,1,2,3].map(i=>{const u=S[i];if(!u)return '<div class="btSeat empty"><span class="btE">?</span><span>Esperando…</span></div>';const b=btB(u);
+    return '<div class="btSeat'+(b.rd?' rd':'')+(u===BF.uid?' me':'')+'">'+btAv(u,40)+'<span><b>'+(u===c.host?'👑 ':'')+esc(btNick(u))+'</b><small>⭐ '+esc(btStats(u).nm)+'</small><small class="btRd">'+(b.rd?'✅ Pronto':'⏳ Montando o baralho')+'</small></span></div>'}).join('')+'</div>';
+  const dk=me.rd?(me.dk||[]):null;
+  h+='<div class="btMe">'+(dk?'<p><b>Seu baralho ('+dk.length+'):</b> '+[3,2,1,0].map(r=>{const n=dk.filter(x=>x.r===r).length;return n?'<span class="btq" style="--rc:'+RAR[r][3]+'">'+RAR[r][1]+' '+n+'</span>':''}).join('')+(dk.some(x=>x.bor)?' <span class="btq">🔁 '+dk.filter(x=>x.bor).length+' emprestada(s)</span>':'')+'</p>':'<p class="note">Confira o seu baralho abaixo e toque em "Estou pronto".</p>')+
+   '<div class="bfbtns"><button type="button" class="bfbtn'+(me.rd?'':' pri')+'" data-bt="ready">'+(me.rd?'↩️ Não estou pronto':'✅ Estou pronto')+'</button>'+(c.isHost?'<button type="button" class="bfbtn pri" data-bt="start"'+(all?'':' disabled')+'>▶️ Jogar</button>':'')+'<button type="button" class="bfbtn" data-bt="leave">'+(c.isHost?'Fechar a sala':'Sair da sala')+'</button></div>'+
+   (c.isHost&&!all?'<p class="note">O Jogar libera com 2 a 4 jogadores, todos prontos.</p>':'')+(!c.isHost?'<p class="note">Quando todos estiverem prontos, o anfitrião começa a partida.</p>':'')+'</div></div>';
+  if(!me.rd)h+=btDeckHTML(false);
+  h+=btRulesHTML();return h}
+// passo exibido: o último completado fica na mesa (revelando) por alguns segundos antes do próximo
+function btDisp(c,g){const now=Date.now();let lastDone=-1;g.steps.forEach((s,k)=>{if(!s.miss.length)lastDone=k});
+  for(let k=0;k<=lastDone;k++){const key=c.rid+':'+g.steps[k].i;if(!BT.done[key])BT.done[key]=now}
+  if(lastDone>=0){const s=g.steps[lastDone],t0=BT.done[c.rid+':'+s.i];if(now-t0<BT_REV)return {s,rev:1,t0,i:s.i}}
+  return g.cur?{s:g.cur,rev:0,i:g.cur.i}:{s:null,rev:0,i:-1,end:1}}
+function btSeatPos(c){const n=c.seats.length,mi=c.seats.indexOf(BF.uid),pos={},cw=n===2?['ps-top']:n===3?['ps-lft','ps-rgt']:['ps-lft','ps-top','ps-rgt'];for(let k=1;k<n;k++)pos[c.seats[(mi+k)%n]]=cw[k-1];pos[BF.uid]='ps-bot';return pos}
+function btTableHTML(c,g){
+  const D=btDisp(c,g);if(D.end)return btResHTML(c,g);
+  const s=D.s,pos=btSeatPos(c),dk=c.dk,usedBy={};c.seats.forEach(u=>usedBy[u]=new Set());
+  g.steps.forEach(st=>{if(!st.miss.length&&(!D.rev||st.i<=s.i))Object.keys(st.pl).forEach(u=>usedBy[u].add(st.pl[u]))});
+  const handOf=u=>{const all=(dk[u]||[]).map((_,j)=>j),r=all.filter(j=>!usedBy[u].has(j)&&(D.rev||s.pl[u]!==j));return r.length?r:all};
+  const sc=Object.assign({},g.score);if(D.rev&&s.win&&s.kind!=='tie')s.win.forEach(u=>sc[u]-=s.kind==='last'?2:1);
+  const ord=[];{const L=s.players,st0=c.seats.indexOf(s.lead);for(let k=0;k<c.seats.length;k++){const u=c.seats[(st0+k)%c.seats.length];if(L.includes(u))ord.push(u)}}
+  const el=D.rev?(Date.now()-D.t0)/1000:0;
+  const ttl=s.kind==='tie'?'⚖️ Desempate · '+btAtN(s.attr):s.kind==='last'?'🔥 Última rodada · 3 atributos · vale 2':'Rodada '+(s.i+1)+' de '+g.N+' · '+btAtN(s.attr);
+  let h='<div class="btT at-'+s.attr+(BT_HAND?' hasHand':'')+'" id="btTable">';
+  c.seats.forEach(u=>{if(u===BF.uid)return;const n=handOf(u).length,mine=pos[u];
+    h+='<div class="bto '+mine+(s.players.includes(u)?'':' out')+'">'+btAv(u,36)+'<span class="btnk">'+esc(btNick(u))+(btB(u).gone||btB(u).rid!==c.rid?' 💤':'')+'</span><span class="btsc">'+(sc[u]||0)+' pts</span><div class="btfan">'+Array.from({length:Math.min(n,7)},()=>'<div class="btbk">'+tback()+'</div>').join('')+'</div></div>'});
+  h+='<div class="btc"><div class="btChip"><span>'+ttl+'</span>'+(D.rev?'':'<i class="btTimer" id="btTimer" role="timer" aria-label="Segundos para escolher"></i>')+'</div><div class="btSlots n'+ord.length+'">';
+  ord.forEach((u,k)=>{const p=pos[u],played=s.pl[u]!=null,card=played?dk[u][s.pl[u]]:null,win=D.rev&&s.win&&s.win.includes(u);
+    let inner;
+    if(D.rev&&card)inner='<div class="btflip" style="animation-delay:'+(k*0.55-el).toFixed(2)+'s"><div class="btfb">'+tback()+'</div><div class="btff">'+btMini(card,win?'win':'')+'</div></div>'+(win?'<span class="btWin" style="animation-delay:'+(ord.length*0.55-el+.2).toFixed(2)+'s">'+(s.kind==='last'?'+2':s.kind==='tie'?'✓':'+1')+'</span>':'');
+    else if(played)inner=u===BF.uid?btMini(card,'mine'):'<div class="btbk2">'+tback()+'</div>';
+    else inner='<div class="btEmpty">'+(u===BF.uid?'Sua vez':'…')+'</div>';
+    h+='<div class="btSlot">'+inner+'<span class="btSl">'+esc(u===BF.uid?'Você':btNick(u))+'</span></div>'});
+  h+='</div></div>';
+  h+='<div class="btScore">'+c.seats.map(u=>'<span'+(u===BF.uid?' class="me"':'')+'>'+esc(u===BF.uid?'Você':btNick(u))+' <b>'+(sc[u]||0)+'</b></span>').join('')+'</div>';
+  const myTurn=!D.rev&&s.miss.includes(BF.uid),inHand=s.players.includes(BF.uid),sa=s.attr==='all'?null:s.attr,H=handOf(BF.uid).sort((x,y)=>sa?btVal(dk[BF.uid][x],sa)-btVal(dk[BF.uid][y],sa):btStr(dk[BF.uid][x])-btStr(dk[BF.uid][y]));
+  if(BT.sel>=0&&!H.includes(BT.sel))BT.sel=-1;
+  const m=H.length,tw=Math.min(560,(($('#v-batalha')||{}).clientWidth||360))-30,cw=innerWidth>=640?92:78,ov=m>1?Math.min(6,(tw-cw)/(m-1)-cw):0;
+  h+='<div class="btH'+(myTurn?' turn':'')+'">'+(BT_HAND?'<i class="btHandImg" aria-hidden="true"></i>':'')+'<div class="btFanH">'+H.map((j,k)=>{const a=(k-(m-1)/2)*(m>8?4:6),y=Math.abs(k-(m-1)/2)*(m>8?2:3);
+    return '<button type="button" class="btHc'+(BT.sel===j?' sel':'')+'" data-bt="pick" data-i="'+j+'"'+(myTurn&&inHand?'':' disabled')+' style="margin-left:'+(k?ov:0)+'px;transform:translateY('+(BT.sel===j?-22:y)+'px) rotate('+a+'deg);z-index:'+(BT.sel===j?40:k+1)+'" aria-label="'+esc(dk[BF.uid][j].nm)+'">'+btMini(dk[BF.uid][j])+'</button>'}).join('')+'</div></div>';
+  h+='<div class="btAct">'+(myTurn&&inHand?'<button type="button" class="bfbtn pri" data-bt="play"'+(BT.sel>=0?'':' disabled')+'>'+(BT.sel>=0?'🃏 Jogar '+esc(dk[BF.uid][BT.sel].nm):'Escolha uma carta')+'</button>':'<span class="note">'+(D.rev?'Revelando as cartas…':!inHand?'Desempate entre os outros jogadores: assista ou saia.':'Esperando os outros jogadores…')+'</span>')+'<button type="button" class="bfbtn" data-bt="leave">Sair</button></div>';
+  return h+'</div>'}
+function btResHTML(c,g){const n=c.seats.length,O=g.order||[];
+  let h='<div class="card btRes"><h3>🏁 Resultado</h3>'+O.map((u,i)=>'<div class="btPod p'+(i+1)+(u===BF.uid?' me':'')+'"><span class="btPos">'+['🥇','🥈','🥉','4º'][i]+'</span>'+btAv(u,40)+'<span><b>'+esc(btNick(u))+'</b><small>'+(g.score[u]||0)+' pontos na partida · +'+btPts(i+1,n)+' pontos de batalha</small></span></div>').join('')+
+   '<div class="bfbtns"><button type="button" class="bfbtn pri" data-bt="leave">Voltar ao lobby</button></div></div>';return h}
+$('#v-batalha').addEventListener('click',e=>{const b=e.target.closest('[data-bt]');if(!b||b.disabled)return;const a=b.dataset.bt;
+  if(a==='new')btNew(b.dataset.pub==='1');else if(a==='join')btJoin(b.dataset.rid);else if(a==='code')btJoin(($('#btCode')||{}).value);
+  else if(a==='leave'){if(BT.last&&BT.last.c.rid===(btMe()||{}).rid)BT.last=null;btLeave()}
+  else if(a==='ready')btReady();else if(a==='start')btStart();else if(a==='back')btUp({gone:0});
+  else if(a==='bf'){BF.tab='bf';$('#skinBtn').click()}
+  else if(a==='copy'){const i=$('.btInv input');try{navigator.clipboard.writeText(i.value);toast('🔗 Link copiado','#2b8a3e')}catch(er){i.select()}}
+  else if(a==='pick'){const j=+b.dataset.i;BT.sel=BT.sel===j?-1:j;btRender(true);if(BT.sel===-1&&j>=0){}}
+  else if(a==='play'){if(BT.sel>=0)btPlay(BT.sel)}
+  else if(a==='tog'){const d=btDeck(),k=b.dataset.k,r=CARDS.f[k].r,ks=d.k.slice(),i=ks.indexOf(k);if(i>=0)ks.splice(i,1);else{const q=btQr(d.n,r),n=ks.filter(x=>CARDS.f[x]&&CARDS.f[x].r===r).length;if(n>=q){toast('Com '+d.n+' cartas, o limite de '+RAR[r][1]+'s é '+q+'.','#e8590c');return}ks.push(k)}BT.deckOpen=true;btSetDeck({n:d.n,k:ks});btRender(true)}
+  else if(a==='auto'){const d=btDeck(),own=btOwn().map(k=>btCard(k)).sort((x,y)=>btStr(y)-btStr(x)),ks=[];[3,2,1,0].forEach(r=>own.filter(x=>x.r===r).slice(0,btQr(d.n,r)).forEach(x=>ks.push(x.key)));BT.deckOpen=true;btSetDeck({n:d.n,k:ks});btRender(true)}
+  else if(a==='clear'){const d=btDeck();BT.deckOpen=true;btSetDeck({n:d.n,k:[]});btRender(true)}});
+$('#v-batalha').addEventListener('dblclick',e=>{const b=e.target.closest('[data-bt=pick]');if(b&&!b.disabled)btPlay(+b.dataset.i)});
+$('#v-batalha').addEventListener('change',e=>{const s=e.target.closest('[data-btf]');if(!s)return;const f=s.dataset.btf;BT.deckOpen=true;
+  if(f==='n'){const d=btDeck(),n=+s.value,ks=[];[3,2,1,0].forEach(r=>d.k.filter(k=>CARDS.f[k]&&CARDS.f[k].r===r).slice(0,btQr(n,r)).forEach(k=>ks.push(k)));btSetDeck({n,k:ks})}else BT.f[f]=s.value;btRender(true)});
+$('#v-batalha').addEventListener('toggle',e=>{if(e.target.id==='btDeck')BT.deckOpen=e.target.open},true);
+$('#v-batalha').addEventListener('keydown',e=>{if(e.target.id==='btCode'&&e.key==='Enter'){e.preventDefault();btJoin(e.target.value)}});
+function btOpen(arg){if(arg)btJoin(arg);btRender(true);clearInterval(BT.tk);BT.tk=setInterval(btTick,500)}
+
 function helpScreen(k){
   if(!HELP||TOUR||!GUIDE[k]||!$('#gate').hidden&&WEB)return;
   setTimeout(()=>{if(!TOUR)tourRun(GUIDE[k],{kind:'screen',key:k})},350);

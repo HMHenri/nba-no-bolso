@@ -1,0 +1,47 @@
+# Rotinas permanentes do NBA no bolso
+
+Etapa 5 do "Plano de Alterações" (21/12/2026). Vale para toda mudança, sem precisar pedir de novo.
+
+## 1. Checklist da Ajuda (a cada recurso novo)
+
+- [ ] Guia da tela (`GUIDE.v_<tela>`), com seletores que existem na tela.
+- [ ] Conta › 🧭 Ajuda › "📖 O que tem em cada tela".
+- [ ] Primeiras vezes (`EXPF`): abrir a tela e as opções principais.
+- [ ] Níveis e Emblemas, quando fizer sentido (`BDG`).
+- [ ] Moedas, quando a ação valer moedas (`COINR` + `coinsEarned`).
+- [ ] Guia de boas-vindas (texto das telas), se for tela nova.
+
+## 2. Itens novos (tênis, bolas, cartas)
+
+- Tênis e bolas novos entram sozinhos no sorteio das caixas ao serem colocados em `TENIS`/`BOLAS`. Começam como Comuns; para outra raridade, acrescentar em `COS_R`.
+- Limites dos emblemas Colecionador de tênis e Dono da bola: o último nível é o total de modelos. Conferir `BDG` quando o total mudar.
+- Cartas de jogadores: raridade recalculada sozinha pela média de pontos (`cardPool`). Jogador novo entra pelo elenco da ESPN/Action.
+- Batalha: a distribuição do baralho (`BT_Q`) não depende do número de cartas existentes.
+
+## 3. Entrega de cada versão
+
+1. `APP_VER` novo (`AAAA.MM.DD`, `.2`, `.3`…).
+2. Mesmo script de trocas no `index.html` do repositório e no artifact (diferença 0).
+3. `node --check` e teste no Playwright (390 px, sem erros no console).
+4. `CHANGELOG.md`, `docs/DOCUMENTACAO-TECNICA.md`, commit em português, push.
+5. Cópia na pasta do PC (`...\Projetos\NBA no Bolso`).
+6. Documento do projeto no Claude.
+
+## 4. Agentes por responsabilidade
+
+Definições em `.claude/agents/` (no PC, em `codigo-fonte\agentes-claude\`, porque a ponte não grava pastas com ponto):
+
+| Agente | Quando usar |
+|---|---|
+| `tech-lead` | Começo de pedido grande: dividir em etapas; fim: conferir este checklist. |
+| `front-end` | Implementar no `index.html` com trocas verificadas. |
+| `design-ux` | Conferir fidelidade às imagens da pasta `imagens`, contraste e celular. |
+| `dados-firestore` | Onde os dados ficam, regras, Actions, risco de perda de dados. |
+| `qa` | Depois de cada mudança: testes, capturas, regressões. |
+
+## 5. Economia
+
+- Trocas pontuais de texto (scripts com `rep` e conferência), nunca reescrever blocos inteiros.
+- Ler só os trechos necessários do `index.html` (grep + sed), não o arquivo todo.
+- Imagens que faltarem: prompt para o Gemini, nada desenhado à mão.
+- Memória: até 10 GB de RAM do PC liberados pelo dono para testes. Hoje os testes rodam na nuvem do Claude; o PC só recebe as cópias.
