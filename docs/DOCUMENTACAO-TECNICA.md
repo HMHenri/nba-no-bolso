@@ -1,6 +1,6 @@
 # NBA no bolso — Documentação técnica
 
-Versão do app: **2026.12.17** · Atualizado em 16/12/2026
+Versão do app: **2026.12.21** · Atualizado em 16/12/2026
 
 Este documento explica como o NBA no bolso funciona e como montar tudo do zero, à mão ou com outra IA, **sem depender do Claude**. O histórico de versões fica em [`CHANGELOG.md`](../CHANGELOG.md).
 
@@ -225,6 +225,8 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
   - `wValid(d,o)` devolve os jogos marcados que contam no dia (em ordem de início, pula o que começa no mesmo horário de um já aceito; horário desconhecido não bloqueia); `wClash(d,k)` marca o botão "⚠️ Mesmo horário".
   - Usado em `career()`, `myProg()` e `coinsEarned()`.
   - Horários: `horLoad()` lê `data/horarios.json` (`{v, tips:{'AAAA-MM-DD|VIS-MAN': ms}}`, data dos EUA) para o `TIPS`. A coleta (`scripts/nba-dados.mjs`, `REV` 3) guarda `tips` no `nba.json`, e `scripts/atualizar-dados.mjs` grava o `horarios.json`.
+- Versão das imagens (desde 2026.12.21): `IMGV` (`{tenis:2, jogadores:2}`) acrescenta `?v=N` em `img/tenis.webp` e `img/jogadores.webp` (no CSS `--faces` e `.tth` também). Suba o número sempre que trocar a imagem.
+- Tênis: na vista de lado o bico aponta para a direita (`tools/espelhar_tenis.py` confere e corrige). Rostos dos elencos: `tools/recentralizar_rostos.py` (precisa das imagens originais de elenco).
 - Missões, "A fazer": `MISGO` (missão → [tela ou @bf/@me, seletor a destacar, dica]) e `misGo(k)` (classe `.cdflash`).
 - Cartas (`#v-cartas`, rota `#cartas`):
   - Constantes: `RAR` [id, nome, partes, cor], `BOXES` (preço, nº de partes, chances, mínimo garantido), `MIS` (missões), `DUPC`/`DONEC` (moedas por repetida e por carta completa), `COIN_LV`=50, `COIN_EXP`=10.

@@ -2,6 +2,13 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.21
+
+**Correções visuais (itens 1.4 e 1.5 do plano)**
+- **Rostos centralizados:** os 397 rostos que vieram das imagens de elenco foram recortados de novo a partir das imagens originais, agora centralizados pela cabeça de cada jogador e não pelo topo do cartão. Antes, quem tinha a cabeça mais baixa no cartão (ex.: Bronny James) saía cortado no queixo e fora do centro. Cartões largos com cabelo da mesma cor do fundo também foram tratados. Script: `tools/recentralizar_rostos.py`.
+- **Tênis de lado:** 4 dos 30 modelos estavam com o bico para a esquerda na vista de lado: Adidas AE 1, Nike KD 16, Puma MB.01 e Nike Zoom Freak 5. Foram espelhados; as vistas de frente e de costas foram conferidas e estavam certas. Script de conferência: `tools/espelhar_tenis.py`.
+- As imagens ganharam versão (`?v=2`, `IMGV`) para os aparelhos baixarem as novas em vez de usar a cópia guardada.
+
 ## 2026.12.17
 
 **Assisti: um jogo de cada vez, pelo horário de início**
