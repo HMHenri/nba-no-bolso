@@ -1,4 +1,4 @@
-# NBA no bolso
+# Basquete no bolso
 
 App pessoal para acompanhar a NBA em português, no horário de Brasília: jogos do dia e da semana, placar ao vivo, chance de vitória, lances em vídeo, rodadas, classificação com elencos, líderes, recordes e um guia para iniciantes. Inclui o **Basketball Friends**, um jogo de palpites entre amigos.
 

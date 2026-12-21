@@ -1,6 +1,28 @@
-# Changelog — NBA no bolso
+# Changelog — Basquete no bolso
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
+
+## 2026.12.21.10
+
+**Novo nome, Modo Teste e bots**
+- **O app agora se chama Basquete no bolso.** O nome mudou no topo, no título da página, na tela de entrada, no instalar app, nos convites (WhatsApp, e-mail, painel), no guia de boas-vindas, na Ajuda, no `manifest.webmanifest`, no README, na documentação e no título do link do Claude.
+  - Continuam iguais, para nada quebrar: o endereço e o repositório `nba-no-bolso`, o projeto Firebase, as chaves `nba-*` do aparelho e os caminhos do Firestore.
+- **🧪 Modo Teste** (só o super administrador hmchenrique23@gmail.com, só no site): botão em #admin › "Entrar no Modo Teste". Outros administradores não veem o botão.
+  - **Isolado:**
+    - o aparelho passa a usar outra área (`localStorage` com o prefixo `teste:`, por um script no começo do `<head>`);
+    - o Firebase de verdade nem é carregado: no lugar dele entra um banco falso local (`testFirebase`), com o mesmo jeito de ler e gravar;
+    - nada mexe no Firestore de produção, no saldo, no ranking ou no progresso da conta real.
+  - **Recursos:** todas as telas; moedas infinitas (linha "🧪 Modo Teste" no extrato) para abrir caixas e liberar cartas, tênis e bolas.
+  - **Aviso:** um selo roxo "🧪 Modo Teste" com os botões **Zerar** (apaga só os dados de teste, pede um segundo toque) e **Sair** (volta para a conta real no #admin).
+- **Bots no Modo Teste:**
+  - **Basketball Friends:** o "Grupo de Teste 🧪" tem 5 robôs com estilos diferentes (do favorito à zebra).
+    - Eles palpitam sozinhos nos jogos dos últimos 21 dias e nos próximos, a cada minuto, com margem, Ficha de Ouro e a chance de vitória guardada.
+    - Dá para conferir o ranking de Dia, Semana e Temporada, a barra, as setas, a coroa e os avisos.
+  - **Batalha de Cartas:** na sala, o anfitrião tem "🤖 Adicionar bot" (até 4 na mesa) e "Tirar os bots".
+    - Os bots entram prontos com um baralho sorteado pela distribuição.
+    - Jogam no cronômetro, entre 1,5 e 9,5 s; em 12% das vezes deixam estourar o tempo, para testar a carta automática.
+    - Escolhem a melhor carta para o atributo na maioria das vezes, jogam a rodada final e os desempates, e gravam o resultado (Top 10 de teste).
+  - Os bots só existem no banco de teste deste aparelho.
 
 ## 2026.12.21.9
 

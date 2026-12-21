@@ -1,4 +1,4 @@
-// NBA no bolso: permite instalar como app e abrir sem internet (mostra a última versão vista).
+// Basquete no bolso: permite instalar como app e abrir sem internet (mostra a última versão vista).
 // O cache tem o nome da versão do app (sw.js?v=APP_VER): quando sai versão nova, o cache antigo é apagado sozinho.
 // Sempre busca a versão nova primeiro (sem usar o cache do navegador para a página e os dados); só usa a cópia guardada sem conexão.
 const V = new URL(self.location).searchParams.get('v') || '1';

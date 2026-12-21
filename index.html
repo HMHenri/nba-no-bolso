@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NBA no bolso</title>
+<title>Basquete no bolso</title>
+<script>/* Modo Teste (só o super administrador, só no site): o app usa outra área do aparelho (prefixo "teste:") e um banco falso local; nada vai para a conta real */
+(function(){try{var S=window.localStorage,P=Storage.prototype,g=P.getItem,s=P.setItem,r=P.removeItem,kk=P.key;window.TESTMODE=g.call(S,'nba-testmode')==='1'&&/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+window.TEST_RESET=function(){var L=[],i;for(i=0;i<S.length;i++){var k=kk.call(S,i);if(k&&k.indexOf('teste:')===0)L.push(k)}L.forEach(function(k){r.call(S,k)})};
+if(!window.TESTMODE)return;var keep=function(x){return x==='nba-testmode'};
+P.getItem=function(x){return this===S&&!keep(x)?g.call(this,'teste:'+x):g.call(this,x)};P.setItem=function(x,v){return this===S&&!keep(x)?s.call(this,'teste:'+x,v):s.call(this,x,v)};P.removeItem=function(x){return this===S&&!keep(x)?r.call(this,'teste:'+x):r.call(this,x)}}catch(e){}})();</script>
 <script>try{var t=localStorage.getItem('nba-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <meta name="claude:search" content="App para celular e computador para acompanhar a NBA: jogos do dia e da semana com horário de Brasília, placares e destaques da última rodada, um feed de vídeos dos lances, rodadas anteriores com cestinhas, um gráfico de pontos de cada time por jogo, recordes históricos da NBA, classificação da Costa Leste e da Costa Oeste, líderes de estatística e a final da Copa NBA. Visual de placar esportivo em laranja de bola de basquete, com abas na parte de baixo da tela e um guia para iniciantes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,6 +29,8 @@ button,select{font:inherit;color:inherit}
 .btMsg{display:grid;gap:8px;justify-items:start}.btMsg p{margin:0}
 .btTop{display:flex;gap:12px;align-items:center}.btTop>div{display:grid;gap:2px}.btTop span{font-size:13px;color:var(--mut)}
 .btRooms h3,.btRank h3,.btRoom h3{margin:0 0 8px}
+#testBar{position:fixed;left:8px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:9000;display:flex;align-items:center;gap:6px;padding:6px 8px 6px 12px;border-radius:12px;background:rgba(124,58,237,.94);color:#fff;font:600 12px/1.25 system-ui;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:auto}#testBar span{white-space:nowrap}#testBar button{border:0;border-radius:8px;padding:6px 10px;background:#fff;color:#4c1d95;font:800 12px system-ui;cursor:pointer}@media(min-width:1000px){#testBar{left:auto;right:16px;bottom:16px}}
+.adTest{border:2px dashed #7c3aed;margin-bottom:14px}.adTest h3{margin:0 0 6px}
 #v-batalha>.card,#v-batalha>details.card{margin:0 0 18px;padding:14px 14px 12px;border-radius:16px}#v-batalha>.h2{margin-bottom:12px}#v-batalha .btRow{padding:10px}#v-batalha .btSeat{padding:10px}#v-batalha .btList{gap:10px}#v-batalha .btSeats{gap:10px;margin:12px 0}#v-batalha .btGrid{gap:12px}#v-batalha .bfbtns{gap:10px;margin:10px 0}#v-batalha .btJoin{margin:14px 0 12px}#v-batalha .btTab>div{padding:7px 4px}
 .btJoin,.btInv{display:flex;gap:8px;margin:10px 0}.btJoin input,.btInv input{flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px system-ui;text-transform:uppercase;letter-spacing:.08em}
 .btInv input{text-transform:none;letter-spacing:0;font-size:13px}
@@ -179,7 +186,7 @@ button,select{font:inherit;color:inherit}
   <button type="button" class="acct thBtn gateTh"></button>
   <div class="gateIn">
     <div class="gateBall" aria-hidden="true">🏀</div>
-    <h1 id="gateT">NBA no bolso</h1>
+    <h1 id="gateT">Basquete no bolso</h1>
     <p class="gateSub">Jogos, tabela, líderes e palpites com os amigos, no horário de Brasília.</p>
     <div id="gateBody"><p class="note">Carregando…</p></div>
   </div>
@@ -217,7 +224,7 @@ header.top.tbar.v2 .tstats,header.top.tbar.v2 .tstats b,header.top.tbar.v2 .prog
 </style>
 <header class="top v2" id="topHd">
   <div class="wrap">
-    <h1 class="tttl">🏀 NBA no bolso</h1>
+    <h1 class="tttl">🏀 Basquete no bolso</h1>
     <div class="tcur" id="tcur">
       <button class="skinbtn" id="skinBtn" type="button" aria-label="Personalizar o seu jogador"></button>
       <div class="tinfo">
@@ -232,14 +239,14 @@ header.top.tbar.v2 .tstats,header.top.tbar.v2 .tstats b,header.top.tbar.v2 .prog
     <button type="button" class="tcurt" id="tcurt" aria-controls="tcur" aria-expanded="true" aria-label="Recolher o topo" title="Recolher o topo">⌃</button>
   </div>
 </header>
-<div class="idlg" id="instDlg" hidden role="dialog" aria-modal="true" aria-labelledby="instT"><div class="card"><h3 id="instT">📲 Instalar o NBA no bolso</h3><div id="instBody"></div><div class="sbtns"><button type="button" class="pri" data-i="close">Entendi</button></div></div></div>
+<div class="idlg" id="instDlg" hidden role="dialog" aria-modal="true" aria-labelledby="instT"><div class="card"><h3 id="instT">📲 Instalar o Basquete no bolso</h3><div id="instBody"></div><div class="sbtns"><button type="button" class="pri" data-i="close">Entendi</button></div></div></div>
 
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="Menu do jogador">
   <div class="sheetIn card">
     <div class="shHead"><div class="mtabs three" role="tablist" aria-label="Menu do jogador"><button type="button" role="tab" id="tbCt" aria-selected="true" aria-controls="tabCt">⚙️ Conta</button><button type="button" role="tab" id="tbMe" aria-selected="false" aria-controls="tabMe">Meu jogador</button><button type="button" role="tab" id="tbBF" aria-selected="false" aria-controls="tabBF">Basketball Friends</button><button type="button" role="tab" id="tbAd" aria-selected="false" aria-controls="tabAd" hidden>🔑 Acessos</button></div><button type="button" class="shX" id="sheetClose" aria-label="Fechar">✕</button></div>
     <div id="tabCt" role="tabpanel" aria-labelledby="tbCt" hidden>
       <div class="cats ctNav" id="ctNav" role="group" aria-label="Seções da conta"><button type="button" data-csec="conta">👤 Conta</button><button type="button" data-csec="visual">🎨 Visual</button><button type="button" data-csec="avisos">🔔 Avisos<i id="bellN"></i></button><button type="button" data-csec="emblemas">🏅 Emblemas</button><button type="button" data-csec="niveis">⭐ Níveis e itens</button><button type="button" data-csec="ajuda">🧭 Ajuda</button><button type="button" data-csec="app" id="ctNavApp" hidden>📲 Instalar app</button><button type="button" data-csec="admin" id="ctNavAdm" hidden>🔑 Administração</button></div>
-      <section class="ctS" data-sec="conta"><h4>👤 Conta</h4><div id="ctAcc"></div><div class="bfbtns"><button type="button" class="bfbtn" id="acct" hidden></button></div><div class="bfbtns"><button type="button" class="bfbtn" id="appRef" title="Baixa a versão mais nova do app e limpa os arquivos guardados no aparelho. Sua conta e seus dados continuam salvos.">🔄 Atualizar app / limpar cache</button></div><p class="note">O app já se atualiza sozinho quando sai versão nova. Use o botão só se algo parecer desatualizado: sua conta e seus dados continuam salvos.</p><p class="note appver">NBA no bolso · versão <b id="appVer"></b> · <a href="https://github.com/HMHenri/nba-no-bolso/blob/main/CHANGELOG.md" target="_blank" rel="noopener">o que mudou</a></p></section>
+      <section class="ctS" data-sec="conta"><h4>👤 Conta</h4><div id="ctAcc"></div><div class="bfbtns"><button type="button" class="bfbtn" id="acct" hidden></button></div><div class="bfbtns"><button type="button" class="bfbtn" id="appRef" title="Baixa a versão mais nova do app e limpa os arquivos guardados no aparelho. Sua conta e seus dados continuam salvos.">🔄 Atualizar app / limpar cache</button></div><p class="note">O app já se atualiza sozinho quando sai versão nova. Use o botão só se algo parecer desatualizado: sua conta e seus dados continuam salvos.</p><p class="note appver">Basquete no bolso · versão <b id="appVer"></b> · <a href="https://github.com/HMHenri/nba-no-bolso/blob/main/CHANGELOG.md" target="_blank" rel="noopener">o que mudou</a></p></section>
       <section class="ctS" data-sec="visual" hidden><h4>🎨 Visual</h4><div class="seg3" id="thSeg" role="group" aria-label="Visual do app"><button type="button" data-th="auto">🌓 Automático</button><button type="button" data-th="light">☀️ Claro</button><button type="button" data-th="dark">🌙 Escuro</button></div><p class="note">Automático segue o modo claro ou escuro do seu celular ou computador e, com o Meu time escolhido, pinta a barra do topo com as cores do time. Com a conta Google, a escolha vale em todos os seus aparelhos ao mesmo tempo.</p></section>
       <section class="ctS" data-sec="avisos" hidden><h4>🔔 Avisos</h4><div id="ntfPerm"></div><div id="ntfList"></div></section>
       <section class="ctS" data-sec="emblemas" hidden><div id="ctBdg"></div></section>
@@ -258,7 +265,7 @@ header.top.tbar.v2 .tstats,header.top.tbar.v2 .tstats b,header.top.tbar.v2 .prog
       <p><b>Emblemas</b> · cada um sobe de nível conforme você completa: Bronze, Prata, Ouro, Platina, Diamante, Rubi, Esmeralda e Lenda (os de dias seguidos vão até 365 dias). Entre eles 👟 Colecionador de tênis, 🏀 Dono da bola, 🔎 Olheiro (jogadores comparados), 🃏 Colecionador de cartas e 🎖️ Colecionador de emblemas. Cada nível de emblema também vale 50 moedas na tela Cartas, que soma os níveis de todos.</p>
       <p><b>Rodapé</b> · hora da última atualização da ESPN; todos os horários são de Brasília.</p>
       </details><div id="expBox"></div></section>
-      <section class="ctS" data-sec="app" id="ctInst" hidden><h4>📲 Instalar app</h4><p class="note" style="margin:0 0 8px">Coloque o NBA no bolso na tela inicial do celular ou do computador, como um aplicativo.</p><button type="button" class="bfbtn pri" id="instBtn">Instalar app</button></section>
+      <section class="ctS" data-sec="app" id="ctInst" hidden><h4>📲 Instalar app</h4><p class="note" style="margin:0 0 8px">Coloque o Basquete no bolso na tela inicial do celular ou do computador, como um aplicativo.</p><button type="button" class="bfbtn pri" id="instBtn">Instalar app</button></section>
       <section class="ctS" data-sec="admin" id="ctAdm" hidden><h4>🔑 Administração</h4><p class="note" style="margin:0 0 8px">Libere os e-mails que podem entrar e mande os convites.</p><button type="button" class="bfbtn" id="adBtn">Abrir painel administrativo</button></section>
     </div>
     <div id="tabMe" role="tabpanel" aria-labelledby="tbMe" hidden>
@@ -772,7 +779,7 @@ header.top.tbar .fav select{background:color-mix(in srgb,#000 35%,var(--tb-bg));
     <button type="button" data-g="g-termos">🗣️ Termos da transmissão</button>
     <button type="button" data-g="g-mercado">🔄 Draft, trocas e contratos</button>
     <button type="button" data-g="g-horarios">🕒 Horários no Brasil</button>
-    <button type="button" data-g="g-app">📱 Usando o NBA no bolso</button>
+    <button type="button" data-g="g-app">📱 Usando o Basquete no bolso</button>
   </nav>
   <div class="card gtour"><span>Já sabe o básico? Veja onde fica cada coisa no app.</span><button type="button" class="bfbtn pri" data-tour="1">▶️ Ver o tutorial do app</button></div>
 
@@ -889,7 +896,7 @@ header.top.tbar .fav select{background:color-mix(in srgb,#000 35%,var(--tb-bg));
     <div class="gex"><b>Exemplo</b> Jogo às 19h de Nova York = <b>21h em Brasília</b>. Jogos na Costa Oeste costumam começar depois da meia-noite no Brasil.</div>
     <a class="gup" href="#v-guia" data-g="v-guia">↑ Voltar aos tópicos</a></section>
 
-  <section class="gsec" id="g-app"><h3>📱 Usando o NBA no bolso</h3>
+  <section class="gsec" id="g-app"><h3>📱 Usando o Basquete no bolso</h3>
     <p>Escolha o seu time em <b>⭐ Meu time</b>: o app ganha as cores dele e a esteira do topo passa a mostrar o jogo, a campanha e as novidades do time.</p>
     <p>Em <b>Jogos</b> toque num jogo para ver o placar por quarto e use o 📺 "Assisti?". Em <b>Tabela</b> toque num time para ver o elenco. Em <b>Comparar</b> escolha dois jogadores e veja quem leva vantagem.</p>
     <p>No seu jogador (canto superior esquerdo) você monta o boneco, joga o <b>Basketball Friends</b> com os amigos e vê emblemas, níveis e a Ajuda.</p>
@@ -2838,7 +2845,7 @@ const loadJs=src=>new Promise((ok,no)=>{const s=document.createElement('script')
 function fbStart(){
   if(fbP)return fbP;
   fbP=(async()=>{
-    for(const m of ['app','auth','firestore'])await loadJs('https://www.gstatic.com/firebasejs/10.14.1/firebase-'+m+'-compat.js');
+    if(window.TESTMODE)window.firebase=testFirebase();else for(const m of ['app','auth','firestore'])await loadJs('https://www.gstatic.com/firebasejs/10.14.1/firebase-'+m+'-compat.js');
     if(!firebase.apps.length)firebase.initializeApp(FB_CFG);
     const f={auth:firebase.auth(),fs:firebase.firestore()};
     try{await f.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)}catch(e){}
@@ -2869,7 +2876,7 @@ function acctUI(msg){
 }
 function ctRender(){
   const a=$('#ctAcc');if(!a)return;
-  if(!WEB)a.innerHTML='<p class="note" style="margin:0 0 6px">Aqui você usa o NBA no bolso dentro do Claude, com a sua conta do Claude. Para entrar com Google e usar no celular e no computador, abra o site <a href="'+SITE_URL+'" target="_blank" rel="noopener">'+SITE_URL.replace('https://','')+'</a>.</p>';
+  if(!WEB)a.innerHTML='<p class="note" style="margin:0 0 6px">Aqui você usa o Basquete no bolso dentro do Claude, com a sua conta do Claude. Para entrar com Google e usar no celular e no computador, abra o site <a href="'+SITE_URL+'" target="_blank" rel="noopener">'+SITE_URL.replace('https://','')+'</a>.</p>';
   else if(FBU&&FBOK)a.innerHTML='<p class="ctAcc"><b>'+esc(FBU.displayName||'Conta Google')+'</b>'+esc(FBU.email||'')+'</p><p class="note" style="margin:0 0 6px">Seu jogador, o Meu time e os palpites ficam salvos nesta conta e aparecem no celular e no computador.</p>';
   else a.innerHTML='<p class="note" style="margin:0 0 6px">Você está no modo convidado: suas escolhas ficam só neste aparelho e o Basketball Friends fica fechado. Entre com uma conta Google liberada pelo administrador para usar tudo.</p>';
   acctUI();applyTheme();$('#ctNavAdm').hidden=!IS_ADMIN;instUI();ctSecUI();
@@ -2894,7 +2901,7 @@ const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==
 function pwaInit(){
   const add=(tag,at)=>{const el=document.createElement(tag);Object.keys(at).forEach(k=>el.setAttribute(k,at[k]));document.head.appendChild(el)};
   add('link',{rel:'manifest',href:'manifest.webmanifest'});add('link',{rel:'apple-touch-icon',href:'icons/apple-touch-icon.png'});add('link',{rel:'icon',href:'icons/favicon-48.png'});
-  add('meta',{name:'theme-color',content:'#e8590c'});add('meta',{name:'apple-mobile-web-app-capable',content:'yes'});add('meta',{name:'mobile-web-app-capable',content:'yes'});add('meta',{name:'apple-mobile-web-app-title',content:'NBA no bolso'});
+  add('meta',{name:'theme-color',content:'#e8590c'});add('meta',{name:'apple-mobile-web-app-capable',content:'yes'});add('meta',{name:'mobile-web-app-capable',content:'yes'});add('meta',{name:'apple-mobile-web-app-title',content:'Basquete no bolso'});
   if('serviceWorker' in navigator)setTimeout(()=>navigator.serviceWorker.register('sw.js?v='+encodeURIComponent(APP_VER)).catch(()=>{}),0);
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;instUI()});
   addEventListener('appinstalled',()=>{instEvt=null;instUI()});
@@ -3150,7 +3157,7 @@ function gateRender(msg){
   const gn='<p class="note">Como convidado, você vê jogos, tabela, líderes e recordes. Suas escolhas ficam só neste aparelho e o Basketball Friends fica fechado.</p>';
   let h=msg?'<p class="gmsg" role="status">'+esc(msg)+'</p>':'';
   if(!FB&&!msg)h+='<p class="note">Carregando…</p>';
-  else if(FBU&&!FBOK)h+='<p class="gmsg" role="status">A conta '+esc(FBU.email||'')+' ainda não tem acesso ao NBA no bolso. Peça ao administrador para liberar o seu e-mail.</p><div class="gbtns"><button type="button" class="pri" data-g="other">Entrar com outra conta</button><button type="button" data-g="guest">Entrar como convidado</button></div>'+gn;
+  else if(FBU&&!FBOK)h+='<p class="gmsg" role="status">A conta '+esc(FBU.email||'')+' ainda não tem acesso ao Basquete no bolso. Peça ao administrador para liberar o seu e-mail.</p><div class="gbtns"><button type="button" class="pri" data-g="other">Entrar com outra conta</button><button type="button" data-g="guest">Entrar como convidado</button></div>'+gn;
   else h+='<div class="gbtns"><button type="button" class="pri" data-g="login">Entrar com Google</button><button type="button" data-g="guest">Entrar como convidado</button></div><p class="note">Com Google, seu jogador, o Meu time e os palpites ficam salvos na sua conta e aparecem no celular e no computador. Só entram e-mails liberados pelo administrador.</p>'+gn;
   $('#gateBody').innerHTML=h;
 }
@@ -3163,13 +3170,13 @@ function adSetup(){
 }
 function adNote(t){const m=$('#adMsg');if(m){m.textContent=t;m.hidden=!t}}
 function adPanelOld(){
-  $('#tabAd').innerHTML='<h3>🔑 Acessos</h3><p class="note" style="margin:2px 0 8px">Só os e-mails desta lista entram com Google no NBA no bolso. Você ('+esc(ADMIN)+') é o administrador e sempre entra. Quem não está na lista pode usar o modo convidado.</p><p class="bfmsg" id="adMsg" role="status" hidden></p><label class="swl" for="adEm" style="display:block;margin-top:12px">E-mail Google da pessoa</label><input id="adEm" class="bfin" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="amigo@gmail.com" enterkeyhint="done"><div class="bfbtns"><button type="button" class="bfbtn pri" data-ad="add">Liberar acesso</button></div><h4>Com acesso <small id="adCount"></small></h4><div class="card bfrk" id="adList"></div><p class="note">Remover tira o acesso a partir da próxima vez que a pessoa abrir o app. O jogador e os palpites dela continuam guardados.</p><div class="sbtns"><button type="button" data-ad="close">Fechar</button></div>';
+  $('#tabAd').innerHTML='<h3>🔑 Acessos</h3><p class="note" style="margin:2px 0 8px">Só os e-mails desta lista entram com Google no Basquete no bolso. Você ('+esc(ADMIN)+') é o administrador e sempre entra. Quem não está na lista pode usar o modo convidado.</p><p class="bfmsg" id="adMsg" role="status" hidden></p><label class="swl" for="adEm" style="display:block;margin-top:12px">E-mail Google da pessoa</label><input id="adEm" class="bfin" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="amigo@gmail.com" enterkeyhint="done"><div class="bfbtns"><button type="button" class="bfbtn pri" data-ad="add">Liberar acesso</button></div><h4>Com acesso <small id="adCount"></small></h4><div class="card bfrk" id="adList"></div><p class="note">Remover tira o acesso a partir da próxima vez que a pessoa abrir o app. O jogador e os palpites dela continuam guardados.</p><div class="sbtns"><button type="button" data-ad="close">Fechar</button></div>';
   adList();
 }
 function adPanel(){
   const r=$('#adRoot');if(!r)return;
-  r.innerHTML='<div class="h2"><h2>🔑 Painel administrativo</h2><span>só para administradores</span></div><p class="note" style="margin-top:-4px">Libere o e-mail Google de quem pode entrar no NBA no bolso, escolha o perfil e mande o convite. <b>Usuário</b> usa o app; <b>Administrador</b> também abre este painel e libera ou remove acessos. Quem não está na lista só entra como convidado.</p><p class="bfmsg" id="adMsg" role="status" hidden></p><div class="card adc"><h3>Liberar e convidar</h3><label class="swl" for="adEm" style="display:block;margin-top:10px">E-mail Google da pessoa</label><input id="adEm" class="bfin" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="amigo@gmail.com" enterkeyhint="send"><div class="swl" style="margin-top:10px">Perfil</div><div class="seg2 adrole" id="adNewRole" role="group" aria-label="Perfil do novo acesso"><button type="button" data-nr="user" aria-pressed="true">👤 Usuário</button><button type="button" data-nr="admin" aria-pressed="false">🔑 Administrador</button></div><div class="bfbtns"><button type="button" class="bfbtn pri" data-ad="add">Liberar e convidar</button></div><div id="adInvite" hidden></div></div><div class="h2"><h2>Com acesso</h2><span id="adCount"></span></div><div class="card bfrk" id="adList"></div><p class="note">Mudar o perfil ou remover vale a partir da próxima vez que a pessoa abrir o app. O jogador e os palpites dela continuam guardados. O super administrador ('+esc(ADMIN)+') sempre tem acesso e não pode ser removido.</p>';
-  adList();
+  r.innerHTML=(IS_SUPER?'<div class="card adTest"><h3>🧪 Modo Teste</h3><p class="note">'+(window.TESTMODE?'Você está no Modo Teste. Tudo aqui fica só neste aparelho, num banco de teste separado.':'Abre um perfil de teste separado, só neste aparelho: todas as telas, moedas infinitas para abrir caixas e bots no Basketball Friends (Grupo de Teste) e na Batalha de Cartas. Nada mexe no Firestore, no saldo, no ranking ou no progresso da sua conta real.')+'</p><button type="button" class="bfbtn'+(window.TESTMODE?'':' pri')+'" id="adTestBtn">'+(window.TESTMODE?'↩️ Sair do Modo Teste':'🧪 Entrar no Modo Teste')+'</button></div>':'')+'<div class="h2"><h2>🔑 Painel administrativo</h2><span>só para administradores</span></div><p class="note" style="margin-top:-4px">Libere o e-mail Google de quem pode entrar no Basquete no bolso, escolha o perfil e mande o convite. <b>Usuário</b> usa o app; <b>Administrador</b> também abre este painel e libera ou remove acessos. Quem não está na lista só entra como convidado.</p><p class="bfmsg" id="adMsg" role="status" hidden></p><div class="card adc"><h3>Liberar e convidar</h3><label class="swl" for="adEm" style="display:block;margin-top:10px">E-mail Google da pessoa</label><input id="adEm" class="bfin" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="amigo@gmail.com" enterkeyhint="send"><div class="swl" style="margin-top:10px">Perfil</div><div class="seg2 adrole" id="adNewRole" role="group" aria-label="Perfil do novo acesso"><button type="button" data-nr="user" aria-pressed="true">👤 Usuário</button><button type="button" data-nr="admin" aria-pressed="false">🔑 Administrador</button></div><div class="bfbtns"><button type="button" class="bfbtn pri" data-ad="add">Liberar e convidar</button></div><div id="adInvite" hidden></div></div><div class="h2"><h2>Com acesso</h2><span id="adCount"></span></div><div class="card bfrk" id="adList"></div><p class="note">Mudar o perfil ou remover vale a partir da próxima vez que a pessoa abrir o app. O jogador e os palpites dela continuam guardados. O super administrador ('+esc(ADMIN)+') sempre tem acesso e não pode ser removido.</p>';
+  adList();const tb=$('#adTestBtn');if(tb)tb.addEventListener('click',()=>window.TESTMODE?testExit():testEnter());
 }
 function adList(){
   const el=$('#adList');if(!el)return;const L=Object.keys(ADL).filter(e=>e!==ADMIN).sort((a,b)=>((ADL[b].role==='admin')-(ADL[a].role==='admin'))||a.localeCompare(b));
@@ -3186,9 +3193,9 @@ function adRole(em,r){
   const me=String((FBU&&FBU.email)||'').toLowerCase();if(em===me&&r!=='admin'){adNote('Você não pode tirar o seu próprio perfil de administrador. Peça para outro administrador.');return}
   FB.fs.doc('allowed/'+em).set({role:r,roleBy:FBU.email||'',roleAt:Date.now()},{merge:true}).then(()=>adNote(em+' agora é '+(r==='admin'?'administrador.':'usuário.'))).catch(()=>adNote('Não deu para mudar o perfil. Confira a conexão e tente de novo.'));
 }
-const invText=em=>'🏀 Você foi convidado para o NBA no bolso, o app para acompanhar a NBA em português e no horário de Brasília, com palpites entre amigos.\n\n1) Abra: '+SITE_URL+'\n2) Toque em "Entrar com Google" e use a conta '+em+'\n\nTe vejo no ranking do Basketball Friends!';
+const invText=em=>'🏀 Você foi convidado para o Basquete no bolso, o app para acompanhar a NBA em português e no horário de Brasília, com palpites entre amigos.\n\n1) Abra: '+SITE_URL+'\n2) Toque em "Entrar com Google" e use a conta '+em+'\n\nTe vejo no ranking do Basketball Friends!';
 function adInv(em){
-  const box=$('#adInvite');if(!box)return;const t=invText(em),su='Convite para o NBA no bolso',q=encodeURIComponent;
+  const box=$('#adInvite');if(!box)return;const t=invText(em),su='Convite para o Basquete no bolso',q=encodeURIComponent;
   box.hidden=false;
   box.innerHTML='<h4>Convite para '+esc(em)+'</h4><textarea id="adTa" class="bfta" readonly aria-label="Mensagem de convite">'+esc(t)+'</textarea><div class="bfbtns"><a class="bfbtn pri" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to='+q(em)+'&su='+q(su)+'&body='+q(t)+'">Enviar pelo Gmail</a><a class="bfbtn" href="mailto:'+q(em)+'?subject='+q(su)+'&body='+q(t)+'">Outro app de e-mail</a><a class="bfbtn" target="_blank" rel="noopener" href="https://wa.me/?text='+q(t)+'">WhatsApp</a><button type="button" class="bfbtn" data-ad="copy">Copiar convite</button></div><p class="note">O convite sai da sua própria conta: o app abre a mensagem pronta e você só confere e envia.</p>';
   box.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});
@@ -4003,7 +4010,7 @@ const COINR=[
   ['convite','🤝 Amigo que entrou pelo seu convite',50],['convidado','💌 Entrou num grupo por convite',20],
   ['assisti','📺 Jogo assistido',3],['sofa','🛋️ Jogo do Meu time assistido',2],['coruja','🦉 Jogo assistido depois da meia-noite',2],['seqW','🍿 Dias seguidos assistindo (10 no 3º dia, 25 no 7º, 50 a cada 15)',1],
   ['nivel','⭐ Nível alcançado (cada um acima do 1)',100],['emblema','🏅 Nível de emblema',COIN_LV],['primeira','🧭 Primeira vez',COIN_EXP],
-  ['bonus','🎁 Missões, cartas completas e partes repetidas',1],['troca','♻️ Compensação: tênis e bolas foram para as caixas (50 por modelo usado + níveis de emblema perdidos)',1],['batalha','⚔️ Batalha de Cartas: prêmio semanal do top 3 (150 / 90 / 50 + 10 por nível de rank)',1]];
+  ['bonus','🎁 Missões, cartas completas e partes repetidas',1],['troca','♻️ Compensação: tênis e bolas foram para as caixas (50 por modelo usado + níveis de emblema perdidos)',1],['batalha','⚔️ Batalha de Cartas: prêmio semanal do top 3 (150 / 90 / 50 + 10 por nível de rank)',1],['teste','🧪 Modo Teste: moedas infinitas',1]];
 // conta, para quem está no Basketball Friends, acertos, ranking do dia e da semana em cada grupo etc.
 function coinBF(uid){
   const key='k'+uid;if(bfMemo[key])return bfMemo[key];
@@ -4031,6 +4038,7 @@ function coinsEarned(){
   n.bonus=CARDS.bonus||0;
   try{n.troca=cosComp().total}catch(e){}
   try{if(BF.uid)n.batalha=btWeekly(BF.uid).c}catch(e){}
+  if(window.TESTMODE)n.teste=1000000+(CARDS.spent||0);
   const items=COINR.map(([id,lb,each])=>({id,lb,each,n:n[id]||0,c:(n[id]||0)*each}));
   const total=items.reduce((a,x)=>a+x.c,0);
   return {items,total,bonus:n.bonus,lv:n.emblema,ex:n.primeira};
@@ -4409,7 +4417,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.21.9';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.21.10';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // Versão nova: limpa caches antigos sozinho (sem sair da conta nem apagar dados) e, ao voltar para o app, confere se há versão publicada mais nova.
 async function cacheClear(){try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
   try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}}catch(e){}}
@@ -4695,7 +4703,7 @@ function ensureCode(gid){if(!gid||myCode(gid)||!canSave())return;const c=rnd(8);
 function rotateCode(){const gid=BF.gsel,gd=BF.groups[gid];if(!gd||gd.owner!==BF.uid||!canSave())return;const c=rnd(8);bfW(()=>BF.db.doc('groups/'+gid).set({name:gd.name,owner:gd.owner,created:gd.created||Date.now(),codes:{[c]:BF.uid}}));BF.msg='Código trocado. Os convites antigos deste grupo pararam de funcionar.'}
 function leaveGroup(){if(!canSave())return;if(!BF.leave){BF.leave=true;BF.msg='Toque de novo em Sair do grupo para confirmar.';return}BF.leave=false;savePlayer({groups:myGroups().filter(g=>g!==BF.gsel)});BF.gsel='';BF.msg='Você saiu do grupo.'}
 function saveNick(){if(!canSave())return;const n=(($('#bfNick2')||{}).value||'').trim().slice(0,16);if(!n){BF.msg='O apelido não pode ficar vazio.';return}savePlayer({nick:n});BF.msg='Apelido salvo.'}
-function inviteText(gid){const g=BF.groups[gid]||{};return `🏀 Entra no meu grupo "${g.name||''}" no Basketball Friends, dentro do app NBA no bolso! Dá seu palpite nos jogos da NBA e tenta me passar no ranking.\n1) Abra: ${BF_URL}\n2) Toque no seu jogador, no canto de cima, e depois em Basketball Friends\n3) Em "Tenho um convite", use o código ${myCode(gid)||'(gerando…)'}`}
+function inviteText(gid){const g=BF.groups[gid]||{};return `🏀 Entra no meu grupo "${g.name||''}" no Basketball Friends, dentro do app Basquete no bolso! Dá seu palpite nos jogos da NBA e tenta me passar no ranking.\n1) Abra: ${BF_URL}\n2) Toque no seu jogador, no canto de cima, e depois em Basketball Friends\n3) Em "Tenho um convite", use o código ${myCode(gid)||'(gerando…)'}`}
 function copyInvite(){const t=inviteText(BF.gsel),ok=()=>{BF.msg='Convite copiado. Cole no WhatsApp ou onde quiser.';bfRender()};
   const fb=()=>{const ta=$('#bfTa');if(ta){ta.select();try{document.execCommand('copy');ok()}catch(e){BF.msg='Selecione o texto acima e copie.';bfRender()}}};
   try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}}
@@ -4996,7 +5004,7 @@ const GUIDE={
 };
 function tourWelcome(force){
   if(TOUR)return;
-  const st=[[null,'Bem-vindo ao NBA no bolso! 🏀','Em menos de 1 minuto eu mostro onde fica cada coisa. Dá para pular quando quiser.'],
+  const st=[[null,'Bem-vindo ao Basquete no bolso! 🏀','Em menos de 1 minuto eu mostro onde fica cada coisa. Dá para pular quando quiser.'],
    ['#fav','⭐ Meu time','Escolha o seu time do coração. As cores dele aparecem no app e os jogos dele ganham destaque.'],
    ['nav.tabs','📱 As telas do app','Jogos, Cartas (caixas de presente com cartas dos jogadores), Batalha (cartas contra os amigos, online), Lances (vídeos oficiais), Rodadas, Tabela, Líderes, Recordes, Comparar (jogador × jogador) e Guia, que explica o basquete do zero. No celular, arraste a barra para ver todas.'],
    ['#wk','📅 Dias da semana','Toque num dia para ver os jogos dele.'],
@@ -5120,7 +5128,8 @@ function btPlay(idx){const c=btCtx();if(!c||c.gone)return;const g=btGame(c),s=g.
 // ----- relógio: tempo de cada passo, jogada automática e sinal de vida -----
 function btTick(){
   if(!$('#v-batalha')||!$('#v-batalha').classList.contains('on'))return;const me=btMe();
-  const c=btCtx();if(me&&me.rid&&Date.now()-(me.ts||0)>BT_HB&&!me.gone&&c&&!c.gone&&c.room.st==='lobby')btUp({},true);if(c&&!c.gone&&c.room.st==='play'&&c.seats.includes(BF.uid)){try{const g=btGame(c),s=g.cur;
+  const c=btCtx();if(me&&me.rid&&Date.now()-(me.ts||0)>BT_HB&&!me.gone&&c&&!c.gone&&c.room.st==='lobby')btUp({},true);
+  if(window.TESTMODE)try{tbTick(c)}catch(e){}if(c&&!c.gone&&c.room.st==='play'&&c.seats.includes(BF.uid)){try{const g=btGame(c),s=g.cur;
     if(s){const key=c.rid+':'+s.i,now=Date.now();if(!BT.seen[key])BT.seen[key]=now+(s.i>0?BT_REV:0);const dl=BT.seen[key]+BT_T,left=Math.max(0,Math.ceil((dl-now)/1000));
       const tm=$('#btTimer');if(tm){tm.textContent=now<BT.seen[key]?'':left;tm.style.setProperty('--p',now<BT.seen[key]?1:Math.max(0,(dl-now)/BT_T));tm.classList.toggle('hot',left<=5&&now>=BT.seen[key])}
       if(s.miss.includes(BF.uid)&&now>dl)btPlay(s.auto[BF.uid]);
@@ -5198,12 +5207,12 @@ function btRulesHTML(){return '<details class="card btRules"><summary>📜 Regra
 function btRoomHTML(c){
   const me=btMe()||{},S=c.seats.slice(0,BT_MAX),all=S.length>=2&&S.every(u=>btB(u).rd),link=location.origin+location.pathname+'#batalha='+c.rid;
   let h='<div class="card btRoom"><h3>'+(c.room.pub?'🌐 Sala pública':'🔒 Sala privada')+' de '+esc(btNick(c.host))+'</h3><p class="note">Código <b class="btCode">'+esc(c.rid)+'</b>'+(WEB?'':' · funciona entre quem usa este link do Claude')+'</p>'+
-   '<div class="btInv"><input readonly value="'+esc(link)+'" aria-label="Link de convite"><button type="button" class="bfbtn" data-bt="copy">Copiar link</button><a class="bfbtn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('⚔️ Bora uma Batalha de Cartas no NBA no bolso? Sala '+c.rid+': '+link)+'">WhatsApp</a></div>';
+   '<div class="btInv"><input readonly value="'+esc(link)+'" aria-label="Link de convite"><button type="button" class="bfbtn" data-bt="copy">Copiar link</button><a class="bfbtn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('⚔️ Bora uma Batalha de Cartas no Basquete no bolso? Sala '+c.rid+': '+link)+'">WhatsApp</a></div>';
   h+='<div class="btSeats">'+[0,1,2,3].map(i=>{const u=S[i];if(!u)return '<div class="btSeat empty"><span class="btE">?</span><span>Esperando…</span></div>';const b=btB(u);
     return '<div class="btSeat'+(b.rd?' rd':'')+(u===BF.uid?' me':'')+'">'+btAv(u,40)+'<span><b>'+(u===c.host?'👑 ':'')+esc(btNick(u))+'</b><small>⭐ '+esc(btStats(u).nm)+'</small><small class="btRd">'+(b.rd?'✅ Pronto':'⏳ Montando o baralho')+'</small></span></div>'}).join('')+'</div>';
   const dk=me.rd?(me.dk||[]):null;
   h+='<div class="btMe">'+(dk?'<p><b>Seu baralho ('+dk.length+'):</b> '+[3,2,1,0].map(r=>{const n=dk.filter(x=>x.r===r).length;return n?'<span class="btq" style="--rc:'+RAR[r][3]+'">'+RAR[r][1]+' '+n+'</span>':''}).join('')+(dk.some(x=>x.bor)?' <span class="btq">🔁 '+dk.filter(x=>x.bor).length+' emprestada(s)</span>':'')+'</p>':'<p class="note">Confira o seu baralho abaixo e toque em "Estou pronto".</p>')+
-   '<div class="bfbtns"><button type="button" class="bfbtn'+(me.rd?'':' pri')+'" data-bt="ready">'+(me.rd?'↩️ Não estou pronto':'✅ Estou pronto')+'</button>'+(c.isHost?'<button type="button" class="bfbtn pri" data-bt="start"'+(all?'':' disabled')+'>▶️ Jogar</button>':'')+'<button type="button" class="bfbtn" data-bt="leave">'+(c.isHost?'Fechar a sala':'Sair da sala')+'</button></div>'+
+   '<div class="bfbtns"><button type="button" class="bfbtn'+(me.rd?'':' pri')+'" data-bt="ready">'+(me.rd?'↩️ Não estou pronto':'✅ Estou pronto')+'</button>'+(c.isHost?'<button type="button" class="bfbtn pri" data-bt="start"'+(all?'':' disabled')+'>▶️ Jogar</button>':'')+(window.TESTMODE&&c.isHost?'<button type="button" class="bfbtn" data-bt="bot"'+(S.length>=BT_MAX?' disabled':'')+'>🤖 Adicionar bot</button>'+(S.some(u=>tbIds().includes(u))?'<button type="button" class="bfbtn" data-bt="nobot">Tirar os bots</button>':''):'')+'<button type="button" class="bfbtn" data-bt="leave">'+(c.isHost?'Fechar a sala':'Sair da sala')+'</button></div>'+
    (c.isHost&&!all?'<p class="note">O Jogar libera com 2 a 4 jogadores, todos prontos.</p>':'')+(!c.isHost?'<p class="note">Quando todos estiverem prontos, o anfitrião começa a partida.</p>':'')+'</div></div>';
   if(!me.rd)h+=btDeckHTML(false);
   h+=btRulesHTML();return h}
@@ -5246,7 +5255,7 @@ function btResHTML(c,g){const n=c.seats.length,O=g.order||[];
 $('#v-batalha').addEventListener('click',e=>{const b=e.target.closest('[data-bt]');if(!b||b.disabled)return;const a=b.dataset.bt;
   if(a==='new')btNew(b.dataset.pub==='1');else if(a==='join')btJoin(b.dataset.rid);else if(a==='code')btJoin(($('#btCode')||{}).value);
   else if(a==='leave'){if(BT.last&&BT.last.c.rid===(btMe()||{}).rid)BT.last=null;btLeave()}
-  else if(a==='ready')btReady();else if(a==='start')btStart();else if(a==='back')btUp({gone:0});
+  else if(a==='ready')btReady();else if(a==='bot')tbAdd();else if(a==='nobot')tbClear();else if(a==='start')btStart();else if(a==='back')btUp({gone:0});
   else if(a==='bf'){BF.tab='bf';$('#skinBtn').click()}
   else if(a==='copy'){const i=$('.btInv input');try{navigator.clipboard.writeText(i.value);toast('🔗 Link copiado','#2b8a3e')}catch(er){i.select()}}
   else if(a==='pick'){const j=+b.dataset.i;BT.sel=BT.sel===j?-1:j;btRender(true);if(BT.sel===-1&&j>=0){}}
@@ -5260,6 +5269,71 @@ $('#v-batalha').addEventListener('change',e=>{const s=e.target.closest('[data-bt
 $('#v-batalha').addEventListener('toggle',e=>{if(e.target.id==='btDeck')BT.deckOpen=e.target.open},true);
 $('#v-batalha').addEventListener('keydown',e=>{if(e.target.id==='btCode'&&e.key==='Enter'){e.preventDefault();btJoin(e.target.value)}});
 function btOpen(arg){if(arg)btJoin(arg);btRender(true);clearInterval(BT.tk);BT.tk=setInterval(btTick,500)}
+
+// ===== Modo Teste (só o super administrador, só no site) =====
+// Liga em #admin › "Entrar no Modo Teste". Tudo fica neste aparelho: localStorage com o prefixo "teste:" (script no <head>)
+// e um banco falso local no lugar do Firebase (testFirebase). Nada vai para o Firestore de produção.
+// Bots: grupo "Grupo de Teste 🧪" no Basketball Friends com palpites automáticos (testBotsBF) e bots na Batalha (tbAdd/tbTick).
+function tbIds(){return ['bot1','bot2','bot3','bot4','bot5']}
+function testExit(){try{localStorage.setItem('nba-testmode','0')}catch(e){}location.hash='#admin';location.reload()}
+function testEnter(){if(!IS_SUPER||window.TESTMODE)return;try{localStorage.setItem('nba-testmode','1')}catch(e){}location.hash='#jogos';location.reload()}
+function testSeed(){
+  const now=Date.now(),me='teste-admin',D={},tm=Object.keys(T),fav0=(function(){try{return localStorage.getItem('nba-fav')||'BOS'}catch(e){return 'BOS'}})();
+  D['players/'+me]={nick:'Testador',skin:SKINS[3],sex:'m',hair:'curto',hcol:HCOLS[0][0],team:T[fav0]?fav0:'BOS',num:23,groups:['gteste'],by:{},since:now};
+  D['groups/gteste']={name:'Grupo de Teste 🧪',owner:me,created:now,codes:{TESTE001:me}};
+  const N=['Robô Ana','Robô Beto','Robô Caio','Robô Duda','Robô Edu'],H=['comprido','curto','blackpower','rabo','dreads'];
+  tbIds().forEach((u,i)=>{D['players/'+u]={nick:'🤖 '+N[i],skin:SKINS[(i*2+1)%6],sex:i%2?'m':'f',hair:H[i],hcol:HCOLS[(i*3)%11][0],team:tm[(i*7+3)%tm.length],num:[3,7,11,24,30][i],groups:['gteste'],by:{gteste:me},since:now}});
+  return D}
+function testFirebase(){
+  const KEY='mockdb',U={uid:'teste-admin',email:ADMIN,displayName:'Testador (Modo Teste)',photoURL:''};
+  let D=null;try{D=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  if(!D||!D.docs)D={docs:testSeed()};
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};save();
+  const subs=[],clone=o=>o==null?o:JSON.parse(JSON.stringify(o)),par=p=>p.slice(0,p.lastIndexOf('/'));
+  const merge=(a,b)=>{if(b===null||typeof b!=='object'||Array.isArray(b))return b;const o=(a&&typeof a==='object'&&!Array.isArray(a))?Object.assign({},a):{};Object.keys(b).forEach(k=>{o[k]=merge(o[k],b[k])});return o};
+  const sD=p=>({id:p.split('/').pop(),exists:D.docs[p]!=null,data:()=>clone(D.docs[p]),metadata:{fromCache:false,hasPendingWrites:false}});
+  const sC=n=>({docs:Object.keys(D.docs).filter(p=>par(p)===n).map(p=>({id:p.split('/').pop(),data:()=>clone(D.docs[p])})),metadata:{fromCache:false,hasPendingWrites:false}});
+  let ft=0;const fire=()=>{clearTimeout(ft);ft=setTimeout(()=>subs.forEach(s=>{try{s.c!=null?s.cb(sC(s.c)):s.cb(sD(s.d))}catch(e){}}),25)};
+  const doc=p=>({get:async()=>sD(p),set:async(o,opt)=>{D.docs[p]=opt&&opt.merge?merge(D.docs[p],clone(o)):clone(o);save();fire()},update:async o=>{D.docs[p]=merge(D.docs[p],clone(o));save();fire()},delete:async()=>{delete D.docs[p];save();fire()},onSnapshot:cb=>{subs.push({d:p,cb});setTimeout(()=>cb(sD(p)),10);return()=>{}}});
+  const col=n=>({onSnapshot:cb=>{subs.push({c:n,cb});setTimeout(()=>cb(sC(n)),10);return()=>{}},doc:id=>doc(n+'/'+id)});
+  const fs={doc,collection:col},auth={currentUser:U,setPersistence:async()=>{},onAuthStateChanged:cb=>{setTimeout(()=>cb(U),0);return()=>{}},signOut:async()=>testExit(),signInWithPopup:async()=>({user:U})};
+  return {apps:[],initializeApp(){this.apps.push(1)},auth:Object.assign(()=>auth,{GoogleAuthProvider:function(){this.setCustomParameters=()=>{}},Auth:{Persistence:{LOCAL:'local'}}}),firestore:()=>fs}}
+function testUI(){
+  if(!window.TESTMODE||$('#testBar'))return;
+  const b=document.createElement('div');b.id='testBar';b.setAttribute('role','status');
+  b.innerHTML='<span title="Moedas infinitas. Nada aqui vai para a conta real.">🧪 <b>Modo Teste</b></span><button type="button" data-tb="reset">Zerar</button><button type="button" data-tb="exit">Sair</button>';
+  document.body.appendChild(b);
+  b.addEventListener('click',e=>{const x=e.target.closest('[data-tb]');if(!x)return;
+    if(x.dataset.tb==='exit')testExit();
+    else if(x.dataset.tb==='reset'){if(b.dataset.arm!=='1'){b.dataset.arm='1';x.textContent='Zerar tudo?';setTimeout(()=>{b.dataset.arm='';x.textContent='Zerar'},3500);return}try{window.TEST_RESET&&window.TEST_RESET()}catch(er){}location.hash='#jogos';location.reload()}})}
+// Basketball Friends: palpites dos bots (vencedor pela chance de vitória de cada um, margem, Ficha de Ouro) nos últimos 21 dias e nos próximos jogos
+function testBotsBF(){
+  if(!window.TESTMODE||!BF.ok||!BF.db)return;const now=Date.now(),hj=todayBR(),d0=addD(hj,-21),bias=[0,.08,-.1,.18,-.2];
+  tbIds().forEach((u,bi)=>{const P=(BF.picks||{})[u]||{},R=P.r||{},up={};
+    allDates().filter(d=>d>=d0).forEach(d=>{const gs=roundGames(d);if(!gs.length)return;const have=(R[d]||{}).g||{},add={};
+      gs.forEach(g=>{if(have[g.k])return;let ph=.5;try{ph=winProb(g.a,g.h)/100}catch(e){}const home=Math.random()<Math.min(.95,Math.max(.05,ph+bias[bi])),w=home?g.h:g.a,zp=Math.round((home?ph:1-ph)*100);
+        const tip=g.lock||new Date(d+'T20:00:00-03:00').getTime();const o={w,zp,z:zp<50?1:0,t:Math.min(tip-6e5,now)-Math.floor(Math.random()*5*36e5),l:g.lock||0};if(Math.random()<.55)o.m=1+Math.floor(Math.random()*3);add[g.k]=o});
+      if(Object.keys(add).length){up[d]={g:add};if(!(R[d]||{}).gold&&Math.random()<.5){const ks=Object.keys(add);up[d].gold=ks[Math.floor(Math.random()*ks.length)]}}});
+    if(Object.keys(up).length)try{BF.db.doc('picks/'+u).update({r:up})}catch(e){}})}
+// Batalha: bots entram na sala do anfitrião, ficam prontos, jogam no tempo (às vezes deixam estourar) e gravam o resultado
+function tbSave(u,o){o=Object.assign({rid:'',j:0,rd:0,dk:[],mv:[],au:[],room:null,gone:0},o);o.v=Date.now();o.ts=o.v;BF.picks[u]=Object.assign({},BF.picks[u],{bt:o});try{BF.db.doc('picks/'+u).update({bt:JSON.parse(JSON.stringify(o))})}catch(e){}}
+function tbDeck(n){const P=cardPool(),out=[];for(let r=3;r>=0;r--){const L=P.filter(x=>x.r===r);for(let i=0;i<btQr(n,r)&&L.length;i++){const x=L.splice(Math.floor(Math.random()*L.length),1)[0];out.push({key:x.key,nm:x.p.n,k:x.k,r:x.r,p:+x.p.ppg||0,b:+x.p.rpg||0,a:+x.p.apg||0,bor:0})}}return out}
+function tbAdd(){if(!window.TESTMODE)return;const c=btCtx();if(!c||c.gone||!c.isHost||c.room.st!=='lobby')return;if(c.seats.length>=BT_MAX){toast('A sala já tem 4 jogadores.','#e8590c');return}
+  const u=tbIds().find(b=>!c.seats.includes(b)&&!btB(b).rid);if(!u)return;tbSave(u,{rid:c.rid,j:Date.now(),rd:1,dk:tbDeck(btDeck().n)});btRender(true)}
+function tbClear(){tbIds().forEach(u=>{if(btB(u).rid)tbSave(u,{})});btRender(true)}
+function tbChoose(c,g,s,u){const D=c.dk[u]||[],used=new Set();g.steps.forEach(st=>{if(st!==s&&!st.miss.length&&st.pl[u]!=null)used.add(st.pl[u])});let h=D.map((_,j)=>j).filter(j=>!used.has(j));if(!h.length)h=D.map((_,j)=>j);
+  if(s.attr==='all')return h.reduce((a,b)=>btStr(D[b])>btStr(D[a])?b:a,h[0]);if(Math.random()<.3)return h[Math.floor(Math.random()*h.length)];return h.reduce((a,b)=>btVal(D[b],s.attr)>btVal(D[a],s.attr)?b:a,h[0])}
+function tbTick(c){
+  if(!window.TESTMODE||!BF.ok)return;const now=Date.now();BT.tb=BT.tb||{};
+  tbIds().forEach(u=>{const b=btB(u);if(!b.rid)return;
+    if(!c||c.gone||b.rid!==c.rid){tbSave(u,{});return}
+    if(c.room.st==='lobby'){if(now-(b.ts||0)>BT_HB)tbSave(u,Object.assign({},b));return}
+    if(!c.seats.includes(u))return;let g;try{g=btGame(c)}catch(e){return}
+    if(g.done){if(!b.rec&&g.order){const pos=g.order.indexOf(u)+1,d0=new Date(c.room.t||now).toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'});
+      if(pos)try{BF.db.doc('picks/'+u).update({bh:{[c.rid]:{d:d0,p:pos,n:c.seats.length,s:g.score[u]||0}}})}catch(e){}tbSave(u,Object.assign({},b,{rec:1}))}return}
+    const s=g.cur;if(!s||!s.miss.includes(u))return;const key=c.rid+':'+s.i,st=BT.seen[key];if(!st)return;
+    const k2=key+':'+u;if(BT.tb[k2]==null)BT.tb[k2]=Math.random()<.12?1e12:1500+Math.random()*8000;if(now<st+BT.tb[k2])return;
+    const mv=(b.mv||[]).slice();while(mv.length<s.i)mv.push(-1);mv[s.i]=tbChoose(c,g,s,u);tbSave(u,Object.assign({},b,{mv}))})}
 
 function helpScreen(k){
   if(!HELP||TOUR||!GUIDE[k]||!$('#gate').hidden&&WEB)return;
@@ -5324,7 +5398,7 @@ function tourMaybe(){
   if(gateOn||sheet||waitPrefs||(document.querySelector('.fx')&&tourTry<6)){if(tourTry<200)setTimeout(tourMaybe,1500);return}
   if(location.hash&&!['#jogos',''].includes(location.hash))location.hash='jogos';
   let ans='';try{ans=localStorage.getItem('nba-basic')||''}catch(e){}
-  if(ans)tourWelcome();else tourRun([[null,'🏀 Bem-vindo ao NBA no bolso!','Você sabe o básico do basquete?<br><small>Se não souber, começamos pelo Guia, que explica tudo do zero. Se souber, mostramos onde fica cada coisa no app.</small>','ask']],{kind:'ask'});
+  if(ans)tourWelcome();else tourRun([[null,'🏀 Bem-vindo ao Basquete no bolso!','Você sabe o básico do basquete?<br><small>Se não souber, começamos pelo Guia, que explica tudo do zero. Se souber, mostramos onde fica cada coisa no app.</small>','ask']],{kind:'ask'});
 }
 // Ganchos das primeiras vezes
 $('#fav').addEventListener('change',()=>{if(fav)expHit('a_fav')});
@@ -5359,7 +5433,7 @@ $('#tabCt').addEventListener('click',e=>{const b=e.target.closest('[data-n],[dat
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&WEB){if(Date.now()-liveAt>25000)livePoll();if(Date.now()-syncAt>5*60000)espnSync(Date.now()-syncAt>20*60000)}});
 acctUI();if(WEB){try{GUEST=localStorage.getItem('nba-guest')==='1';ACCH=localStorage.getItem('nba-acc')==='1'}catch(e){}gateRender();fbStart();pwaInit();livePoll();ghData().finally(()=>espnSync(true));setInterval(()=>espnSync(false),5*60000);setInterval(()=>espnSync(true),20*60000)}
 document.querySelectorAll('.thBtn').forEach(b=>b.addEventListener('click',()=>{theme=theme==='auto'?'light':theme==='light'?'dark':'auto';try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme();savePrefs()}));applyTheme();
-rollDay();visitMark();try{const ts=$('#tstats'),pg=$('#prog');if(ts&&pg){ts.addEventListener('click',()=>pg.click());ts.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pg.click()}})}}catch(e){}
+rollDay();visitMark();try{testUI();if(window.TESTMODE){setTimeout(()=>{try{testBotsBF()}catch(e){}},6000);setInterval(()=>{try{testBotsBF()}catch(e){}},60000)}}catch(e){}try{const ts=$('#tstats'),pg=$('#prog');if(ts&&pg){ts.addEventListener('click',()=>pg.click());ts.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pg.click()}})}}catch(e){}
 try{const hd=$('#topHd'),bt=$('#tcurt'),set=c=>{hd.classList.toggle('cur',c);bt.textContent=c?'⌄':'⌃';bt.setAttribute('aria-expanded',String(!c));const l=c?'Mostrar o topo':'Recolher o topo';bt.setAttribute('aria-label',l);bt.title=l};
   let c0=false;try{c0=localStorage.getItem('nba-curt')==='1'}catch(e){}set(c0);
   bt.addEventListener('click',()=>{const c=!hd.classList.contains('cur');set(c);try{localStorage.setItem('nba-curt',c?'1':'0')}catch(e){}expHit('a_cortina')})}catch(e){}

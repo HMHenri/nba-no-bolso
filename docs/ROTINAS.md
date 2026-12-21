@@ -1,4 +1,4 @@
-# Rotinas permanentes do NBA no bolso
+# Rotinas permanentes do Basquete no bolso
 
 Etapa 5 do "Plano de Alterações" (21/12/2026). Vale para toda mudança, sem precisar pedir de novo.
 

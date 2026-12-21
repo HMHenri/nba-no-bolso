@@ -1,8 +1,8 @@
-# NBA no bolso — Documentação técnica
+# Basquete no bolso — Documentação técnica
 
-Versão do app: **2026.12.21.9** · Atualizado em 16/12/2026
+Versão do app: **2026.12.21.10** · Atualizado em 16/12/2026
 
-Este documento explica como o NBA no bolso funciona e como montar tudo do zero, à mão ou com outra IA, **sem depender do Claude**. O histórico de versões fica em [`CHANGELOG.md`](../CHANGELOG.md).
+Este documento explica como o Basquete no bolso funciona e como montar tudo do zero, à mão ou com outra IA, **sem depender do Claude**. O histórico de versões fica em [`CHANGELOG.md`](../CHANGELOG.md).
 
 ---
 
@@ -243,6 +243,19 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
   - `cardZoom(key,src)` abre a ampliada (`.tcz`), com inclinação por `--rx/--ry` e reflexo por `--gx/--gy`.
   - Nacionalidade: `HIST[nome].c` (código ISO; `natOf`), vindo de `data/historico.json`.
 - Scripts que geram as imagens (precisam das imagens originais): `tools/cartas_molduras.py`, `tools/cartas_pecas.py` (usa `tools/comum_top.npy`), `tools/cartas_bustos.py` e `tools/cartas_bandeiras.py`.
+- Modo Teste (desde 2026.12.21.10; só o super admin, só no site):
+  - **Liga e desliga:** a chave `nba-testmode` (`'1'`/`'0'`, fora do prefixo) fica no aparelho. O script no começo do `<head>` define `window.TESTMODE` e troca `Storage.prototype.getItem/setItem/removeItem` do `localStorage` para usar o prefixo `teste:`. `TEST_RESET()` apaga só as chaves `teste:`.
+  - **Banco:** `fbStart()` não carrega o SDK do Firebase. Usa `testFirebase()`, um banco falso com `auth`, `firestore().doc/collection`, `set` com merge, `update`, `delete` e `onSnapshot`, guardado em `teste:mockdb`.
+    - Usuário falso: `teste-admin` com o e-mail do super admin.
+    - Semente: `testSeed()` cria o Testador, o grupo `gteste` e os bots `bot1`…`bot5`.
+  - **Interface:**
+    - `testUI()` (selo `#testBar`);
+    - `testEnter()`/`testExit()` (cartão `.adTest` no `adPanel`, só com `IS_SUPER`);
+    - moedas: `n.teste = 1.000.000 + gastos`.
+  - **Bots:**
+    - `testBotsBF()` (palpites, a cada 60 s);
+    - `tbAdd`/`tbClear`/`tbTick`/`tbChoose`/`tbDeck`/`tbSave`: bots da Batalha, conduzidos pelo `btTick` do próprio aparelho.
+- Nome do app (desde 2026.12.21.10): **Basquete no bolso**. Identificadores técnicos (`nba-no-bolso`, `nba-*`, Firebase, caminhos) não mudaram.
 - Dias com o app aberto (desde 2026.12.21.9):
   - `visitSet()` junta as chaves `vd_AAAAMMDD` (`EXP` e `picks.x`), as datas das horas guardadas em `EXP`/`picks.x`, as horas dos palpites (`picks.r.<dia>.g.*.t`) e os dias com jogos assistidos (`picks.w`, `nba-watch`).
   - `visitStreak()` conta os dias seguidos até hoje; o 📅 do topo mostra esse número.
@@ -290,7 +303,7 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
 - Ranking: em Temporada, `rankHTML` usa o dia mais recente (`ds[0]`), não o dia escolhido no filtro de Dia.
 - Versão das imagens (desde 2026.12.21): `IMGV` (`{tenis:2, jogadores:2}`) acrescenta `?v=N` em `img/tenis.webp` e `img/jogadores.webp` (no CSS `--faces` e `.tth` também). Suba o número sempre que trocar a imagem.
 - Tênis: na vista de lado o bico aponta para a direita (`tools/espelhar_tenis.py` confere e corrige). Rostos dos elencos: `tools/recentralizar_rostos.py` (precisa das imagens originais de elenco).
-- Tarefa agendada do Claude "Atualizar NBA no bolso" desligada em 21/12/2026; o `index.html` do repositório é mantido nas versões, e os dados ao vivo do site vêm da ESPN e do `data/*.json` (GitHub Actions).
+- Tarefa agendada do Claude "Atualizar Basquete no bolso" desligada em 21/12/2026; o `index.html` do repositório é mantido nas versões, e os dados ao vivo do site vêm da ESPN e do `data/*.json` (GitHub Actions).
 - Missões, "A fazer": `MISGO` (missão → [tela ou @bf/@me, seletor a destacar, dica]) e `misGo(k)` (classe `.cdflash`).
 - Cartas (`#v-cartas`, rota `#cartas`):
   - Constantes: `RAR` [id, nome, partes, cor], `BOXES` (preço, nº de partes, chances, mínimo garantido), `MIS` (missões), `DUPC`/`DONEC` (moedas por repetida e por carta completa), `COIN_LV`=50, `COIN_EXP`=10.
@@ -318,7 +331,7 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
 
 Enquanto o Claude estiver em uso, duas tarefas agendadas complementam o app:
 
-- **Atualizar NBA no bolso** (de hora em hora, 14h40–2h40 de Brasília): escreve textos em português, vídeos oficiais e recordes no artifact e copia o `index.html` para o GitHub.
+- **Atualizar Basquete no bolso** (de hora em hora, 14h40–2h40 de Brasília): escreve textos em português, vídeos oficiais e recordes no artifact e copia o `index.html` para o GitHub.
 - **Conferir logos e astros** (dia 1 de cada mês): avisa se algum time trocou de logo ou se há jogador sem desenho.
 
 Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action continua mantendo os dados.
