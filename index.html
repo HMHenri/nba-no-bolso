@@ -1081,63 +1081,69 @@ const T={ATL:['Atlanta Hawks','#e03a3e'],BOS:['Boston Celtics','#007a33'],BKN:['
 // [time, V, D, %, JA, casa, fora, pontos feitos, pontos sofridos, sequência, últimos 10]
 // DADOS-INICIO
 // META: carimbo e rótulos de data. dia = data (AAAA-MM-DD, Brasília) dos jogos de "hoje"; ontemDia = data (AAAA-MM-DD, EUA) da rodada de "ontem".
-const META={stamp:'Dados de quinta-feira, 17/12/2026, 00:50 (Brasília)',dia:'2026-12-16',ontemDia:'2026-12-15',hoje:'qua, 16/12',ontem:'ter, 15/12',tabela:'após os jogos já encerrados de 16/12',lideres:'média por jogo, até 15/12',nota:'Placares parciais coletados por volta das 00:50 (Brasília). Toque num jogo para ver detalhes e os pontos de cada quarto.'};
+const META={stamp:'Dados de segunda-feira, 21/12/2026, 11:35 (Brasília)',dia:'2026-12-21',ontemDia:'2026-12-20',hoje:'seg, 21/12',ontem:'dom, 20/12',tabela:'após a rodada de 20/12',lideres:'média por jogo, até 20/12',nota:'Nenhum jogo de hoje tinha começado na coleta, às 11:35 (Brasília). Toque num jogo para ver detalhes e os pontos de cada quarto.'};
 
 // EAST/WEST: [sigla, V, D, '%', 'JA', 'casa', 'fora', pontos feitos, pontos sofridos, 'W3'/'L2' sequência, 'últimos 10'], em ordem de classificação.
 // TODAY: {t:'HH:MM' (Brasília), d?:'AAAA-MM-DD' se diferente de META.dia, a:visitante, h:mandante, arena, tv, info, snap?:{a,h,txt} parcial ao vivo, fin?:{a,h} placar final, q?:[[pontos por quarto do visitante até agora],[do mandante]]}
 // YDAY: {a,h,as,hs, q:[[4 quartos do visitante],[4 do mandante]] ou null, top:['Jogador (SIG): x pts', ...], info}. Link de lances: G12[sigla do visitante].
 // VIDS: {tag:'ontem'|'copa'|'semana', k:tipo, big:texto grande, t:[siglas] ou [], ti, d, dur?, dt:'DD/MM', src:'NBA.com'|'CBS Sports'|'ESPN', u:URL oficial verificada}
 // LEAD: categoria -> {u, en (sigla em inglês), tot?, l:[[nome, sigla, valor] x5]}
-const EAST=[['BOS',19,8,'.704','-','9-2','10-6',112.6,103.2,'W7','8-2'],['PHI',18,9,'.667','1','10-5','8-4',111.3,112.3,'L4','4-6'],['MIA',17,9,'.654','1.5','10-3','7-6',118.5,116.3,'L1','7-3'],['ATL',15,10,'.600','3','6-5','9-5',114.1,112.2,'L1','6-4'],['DET',15,11,'.577','3.5','6-7','9-4',110.6,106.8,'L3','5-5'],['NYK',14,12,'.538','4.5','7-6','7-6',109.3,106.3,'W1','4-6'],['ORL',13,12,'.520','5','2-8','11-4',109.4,109.6,'L1','6-4'],['CHI',11,15,'.423','7.5','6-9','5-6',115.1,119.0,'W1','7-3'],['IND',11,15,'.423','7.5','6-6','5-8',113.9,113.8,'W2','6-4'],['CLE',11,16,'.407','8','7-8','4-8',115.4,117.7,'W1','2-8'],['TOR',10,16,'.385','8.5','5-8','5-8',111.9,111.7,'L3','4-6'],['BKN',9,17,'.346','9.5','2-9','7-8',111.2,116.7,'L1','6-4'],['WAS',9,18,'.333','10','4-8','5-10',109.1,115.9,'L3','3-7'],['CHA',8,17,'.320','10','6-8','2-9',103.0,108.5,'W3','4-6'],['MIL',5,22,'.185','14','4-10','1-12',110.0,120.6,'L4','4-6']];
-const WEST=[['SAS',23,5,'.821','-','11-3','12-2',116.8,106.5,'W6','8-2'],['LAL',19,6,'.760','2.5','9-3','10-3',117.2,111.7,'W1','6-4'],['MIN',20,7,'.741','2.5','10-4','10-3',116.0,107.2,'W2','8-2'],['HOU',19,7,'.731','3','13-2','6-5',117.8,109.7,'L2','7-3'],['MEM',19,9,'.679','4','8-6','11-3',116.2,108.9,'W3','6-4'],['DAL',15,10,'.600','6.5','9-5','6-5',113.4,111.9,'W3','7-3'],['DEN',14,10,'.583','7','5-4','8-6',115.5,115.9,'W2','5-5'],['POR',15,11,'.577','7','7-6','8-5',113.8,110.9,'L4','5-5'],['OKC',14,12,'.538','8','8-4','6-8',113.2,110.3,'W3','4-6'],['GSW',14,12,'.538','8','10-2','4-10',113.2,113.6,'L2','6-4'],['PHX',12,14,'.462','10','7-8','5-6',112.9,114.4,'W2','3-7'],['NOP',8,19,'.296','14.5','4-10','4-9',114.3,120.0,'L1','3-7'],['UTA',7,21,'.250','16','3-12','4-9',110.0,116.4,'L3','4-6'],['LAC',5,20,'.200','16.5','4-7','1-13',108.4,115.0,'L5','1-9'],['SAC',3,22,'.120','18.5','2-13','1-9',106.1,118.4,'L2','2-8']];
+const EAST=[['BOS',21,8,'.724','-','11-2','10-6',113.8,104.5,'W9','9-1'],['PHI',19,9,'.679','1.5','11-5','8-4',111.3,112.1,'W1','5-5'],['MIA',19,9,'.679','1.5','12-3','7-6',118.5,115.6,'W2','8-2'],['ATL',17,11,'.607','3.5','7-6','10-5',113.7,111.8,'L1','5-5'],['DET',16,12,'.571','4.5','7-7','9-5',111.0,107.3,'L1','4-6'],['NYK',15,13,'.536','5.5','7-6','8-7',109.4,106.6,'L1','3-7'],['ORL',14,13,'.519','6','2-8','12-5',108.4,108.7,'L1','7-3'],['TOR',12,16,'.429','8.5','7-8','5-8',111.9,111.5,'W2','5-5'],['CHI',12,16,'.429','8.5','6-9','6-7',114.7,118.9,'L1','6-4'],['IND',12,16,'.429','8.5','6-7','6-8',114.1,113.9,'W1','6-4'],['CLE',12,17,'.414','9','8-8','4-9',115.3,117.6,'W1','3-7'],['BKN',10,18,'.357','10.5','3-10','7-8',110.5,115.6,'W1','6-4'],['WAS',10,19,'.345','11','5-8','5-11',108.8,115.2,'L1','3-7'],['CHA',9,18,'.333','11','7-9','2-9',103.8,108.9,'L1','5-5'],['MIL',5,25,'.167','16.5','4-12','1-13',109.8,120.5,'L7','3-7']];
+const WEST=[['SAS',24,6,'.800','-','11-4','13-2',116.2,106.3,'W1','8-2'],['LAL',22,6,'.786','1','9-3','13-3',117.7,111.9,'W4','7-3'],['HOU',21,8,'.724','2.5','14-2','7-6',118.0,109.4,'L1','7-3'],['MIN',20,9,'.690','3.5','10-6','10-3',116.0,108.5,'L2','6-4'],['MEM',19,11,'.633','5','8-8','11-3',115.1,109.5,'L2','4-6'],['POR',17,11,'.607','6','7-6','10-5',113.8,110.4,'W2','5-5'],['DAL',16,11,'.593','6.5','10-5','6-6',113.7,111.7,'W1','6-4'],['DEN',14,12,'.538','8','5-6','8-6',115.1,116.1,'L2','4-6'],['OKC',15,13,'.536','8','8-4','7-9',113.3,110.7,'W1','5-5'],['GSW',15,13,'.536','8','10-2','5-11',113.2,113.2,'W1','5-5'],['PHX',14,14,'.500','9','7-8','7-6',112.9,113.7,'W4','5-5'],['NOP',8,22,'.267','16','4-13','4-9',113.6,119.5,'L4','2-8'],['UTA',7,23,'.233','17','3-12','4-11',110.8,117.4,'L5','4-6'],['LAC',5,22,'.185','17.5','4-8','1-14',108.9,115.7,'L7','1-9'],['SAC',4,23,'.148','18.5','2-13','2-10',106.8,118.1,'L1','2-8']];
 
 
 const TODAY=[
- {t:'21:00',a:'WAS',h:'BOS',arena:'TD Garden, Boston',tv:'ESPN (EUA)',info:'Jayson Tatum fez 36 pontos e os Celtics venceram a 7ª seguida, apesar dos 31 pontos e 19 rebotes de Anthony Davis pelos Wizards, que perderam a 3ª seguida.',fin:{a:114,h:119}},
- {t:'21:00',a:'LAC',h:'CHA',arena:'Spectrum Center, Charlotte',tv:'NBA League Pass',info:'Brandon Miller fez 23 pontos e 13 rebotes, e os Hornets venceram a 3ª seguida, a maior sequência deles na temporada. Os Clippers perderam a 5ª seguida e 12 dos últimos 13 jogos.',fin:{a:86,h:109}},
- {t:'21:00',a:'PHX',h:'DET',arena:'Little Caesars Arena, Detroit',tv:'NBA League Pass',info:'Devin Booker fez 40 pontos e os Suns venceram a 2ª seguida. Sem Cade Cunningham e Jalen Duren, os Pistons perderam a 3ª seguida.',fin:{a:120,h:108}},
- {t:'21:00',a:'GSW',h:'IND',arena:'Gainbridge Fieldhouse, Indianápolis',tv:'NBA League Pass',info:'Kelly Oubre Jr. saiu do banco e fez 33 pontos, com 8 bolas de 3, e os Pacers atropelaram os Warriors. Brandin Podziemski fez 26 por Golden State.',fin:{a:106,h:129}},
- {t:'21:00',a:'CLE',h:'ORL',arena:'Kia Center, Orlando',tv:'NBA League Pass',info:'James Harden fez 26 pontos e 7 assistências, e os Cavaliers encerraram uma sequência de 4 derrotas, um dia depois de perderem para os Spurs.',fin:{a:130,h:112}},
- {t:'21:30',a:'DAL',h:'BKN',arena:'Barclays Center, Brooklyn',tv:'NBA League Pass',info:'Cooper Flagg fez 35 pontos e 13 assistências, e os Mavericks venceram a 3ª seguida. Julius Randle fez 28 pelos Nets.',fin:{a:124,h:118}},
- {t:'21:30',a:'SAS',h:'TOR',arena:'Scotiabank Arena, Toronto',tv:'NBA League Pass',info:'Victor Wembanyama fez 26 pontos e 16 rebotes, e os Spurs (23-5) venceram a 6ª seguida, na 2ª noite seguida de jogo. Os Raptors perderam a 3ª seguida.',fin:{a:106,h:93}},
- {t:'22:00',a:'UTA',h:'CHI',arena:'United Center, Chicago',tv:'NBA League Pass',info:'Os Bulls venceram todos os quartos e golearam o Jazz. Matas Buzelis fez 19 pontos e Tre Jones deu 11 assistências; o Jazz perdeu a 3ª seguida.',fin:{a:96,h:131},q:[[30,21,20,25],[38,34,26,33]]},
- {t:'22:00',a:'MIA',h:'MEM',arena:'FedExForum, Memphis',tv:'NBA League Pass',info:'Cedric Coward fez 27 pontos e 10 rebotes, e os Grizzlies viraram no 2º tempo. Bam Adebayo fez 30 pelo Heat, que tinha vencido os últimos 3.',fin:{a:106,h:113},q:[[36,23,16,31],[29,28,23,33]]},
- {t:'22:00',a:'NYK',h:'NOP',arena:'Smoothie King Center, Nova Orleans',tv:'NBA League Pass',info:'Os Pelicans fizeram 44 pontos no 3º quarto e viraram, mas os Knicks, atuais campeões, voltaram a passar à frente no último quarto.',snap:{a:114,h:113,txt:'reta final do 4º quarto'},q:[[35,22,31,26],[23,25,44,21]]},
- {t:'22:00',a:'SAC',h:'OKC',arena:'Paycom Center, Oklahoma City',tv:'NBA League Pass',info:'Shai Gilgeous-Alexander fez 27 pontos e o Thunder venceu a 3ª seguida. Os Kings (3-22), pior campanha da NBA, perderam a 2ª seguida.',fin:{a:102,h:113}},
- {t:'22:30',a:'MIL',h:'HOU',arena:'Toyota Center, Houston',tv:'NBA League Pass',info:'Os Rockets abriram 26 pontos de vantagem no intervalo (69 a 43) e caminham para encerrar uma sequência de 2 derrotas. Os Bucks (5-22) perderam os últimos 4.',snap:{a:84,h:107,txt:'reta final do 4º quarto'}},
- {t:'23:30',a:'LAL',h:'MIN',arena:'Target Center, Minneapolis',tv:'ESPN (EUA)',info:'Duelo entre o 2º (Lakers, 19-6) e o 3º (Timberwolves, 20-7) do Oeste. Luka Dončić, cestinha da liga, era dúvida por uma contusão na panturrilha direita; ele desfalcou os Lakers nos últimos 2 jogos.',snap:{a:64,h:56,txt:'intervalo'}}
+ {t:'21:00',a:'PHI',h:'CHA',arena:'Spectrum Center, Charlotte',tv:'NBA League Pass',info:'Os 76ers (19-9), 2º colocado do Leste, visitam os Hornets (9-18), que perderam o último jogo, na prorrogação, para os Trail Blazers.'},
+ {t:'21:00',a:'NYK',h:'CLE',arena:'Rocket Arena, Cleveland',tv:'NBA League Pass',info:'Os Knicks, atuais campeões, venceram só 3 dos últimos 10 jogos. Os Cavaliers vêm da vitória sobre o Jazz, a primeira deles em casa em exatamente um mês.'},
+ {t:'21:00',a:'SAC',h:'ORL',arena:'Kia Center, Orlando',tv:'NBA League Pass',info:'Os Kings (4-23) têm a pior campanha da NBA. O Magic é forte fora de casa (12-5), mas venceu só 2 de 10 jogos em Orlando.'},
+ {t:'21:30',a:'POR',h:'BKN',arena:'Barclays Center, Brooklyn',tv:'NBA League Pass',info:'Os Trail Blazers venceram os últimos 2 e têm 10-5 fora de casa. Os Nets vêm de uma vitória apertada sobre os Wizards, por 105 a 102.'},
+ {t:'21:30',a:'CHI',h:'MIA',arena:'Kaseya Center, Miami',tv:'NBA League Pass',info:'O Heat (12-3 em casa) venceu os últimos 2, com 33 pontos de Giannis Antetokounmpo contra os Kings. Os Bulls perderam o último jogo, para os Mavericks.'},
+ {t:'22:00',a:'PHX',h:'MIN',arena:'Target Center, Minneapolis',tv:'NBA League Pass',info:'Os Suns venceram os últimos 4, o mais recente com 35 pontos de Devin Booker em Memphis. Os Timberwolves perderam os últimos 2.'},
+ {t:'22:00',a:'MEM',h:'NOP',arena:'Smoothie King Center, Nova Orleans',tv:'NBA League Pass',info:'Os Grizzlies perderam os últimos 2. Os Pelicans (8-22) perderam os últimos 4 e venceram só 2 dos últimos 10.'},
+ {t:'22:00',a:'MIL',h:'SAS',arena:'Frost Bank Center, San Antonio',tv:'NBA League Pass',info:'Os Spurs (24-6) lideram o Oeste. Os Bucks (5-25), pior campanha do Leste, perderam os últimos 7 e têm só 1 vitória fora de casa.'},
+ {t:'00:00',d:'2026-12-22',a:'IND',h:'LAL',arena:'Crypto.com Arena, Los Angeles',tv:'NBA TV (EUA)',info:'Os Lakers (22-6) venceram os últimos 4. Os Pacers jogam pela 2ª noite seguida em Los Angeles: no domingo, venceram os Clippers por 132 a 124.'},
+ {t:'00:30',d:'2026-12-22',a:'DEN',h:'LAC',arena:'Intuit Dome, Inglewood',tv:'NBA League Pass',info:'Os Nuggets perderam os últimos 2. Os Clippers (5-22) perderam os últimos 7 e venceram só 1 dos últimos 10.'}
 ];
 
 const YDAY=[
- {a:'SAS',h:'CLE',as:117,hs:113,q:[[34,31,24,28],[34,25,28,26]],top:['Victor Wembanyama (SAS): 39 pts, 12 reb, 1 ast','James Harden (CLE): 24 pts, 5 reb, 9 ast','Stephon Castle (SAS): 23 pts, 6 reb, 14 ast'],info:'Wembanyama fez 19 dos seus 39 pontos no último quarto e os Spurs venceram a 5ª seguida. Foi a primeira vitória de San Antonio sobre Cleveland desde 2022; os Cavaliers perderam a 4ª seguida.'},
- {a:'DEN',h:'POR',as:120,hs:111,q:[[24,32,34,30],[26,19,28,38]],top:['Nikola Jokić (DEN): 30 pts, 5 reb, 6 ast','Deni Avdija (POR): 25 pts, 3 reb, 6 ast','Ja Morant (POR): 21 pts, 7 reb, 4 ast'],info:'Jokić e Ja Morant foram expulsos depois de uma briga a 2:45 do fim. Sem Damian Lillard, os Trail Blazers perderam a 4ª seguida.'}
+ {a:'WAS',h:'BKN',as:102,hs:105,q:[[33,16,26,27],[28,23,28,26]],top:['Anthony Davis (WAS): 23 pts, 9 reb, 3 ast','Trey Murphy III (BKN): 22 pts, 0 reb, 2 ast','Trae Young (WAS): 21 pts, 3 reb, 9 ast'],info:'Os Nets acertaram 19 de 38 bolas de 3 e venceram um jogo com 9 trocas de liderança. Egor Demin saiu do banco com 17 pontos; os Wizards chegaram a abrir 10.'},
+ {a:'HOU',h:'TOR',as:106,hs:108,q:[[32,27,20,27],[29,22,31,26]],top:['Alperen Sengun (HOU): 26 pts, 10 reb, 7 ast','Fred VanVleet (HOU): 22 pts, 3 reb, 3 ast','Kevin Durant (HOU): 21 pts, 1 reb, 2 ast'],info:'Os Raptors tiraram uma desvantagem de 16 pontos e venceram o 3º quarto por 31 a 20. Collin Murray-Boyles teve 20 pontos e 5 tocos por Toronto; Sengun acertou uma bola de 3 no estouro do cronômetro, mas não deu para os Rockets.'},
+ {a:'PHX',h:'MEM',as:105,hs:96,q:[[22,26,34,23],[23,26,25,22]],top:['Devin Booker (PHX): 35 pts, 9 reb, 5 ast','Cedric Coward (MEM): 31 pts, 6 reb, 3 ast','Miles Bridges (PHX): 19 pts, 6 reb, 1 ast'],info:'Devin Booker fez 35 pontos sem nenhum erro de posse e os Suns venceram a 4ª seguida. Cedric Coward acertou 7 bolas de 3 pelos Grizzlies, que perderam a 2ª seguida.'},
+ {a:'UTA',h:'CLE',as:115,hs:119,q:[[33,29,28,25],[25,40,23,31]],top:['Donovan Mitchell (CLE): 28 pts, 2 reb, 4 ast','Ace Bailey (UTA): 24 pts, 4 reb, 0 ast','James Harden (CLE): 22 pts, 4 reb, 8 ast'],info:'Os Cavaliers fizeram 40 pontos no 2º quarto e conseguiram a primeira vitória em casa em exatamente um mês. O Jazz perdeu a 5ª seguida.'},
+ {a:'SAC',h:'MIA',as:107,hs:119,q:[[23,34,25,25],[36,30,29,24]],top:['Giannis Antetokounmpo (MIA): 33 pts, 10 reb, 6 ast','Bam Adebayo (MIA): 30 pts, 15 reb, 2 ast','Darius Acuff Jr. (SAC): 25 pts, 3 reb, 13 ast'],info:'Giannis Antetokounmpo fez 33 pontos, 10 rebotes e 6 tocos, e Bam Adebayo somou 30 pontos e 15 rebotes. O Heat abriu 36 a 23 no 1º quarto e chegou a liderar por 18.'},
+ {a:'OKC',h:'ATL',as:120,hs:110,q:[[29,25,37,29],[24,28,31,27]],top:['Shai Gilgeous-Alexander (OKC): 34 pts, 6 reb, 6 ast','Onyeka Okongwu (ATL): 28 pts, 10 reb, 5 ast','Jared McCain (OKC): 25 pts, 2 reb, 1 ast'],info:'Shai Gilgeous-Alexander fez 34 pontos, acertando os 10 lances livres, e o Thunder decidiu no 3º quarto (37 a 31), com uma sequência de 17 a 0 no jogo.'},
+ {a:'SAS',h:'NOP',as:109,hs:96,q:[[28,25,30,26],[28,19,18,31]],top:['Victor Wembanyama (SAS): 27 pts, 12 reb, 1 ast','Julian Champagnie (SAS): 24 pts, 9 reb, 1 ast','Devin Vassell (SAS): 21 pts, 6 reb, 5 ast'],info:'Victor Wembanyama fez 27 pontos, 12 rebotes e 4 tocos, e os Spurs (24-6) chegaram a abrir 22 pontos. Os Pelicans perderam a 4ª seguida.'},
+ {a:'DET',h:'BOS',as:115,hs:118,q:null,top:['Jayson Tatum (BOS): 35 pts, 9 reb, 4 ast','Paul George (BOS): 30 pts, 4 reb, 2 ast','Daniss Jenkins (DET): 23 pts'],info:'Jayson Tatum fez 14 dos últimos 16 pontos do time e os Celtics viraram no último quarto para vencer a 9ª seguida. Os Pistons jogaram sem Cade Cunningham e Jalen Duren.'},
+ {a:'GSW',h:'MIL',as:116,hs:101,q:[[21,26,36,33],[25,28,22,26]],top:['Stephen Curry (GSW): 31 pts, 2 reb, 6 ast','Yaxel Lendeborg (GSW): 26 pts, 6 reb, 4 ast','Gary Trent Jr. (MIL): 26 pts, 1 reb, 0 ast'],info:'Stephen Curry fez 31 pontos, com 6 bolas de 3, e os Warriors viraram com 36 a 22 no 3º quarto. Os Bucks (5-25) perderam a 7ª seguida.'},
+ {a:'IND',h:'LAC',as:132,hs:124,q:[[38,29,38,27],[35,32,31,26]],top:['Max Strus (LAC): 25 pts','Pascal Siakam (IND): 24 pts, 5 reb, 3 ast','Andrew Nembhard (IND): 21 pts, 5 reb, 10 ast'],info:'Os Pacers decidiram no 3º quarto (38 a 31), com 24 pontos de Pascal Siakam e 21 pontos e 10 assistências de Andrew Nembhard. Max Strus acertou 7 bolas de 3 pelos Clippers, que perderam a 7ª seguida.'}
 ];
 
-const G12={SAS:'https://www.nba.com/watch/video/game-recap-spurs-117-cavaliers-113-dec-15',DEN:'https://www.nba.com/watch/video/game-recap-nuggets-120-trail-blazers-111-dec-15'};
+const G12={WAS:'https://www.nba.com/watch/video/game-recap-nets-105-wizards-102?plsrc=nba&collection=2026-27-game-recaps',HOU:'https://www.nba.com/watch/video/game-recap-raptors-108-rockets-106',PHX:'https://www.nba.com/watch/video/game-recap-suns-105-grizzlies-96?plsrc=nba&collection=2026-27-game-recaps',UTA:'https://www.nba.com/game/0022600403-jazz-vs-cavaliers-cleveland-oh-12-20-2026?watch=',SAC:'https://www.nba.com/heat/game/0022600404-kings-vs-heat-miami-fl-12-20-2026/summary',OKC:'https://www.nba.com/watch/video/game-recap-thunder-120-hawks-110?plsrc=nba&collection=2026-27-game-recaps',SAS:'https://www.nba.com/game/sas-vs-nop-0022600406',DET:'https://www.nba.com/watch/video/game-recap-celtics-118-pistons-115',GSW:'https://www.nba.com/bucks/game/0022600408-warriors-vs-bucks-milwaukee-wi-12-20-2026',IND:'https://www.nba.com/game/0022600409'};
 
 // k: tipo · t: times · tag: filtro
 const VIDS=[
- {tag:'semana',k:'Melhores momentos',big:'BOOKER 40',t:['PHX','DET'],ti:'Booker faz 40 e Suns vencem em Detroit',d:'Página oficial do jogo, com os melhores momentos da vitória do Phoenix por 120 a 108.',dt:'16/12',src:'NBA.com',u:'https://www.nba.com/game/phx-vs-det-0022600370'},
- {tag:'semana',k:'Melhores momentos',big:'TATUM 36',t:['BOS','WAS'],ti:'Tatum faz 36 e Celtics vencem a 7ª seguida',d:'Anthony Davis faz 31 pontos e 19 rebotes pelos Wizards, mas Boston vence por 119 a 114.',dt:'16/12',src:'NBA.com',u:'https://www.nba.com/game/was-vs-bos-0022600368'},
- {tag:'semana',k:'Melhores momentos',big:'113–106',t:['MEM','MIA'],ti:'Coward comanda a virada dos Grizzlies sobre o Heat',d:'Cedric Coward faz 27 pontos e 10 rebotes; Bam Adebayo marca 30 por Miami.',dt:'16/12',src:'NBA.com',u:'https://www.nba.com/game/mia-vs-mem-0022600376'},
- {tag:'ontem',k:'Melhores momentos',big:'WEMBY 39',t:['SAS','CLE'],ti:'Wembanyama faz 39 e Spurs vencem a 5ª seguida',d:'Victor Wembanyama decide no último quarto e Stephon Castle dá 14 assistências na vitória por 117 a 113 em Cleveland.',dt:'15/12',src:'NBA.com',u:G12.SAS},
- {tag:'ontem',k:'Melhores momentos',big:'120–111',t:['DEN','POR'],ti:'Jokić faz 30, é expulso, e Nuggets vencem em Portland',d:'Jokić e Ja Morant são expulsos depois de uma briga no fim; os Trail Blazers perdem a 4ª seguida.',dt:'15/12',src:'NBA.com',u:G12.DEN},
- {tag:'semana',k:'Melhores momentos',big:'COWARD 44',t:['MEM','GSW'],ti:'Coward faz 44 e Grizzlies superam os 40 de Curry',d:'Recorde na carreira de Cedric Coward; Curry acerta 8 bolas de 3, mas Memphis vence por 135 a 129.',dt:'14/12',src:'NBA.com',u:'https://www.nba.com/watch/video/game-recap-grizzlies-135-warriors-129-dec-14?plsrc=nba&collection=2026-27-game-recaps'},
- {tag:'semana',k:'Melhores momentos',big:'108–106',t:['BKN','DET'],ti:'Randle decide no último segundo em Detroit',d:'Julius Randle faz 25 pontos e 11 rebotes, e os Nets vencem os Pistons.',dt:'14/12',src:'NBA.com',u:'https://www.nba.com/watch/video/game-recap-nets-108-pistons-106-dec-14'},
- {tag:'semana',k:'Melhores momentos',big:'REAVES 31',t:['LAL','NOP'],ti:'Reaves faz 31 e Lakers vencem sem Dončić',d:'Austin Reaves soma 31 pontos e 10 assistências; Walker Kessler dá 6 tocos.',dt:'14/12',src:'NBA.com',u:'https://www.nba.com/watch/video/game-recap-lakers-111-pelicans-103-dec-14'},
- {tag:'semana',k:'Melhores momentos',big:'BRIDGES 30',t:['NYK','HOU'],ti:'Bridges faz 30 e Knicks vencem em Houston',d:'Kevin Durant acerta só 9 de 29 arremessos e os Rockets perdem a 2ª seguida.',dt:'14/12',src:'NBA.com',u:'https://www.nba.com/watch/video/game-recap-knicks-113-rockets-107-dec-14'},
- {tag:'semana',k:'Melhores momentos',big:'FLAGG 35',t:['DAL','MIL'],ti:'Flagg faz 35 pontos e 11 assistências',d:'Os Mavericks fazem 40 a 24 no 3º quarto e vencem os Bucks por 119 a 104.',dt:'14/12',src:'NBA.com',u:'https://www.nba.com/watch/video/game-recap-mavericks-119-bucks-104-dec-14'},
+ {tag:'ontem',k:'Melhores momentos',big:'TATUM 35',t:['BOS','DET'],ti:'Tatum faz 35 e Celtics vencem a 9ª seguida',d:'Jayson Tatum marca 14 dos últimos 16 pontos de Boston na virada por 118 a 115 sobre os Pistons.',dt:'20/12',src:'NBA.com',u:G12.DET},
+ {tag:'ontem',k:'Final emocionante',big:'108–106',t:['TOR','HOU'],ti:'Raptors seguram os Rockets no fim',d:'Toronto tira uma desvantagem de 16 pontos e vence Houston por 2 pontos.',dt:'20/12',src:'NBA.com',u:'https://www.nba.com/watch/video/fantastic-finish-raptors-claw-past-rockets-in-sunday-showcase?plsrc=nba&collection=top-trending-videos'},
+ {tag:'ontem',k:'Melhores momentos',big:'BOOKER 35',t:['PHX','MEM'],ti:'Booker faz 35 e Suns vencem a 4ª seguida',d:'Phoenix vence o 3º quarto por 34 a 25 e bate os Grizzlies por 105 a 96 em Memphis.',dt:'20/12',src:'NBA.com',u:G12.PHX},
+ {tag:'ontem',k:'Melhores momentos',big:'SGA 34',t:['OKC','ATL'],ti:'Shai faz 34 e Thunder vence em Atlanta',d:'Jared McCain soma 25 pontos; Onyeka Okongwu faz 28 e 10 rebotes pelos Hawks.',dt:'20/12',src:'NBA.com',u:G12.OKC},
+ {tag:'ontem',k:'Melhores momentos',big:'GIANNIS 33',t:['MIA','SAC'],ti:'Giannis e Adebayo comandam o Heat',d:'Giannis faz 33 pontos, 10 rebotes e 6 tocos; Bam Adebayo soma 30 e 15 na vitória por 119 a 107.',dt:'20/12',src:'NBA.com',u:G12.SAC},
+ {tag:'ontem',k:'Melhores momentos',big:'CURRY 31',t:['GSW','MIL'],ti:'Curry faz 31 e Warriors viram em Milwaukee',d:'Golden State vence o 3º quarto por 36 a 22; os Bucks perdem a 7ª seguida.',dt:'20/12',src:'NBA.com',u:G12.GSW},
+ {tag:'ontem',k:'Melhores momentos',big:'132–124',t:['IND','LAC'],ti:'Siakam e Nembhard levam os Pacers à vitória',d:'Pascal Siakam faz 24 pontos e Andrew Nembhard tem 21 pontos e 10 assistências contra os Clippers.',dt:'20/12',src:'NBA.com',u:G12.IND},
+ {tag:'ontem',k:'Melhores momentos',big:'WEMBY 27',t:['SAS','NOP'],ti:'Wembanyama faz 27 e 12, e Spurs vencem em Nova Orleans',d:'Julian Champagnie soma 24 pontos e os Spurs vencem por 109 a 96.',dt:'20/12',src:'NBA.com',u:G12.SAS},
+ {tag:'ontem',k:'Melhores momentos',big:'MITCHELL 28',t:['CLE','UTA'],ti:'Mitchell faz 28 e Cavaliers voltam a vencer em casa',d:'Cleveland faz 40 pontos no 2º quarto e bate o Jazz por 119 a 115.',dt:'20/12',src:'NBA.com',u:G12.UTA},
+ {tag:'ontem',k:'Melhores momentos',big:'105–102',t:['BKN','WAS'],ti:'Nets acertam 19 bolas de 3 e vencem os Wizards',d:'Egor Demin sai do banco com 17 pontos; Anthony Davis faz 23 por Washington.',dt:'20/12',src:'NBA.com',u:G12.WAS},
+ {tag:'ontem',k:'Melhores momentos',big:'SENGUN 26',t:['HOU','TOR'],ti:'Sengun faz 26, 10 rebotes e 7 assistências',d:'Os Raptors vencem o 3º quarto por 31 a 20 e batem os Rockets por 108 a 106.',dt:'20/12',src:'NBA.com',u:G12.HOU},
  {tag:'copa',k:'Copa NBA',big:'94–84',t:['BOS','SAS'],ti:'Celtics campeões da Copa NBA',d:'Paul George faz 15 pontos no último quarto e Tatum é eleito MVP do torneio.',dt:'11/12',src:'NBA.com',u:'https://www.nba.com/watch/list/collection/emirates-nba-cup-2026-video'},
  {tag:'semana',k:'Coleção',big:'TOP PLAYS',t:[],ti:'Todas as jogadas do dia, enterradas e assistências',d:'A coleção oficial com a jogada, a enterrada e a assistência de cada noite.',dt:'dezembro',src:'NBA.com',u:'https://www.nba.com/watch/list/collection/top-plays'}
 ];
 
 const LEAD={
- 'Pontos':{u:'PTS',en:'PTS',l:[['Luka Dončić','LAL',35.9],['Victor Wembanyama','SAS',32.4],['Shai Gilgeous-Alexander','OKC',31.3],['Scottie Barnes','TOR',28.7],['Giannis Antetokounmpo','MIA',27.9]]},
- 'Rebotes':{u:'REB',en:'REB',l:[['Karl-Anthony Towns','NYK',13.2],['Domantas Sabonis','SAC',12.9],['Giannis Antetokounmpo','MIA',12.7],['Victor Wembanyama','SAS',12.4],['Isaiah Hartenstein','OKC',11.1]]},
- 'Assistências':{u:'AST',en:'AST',l:[['Josh Giddey','CHI',8.9],['Davion Mitchell','MIA',8.8],['Nikola Jokić','DEN',8.8],['Trae Young','WAS',8.8],['Luka Dončić','LAL',7.9]]},
- 'Roubos':{u:'ROB',en:'STL',l:[['Dyson Daniels','ATL',2.8],['Matisse Thybulle','LAL',2.3],['Cooper Flagg','DAL',2.1],['Paul George','BOS',1.9],['Luka Dončić','LAL',1.9]]},
- 'Tocos':{u:'TOC',en:'BLK',l:[['Victor Wembanyama','SAS',3.5],['Myles Turner','MIL',2.3],['Walker Kessler','LAL',2.1],['Donovan Clingan','POR',2.0],['Aday Mara','OKC',1.7]]},
- 'Bolas de 3':{u:'3PT',en:'3PM',tot:1,l:[['Luka Dončić','LAL',96],['Desmond Bane','ORL',95],['Klay Thompson','MIA',87],['Michael Porter Jr.','NOP',80],['Nickeil Alexander-Walker','ATL',78]]}
+ 'Pontos':{u:'PTS',en:'PTS',l:[['Luka Dončić','LAL',36.4],['Victor Wembanyama','SAS',32],['Shai Gilgeous-Alexander','OKC',30.7],['Scottie Barnes','TOR',28.1],['Jayson Tatum','BOS',27.4]]},
+ 'Rebotes':{u:'REB',en:'REB',l:[['Karl-Anthony Towns','NYK',13.2],['Giannis Antetokounmpo','MIA',13],['Domantas Sabonis','SAC',13],['Victor Wembanyama','SAS',12.6],['Anthony Davis','WAS',11.2]]},
+ 'Assistências':{u:'AST',en:'AST',l:[['Trae Young','WAS',8.9],['Davion Mitchell','MIA',8.9],['Nikola Jokić','DEN',8.7],['Josh Giddey','CHI',8.7],['Luka Dončić','LAL',7.8]]},
+ 'Roubos':{u:'ROB',en:'STL',l:[['Dyson Daniels','ATL',2.9],['Matisse Thybulle','LAL',2.3],['Cooper Flagg','DAL',2.2],['Paul George','BOS',2],['Luka Dončić','LAL',1.8]]},
+ 'Tocos':{u:'TOC',en:'BLK',l:[['Victor Wembanyama','SAS',3.7],['Walker Kessler','LAL',2.2],['Donovan Clingan','POR',2],['Aday Mara','OKC',1.7],['Daniel Gafford','DAL',1.5]]},
+ 'Bolas de 3':{u:'3PT',en:'3PM',tot:1,l:[['Luka Dončić','LAL',110],['Desmond Bane','ORL',109],['Klay Thompson','MIA',94],['Michael Porter Jr.','NOP',87],['Nickeil Alexander-Walker','ATL',86]]}
 };
 
 // DADOS-FIM
@@ -1537,16 +1543,52 @@ const GAMES=[
 ['2026-12-16','UTA',96,'CHI',131],
 ['2026-12-16','MIA',106,'MEM',113],
 ['2026-12-16','SAC',102,'OKC',113],
+['2026-12-16','NYK',114,'NOP',113],
+['2026-12-16','MIL',111,'HOU',122],
+['2026-12-16','LAL',121,'MIN',118],
+['2026-12-17','DAL',108,'PHI',111],
+['2026-12-17','POR',108,'IND',100],
+['2026-12-17','ATL',122,'DEN',115],
+['2026-12-18','OKC',109,'CHA',121],
+['2026-12-18','NYK',105,'WAS',108],
+['2026-12-18','GSW',112,'TOR',115],
+['2026-12-18','UTA',129,'BOS',144],
+['2026-12-18','ORL',101,'BKN',97],
+['2026-12-18','CLE',109,'DET',118],
+['2026-12-18','LAC',106,'MIA',117],
+['2026-12-18','HOU',131,'MEM',104],
+['2026-12-18','PHX',119,'MIL',113],
+['2026-12-18','LAL',131,'MIN',116],
+['2026-12-18','SAC',123,'NOP',112],
+['2026-12-18','CHI',111,'SAS',107],
+['2026-12-19','POR',119,'CHA',108,'OT'],
+['2026-12-19','ORL',91,'ATL',99],
+['2026-12-19','CHI',107,'DAL',128],
+['2026-12-19','LAL',114,'DEN',106],
+['2026-12-20','WAS',102,'BKN',105],
+['2026-12-20','HOU',106,'TOR',108],
+['2026-12-20','PHX',105,'MEM',96],
+['2026-12-20','UTA',115,'CLE',119],
+['2026-12-20','SAC',107,'MIA',119],
+['2026-12-20','OKC',120,'ATL',110],
+['2026-12-20','SAS',109,'NOP',96],
+['2026-12-20','DET',115,'BOS',118],
+['2026-12-20','GSW',116,'MIL',101],
+['2026-12-20','IND',132,'LAC',124],
 ];
 // JOGOS-FIM
 
 // CESTINHAS-INICIO: maiores pontuadores de cada rodada (chave = data AAAA-MM-DD dos EUA; só as 14 mais recentes).
 // l: [nome, time, adversário, pts, reb, ast] em ordem de pontos (reb/ast null se não souber). p:1 = lista parcial (só os destaques de cada jogo).
 const CEST={
- '2026-12-16':{p:1,l:[['Devin Booker','PHX','DET',40,4,4],['Jayson Tatum','BOS','WAS',36,7,6],['Cooper Flagg','DAL','BKN',35,7,13],['Kelly Oubre Jr.','IND','GSW',33,2,1],['Anthony Davis','WAS','BOS',31,19,3],['Bam Adebayo','MIA','MEM',30,null,null],['Dillon Brooks','PHX','DET',28,3,1],['Julius Randle','BKN','DAL',28,5,3],['Shai Gilgeous-Alexander','OKC','SAC',27,null,null],['Cedric Coward','MEM','MIA',27,10,4]]},
+ '2026-12-20':{l:[['Devin Booker','PHX','MEM',35,9,5],['Jayson Tatum','BOS','DET',35,9,4],['Shai Gilgeous-Alexander','OKC','ATL',34,6,6],['Giannis Antetokounmpo','MIA','SAC',33,10,6],['Cedric Coward','MEM','PHX',31,6,3],['Stephen Curry','GSW','MIL',31,2,6],['Bam Adebayo','MIA','SAC',30,15,2],['Paul George','BOS','DET',30,4,2],['Donovan Mitchell','CLE','UTA',28,2,4],['Onyeka Okongwu','ATL','OKC',28,10,5]]},
+ '2026-12-19':{l:[['Cooper Flagg','DAL','CHI',48,7,8],['Ja Morant','POR','CHA',31,3,7],['Coby White','CHA','POR',30,1,4],['Jamal Murray','DEN','LAL',29,7,10],['Naz Reid','CHA','POR',28,8,3],['Austin Reaves','LAL','DEN',27,4,8],['Quentin Grimes','LAL','DEN',25,3,7],['Nickeil Alexander-Walker','ATL','ORL',24,7,6],['Toumani Camara','POR','CHA',23,3,2],['Tre Jones','CHI','DAL',23,1,5]]},
+ '2026-12-18':{l:[['Jalen Suggs','ORL','BKN',45,7,7],['Luka Dončić','LAL','MIN',42,7,11],['Jayson Tatum','BOS','UTA',35,6,11],['Austin Reaves','LAL','MIN',35,7,8],['Devin Booker','PHX','MIL',34,7,6],['Immanuel Quickley','TOR','GSW',30,1,6],['Giannis Antetokounmpo','MIA','LAC',30,14,6],['Grayson Allen','CHA','OKC',28,1,4],['Jalen Brunson','NYK','WAS',28,1,4],['LaMelo Ball','MIN','LAL',28,3,8]]},
+ '2026-12-17':{l:[['Jamal Murray','DEN','ATL',33,5,10],['Nickeil Alexander-Walker','ATL','DEN',32,4,4],['Tyrese Maxey','PHI','DAL',31,2,4],['Joel Embiid','PHI','DAL',30,3,1],['Nikola Jokić','DEN','ATL',29,11,9],['Santi Aldama','DAL','PHI',23,9,5],['Deni Avdija','POR','IND',22,10,7],['Aaron Nesmith','IND','POR',22,2,1],['Ja Morant','POR','IND',21,5,13],['LeBron James','PHI','DAL',21,7,6]]},
+ '2026-12-16':{l:[['Luka Dončić','LAL','MIN',42,4,4],['Devin Booker','PHX','DET',40,4,4],['Jayson Tatum','BOS','WAS',36,7,6],['Cooper Flagg','DAL','BKN',35,7,13],['Austin Reaves','LAL','MIN',35,10,4],['Kelly Oubre Jr.','IND','GSW',33,2,1],['Anthony Davis','WAS','BOS',31,19,3],['Bam Adebayo','MIA','MEM',30,5,1],['Dillon Brooks','PHX','DET',28,3,1],['Julius Randle','BKN','DAL',28,5,3]]},
  '2026-12-15':{l:[['Victor Wembanyama','SAS','CLE',39,12,1],['Nikola Jokić','DEN','POR',30,5,6],['Deni Avdija','POR','DEN',25,3,6],['James Harden','CLE','SAS',24,5,9],['Stephon Castle','SAS','CLE',23,6,14],['Donovan Mitchell','CLE','SAS',23,6,7],['Ja Morant','POR','DEN',21,7,4],['Jamal Murray','DEN','POR',20,2,2],['DeMar DeRozan','DEN','POR',17,4,1],['Devin Vassell','SAS','CLE',16,2,0]]},
- '2026-12-14':{l:[['Cedric Coward','MEM','GSW',44,6,6],['Stephen Curry','GSW','MEM',40,4,3],['Cooper Flagg','DAL','MIL',35,7,11],['Norman Powell','CHI','MIA',34,3,2],['Devin Booker','PHX','ATL',33,1,2],['Austin Reaves','LAL','NOP',31,3,10],['Mikal Bridges','NYK','HOU',30,3,3],['Bam Adebayo','MIA','CHI',30,7,1],['Scottie Barnes','TOR','CHA',29,6,6],['LaMelo Ball','MIN','UTA',29,4,7]]},
- '2026-12-13':{l:[['Victor Wembanyama','SAS','LAC',46,15,8],['Darius Acuff Jr.','SAC','NOP',36,5,5],['Jayson Tatum','BOS','BKN',36,6,11],['Aaron Nesmith','IND','DET',32,6,3],['Shai Gilgeous-Alexander','OKC','TOR',32,1,4],['Amen Thompson','HOU','CHI',31,7,1],['Ivica Zubac','IND','DET',28,16,3],['Michael Porter Jr.','NOP','SAC',28,7,1],['Darius Garland','LAC','SAS',28,4,7],['Kevin Durant','HOU','CHI',26,3,6]]},
+ '2026-12-14':{l:[['Cedric Coward','MEM','GSW',44,6,6],['Stephen Curry','GSW','MEM',40,4,3],['Cooper Flagg','DAL','MIL',35,7,11],['Norman Powell','CHI','MIA',34,3,2],['Devin Booker','PHX','ATL',33,1,2],['Austin Reaves','LAL','NOP',31,3,10],['Bam Adebayo','MIA','CHI',30,7,1],['Mikal Bridges','NYK','HOU',30,3,3],['Scottie Barnes','TOR','CHA',29,6,6],['LaMelo Ball','MIN','UTA',29,4,7]]},
+ '2026-12-13':{l:[['Victor Wembanyama','SAS','LAC',46,15,8],['Jayson Tatum','BOS','BKN',36,6,11],['Darius Acuff Jr.','SAC','NOP',36,5,5],['Shai Gilgeous-Alexander','OKC','TOR',32,1,4],['Aaron Nesmith','IND','DET',32,6,3],['Amen Thompson','HOU','CHI',31,7,1],['Ivica Zubac','IND','DET',28,16,3],['Darius Garland','LAC','SAS',28,4,7],['Michael Porter Jr.','NOP','SAC',28,7,1],['Julius Randle','BKN','BOS',26,8,4]]},
  '2026-12-12':{l:[['Donovan Mitchell','CLE','GSW',38,4,4],['Brice Sensabaugh','UTA','DEN',35,9,0],['Jamal Murray','DEN','UTA',31,5,4],['Tyrese Maxey','PHI','ORL',29,1,2],['Bones Hyland','MIN','PHX',28,5,6],['Dillon Brooks','PHX','MIN',28,4,1],['Yaxel Lendeborg','GSW','CLE',27,7,9],['Miles Bridges','PHX','MIN',26,6,2],['Brandin Podziemski','GSW','CLE',25,6,6],['Deni Avdija','POR','ATL',25,8,11]]}
 };
 
@@ -1587,48 +1629,6 @@ times:[['18','títulos da NBA','Boston Celtics, o maior campeão. Os Lakers têm
 // SEMANA-INICIO: programação dos próximos dias: [data AAAA-MM-DD (EUA), 'HH:MM' (Brasília), visitante, mandante, 1 se começa depois da meia-noite em Brasília].
 // Só a atualização das 14:40 reescreve este trecho.
 const WEEK=[
-['2026-12-16','21:00','WAS','BOS'],
-['2026-12-16','21:00','LAC','CHA'],
-['2026-12-16','21:00','PHX','DET'],
-['2026-12-16','21:00','GSW','IND'],
-['2026-12-16','21:00','CLE','ORL'],
-['2026-12-16','21:30','DAL','BKN'],
-['2026-12-16','21:30','SAS','TOR'],
-['2026-12-16','22:00','UTA','CHI'],
-['2026-12-16','22:00','MIA','MEM'],
-['2026-12-16','22:00','NYK','NOP'],
-['2026-12-16','22:00','SAC','OKC'],
-['2026-12-16','22:30','MIL','HOU'],
-['2026-12-16','23:30','LAL','MIN'],
-['2026-12-17','21:00','POR','IND'],
-['2026-12-17','21:00','DAL','PHI'],
-['2026-12-17','23:00','ATL','DEN'],
-['2026-12-18','21:00','OKC','CHA'],
-['2026-12-18','21:00','GSW','TOR'],
-['2026-12-18','21:00','NYK','WAS'],
-['2026-12-18','21:30','UTA','BOS'],
-['2026-12-18','21:30','ORL','BKN'],
-['2026-12-18','21:30','CLE','DET'],
-['2026-12-18','22:00','HOU','MEM'],
-['2026-12-18','22:00','LAC','MIA'],
-['2026-12-18','22:00','PHX','MIL'],
-['2026-12-18','22:00','LAL','MIN'],
-['2026-12-18','22:00','SAC','NOP'],
-['2026-12-18','22:00','CHI','SAS'],
-['2026-12-19','20:00','POR','CHA'],
-['2026-12-19','21:00','ORL','ATL'],
-['2026-12-19','22:00','CHI','DAL'],
-['2026-12-19','23:00','LAL','DEN'],
-['2026-12-20','17:00','WAS','BKN'],
-['2026-12-20','17:30','HOU','TOR'],
-['2026-12-20','18:00','PHX','MEM'],
-['2026-12-20','20:00','UTA','CLE'],
-['2026-12-20','20:00','SAC','MIA'],
-['2026-12-20','21:00','OKC','ATL'],
-['2026-12-20','21:00','SAS','NOP'],
-['2026-12-20','22:00','DET','BOS'],
-['2026-12-20','22:00','GSW','MIL'],
-['2026-12-20','00:00','IND','LAC',1],
 ['2026-12-21','21:00','PHI','CHA'],
 ['2026-12-21','21:00','NYK','CLE'],
 ['2026-12-21','21:00','SAC','ORL'],
@@ -1643,10 +1643,10 @@ const WEEK=[
 ['2026-12-22','22:00','DET','OKC'],
 ['2026-12-22','00:30','DAL','GSW',1],
 ['2026-12-23','21:00','DET','ATL'],
-['2026-12-23','21:00','CLE','WAS'],
 ['2026-12-23','21:00','CHA','ORL'],
-['2026-12-23','21:30','SAS','BKN'],
+['2026-12-23','21:00','CLE','WAS'],
 ['2026-12-23','21:30','POR','BOS'],
+['2026-12-23','21:30','SAS','BKN'],
 ['2026-12-23','21:30','CHI','MIA'],
 ['2026-12-23','21:30','UTA','NYK'],
 ['2026-12-23','21:30','HOU','PHI'],
@@ -1657,6 +1657,35 @@ const WEEK=[
 ['2026-12-23','00:00','DEN','LAL',1],
 ['2026-12-23','00:00','DAL','SAC',1],
 ['2026-12-23','00:30','GSW','LAC',1],
+['2026-12-25','14:00','SAS','NYK'],
+['2026-12-25','16:30','MIA','BOS'],
+['2026-12-25','19:00','PHI','LAL'],
+['2026-12-25','22:00','OKC','MIN'],
+['2026-12-25','00:30','DEN','GSW',1],
+['2026-12-26','15:00','POR','WAS'],
+['2026-12-26','17:30','CHA','ATL'],
+['2026-12-26','19:00','IND','UTA'],
+['2026-12-26','20:00','NOP','BKN'],
+['2026-12-26','21:00','TOR','ORL'],
+['2026-12-26','22:00','DET','CHI'],
+['2026-12-26','22:00','PHX','DAL'],
+['2026-12-26','00:30','MEM','LAC',1],
+['2026-12-27','17:30','OKC','HOU'],
+['2026-12-27','20:00','WAS','CLE'],
+['2026-12-27','20:00','CHA','MIA'],
+['2026-12-27','20:00','BKN','NYK'],
+['2026-12-27','20:00','MIL','ORL'],
+['2026-12-27','20:00','UTA','SAC'],
+['2026-12-27','21:00','POR','DET'],
+['2026-12-27','21:00','ATL','SAS'],
+['2026-12-27','22:00','IND','DEN'],
+['2026-12-27','22:30','MIN','GSW'],
+['2026-12-27','23:00','PHI','LAC'],
+['2026-12-27','23:00','MEM','LAL'],
+['2026-12-28','21:30','NOP','TOR'],
+['2026-12-28','22:00','CLE','BOS'],
+['2026-12-28','23:00','GSW','PHX'],
+['2026-12-28','00:30','MIN','DEN',1],
 ];
 // SEMANA-FIM
 
