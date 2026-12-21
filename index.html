@@ -18,6 +18,74 @@ button,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--org);outline-offset:2px}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== cartas no modelo do usuário ===== */
+.tc{position:relative;width:100%;aspect-ratio:3/4;container-type:inline-size;border-radius:4.6%/3.45%;overflow:hidden;user-select:none;-webkit-user-select:none;background:#14161a}
+.tc>*{position:absolute;margin:0}
+.tcb{inset:0;background:url("img/cartas.webp?v=1") 0 0/600% 100% no-repeat}
+.tcf{left:40.2%;top:4.46%;width:20.1%;height:10.2%;background:url("img/bandeiras.webp?v=1") no-repeat;border-radius:1px}
+.tcf0{display:grid;place-items:center;font-size:8cqw;font-style:normal;background:none}
+.tcp{left:21.1%;top:23.1%;width:57.7%;height:38.15%;background:url("img/bustos.webp?v=1") no-repeat;background-size:2300% 2200%}
+.tcp0{display:grid;place-items:center;font:800 15cqw/1 "Barlow Condensed",sans-serif;color:rgba(255,255,255,.75);font-style:normal;background:none}
+.tcn{left:13.5%;top:65.9%;width:73%;height:7.55%;display:flex;align-items:center;justify-content:center;padding:0 3%}
+.tcn span{font:800 6.4cqw/1 "Barlow Condensed",sans-serif;color:#fff;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.tlock .tcn span{color:rgba(255,255,255,.6);font-size:5.6cqw}
+.tcs{left:13.5%;top:81%;width:73%;height:7.6%;display:grid;grid-template-columns:repeat(3,1fr);column-gap:3.9%}
+.tcs b{display:grid;place-items:center;font:800 8.6cqw/1 "Barlow Condensed",sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.tr3 .tcs b,.tr3 .tcn span{color:#ffe9a8}
+.tcx{background:url("img/pecas.webp?v=1") no-repeat}
+.tcout{animation:tcout 1s .7s ease-in forwards}
+@keyframes tcout{0%{opacity:1;transform:none;filter:brightness(1)}35%{filter:brightness(1.8)}100%{opacity:0;transform:translateY(-10%) scale(1.08);filter:brightness(2)}}
+.tnew{animation:tnew .9s ease-out both}
+@keyframes tnew{0%{filter:brightness(2.2) saturate(0);transform:scale(.92)}100%{filter:none;transform:none}}
+.cdAlb{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))!important;gap:12px!important}
+.rc{cursor:pointer;border-radius:12px;outline:none}
+.rc .rcw{width:100%;max-width:200px;border-radius:9px;box-shadow:0 4px 12px rgba(0,0,0,.35);transition:transform .15s}
+.rc:hover .rcw,.rc:focus-visible .rcw{transform:translateY(-3px)}
+.rc:focus-visible .rcw{box-shadow:0 0 0 3px var(--org),0 4px 12px rgba(0,0,0,.35)}
+.rc.done .rcw{box-shadow:0 0 0 2px var(--rc),0 0 16px 2px color-mix(in srgb,var(--rc) 55%,transparent)}
+.boxit .rc .rcw{width:120px}
+/* ampliada */
+.tcz{position:fixed;inset:0;z-index:9995;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 16px 24px;background:radial-gradient(circle at 50% 40%,rgba(40,40,60,.75),rgba(5,5,10,.94));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:tczin .3s ease-out both}
+.tcz.out{animation:tczout .4s ease-in forwards}
+@keyframes tczin{from{background-color:transparent;opacity:0}to{opacity:1}}
+@keyframes tczout{to{opacity:0}}
+.tczx{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(0,0,0,.55);color:#fff;font:800 22px/1 Barlow,sans-serif;cursor:pointer;z-index:2}
+.tczx:hover,.tczx:focus-visible{background:var(--org);border-color:#fff;outline:none}
+.tczst{width:min(84vw,360px,calc((100vh - 190px)*.75));perspective:1100px}
+.tczst.anim{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tczc{position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));--gx:30%;--gy:20%}
+.tczc.anim{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.tczf,.tczb{backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4.6%/3.45%;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.tczf{position:relative}
+.tczb{position:absolute;inset:0;transform:rotateY(180deg)}
+.tczg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx) var(--gy),rgba(255,255,255,.55),rgba(255,255,255,.12) 22%,transparent 48%);mix-blend-mode:overlay}
+.tczh{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:.12;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.55) var(--gx),transparent calc(var(--gx) + 18%)),repeating-linear-gradient(115deg,rgba(255,0,120,.25) 0 6%,rgba(255,220,0,.25) 6% 12%,rgba(0,255,160,.25) 12% 18%,rgba(0,140,255,.25) 18% 24%);background-size:100% 100%,300% 300%;background-position:0 0,var(--gx) var(--gy)}
+.tczh{opacity:.05!important}.tcz.r1 .tczh{opacity:.09!important}.tcz.r2 .tczh{opacity:.13!important}.tcz.r3 .tczh{opacity:.17!important}
+.tcz.idle .tczc{animation:tczsway 5s ease-in-out infinite}
+.tcz.idle .tczg{animation:tczsheen 5s ease-in-out infinite}
+@keyframes tczsway{0%,100%{transform:rotateX(2deg) rotateY(-7deg)}50%{transform:rotateX(-2deg) rotateY(7deg)}}
+@keyframes tczsheen{0%,100%{--gx:15%;--gy:15%;background:radial-gradient(circle at 15% 15%,rgba(255,255,255,.5),rgba(255,255,255,.1) 22%,transparent 48%)}50%{background:radial-gradient(circle at 85% 70%,rgba(255,255,255,.5),rgba(255,255,255,.1) 22%,transparent 48%)}}
+.tczi{display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;text-align:center;max-width:360px}
+.tczi b{font:800 22px "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.tczi span{font-size:13px;opacity:.85}
+.tczi .tczr{opacity:1;background:var(--rc);color:#fff;border-radius:999px;padding:2px 12px;font-weight:800}
+.tcz.r0 .tczr,.tcz.r3 .tczr{color:#111}
+.tcz.rm .tczc,.tcz.rm .tczg{animation:none!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){.tcz,.tczc,.tczst{animation:none!important;transition:none!important}.tcout,.tnew{animation:none!important}.tcout{display:none}}
+/* ===== setas das roletas do Meu jogador ===== */
+.arw{display:flex;align-items:center;justify-content:center;width:100%;min-width:40px;max-width:56px;height:24px;margin:3px auto;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;padding:0;transition:background .15s,border-color .15s,color .15s,opacity .15s}
+.arw svg{width:18px;height:18px;display:block}
+.arw:hover,.arw:focus-visible{background:var(--org);border-color:var(--org);color:#fff;outline:none}
+.arw:active{transform:scale(.94)}
+.arw:disabled{opacity:.3;cursor:default;background:var(--card);border-color:var(--line);color:var(--ink)}
+/* ===== Tabela: todos os times ===== */
+.seg button#bA[aria-pressed=true]{background:linear-gradient(90deg,var(--east),var(--west));color:#fff}
+.st .cf{display:inline-block;margin-left:5px;font:800 10px/1 Barlow,sans-serif;padding:2px 5px;border-radius:5px;color:#fff;vertical-align:middle}
+.st .cf.e{background:var(--east)}.st .cf.w{background:var(--west)}
+#v-tabela.allc .legend span:nth-child(-n+2){display:none}
+#v-tabela .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#v-tabela .seg button{padding-inline:4px;font-size:14px;white-space:nowrap;letter-spacing:-.01em}
 </style>
 </head>
 <body>
@@ -106,7 +174,7 @@ header.top.tbar.v2 .tstats,header.top.tbar.v2 .tstats b,header.top.tbar.v2 .prog
       <p><b>Topo</b> · ⭐ nível com a barra até o próximo, 🔥 dias seguidos e 📺 jogos assistidos (toque para ver os níveis). Embaixo, a temporada fica fixa à esquerda e uma esteira mostra o Meu time no dia escolhido em Jogos (hoje, por padrão): jogo ou resultado, chance de vitória, ginásio e TV, último e próximo jogo, campanha, sequência, casa e fora, pontos e cestinhas. Toque na esteira para pausar e toque de novo para continuar. Ela fica girando as mesmas informações e só troca quando surge algo novo do dia (no fim da volta) ou quando você escolhe outro dia. ⭐ Meu time pinta o app nas cores do time.</p>
       <p><b>Topo</b> · seu nível com a barra e o título; embaixo 📅 dias com o app aberto, 📺 jogos assistidos, 🏆 1º lugares nos grupos, 🎯 palpites certos e 🃏 cartas completas (toque para ver os níveis); ⭐ Meu time; temporada e notícias do seu time passando. A seta ⌃ no fim do topo recolhe tudo, deixando só o nome e as notícias; ⌄ mostra de novo.</p>
       <p><b>Jogos</b> · dias da semana, jogos de hoje (toque para o placar por quarto; antes do jogo, a chance de vitória), 📺 "Assisti?" (vale XP e moedas; mais de um jogo no mesmo dia só se não forem no mesmo horário) e resultados de ontem.</p>
-      <p><b>Cartas</b> · abra a 🎁 caixa diária (grátis) e as caixas da loja para ganhar partes das cartas dos jogadores; complete cartas Comuns (3 partes), Raras (4), Épicas (5) e Lendárias (6). Moedas 🪙 vêm de tudo o que você faz, inclusive do que já tinha feito antes: palpite certo (3), margem certa (2), acerto contra a estatística (5), dia perfeito (20), 1º/2º/3º do dia no grupo (30/15/8), 1º da semana no grupo (100), jogo assistido (3), cada nível (100), nível de emblema (50), primeira vez (10), missões diárias e cartas completas. O extrato completo fica em Cartas › Regras. Emblema 🃏 Colecionador de cartas.</p>
+      <p><b>Cartas</b> · as cartas seguem os modelos de cada raridade (Comum, Rara, Épica e Lendária) com a bandeira do país do jogador no topo; as partes que faltam ficam cobertas por peças com cadeado. Toque numa carta para ampliar, com reflexo de luz. Abra a 🎁 caixa diária (grátis) e as caixas da loja para ganhar partes das cartas dos jogadores; complete cartas Comuns (3 partes), Raras (4), Épicas (5) e Lendárias (6). Moedas 🪙 vêm de tudo o que você faz, inclusive do que já tinha feito antes: palpite certo (3), margem certa (2), acerto contra a estatística (5), dia perfeito (20), 1º/2º/3º do dia no grupo (30/15/8), 1º da semana no grupo (100), jogo assistido (3), cada nível (100), nível de emblema (50), primeira vez (10), missões diárias e cartas completas. O extrato completo fica em Cartas › Regras. Emblema 🃏 Colecionador de cartas.</p>
       <p><b>Lances</b> · vídeos oficiais, com filtros. <b>Rodadas</b> · resultados, cestinhas e gráfico de um time. <b>Tabela</b> · Costa Leste e Oeste; toque num time para o elenco; Um por vez, Abrir todos e Recolher todos. <b>Líderes</b> e <b>Recordes</b> · escolha a estatística. <b>Comparar</b> · escolha time e jogador dos dois lados; Comparação da temporada (com Temporada X e Temporada Y, uma para cada jogador) ou Pontos totais da carreira (com "Todos os jogadores existentes?": Sim traz todos que já jogaram pelo time, com busca pelo nome); cartas nas cores dos times, barras com quem leva vantagem em cada estatística e 👑 coroa para o vencedor da comparação. <b>Guia</b> · índice de tópicos no topo, com regras, pontos, faltas, posições, temporada, tabela, estatísticas, termos, draft e horários, sempre com exemplos. No celular, arraste a barra de abas para ver todas.</p>
       <p><b>Meu jogador</b> · nome, número (joinha), cor do cabelo (olha para cima), rosto com 10 expressões (cada uma com a sua reação), pele (dois joinhas), 👟 30 tênis e 🏀 14 bolas (arraste; 🎲 Aleatório diário troca todo dia sem repetir), Frente/Costas/Lado, sexo, 🎲 Aleatório, penteado e som da torcida. Vitória e derrota usam o seu visual, o tênis e a bola.</p>
       <p><b>Basketball Friends</b> · grupos e convites, palpites antes do jogo, Ficha de Ouro e bônus contra a estatística, ranking por dia, semana e temporada.</p>
@@ -123,11 +191,11 @@ header.top.tbar.v2 .tstats,header.top.tbar.v2 .tstats b,header.top.tbar.v2 .prog
     <label class="swl" for="pname" style="display:block;margin-top:12px">Nome na camisa</label>
     <input id="pname" class="pname" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SEU NOME" enterkeyhint="done">
     <div class="pick2">
-      <div><div class="pl">Número</div><div class="wheelW"><div class="wheel" id="wheel" role="listbox" tabindex="0" aria-label="Número da camisa"></div></div></div>
-      <div><div class="pl">Cabelo</div><div class="wheelW"><div class="wheel" id="hwheel" role="listbox" tabindex="0" aria-label="Cor do cabelo"></div></div></div>
+      <div><div class="pl">Número</div><button type="button" class="arw" data-arw="wheel" data-d="-1" aria-label="Número anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="wheelW"><div class="wheel" id="wheel" role="listbox" tabindex="0" aria-label="Número da camisa"></div></div><button type="button" class="arw" data-arw="wheel" data-d="1" aria-label="Próximo: número"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div><div class="pl">Cabelo</div><button type="button" class="arw" data-arw="hwheel" data-d="-1" aria-label="Cor do cabelo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="wheelW"><div class="wheel" id="hwheel" role="listbox" tabindex="0" aria-label="Cor do cabelo"></div></div><button type="button" class="arw" data-arw="hwheel" data-d="1" aria-label="Próximo: cor do cabelo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       <div><div class="pl" id="pvL">&nbsp;</div><canvas id="pv" aria-label="Prévia do jogador. Toque para girar."></canvas></div>
-      <div><div class="pl">Rosto</div><div class="faces" id="faces" role="group" aria-label="Expressão do rosto"></div></div>
-      <div><div class="pl">Pele</div><div class="sw swv" id="sw" role="group" aria-label="Cor de pele"></div></div>
+      <div><div class="pl">Rosto</div><button type="button" class="arw" data-arw="faces" data-d="-1" aria-label="Rosto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="faces" id="faces" role="group" aria-label="Expressão do rosto"></div><button type="button" class="arw" data-arw="faces" data-d="1" aria-label="Próximo: rosto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div><div class="pl">Pele</div><button type="button" class="arw" data-arw="sw" data-d="-1" aria-label="Tom de pele anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sw swv" id="sw" role="group" aria-label="Cor de pele"></div><button type="button" class="arw" data-arw="sw" data-d="1" aria-label="Próximo: tom de pele"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     </div>
     <div class="lkl"><b>👟 Tênis</b><span id="shoeL"></span></div>
     <div class="hwW"><div class="hwhl" id="shoeW" role="listbox" tabindex="0" aria-label="Tênis"></div></div>
@@ -515,6 +583,7 @@ header.top.tbar .fav select{background:color-mix(in srgb,#000 35%,var(--tb-bg));
   <div class="seg" role="group" aria-label="Costa">
     <button id="bE" aria-pressed="true">Costa Leste</button>
     <button id="bW" aria-pressed="false">Costa Oeste</button>
+    <button id="bA" aria-pressed="false">Todos os times</button>
   </div>
   <div class="seg3 stmode" id="stMode" role="group" aria-label="Como abrir os times da tabela"><button type="button" data-sm="um" aria-pressed="true">☝️ Um por vez</button><button type="button" data-sm="todos" aria-pressed="false">📂 Abrir todos</button><button type="button" data-sm="nenhum" aria-pressed="false">📁 Recolher todos</button></div>
   <div class="card" style="margin-top:12px;overflow:hidden">
@@ -3648,7 +3717,7 @@ const hkey=n=>String(n||'').normalize('NFD').replace(/[^a-z0-9]/gi,'').toLowerCa
 const HAB={GS:'GSW',NY:'NYK',SA:'SAS',NO:'NOP',UTAH:'UTA',UTH:'UTA',WSH:'WAS',PHO:'PHX',BRK:'BKN',CHO:'CHA',NJ:'BKN',SEA:'OKC',NOH:'NOP',NOK:'NOP',VAN:'MEM',CHH:'CHA'};
 async function histLoad(){if(HIST||histBusy)return;histBusy=true;
   try{const j=await fetch('data/historico.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});HIST=j&&j.p?j.p:{};histUpd=j.atualizado||'';if(j.temporada)CUR_Y=+j.temporada}catch(e){HIST={}}
-  finally{histBusy=false}if($('#v-comp').classList.contains('on'))cmpUI()}
+  finally{histBusy=false}if($('#v-comp').classList.contains('on'))cmpUI();if($('#v-cartas')&&$('#v-cartas').classList.contains('on'))cardsUI()}
 // mesma lógica de scripts/historico.mjs (parseAthlete)
 function histParse(j){
   if(!j||!j.categories)return [];const cat=n=>j.categories.find(c=>c.name===n),av=cat('averages'),to=cat('totals'),mi=cat('miscellaneous');if(!av||!to)return [];
@@ -3910,13 +3979,67 @@ function openBox(t){
   cardsSave();expHit('a_caixa');bfMemo={};
   boxAnim(B,out);
 }
-// carta com as partes: as que faltam ficam cobertas
-function cardHTML(c,opt){
-  opt=opt||{};const r=c.r,N=needOf(r),k=T[c.k]?c.k:'BOS',p={n:c.nm,pos:(c.s||{}).pos||'',ppg:(c.s||{}).ppg||0,rpg:(c.s||{}).rpg||0,apg:(c.s||{}).apg||0};
-  let bands='';for(let i=0;i<N;i++)bands+='<i class="'+(i<c.n?'got':'miss')+(opt.newIdx===i?' new':'')+'" style="top:'+(i*100/N)+'%;height:'+(100/N)+'%">'+(i<c.n?'':'<b>?</b>')+'</i>';
-  return '<div class="rc r'+r+(cardDone(c)?' done':'')+'" style="--rc:'+RAR[r][3]+'"><span class="rcl">'+RAR[r][1]+' · '+Math.min(c.n,N)+'/'+N+'</span><div class="pcw">'+cmpCard(p,k,0)+'<div class="pcs">'+bands+'</div></div></div>';
+// ===== Cartas no modelo do usuário (pasta "imagens/Cartas": Layout completo e Bloqueio) =====
+// img/cartas.webp: 6 molduras de 600×800 (Comum, Rara, Épica, Lendária, Verso, Bloqueada), com o jogador de exemplo e a bandeira tirados.
+// img/pecas.webp: peças com cadeado de cada raridade, recortadas dos exemplos de bloqueio (PEC: [x,y,l,a no arquivo, x,y na carta 600×800]).
+// img/bustos.webp: cabeça e ombros de cada jogador com fundo transparente (ordem de FACE_ORD). img/bandeiras.webp: bandeiras (FLAGS).
+const PEC={"0":[[0,0,550,594,25,206],[550,0,549,295,26,470]],"1":[[1099,0,303,408,297,0],[1402,0,303,397,0,403],[1705,0,303,397,297,403]],"2":[[2008,0,305,400,295,0],[0,594,216,406,0,394],[216,594,179,406,209,394],[395,594,218,406,382,394]],"3":[[613,594,303,271,297,0],[916,594,303,273,0,264],[1219,594,303,273,297,264],[1522,594,303,270,0,530],[1825,594,303,270,297,530]]},PEC_W=2400,PEC_H=1000;
+const FLAGS=["us","ca","fr","au","rs","si","gr","de","es","hr","lt","lv","it","tr","ng","cm","ss","sd","sn","cd","cg","br","ar","do","pr","mx","bs","jm","jp","cn","il","ge","me","ba","ua","ru","cz","pl","fi","se","no","dk","nl","be","ch","at","gb","gb-eng","gb-sct","nz","ph","ve","lc","ht","eg","ml","gn","cv","ao","ga","ci","gh","ke","ug","tz","tn","ma","dz","uy","co","pa","vi","pt","ee","is","ie","mk","bg","ro","by","kz","hu","sk","tw","kr","in","lb","ir","cu","tt","bb","vc","gw","bf","td","cf","ne","mz","zw","za","sz","er","et","gm","sl","lr","bj","tg","mg","cr","gt","hn","sv","ni","bo","cl","pe","ec","py"];
+const TCV='1';
+const natOf=n=>{try{const h=HIST&&HIST[hkey(n)];return (h&&h.c)||''}catch(e){return ''}};
+function flagCss(c){const i=FLAGS.indexOf(c);if(i<0)return '';const cols=12,rows=Math.ceil(FLAGS.length/12);return 'background-position:'+((i%cols)*100/(cols-1)).toFixed(3)+'% '+(Math.floor(i/cols)*100/(rows-1)).toFixed(3)+'%;background-size:'+(cols*100)+'% '+(rows*100)+'%'}
+function bustCss(n){const i=FACE_IX[fnorm(n)];if(i==null)return '';return 'background-position:'+((i%FACE_COLS)*100/(FACE_COLS-1)).toFixed(3)+'% '+(Math.floor(i/FACE_COLS)*100/(FACE_ROWS-1)).toFixed(3)+'%'}
+function pecCss(p){const sx=p[0],sy=p[1],w=p[2],h=p[3],dx=p[4],dy=p[5];return 'left:'+(dx/6).toFixed(3)+'%;top:'+(dy/8).toFixed(3)+'%;width:'+(w/6).toFixed(3)+'%;height:'+(h/8).toFixed(3)+'%;background-size:'+(PEC_W/w*100).toFixed(3)+'% '+(PEC_H/h*100).toFixed(3)+'%;background-position:'+(sx/(PEC_W-w)*100).toFixed(3)+'% '+(sy/(PEC_H-h)*100).toFixed(3)+'%'}
+const PAISN={us:'Estados Unidos',ca:'Canadá',fr:'França',au:'Austrália',rs:'Sérvia',si:'Eslovênia',gr:'Grécia',de:'Alemanha',es:'Espanha',hr:'Croácia',lt:'Lituânia',lv:'Letônia',it:'Itália',tr:'Turquia',ng:'Nigéria',cm:'Camarões',ss:'Sudão do Sul',sd:'Sudão',sn:'Senegal',cd:'RD Congo',cg:'Congo',br:'Brasil',ar:'Argentina',do:'República Dominicana',pr:'Porto Rico',mx:'México',bs:'Bahamas',jm:'Jamaica',jp:'Japão',cn:'China',il:'Israel',ge:'Geórgia',me:'Montenegro',ba:'Bósnia',ua:'Ucrânia',ru:'Rússia',cz:'Tchéquia',pl:'Polônia',fi:'Finlândia',se:'Suécia',no:'Noruega',dk:'Dinamarca',nl:'Holanda',be:'Bélgica',ch:'Suíça',at:'Áustria',gb:'Reino Unido','gb-eng':'Inglaterra','gb-sct':'Escócia',nz:'Nova Zelândia',ph:'Filipinas',ve:'Venezuela',lc:'Santa Lúcia',ht:'Haiti',eg:'Egito',ml:'Mali',gn:'Guiné',cv:'Cabo Verde',ao:'Angola',ga:'Gabão',ci:'Costa do Marfim',gh:'Gana',ke:'Quênia',ug:'Uganda',tz:'Tanzânia',tn:'Tunísia',ma:'Marrocos',dz:'Argélia',uy:'Uruguai',co:'Colômbia',pa:'Panamá',vi:'Ilhas Virgens',pt:'Portugal',ee:'Estônia',is:'Islândia',ie:'Irlanda',mk:'Macedônia do Norte',bg:'Bulgária',ro:'Romênia',by:'Belarus',kz:'Cazaquistão',hu:'Hungria',sk:'Eslováquia',tw:'Taiwan',kr:'Coreia do Sul',in:'Índia',lb:'Líbano',ir:'Irã',cu:'Cuba',tt:'Trinidad e Tobago',bb:'Barbados',vc:'São Vicente',gw:'Guiné-Bissau',bf:'Burkina Faso',td:'Chade',cf:'Rep. Centro-Africana',ne:'Níger',mz:'Moçambique',zw:'Zimbábue',za:'África do Sul',sz:'Essuatíni',er:'Eritreia',et:'Etiópia',gm:'Gâmbia',sl:'Serra Leoa',lr:'Libéria',bj:'Benin',tg:'Togo',mg:'Madagascar',cr:'Costa Rica',gt:'Guatemala',hn:'Honduras',sv:'El Salvador',ni:'Nicarágua',bo:'Bolívia',cl:'Chile',pe:'Peru',ec:'Equador',py:'Paraguai'};
+const f1c=v=>(+v||0).toFixed(1).replace('.',',');
+// c = {r, n (partes), nm, k, s:{pos,ppg,rpg,apg}}; opt.newIdx = parte recém-ganha (0 = primeira)
+function tcard(c,opt){
+  opt=opt||{};const r=c.r,N=needOf(r),n=Math.min(c.n||0,N),nm=accName?accName(c.nm):c.nm,s=c.s||{};
+  if(!n)return '<div class="tc tlock" role="img" aria-label="Carta bloqueada de '+esc(nm)+' ('+RAR[r][1]+', 0 de '+N+' partes)"><div class="tcb" style="background-position:100% 0"></div><div class="tcn"><span>'+esc(nm)+'</span></div></div>';
+  const nat=natOf(c.nm),fc=flagCss(nat),bc=bustCss(c.nm);
+  let h='<div class="tc tr'+r+(n>=N?' tdone':'')+(opt.newIdx===0?' tnew':'')+'" role="img" aria-label="'+esc(nm)+' · carta '+RAR[r][1]+' · '+n+' de '+N+' partes'+(nat?' · '+(PAISN[nat]||nat.toUpperCase()):'')+' · '+f1c(s.ppg)+' pontos, '+f1c(s.rpg)+' rebotes e '+f1c(s.apg)+' assistências por jogo">';
+  h+='<div class="tcb" style="background-position:'+(r*20)+'% 0"></div>';
+  h+=fc?'<i class="tcf" style="'+fc+'"></i>':'<i class="tcf tcf0">🏀</i>';
+  h+=bc?'<i class="tcp" style="'+bc+'"></i>':'<i class="tcp tcp0">'+esc(ini(c.nm))+'</i>';
+  h+='<div class="tcn"><span>'+esc(nm)+'</span></div><div class="tcs"><b>'+f1c(s.ppg)+'</b><b>'+f1c(s.rpg)+'</b><b>'+f1c(s.apg)+'</b></div>';
+  (PEC[r]||[]).forEach((p,j)=>{const no=j+2,isNew=opt.newIdx===no-1;if(no>n||isNew)h+='<i class="tcx'+(isNew?' tcout':'')+'" style="'+pecCss(p)+'"></i>'});
+  return h+'</div>';
 }
-function lockedHTML(x){return '<div class="rc r'+x.r+' lock" style="--rc:'+RAR[x.r][3]+'"><span class="rcl">'+RAR[x.r][1]+' · 0/'+needOf(x.r)+'</span><div class="pcw"><div class="pcard lockc" style="--c1:#3a3a3c;--c2:#6b6b70;--fg:#fff"><div class="pcin"><div class="pctop"><span class="pcpos">?</span>'+disc(x.k)+'</div><div class="pcimg"><span class="lq">?</span></div><div class="pcnm">'+esc(accName?accName(x.p.n):x.p.n)+'</div><div class="pctm">'+esc(T[x.k][0])+'</div></div></div></div></div>'}
+const tback=()=>'<div class="tc tback" aria-hidden="true"><div class="tcb" style="background-position:80% 0"></div></div>';
+// ----- carta ampliada com reflexo de luz -----
+let tczSrc=null;
+function cardZoom(key,src){
+  const pool=cardPool(),pi=pool.find(x=>x.key===key),own=CARDS.f[key];if(!own&&!pi)return;
+  const c=own?own:{r:pi.r,n:0,nm:pi.p.n,k:pi.k,s:{pos:pi.p.pos,ppg:pi.p.ppg,rpg:pi.p.rpg,apg:pi.p.apg}};
+  const N=needOf(c.r),n=Math.min(c.n||0,N),nat=natOf(c.nm),nm=accName?accName(c.nm):c.nm;
+  document.querySelectorAll('.tcz').forEach(x=>x.remove());tczSrc=src||null;
+  const o=document.createElement('div');o.className='tcz r'+c.r+(RM?' rm':'');o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Carta de '+nm);
+  o.innerHTML='<button type="button" class="tczx" aria-label="Fechar a carta">✕</button><div class="tczst"><div class="tczc"><div class="tczf">'+tcard(c)+'<i class="tczg"></i><i class="tczh"></i></div><div class="tczb">'+tback()+'</div></div></div>'+
+    '<div class="tczi"><b>'+esc(nm)+'</b><span>'+(T[c.k]?esc(T[c.k][0]):'')+(c.s&&c.s.pos?' · '+esc(c.s.pos):'')+(nat?' · '+(PAISN[nat]||nat.toUpperCase()):'')+'</span><span class="tczr" style="--rc:'+RAR[c.r][3]+'">'+RAR[c.r][1]+' · '+n+' de '+N+' partes'+(n>=N?' · completa ✅':'')+'</span></div>';
+  document.body.appendChild(o);expHit('a_cartazoom');
+  const st=o.querySelector('.tczst'),cd=o.querySelector('.tczc'),x=o.querySelector('.tczx');
+  // entra saindo do lugar da carta no álbum, girando do verso para a frente
+  if(!RM&&src){const a=src.getBoundingClientRect(),b=st.getBoundingClientRect();
+    st.style.transform='translate('+(a.left+a.width/2-(b.left+b.width/2))+'px,'+(a.top+a.height/2-(b.top+b.height/2))+'px) scale('+(a.width/b.width)+')';
+    cd.style.transform='rotateY(180deg)';void st.offsetWidth;st.classList.add('anim');cd.classList.add('anim');st.style.transform='';cd.style.transform=''}
+  setTimeout(()=>o.classList.add('idle'),RM?0:900);
+  const tilt=e=>{if(RM)return;const r=st.getBoundingClientRect(),px=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),py=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
+    o.classList.remove('idle');cd.classList.remove('anim');cd.style.setProperty('--ry',((px-.5)*24).toFixed(2)+'deg');cd.style.setProperty('--rx',((.5-py)*18).toFixed(2)+'deg');
+    cd.style.setProperty('--gx',(px*100).toFixed(1)+'%');cd.style.setProperty('--gy',(py*100).toFixed(1)+'%');clearTimeout(o._t);o._t=setTimeout(()=>{cd.classList.add('anim');cd.style.setProperty('--rx','0deg');cd.style.setProperty('--ry','0deg');o.classList.add('idle')},1800)};
+  o.addEventListener('pointermove',tilt);o.addEventListener('pointerdown',tilt);
+  const close=()=>{if(o.dataset.c)return;o.dataset.c='1';
+    if(!RM&&tczSrc&&document.body.contains(tczSrc)){const a=tczSrc.getBoundingClientRect(),b=st.getBoundingClientRect();o.classList.add('out');st.classList.add('anim');
+      st.style.transform='translate('+(a.left+a.width/2-(b.left+b.width/2))+'px,'+(a.top+a.height/2-(b.top+b.height/2))+'px) scale('+(a.width/b.width)+')';setTimeout(()=>o.remove(),420)}else o.remove();
+    try{tczSrc&&tczSrc.focus({preventScroll:true})}catch(e){}};
+  x.addEventListener('click',close);o.addEventListener('click',e=>{if(e.target===o)close()});
+  o.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();x.focus()}});
+  setTimeout(()=>x.focus({preventScroll:true}),50);
+}
+// carta do álbum: selo da raridade + carta no modelo (toque amplia)
+function cardHTML(c,opt){opt=opt||{};const r=c.r,N=needOf(r),nm=accName?accName(c.nm):c.nm;
+  return '<div class="rc r'+r+(cardDone(c)?' done':'')+'" style="--rc:'+RAR[r][3]+'" data-ck="'+esc(cardKey(c.nm))+'" tabindex="0" role="button" aria-label="Ampliar a carta de '+esc(nm)+'"><span class="rcl">'+RAR[r][1]+' · '+Math.min(c.n,N)+'/'+N+'</span><div class="rcw">'+tcard(c,opt)+'</div></div>'}
+function lockedHTML(x){const nm=accName?accName(x.p.n):x.p.n;
+  return '<div class="rc r'+x.r+' lock" style="--rc:'+RAR[x.r][3]+'" data-ck="'+esc(x.key)+'" tabindex="0" role="button" aria-label="Ampliar a carta bloqueada de '+esc(nm)+'"><span class="rcl">'+RAR[x.r][1]+' · 0/'+needOf(x.r)+'</span><div class="rcw">'+tcard({r:x.r,n:0,nm:x.p.n,k:x.k})+'</div></div>'}
 function boxAnim(B,out){
   document.querySelectorAll('.boxov').forEach(x=>x.remove());
   const o=document.createElement('div');o.className='boxov';o.setAttribute('role','dialog');o.setAttribute('aria-label','Abrindo '+B.nm);
@@ -3966,7 +4089,8 @@ function cardsUI(){
   root.innerHTML='<div class="h2"><h2>🎁 Cartas</h2><span>'+(CARDS.opened||0)+' caixas abertas</span></div>'+h;
   root.querySelector('[data-f=show]').value=cdShow;root.querySelector('[data-f=rar]').value=cdRar;root.querySelector('[data-f=team]').value=cdTeam;
 }
-$('#v-cartas').addEventListener('click',e=>{const b=e.target.closest('[data-box],[data-mis],[data-go],[data-more]');if(!b)return;if(b.dataset.box)openBox(b.dataset.box);else if(b.dataset.mis)misClaim(b.dataset.mis);else if(b.dataset.go)misGo(b.dataset.go);else{cdLim+=48;cardsUI()}});
+$('#v-cartas').addEventListener('keydown',e=>{const c=e.target.closest('[data-ck]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();cardZoom(c.dataset.ck,c.querySelector('.tc')||c)}});
+$('#v-cartas').addEventListener('click',e=>{const ck=e.target.closest('[data-ck]');if(ck&&!e.target.closest('button')){cardZoom(ck.dataset.ck,ck.querySelector('.tc')||ck);return}const b=e.target.closest('[data-box],[data-mis],[data-go],[data-more]');if(!b)return;if(b.dataset.box)openBox(b.dataset.box);else if(b.dataset.mis)misClaim(b.dataset.mis);else if(b.dataset.go)misGo(b.dataset.go);else{cdLim+=48;cardsUI()}});
 // "A fazer": leva para a tela da missão e mostra o que fazer lá
 const MISGO={m_caixa:['','.cdDaily','Abra a caixa diária aqui embaixo.'],m_palpite:['@bf','','Escolha o vencedor em 3 jogos no Palpite do Dia.'],m_assisti:['jogos','.tvb','Toque na TV com pipoca 📺 de um jogo que já começou.'],m_comparar:['comp','.cmpF','Troque um dos jogadores para comparar.'],
   m_elenco:['tabela','#st','Toque num time da tabela para abrir o elenco.'],m_jogo:['jogos','#today .g,#yday .g','Toque num jogo para ver os detalhes.'],m_guia:['guia','.gidx','Toque num tópico do índice.'],m_lances:['lances','','Pronto! Abrir esta tela já conta.'],m_visual:['@me','','Troque o tênis ou a bola do seu jogador.']};
@@ -4003,13 +4127,16 @@ function stToggle(k){
   stModeUI();table();
 }
 function table(){try{subbarUI()}catch(e){}
-  const rows=conf==='E'?EAST:WEST;
-  $('#stTitle').textContent='Costa '+(conf==='E'?'Leste':'Oeste');
-  $('#bE').setAttribute('aria-pressed',conf==='E');$('#bW').setAttribute('aria-pressed',conf==='W');
+  // Todos os times: os 30 juntos, pelo aproveitamento (desempate: mais vitórias); JA contado em relação ao 1º da liga
+  const pc=r=>parseFloat(r[3])||((+r[1]+ +r[2])?r[1]/(+r[1]+ +r[2]):0),all=conf==='A';
+  let rows=conf==='E'?EAST:conf==='W'?WEST:[...EAST.map(r=>r.concat(['e'])),...WEST.map(r=>r.concat(['w']))].sort((a,b)=>pc(b)-pc(a)||b[1]-a[1]||a[2]-b[2]);
+  if(all){const L=rows[0];rows=rows.map((r,i)=>{const gb=((L[1]-r[1])+(r[2]-L[2]))/2,x=r.slice();x[4]=i===0||gb<=0?'-':String(gb).replace('.',',');return x})}
+  $('#stTitle').textContent=all?'Todos os times':'Costa '+(conf==='E'?'Leste':'Oeste');
+  $('#bE').setAttribute('aria-pressed',conf==='E');$('#bW').setAttribute('aria-pressed',conf==='W');$('#bA').setAttribute('aria-pressed',all);$('#v-tabela').classList.toggle('allc',all);
   $('#st tbody').innerHTML=rows.map((r,i)=>{
-    const z=i<6?'z1':i<10?'z2':'';const cut=i===5||i===9?' cut':'';const me=r[0]===fav?' me':'';
+    const z=all?'':i<6?'z1':i<10?'z2':'';const cut=!all&&(i===5||i===9)?' cut':'';const me=r[0]===fav?' me':'';
     const sq=r[9][0]==='W'?'<span class="w">V'+r[9].slice(1)+'</span>':'<span class="l">D'+r[9].slice(1)+'</span>';
-    return `<tr class="r ${z}${cut}${me}" data-k="${r[0]}" tabindex="0" aria-expanded="${stOpen.has(r[0])}"><td class="p">${i+1}</td><td><span class="tn" style="--tc:${tcol(r[0])}">${disc(r[0])}<span class="tnn">${short(r[0])}</span></span></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[4]}</td><td>${sq}</td></tr>
+    return `<tr class="r ${z}${cut}${me}" data-k="${r[0]}" tabindex="0" aria-expanded="${stOpen.has(r[0])}"><td class="p">${i+1}</td><td><span class="tn" style="--tc:${tcol(r[0])}">${disc(r[0])}<span class="tnn">${short(r[0])}</span>${all?'<span class="cf '+r[11]+'" title="Costa '+(r[11]==='e'?'Leste':'Oeste')+'">'+(r[11]==='e'?'L':'O')+'</span>':''}</span></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[4]}</td><td>${sq}</td></tr>
     <tr class="x${stOpen.has(r[0])?' on':''}" id="x-${r[0]}"><td colspan="6">${T[r[0]][0]} · aproveitamento ${r[3]} · em casa ${r[5]} · fora ${r[6]} · faz ${r[7]} e sofre ${r[8]} pontos por jogo · últimos 10: ${r[10]}${stOpen.has(r[0])?rosterHTML(r[0]):''}</td></tr>`;
   }).join('');
 }
@@ -4060,7 +4187,7 @@ function route(){
   if(ok==='rodadas')chart();
   if(ok==='admin'&&!$('#adEm'))adPanel();
   if(ok==='comp'){cmpInit();rostLoad();histLoad()}
-  if(ok==='cartas')cardsUI();if(nv==='lances')dayAct('lances');
+  if(ok==='cartas'){cardsUI();histLoad()}if(nv==='lances')dayAct('lances');
   {const a=document.querySelector('nav.tabs a[data-v="'+nv+'"]'),inr=document.querySelector('nav.tabs .in');if(a&&inr&&inr.scrollWidth>inr.clientWidth+4){const l=a.offsetLeft-inr.clientWidth/2+a.clientWidth/2;inr.scrollTo({left:Math.max(0,l),behavior:'smooth'})}}
   if(ok!=='admin'){expHit('v_'+nv);helpScreen('v_'+nv)}
 }
@@ -4073,6 +4200,7 @@ $('#st').addEventListener('click',e=>{const s=e.target.closest('[data-rs]');if(s
 $('#st').addEventListener('keydown',e=>{const r=e.target.closest('tr.r');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();stToggle(r.dataset.k)}});
 $('#bE').addEventListener('click',()=>{conf='E';table()});
 $('#bW').addEventListener('click',()=>{conf='W';table()});
+$('#bA').addEventListener('click',()=>{conf='A';table();expHit('a_todostimes')});
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;leaders()}});
 $('#vf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){vf=b.dataset.f;feed()}});
 $('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(b){dsel=b.dataset.d;rounds()}});
@@ -4088,9 +4216,21 @@ $('#rcats').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 $('#rscope').addEventListener('click',e=>{const b=e.target.closest('button');if(b){rsc=b.dataset.s;recs()}});
 recs();
 $('#wk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){wsel=b.dataset.d;week();if(wsel<=META.dia)celebrate(wsel)}});
+$('#skinBtn').addEventListener('click',()=>setTimeout(arwSync,400));
 $('#skinBtn').addEventListener('click',()=>{$('#sheet').hidden=false;swatches();saveNote();$('#pname').value=jname;bfTab(BF.tab)});
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.id==='sheetClose')$('#sheet').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').hidden=true});
+// setas ⌃/⌄: número e cabelo giram a roleta um item; rosto e pele escolhem o anterior/próximo
+function arwStep(t,d){if(t==='wheel'||t==='hwheel'){$('#'+t).scrollBy({top:d*IH,behavior:RM?'auto':'smooth'});return}
+  const el=$('#'+t),bs=[...el.querySelectorAll('button')],i=bs.findIndex(b=>b.getAttribute('aria-pressed')==='true'),nb=bs[Math.max(0,Math.min(bs.length-1,(i<0?0:i)+d))];
+  if(nb&&nb!==bs[i]){nb.click();const b2=$('#'+t).querySelector('[aria-pressed=true]');if(b2)b2.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})}setTimeout(arwSync,60)}
+function arwSync(){try{document.querySelectorAll('.arw').forEach(b=>{const t=b.dataset.arw,d=+b.dataset.d,el=$('#'+t);if(!el)return;
+  if(t==='wheel'||t==='hwheel'){const max=el.scrollHeight-el.clientHeight;b.disabled=d<0?el.scrollTop<=2:el.scrollTop>=max-2}
+  else{const bs=[...el.querySelectorAll('button')],i=bs.findIndex(x=>x.getAttribute('aria-pressed')==='true');b.disabled=d<0?i<=0:i>=bs.length-1}})}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('.arw');if(b){arwStep(b.dataset.arw,+b.dataset.d);expHit('a_setas')}});
+['wheel','hwheel'].forEach(t=>{const el=$('#'+t);if(el)el.addEventListener('scroll',()=>{clearTimeout(el._aw);el._aw=setTimeout(arwSync,120)},{passive:true})});
+$('#sw').addEventListener('click',()=>setTimeout(arwSync,60));
+$('#faces').addEventListener('click',()=>setTimeout(arwSync,60));
 $('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(b){skin=b.dataset.s;swatches();facesUI();skinIcon();savePrefs();pvReact('skin')}});
 $('#tryWin').addEventListener('click',()=>{$('#sheet').hidden=true;fireworks({demo:1})});
 $('#tryMiss').addEventListener('click',()=>{$('#sheet').hidden=true;miss({demo:1})});
@@ -4118,7 +4258,7 @@ const EXPF=[['v_jogos','Abrir a tela Jogos'],['v_lances','Abrir a tela Lances'],
  ['a_fav','Escolher o Meu time'],['a_tema','Trocar o visual'],['a_som','Ajustar o som da torcida'],['a_notif','Ativar as notificações'],['a_jogo','Abrir um jogo'],['a_assisti','Usar o "Assisti?"'],['a_dia','Ver outro dia da semana'],
  ['a_costa','Trocar de costa na Tabela'],['a_elenco','Abrir o elenco de um time'],['a_stmode','Usar Abrir todos ou Recolher todos'],['a_lider','Trocar a estatística dos Líderes'],['a_recorde','Trocar o tipo de recorde'],['a_video','Filtrar os Lances'],['a_rodada','Ver outra rodada'],['a_grafico','Ver o gráfico de outro time'],
  ['j_nome','Pôr nome na camisa'],['j_num','Escolher o número'],['j_pele','Escolher o tom de pele'],['j_cabelo','Escolher o penteado'],['j_cor','Escolher a cor do cabelo'],['j_sexo','Escolher o sexo do jogador'],['j_vista','Girar o jogador'],['j_rosto','Escolher a expressão do rosto'],['j_tenis','Escolher o tênis'],['j_bola','Escolher a bola'],['j_aleatorio','Usar o jogador aleatório'],
- ['b_grupo','Criar ou entrar num grupo'],['b_palpite','Fazer um palpite'],['b_convite','Compartilhar um convite'],['a_prog','Tocar no seu progresso, no topo'],['v_cartas','Abrir a tela Cartas'],['a_caixa','Abrir uma caixa de presente'],['a_missao','Resgatar uma missão'],['v_comp','Abrir a tela Comparar'],['a_guia','Usar o índice do Guia'],['a_comp','Comparar dois jogadores'],['a_cmpsea','Comparar outra temporada (Temporada X vs. Y)'],['a_cmptot','Comparar Pontos totais da carreira'],['a_cmpall','Ver todos os jogadores da história no Comparar'],['a_cortina','Recolher ou mostrar o topo'],['a_atualizar','Atualizar o app pela Conta'],['a_misgo','Ir direto para uma missão (A fazer)'],['g_tour','Fazer o guia de boas-vindas']];
+ ['b_grupo','Criar ou entrar num grupo'],['b_palpite','Fazer um palpite'],['b_convite','Compartilhar um convite'],['a_prog','Tocar no seu progresso, no topo'],['v_cartas','Abrir a tela Cartas'],['a_caixa','Abrir uma caixa de presente'],['a_missao','Resgatar uma missão'],['v_comp','Abrir a tela Comparar'],['a_guia','Usar o índice do Guia'],['a_comp','Comparar dois jogadores'],['a_cmpsea','Comparar outra temporada (Temporada X vs. Y)'],['a_cmptot','Comparar Pontos totais da carreira'],['a_cmpall','Ver todos os jogadores da história no Comparar'],['a_cortina','Recolher ou mostrar o topo'],['a_cartazoom','Ampliar uma carta do álbum'],['a_todostimes','Ver todos os times juntos na Tabela'],['a_setas','Usar as setas do Meu jogador'],['a_atualizar','Atualizar o app pela Conta'],['a_misgo','Ir direto para uma missão (A fazer)'],['g_tour','Fazer o guia de boas-vindas']];
 const EXPK=new Map(EXPF);const expPts=k=>k==='g_tour'?20:5;
 const tryK=k=>/^(ts|bs|cp|hs|ha|vd)_[a-z0-9]+$/.test(k);
 const expCount=(X,p)=>Object.keys(X||{}).filter(k=>EXPK.has(k)&&(!p||k.startsWith(p))).length;
@@ -4132,7 +4272,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.21.2';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.21.3';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // Versão nova: limpa caches antigos sozinho (sem sair da conta nem apagar dados) e, ao voltar para o app, confere se há versão publicada mais nova.
 async function cacheClear(){try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
   try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}}catch(e){}}
@@ -4698,11 +4838,11 @@ const GUIDE={
  v_jogos:[['#wk','📅 Dias da semana','Toque num dia para ver os jogos dele. A esteira do topo passa a mostrar o Meu time nesse dia. Em dias que já passaram, se o Meu time jogou, rola a comemoração.'],['#today','🏀 Jogos de hoje','Toque num jogo para abrir o placar por quarto. Antes de começar, aparece a chance de vitória de cada time. A TV com pipoca marca "Assisti?" e dá XP.'],['#yday','✅ Resultados de ontem','Placar final e os cestinhas de cada jogo.']],
  v_lances:[['#vf','🎬 Filtros','Escolha que tipo de vídeo quer ver.'],['#feed','📺 Vídeos oficiais','Só vídeos da NBA e dos canais oficiais dos times. Toque para assistir.']],
  v_rodadas:[['#days','🗓️ Rodadas','Escolha a rodada para ver os resultados.'],['#rlist','📋 Resultados','Todos os jogos da rodada escolhida.'],['#rcest','🔥 Cestinhas','Quem mais fez pontos na rodada.'],['#tm','📈 Gráfico do time','Escolha um time para ver os pontos dele em cada jogo da temporada.']],
- v_tabela:[['#bE','🧭 Costa Leste e Costa Oeste','Cada time disputa vaga só contra os do próprio lado. Troque de costa aqui.'],['#stMode','📂 Como abrir os times','Um por vez fecha o time anterior ao abrir outro; Abrir todos mostra o elenco de todos; Recolher todos fecha tudo.'],['#st','👆 Toque num time','Abre o elenco: jogadores, jogos, pontos, rebotes e assistências. Toque no título de uma coluna para ordenar.']],
+ v_tabela:[['#bE','🧭 Costa Leste, Costa Oeste e Todos os times','Cada time disputa vaga só contra os do próprio lado. Em Todos os times aparecem os 30 juntos pelo aproveitamento (L = Leste, O = Oeste).'],['#stMode','📂 Como abrir os times','Um por vez fecha o time anterior ao abrir outro; Abrir todos mostra o elenco de todos; Recolher todos fecha tudo.'],['#st','👆 Toque num time','Abre o elenco: jogadores, jogos, pontos, rebotes e assistências. Toque no título de uma coluna para ordenar.']],
  v_lideres:[['#cats','📊 Estatística','Escolha pontos, rebotes, assistências e outras.'],['#lead','🏆 Os melhores da temporada','Lista dos líderes da estatística escolhida, com os desenhos dos jogadores.']],
  v_recordes:[['#rcats','📜 Tipo de recorde','Escolha o tipo de pontuação.'],['#rscope','🔎 Onde vale','Troque entre os recordes disponíveis.']],
  v_guia:[['.gidx','📑 Tópicos','Toque num tópico para ir direto à explicação: regras, pontos, faltas, posições, temporada, tabela, estatísticas, termos e mais, sempre com exemplos.'],['.gtour','▶️ Tutorial do app','Já sabe o básico? Veja onde fica cada coisa no app.']],
- v_cartas:[['.cdHead','🪙 Moedas e coleção','Suas moedas e quantas cartas você já completou em cada raridade. Moedas vêm de tudo: palpites certos, ranking do dia e da semana nos grupos, jogos assistidos, níveis, emblemas, primeiras vezes e missões. Em Regras você vê o extrato.'],['.cdDaily','🎁 Caixa diária','Grátis, uma por dia: 3 partes de cartas de jogadores.'],['.cdShop','🛒 Loja','Troque moedas por caixas comum, rara ou lendária. As melhores garantem cartas mais raras.'],['.cdMis','🎯 Missões','3 por dia. Toque em "A fazer" para ir direto à tela da missão; quando cumprir, volte e toque em Resgatar.'],['.cdAlbH','🃏 Álbum','Todas as suas cartas. As partes que faltam ficam cobertas; filtre por raridade, time ou situação.']],
+ v_cartas:[['#cdAlb','🃏 Álbum','Cada carta segue o modelo da raridade: bandeira do país do jogador no topo, foto, nome e pontos, rebotes e assistências por jogo. As partes que faltam ficam cobertas por peças com cadeado. Toque numa carta para ampliar e incline o aparelho ou passe o dedo para ver o reflexo.'],['.cdHead','🪙 Moedas e coleção','Suas moedas e quantas cartas você já completou em cada raridade. Moedas vêm de tudo: palpites certos, ranking do dia e da semana nos grupos, jogos assistidos, níveis, emblemas, primeiras vezes e missões. Em Regras você vê o extrato.'],['.cdDaily','🎁 Caixa diária','Grátis, uma por dia: 3 partes de cartas de jogadores.'],['.cdShop','🛒 Loja','Troque moedas por caixas comum, rara ou lendária. As melhores garantem cartas mais raras.'],['.cdMis','🎯 Missões','3 por dia. Toque em "A fazer" para ir direto à tela da missão; quando cumprir, volte e toque em Resgatar.'],['.cdAlbH','🃏 Álbum','Todas as suas cartas. As partes que faltam ficam cobertas; filtre por raridade, time ou situação.']],
  v_comp:[['.cmpMode','📅 Tipo de comparação','Comparação da temporada (médias por jogo de uma temporada) ou Σ Pontos totais (tudo o que cada um fez na carreira).'],['.cmpAll','🏛️ Todos os jogadores existentes?','Só em Pontos totais. Sim: a lista do time traz todos que já jogaram pela franquia desde 1946-47, com uma busca pelo nome no topo da lista. Não: só o elenco atual. Cada lenda comparada conta para o emblema 🏛️ Arqueólogo.'],['.cmpF','⚖️ Escolha os jogadores','Para cada lado, o time, o jogador e a temporada: Temporada X para o jogador 1 e Temporada Y para o jogador 2. Dá para comparar anos diferentes, como um novato hoje contra um astro no ano de estreia. Cada temporada passada vista conta para o emblema 📜 Historiador.'],['#cmpCards','🃏 Cartas','Cada jogador vira uma carta colecionável nas cores do time dele.'],['#cmpTab','📊 Comparativo','Números de cada um e barras com a fatia de cada jogador. Quem vence mais estatísticas ganha a 👑 coroa na carta. Cada jogador novo comparado conta para o emblema 🔎 Olheiro.']],
  m_ct:[['#ctNav','⚙️ Sua conta','Visual (claro, escuro ou automático), Avisos, Emblemas (cada um com até 8 níveis, mais o Colecionador de emblemas), Níveis e itens e Ajuda, onde você liga ou desliga estas dicas.']],
  m_me:[['#pname','✍️ Nome na camisa','Até 12 letras.'],['#wheel','🔢 Número','A roleta mostra só os números disponíveis no seu time. Trocou? Ele faz joinha.'],['#faces','😊 Rosto','10 expressões, cada uma com a sua reação: feliz pula, triste abaixa a cabeça, bravo cruza os braços, determinado bate bola…'],['#sw','🎨 Tom de pele','Escolha um dos 6 tons.'],['#shoeW','👟 Tênis','Arraste para escolher. No 🎲 Aleatório diário ele troca de tênis todo dia, sem repetir o do dia anterior.'],['#ballW','🏀 Bola','Com uma bola escolhida, o jogador segura e usa a bola nas reações e na comemoração.'],['#rndBtn','🎲 Aleatório','Sorteia tudo de uma vez.'],['#hcats','💇 Penteado','Escolha o cabelo. A cor fica na roleta ao lado do número.']],

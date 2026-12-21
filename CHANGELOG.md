@@ -2,6 +2,24 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.21.3
+
+**Etapa 2 do plano**
+- **Cartas iguais aos modelos da pasta `imagens/Cartas`:**
+  - Molduras de cada raridade (Comum, Rara, Épica, Lendária), com o jogador de exemplo e a bandeira tirados (`img/cartas.webp`, junto com o verso e a carta bloqueada).
+  - Cada jogador entra com a foto recortada (cabeça e ombros, fundo transparente, `img/bustos.webp`), o nome na barra e PTS/REB/AST nas caixas.
+  - **Partes que faltam:** cobertas pelas peças com cadeado dos exemplos de bloqueio (`img/pecas.webp`): Comum em 3 faixas de quebra-cabeça, Rara em 4 quadrantes, Épica em 5 (1 em cima à direita + 3 embaixo), Lendária em 6 (3×2). A 1ª parte revela a peça de cima à esquerda, e as seguintes vão na ordem. Carta sem nenhuma parte = modelo "Bloqueada".
+  - Ao ganhar uma parte na caixa, a peça brilha e some.
+- **2.2 Bandeira do país no topo da carta:** a rotina diária do GitHub (`scripts/historico.mjs`) agora guarda a nacionalidade de cada jogador pela ESPN (cidadania ou país de nascimento, com correções manuais para os casos sem dado). Hoje são 499 jogadores com bandeira. As 119 bandeiras vêm do pacote aberto flag-icons (licença MIT), em `img/bandeiras.webp`.
+- **2.3 Carta ampliada:** tocar numa carta do álbum faz ela sair do lugar, girando do verso para a frente, e ocupar a tela.
+  - Passar o dedo ou o mouse inclina a carta em 3D, com reflexo de luz e um brilho holográfico mais forte nas raridades mais altas; parada, ela balança de leve.
+  - O ✕ no canto (ou Esc) fecha e volta ao mesmo lugar.
+  - Com "reduzir movimento", aparece parada.
+- **2.1 Setas no Meu jogador:** botões ⌃/⌄ desenhados acima e abaixo de Número, Cabelo, Rosto e Pele. Eles giram a roleta ou escolhem a opção anterior ou a próxima, e ficam apagados no começo e no fim da lista.
+- **2.4 Tabela › Todos os times:** os 30 times juntos, pelo aproveitamento (desempate: mais vitórias), com a costa de cada um (L/O) e "JA" contado em relação ao 1º da liga. As mesmas ações de antes funcionam: abrir o time e ver o elenco, Um por vez, Abrir todos.
+- Novas primeiras vezes: ampliar uma carta, ver todos os times, usar as setas. Guia da tela e Ajuda atualizados.
+- Nada dos dados salvos (jogos assistidos, dias, palpites, cartas, moedas) foi alterado.
+
 ## 2026.12.21.2
 
 **Etapa 1 do plano: dia atual, contas iguais, cache automático e topo novo**

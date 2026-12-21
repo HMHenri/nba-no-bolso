@@ -1,6 +1,6 @@
 # NBA no bolso — Documentação técnica
 
-Versão do app: **2026.12.21.2** · Atualizado em 16/12/2026
+Versão do app: **2026.12.21.3** · Atualizado em 16/12/2026
 
 Este documento explica como o NBA no bolso funciona e como montar tudo do zero, à mão ou com outra IA, **sem depender do Claude**. O histórico de versões fica em [`CHANGELOG.md`](../CHANGELOG.md).
 
@@ -234,6 +234,17 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
 - Topo (desde 2026.12.21.2):
   - `header.top.v2#topHd` com `.tttl`, `.tcur` (`#skinBtn`, `#prog`, `#tstats`, `.fav`), `#subbar` e `#tcurt` (cortina, classe `.cur`, aparelho `nba-curt`). CSS em `<style id="hdr2">`.
   - `progUI()` preenche `#prog` e `#tstats`; `visitMark()`/`visitDays()` contam os dias com chaves `vd_`.
+- Cartas no modelo do usuário (desde 2026.12.21.3):
+  - `tcard(c,opt)` monta a carta. Coordenadas em % da carta 600×800: bandeira 40,2/4,46/20,1/10,2; foto 21,1/23,1/57,7/38,15; nome 13,5/65,9/73/7,55; números 13,5/81/73/7,6.
+  - `img/cartas.webp`: 6 quadros de 600×800 (`background-position` = índice×20%).
+  - `img/pecas.webp`: peças; a constante `PEC[r]` = `[sx,sy,l,a,dx,dy]`, peça nº j+2.
+  - `img/bustos.webp`: 23×22 células de 160×142, ordem de `FACE_ORD`.
+  - `img/bandeiras.webp`: 12 colunas, ordem de `FLAGS`.
+  - `cardZoom(key,src)` abre a ampliada (`.tcz`), com inclinação por `--rx/--ry` e reflexo por `--gx/--gy`.
+  - Nacionalidade: `HIST[nome].c` (código ISO; `natOf`), vindo de `data/historico.json`.
+- Scripts que geram as imagens (precisam das imagens originais): `tools/cartas_molduras.py`, `tools/cartas_pecas.py` (usa `tools/comum_top.npy`), `tools/cartas_bustos.py` e `tools/cartas_bandeiras.py`.
+- Setas do Meu jogador: botões `.arw` (`data-arw` = `wheel`, `hwheel`, `faces`, `sw`), com `arwStep`/`arwSync`.
+- Tabela: `conf='A'` mostra os 30 times; a costa vai na posição 11 de cada linha.
 - Ranking: em Temporada, `rankHTML` usa o dia mais recente (`ds[0]`), não o dia escolhido no filtro de Dia.
 - Versão das imagens (desde 2026.12.21): `IMGV` (`{tenis:2, jogadores:2}`) acrescenta `?v=N` em `img/tenis.webp` e `img/jogadores.webp` (no CSS `--faces` e `.tth` também). Suba o número sempre que trocar a imagem.
 - Tênis: na vista de lado o bico aponta para a direita (`tools/espelhar_tenis.py` confere e corrige). Rostos dos elencos: `tools/recentralizar_rostos.py` (precisa das imagens originais de elenco).
