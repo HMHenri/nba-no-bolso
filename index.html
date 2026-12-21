@@ -73,6 +73,17 @@ button,select{font:inherit;color:inherit}
 .tcz.r0 .tczr,.tcz.r3 .tczr{color:#111}
 .tcz.rm .tczc,.tcz.rm .tczg{animation:none!important;transform:none!important}
 @media (prefers-reduced-motion:reduce){.tcz,.tczc,.tczst{animation:none!important;transition:none!important}.tcout,.tnew{animation:none!important}.tcout{display:none}}
+
+/* tênis e bolas: cadeado nas listas do Meu jogador e cartas no modelo */
+.hwhl button.lk{opacity:.55;filter:grayscale(.75)}
+.hwhl button .lkb{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font:800 10px/1 Barlow,sans-serif;background:rgba(0,0,0,.72);color:#fff;border-radius:999px;padding:2px 6px;white-space:nowrap;box-shadow:0 0 0 1.5px var(--rc)}
+.hwhl button.cr1{box-shadow:inset 0 -3px 0 #3b82f6}.hwhl button.cr2{box-shadow:inset 0 -3px 0 #a855f7}.hwhl button.cr3{box-shadow:inset 0 -3px 0 #f5c242}
+.hwhl button{position:relative}
+.tco{background-repeat:no-repeat}
+.tcoT{left:14%;top:30%;width:72%;height:24.3%;background-image:url("img/tenis.webp?v=2");background-size:200% 3000%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.tcoB{left:30%;top:24%;width:40%;height:30%;background-image:url("img/bolas.webp");background-size:1400% 100%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.tcs2{left:13.5%;top:78.2%;width:73%;height:10.6%;display:grid;place-items:center;background:linear-gradient(180deg,rgba(10,10,14,.92),rgba(10,10,14,.97));border-radius:4px}
+.tcs2 span{font:800 5.2cqw/1.1 "Barlow Condensed",sans-serif;color:#fff;text-align:center;padding:0 4%;letter-spacing:.03em}
 /* ===== setas das roletas do Meu jogador ===== */
 .arw{display:flex;align-items:center;justify-content:center;width:100%;min-width:40px;max-width:56px;height:24px;margin:3px auto;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;padding:0;transition:background .15s,border-color .15s,color .15s,opacity .15s}
 .arw svg{width:18px;height:18px;display:block}
@@ -174,7 +185,7 @@ header.top.tbar.v2 .tstats,header.top.tbar.v2 .tstats b,header.top.tbar.v2 .prog
       <p><b>Topo</b> · ⭐ nível com a barra até o próximo, 🔥 dias seguidos e 📺 jogos assistidos (toque para ver os níveis). Embaixo, a temporada fica fixa à esquerda e uma esteira mostra o Meu time no dia escolhido em Jogos (hoje, por padrão): jogo ou resultado, chance de vitória, ginásio e TV, último e próximo jogo, campanha, sequência, casa e fora, pontos e cestinhas. Toque na esteira para pausar e toque de novo para continuar. Ela fica girando as mesmas informações e só troca quando surge algo novo do dia (no fim da volta) ou quando você escolhe outro dia. ⭐ Meu time pinta o app nas cores do time.</p>
       <p><b>Topo</b> · seu nível com a barra e o título; embaixo 📅 dias com o app aberto, 📺 jogos assistidos, 🏆 1º lugares nos grupos, 🎯 palpites certos e 🃏 cartas completas (toque para ver os níveis); ⭐ Meu time; temporada e notícias do seu time passando. A seta ⌃ no fim do topo recolhe tudo, deixando só o nome e as notícias; ⌄ mostra de novo.</p>
       <p><b>Jogos</b> · dias da semana, jogos de hoje (toque para o placar por quarto; antes do jogo, a chance de vitória), 📺 "Assisti?" (vale XP e moedas; mais de um jogo no mesmo dia só se não forem no mesmo horário) e resultados de ontem.</p>
-      <p><b>Cartas</b> · as cartas seguem os modelos de cada raridade (Comum, Rara, Épica e Lendária) com a bandeira do país do jogador no topo; as partes que faltam ficam cobertas por peças com cadeado. Toque numa carta para ampliar, com reflexo de luz. Abra a 🎁 caixa diária (grátis) e as caixas da loja para ganhar partes das cartas dos jogadores; complete cartas Comuns (3 partes), Raras (4), Épicas (5) e Lendárias (6). Moedas 🪙 vêm de tudo o que você faz, inclusive do que já tinha feito antes: palpite certo (3), margem certa (2), acerto contra a estatística (5), dia perfeito (20), 1º/2º/3º do dia no grupo (30/15/8), 1º da semana no grupo (100), jogo assistido (3), cada nível (100), nível de emblema (50), primeira vez (10), missões diárias e cartas completas. O extrato completo fica em Cartas › Regras. Emblema 🃏 Colecionador de cartas.</p>
+      <p><b>Cartas</b> · as cartas seguem os modelos de cada raridade (Comum, Rara, Épica e Lendária) com a bandeira do país do jogador no topo; as partes que faltam ficam cobertas por peças com cadeado. Toque numa carta para ampliar, com reflexo de luz. Abra a 🎁 caixa diária (grátis) e as caixas da loja para ganhar partes das cartas dos jogadores; complete cartas Comuns (3 partes), Raras (4), Épicas (5) e Lendárias (6). Tênis e bolas também saem nas caixas (Comum a Lendária) e liberam no Meu jogador quando completos. Moedas 🪙 vêm de tudo o que você faz, inclusive do que já tinha feito antes: palpite certo (3), margem certa (2), acerto contra a estatística (5), dia perfeito (20), 1º/2º/3º do dia no grupo (30/15/8), 1º da semana no grupo (100), jogo assistido (3), cada nível (100), nível de emblema (50), primeira vez (10), missões diárias e cartas completas. O extrato completo fica em Cartas › Regras. Emblema 🃏 Colecionador de cartas.</p>
       <p><b>Lances</b> · vídeos oficiais, com filtros. <b>Rodadas</b> · resultados, cestinhas e gráfico de um time. <b>Tabela</b> · Costa Leste e Oeste; toque num time para o elenco; Um por vez, Abrir todos e Recolher todos. <b>Líderes</b> e <b>Recordes</b> · escolha a estatística. <b>Comparar</b> · escolha time e jogador dos dois lados; Comparação da temporada (com Temporada X e Temporada Y, uma para cada jogador) ou Pontos totais da carreira (com "Todos os jogadores existentes?": Sim traz todos que já jogaram pelo time, com busca pelo nome); cartas nas cores dos times, barras com quem leva vantagem em cada estatística e 👑 coroa para o vencedor da comparação. <b>Guia</b> · índice de tópicos no topo, com regras, pontos, faltas, posições, temporada, tabela, estatísticas, termos, draft e horários, sempre com exemplos. No celular, arraste a barra de abas para ver todas.</p>
       <p><b>Meu jogador</b> · nome, número (joinha), cor do cabelo (olha para cima), rosto com 10 expressões (cada uma com a sua reação), pele (dois joinhas), 👟 30 tênis e 🏀 14 bolas (arraste; 🎲 Aleatório diário troca todo dia sem repetir), Frente/Costas/Lado, sexo, 🎲 Aleatório, penteado e som da torcida. Vitória e derrota usam o seu visual, o tênis e a bola.</p>
       <p><b>Basketball Friends</b> · grupos e convites, palpites antes do jogo, Ficha de Ouro e bônus contra a estatística, ranking por dia, semana e temporada.</p>
@@ -2158,13 +2169,34 @@ function hstr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i)
 // Aleatório diário: um modelo por dia, nunca o mesmo do dia anterior (a sequência é a mesma em todos os aparelhos da conta)
 const dayMemo={};
 function dayPick(kind,n,day){
-  day=day||todayBR();const k=kind+n+SEED+day;if(dayMemo[k]!=null)return dayMemo[k];
+  day=day||todayBR();if(n<=1)return 0;const k=kind+n+SEED+day;if(dayMemo[k]!=null)return dayMemo[k];
   let d='2026-12-01',prev=-1,cur=0,i=0;
   while(d<=day&&i<4000){let v=hstr(SEED+kind+d)%n;if(v===prev)v=(v+1+hstr(d+kind)%(n-1))%n;prev=cur=v;d=addD(d,1);i++}
   return dayMemo[k]=cur;
 }
-const shoeIdx=()=>shoe==='diario'?dayPick('t',TENIS.length):Math.max(0,TENIS.findIndex(x=>x[0]===shoe));
-const ballIdx=()=>ball==='nenhuma'?-1:ball==='diario'?dayPick('b',BOLAS.length):BOLAS.findIndex(x=>x[0]===ball);
+
+// ===== Tênis e bolas nas caixas (desde 2026.12.21.4) =====
+// Cada modelo tem raridade e partes como as cartas (Comum 3, Rara 4, Épica 5, Lendária 6). Ficam em CARDS.f com chave t_<id> ou b_<id>.
+// Liberados desde o começo: Air Jordan 1 "Chicago" e a Wilson NBA Official (e "Sem bola"). Modelo novo em TENIS/BOLAS entra sozinho no sorteio.
+const COS_R={kobe6:3,aj11:3,aj12:3,aj4:2,aj3:2,foamposite:2,question:2,lebron20:2,curry11:1,kd16:1,luka2:1,freak5:1,kyrie5:1,tmac1:1,wow10:1,harden8:1,gt2:1,
+  moneyball:3,blackout:2,elite:2,lakers:2,evolution:1,vintage:1,southbeach:1,wave:1};
+const COS_START={t:'aj1',b:'wilson'},COS_P=15; // % de chance de cada parte da caixa ser de tênis/bola
+const cosR=id=>COS_R[id]||0;
+function cosList(){return TENIS.filter(t=>t[0]!==COS_START.t).map(t=>({kind:'t',id:t[0],key:'t_'+t[0],r:cosR(t[0]),nm:t[1],sub:t[2]})).concat(BOLAS.filter(b=>b[0]!==COS_START.b).map(b=>({kind:'b',id:b[0],key:'b_'+b[0],r:cosR(b[0]),nm:b[1],sub:'Bola'})))}
+const cosOwned=(kind,id)=>{if(id===COS_START[kind])return true;try{return cardDone(CARDS.f[kind+'_'+id])}catch(e){return false}};
+const cosCount=kind=>(kind==='t'?TENIS:BOLAS).filter(x=>cosOwned(kind,x[0])).length;
+function cosDraw(r){const L=cosList().filter(x=>x.r===r);if(!L.length)return null;let a=L.filter(x=>!cardDone(CARDS.f[x.key]));if(!a.length)a=L;
+  const st=a.filter(x=>CARDS.f[x.key]);if(st.length&&Math.random()<.35)a=st;return a[Math.floor(Math.random()*a.length)]}
+// compensação da troca (Etapa 3): moedas dos níveis de emblema perdidos (Colecionador de tênis, Dono da bola) + 50 por modelo já usado antes
+function cosComp(){let ts=new Set(),bs=new Set();Object.keys(EXP).forEach(k=>{if(k.startsWith('ts_'))ts.add(k);if(k.startsWith('bs_'))bs.add(k)});
+  try{if(BF.ok&&BF.uid&&BF.players[BF.uid])Object.keys(career(BF.uid).X||{}).forEach(k=>{if(k.startsWith('ts_'))ts.add(k);if(k.startsWith('bs_'))bs.add(k)})}catch(e){}
+  const tr=(id,n)=>expTier(n,BTH(id)),lost=Math.max(0,tr('colecao',ts.size)-tr('colecao',cosCount('t')))+Math.max(0,tr('bolas',bs.size)-tr('bolas',cosCount('b')));
+  return {used:ts.size+bs.size,lost,total:(ts.size+bs.size)*50+lost*COIN_LV}}
+const shoeOk=()=>TENIS.map((t,i)=>i).filter(i=>cosOwned('t',TENIS[i][0])),ballOk=()=>BOLAS.map((b,i)=>i).filter(i=>cosOwned('b',BOLAS[i][0]));
+let cosT=0;function cosLocked(kind,id){const c=CARDS.f[kind+'_'+id],r=cosR(id),N=needOf(r);clearTimeout(cosT);cosT=setTimeout(()=>toast('🔒 '+(kind==='t'?'Tênis':'Bola')+' bloqueado<small style="display:block;font-size:15px">'+RAR[r][1]+' · '+((c&&c.n)||0)+' de '+N+' partes. Ganhe as partes nas caixas da aba Cartas.</small>','#3a3a3c',{ms:3200}),120)}
+// Aleatório diário sorteia só entre os modelos liberados; modelo salvo que ainda está bloqueado mostra o inicial
+const shoeIdx=()=>{const ok=shoeOk();if(shoe==='diario')return ok[dayPick('t',ok.length)]||0;const i=TENIS.findIndex(x=>x[0]===shoe);return i>=0&&ok.includes(i)?i:Math.max(0,TENIS.findIndex(x=>x[0]===COS_START.t))};
+const ballIdx=()=>{if(ball==='nenhuma')return -1;const ok=ballOk();if(ball==='diario')return ok[dayPick('b',ok.length)]??0;const i=BOLAS.findIndex(x=>x[0]===ball);return i>=0&&ok.includes(i)?i:Math.max(0,BOLAS.findIndex(x=>x[0]===COS_START.b))};
 // imagens dos tênis (30 × frente, lado, costas) e das bolas (14), em arquivos separados
 const SPR={},IMGV={tenis:2,jogadores:2}; // subir o número quando a imagem mudar
 function sprite(k){
@@ -2691,23 +2723,25 @@ const shoeThumb=i=>'<i class="tth" style="background-position:'+(-64*.6)+'px '+(
 const ballThumb=i=>'<i class="bth" style="background-position:'+(-(i*80+1)*.5)+'px -.5px"></i>';
 function lookUI(){
   const sw=$('#shoeW'),bw=$('#ballW');if(!sw||!bw)return;
-  const ti=dayPick('t',TENIS.length),bi=dayPick('b',BOLAS.length);
-  sw.innerHTML=SHO.map(([k,nm],j)=>'<button type="button" role="option" data-shoe="'+k+'" aria-selected="'+(k===shoe)+'" aria-label="'+esc(nm)+'" title="'+esc(nm)+'">'+shoeThumb(j?j-1:ti)+(j?'':'<b class="dice">🎲</b>')+'</button>').join('');
-  bw.innerHTML=BAO.map(([k,nm],j)=>'<button type="button" role="option" data-ball="'+k+'" aria-selected="'+(k===ball)+'" aria-label="'+esc(nm)+'" title="'+esc(nm)+'">'+(j===0?'<i class="nob">🚫</i>':ballThumb(j===1?bi:j-2))+(j===1?'<b class="dice">🎲</b>':'')+'</button>').join('');
+  const so=shoeOk(),bo=ballOk(),ti=so[dayPick('t',so.length)]||0,bi=bo[dayPick('b',bo.length)]??0;
+  const lk=(kind,k)=>{if(k==='diario'||k==='nenhuma'||cosOwned(kind,k))return ['',''];const c=CARDS.f[kind+'_'+k],r=cosR(k);return [' lk','<b class="lkb" style="--rc:'+RAR[r][3]+'">🔒 '+((c&&c.n)||0)+'/'+needOf(r)+'</b>']};
+  const effS=shoe==='diario'||cosOwned('t',shoe)?shoe:COS_START.t,effB=ball==='diario'||ball==='nenhuma'||cosOwned('b',ball)?ball:COS_START.b;
+  sw.innerHTML=SHO.map(([k,nm],j)=>{const L=lk('t',k),r=k==='diario'?-1:cosR(k);return '<button type="button" role="option" class="'+L[0]+(r>=0?' cr'+r:'')+'" data-shoe="'+k+'" aria-selected="'+(k===effS)+'" aria-label="'+esc(nm)+(L[0]?' (bloqueado)':'')+'" title="'+esc(nm)+(r>=0?' · '+RAR[r][1]:'')+'">'+shoeThumb(j?j-1:ti)+(j?'':'<b class="dice">🎲</b>')+L[1]+'</button>'}).join('');
+  bw.innerHTML=BAO.map(([k,nm],j)=>{const L=lk('b',k),r=j<2?-1:cosR(k);return '<button type="button" role="option" class="'+L[0]+(r>=0?' cr'+r:'')+'" data-ball="'+k+'" aria-selected="'+(k===effB)+'" aria-label="'+esc(nm)+(L[0]?' (bloqueada)':'')+'" title="'+esc(nm)+(r>=0?' · '+RAR[r][1]:'')+'">'+(j===0?'<i class="nob">🚫</i>':ballThumb(j===1?bi:j-2))+(j===1?'<b class="dice">🎲</b>':'')+L[1]+'</button>'}).join('');
   lookLabels();
   hwCenter(sw,'[aria-selected=true]');hwCenter(bw,'[aria-selected=true]');
 }
 function lookLabels(){
   const t=TENIS[shoeIdx()],bi=ballIdx(),sl=$('#shoeL'),bl=$('#ballL');
-  if(sl)sl.textContent=(shoe==='diario'?'Aleatório diário · hoje: ':'')+t[1]+' · '+t[2];
-  if(bl)bl.textContent=ball==='nenhuma'?'Sem bola':(ball==='diario'?'Aleatório diário · hoje: ':'')+BOLAS[bi][1];
+  if(sl)sl.textContent=(shoe==='diario'?'Aleatório diário · hoje: ':'')+t[1]+' · '+t[2]+' · '+cosCount('t')+' de '+TENIS.length+' liberados';
+  if(bl)bl.textContent=(ball==='nenhuma'?'Sem bola':(ball==='diario'?'Aleatório diário · hoje: ':'')+BOLAS[bi][1])+' · '+cosCount('b')+' de '+BOLAS.length+' liberadas';
 }
 const HWQ=new WeakMap();
 function hwCenter(w,sel,smooth){const b=w.querySelector(sel);if(!b)return;HWQ.set(w,performance.now()+(smooth?700:250));w.scrollTo({left:b.offsetLeft-w.clientWidth/2+b.clientWidth/2,behavior:smooth&&!RM?'smooth':'auto'})}
 function hwPick(w){const mid=w.scrollLeft+w.clientWidth/2;let best=null,d=1e9;w.querySelectorAll('button').forEach(b=>{const c=b.offsetLeft+b.clientWidth/2,dd=Math.abs(c-mid);if(dd<d){d=dd;best=b}});return best}
-function setShoe(k,fromScroll){if(!okShoe(k)||k===shoe)return;shoe=k;try{localStorage.setItem('nba-shoe',k)}catch(e){}
+function setShoe(k,fromScroll){if(!okShoe(k)||k===shoe)return;if(k!=='diario'&&!cosOwned('t',k)){cosLocked('t',k);setTimeout(()=>hwCenter($('#shoeW'),'[aria-selected=true]',1),fromScroll?350:0);return}shoe=k;try{localStorage.setItem('nba-shoe',k)}catch(e){}
   $('#shoeW').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.shoe===k));lookLabels();savePrefs();expHit('j_tenis');dayAct('visual');lookTry();pvReact('shoe');if(!fromScroll)hwCenter($('#shoeW'),'[data-shoe="'+k+'"]',1)}
-function setBall(k,fromScroll){if(!okBall(k)||k===ball)return;ball=k;try{localStorage.setItem('nba-ball',k)}catch(e){}
+function setBall(k,fromScroll){if(!okBall(k)||k===ball)return;if(k!=='diario'&&k!=='nenhuma'&&!cosOwned('b',k)){cosLocked('b',k);setTimeout(()=>hwCenter($('#ballW'),'[aria-selected=true]',1),fromScroll?350:0);return}ball=k;try{localStorage.setItem('nba-ball',k)}catch(e){}
   $('#ballW').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.ball===k));lookLabels();savePrefs();expHit('j_bola');dayAct('visual');lookTry();pvReact(k==='nenhuma'?'hair':'ball');if(!fromScroll)hwCenter($('#ballW'),'[data-ball="'+k+'"]',1)}
 function hwInit(id,attr,set){
   const w=$(id);let t=0;
@@ -3890,7 +3924,7 @@ function cardPool(){
   POOLR=R;return POOLM=L;
 }
 const cardDone=c=>c&&c.n>=needOf(c.r);
-const cardsDone=()=>Object.values(CARDS.f).filter(cardDone).length;
+const cardsDone=()=>Object.keys(CARDS.f).filter(k=>k.startsWith('c_')&&cardDone(CARDS.f[k])).length;
 // Fontes de moedas: [id, rótulo, moedas por vez]. 'seqP', 'seqW' e 'bonus' já vêm em moedas (1 por ponto).
 const COINR=[
   ['acerto','🎯 Palpite certo (vencedor)',3],['margem','📏 Margem certa',2],['zebra','🦓 Acerto contra a estatística',5],['buzzer','⏱️ Acerto em jogo decidido no fim',2],
@@ -3901,7 +3935,7 @@ const COINR=[
   ['convite','🤝 Amigo que entrou pelo seu convite',50],['convidado','💌 Entrou num grupo por convite',20],
   ['assisti','📺 Jogo assistido',3],['sofa','🛋️ Jogo do Meu time assistido',2],['coruja','🦉 Jogo assistido depois da meia-noite',2],['seqW','🍿 Dias seguidos assistindo (10 no 3º dia, 25 no 7º, 50 a cada 15)',1],
   ['nivel','⭐ Nível alcançado (cada um acima do 1)',100],['emblema','🏅 Nível de emblema',COIN_LV],['primeira','🧭 Primeira vez',COIN_EXP],
-  ['bonus','🎁 Missões, cartas completas e partes repetidas',1]];
+  ['bonus','🎁 Missões, cartas completas e partes repetidas',1],['troca','♻️ Compensação: tênis e bolas foram para as caixas (50 por modelo usado + níveis de emblema perdidos)',1]];
 // conta, para quem está no Basketball Friends, acertos, ranking do dia e da semana em cada grupo etc.
 function coinBF(uid){
   const key='k'+uid;if(bfMemo[key])return bfMemo[key];
@@ -3927,12 +3961,17 @@ function coinsEarned(){
   try{n.nivel=Math.max(0,myProg().lv-1)}catch(e){}
   try{n.primeira=expCount(EXP)}catch(e){}
   n.bonus=CARDS.bonus||0;
+  try{n.troca=cosComp().total}catch(e){}
   const items=COINR.map(([id,lb,each])=>({id,lb,each,n:n[id]||0,c:(n[id]||0)*each}));
   const total=items.reduce((a,x)=>a+x.c,0);
   return {items,total,bonus:n.bonus,lv:n.emblema,ex:n.primeira};
 }
 // avisa quando chegam moedas novas por conquistas (inclusive, na 1ª vez, as do que já tinha sido feito antes)
 let coinT=0;function coinWatch(){clearTimeout(coinT);coinT=setTimeout(()=>{try{
+  // compensação da troca de tênis e bolas: aviso próprio, uma vez
+  let tr0=true;try{tr0=!!localStorage.getItem('nba-troca')}catch(e){}
+  if(!tr0){try{localStorage.setItem('nba-troca','1')}catch(e){}const t=cosComp();if(t.total>0){const C0=coinsEarned();try{localStorage.setItem('nba-coinseen',String(C0.total-C0.bonus));localStorage.setItem('nba-coinv2','1')}catch(e){}
+    toast('♻️ +'+t.total.toLocaleString('pt-BR')+' moedas de compensação<small style="display:block;font-size:15px">Tênis e bolas agora saem nas caixas da aba Cartas. Você recebeu 50 moedas por modelo que já tinha usado'+(t.lost?' e as moedas dos níveis de emblema':'')+'.</small>','#c99a06',{ms:6500});return}}
   const C=coinsEarned(),E=C.total-C.bonus;let seen=null,v2=false;try{seen=localStorage.getItem('nba-coinseen');v2=!!localStorage.getItem('nba-coinv2')}catch(e){}
   if(!v2){const old=C.lv*COIN_LV+C.ex*COIN_EXP,d=E-old;try{localStorage.setItem('nba-coinv2','1');localStorage.setItem('nba-coinseen',String(E))}catch(e){}
     if(d>0)toast('🪙 +'+d.toLocaleString('pt-BR')+' moedas<small style="display:block;font-size:15px">Agora palpites certos, ranking dos grupos, jogos assistidos, níveis e muito mais também dão moedas. Contamos tudo o que você já tinha feito!</small>','#c99a06',{ms:6000});return}
@@ -3967,8 +4006,14 @@ function openBox(t){
   if(!boxOk(t)){toast(t==='diaria'?'🎁 A caixa diária volta amanhã':'🪙 Moedas insuficientes','#3a3a3c',{ms:2400});return}
   const B=BOXES[t],pool=cardPool();if(!pool.length){toast('Cartas ainda carregando, tente de novo','#3a3a3c');return}
   const res=[];
-  for(let i=0;i<B.n;i++){let r=rollR(B.odds);if(i===B.n-1&&B.min&&!res.some(x=>x.r>=B.min))r=Math.max(r,B.min);let e=drawFrag(pool,r);let g=r;while(!e&&g>0)e=drawFrag(pool,--g);if(e)res.push({e,r:e.r})}
-  const out=res.map(({e})=>{
+  for(let i=0;i<B.n;i++){let r=rollR(B.odds);if(i===B.n-1&&B.min&&!res.some(x=>x.r>=B.min))r=Math.max(r,B.min);
+    if(Math.random()*100<COS_P){const cz=cosDraw(r);if(cz){res.push({cz,r});continue}}
+    let e=drawFrag(pool,r);let g=r;while(!e&&g>0)e=drawFrag(pool,--g);if(e)res.push({e,r:e.r})}
+  const out=res.map(({e,cz})=>{
+    if(cz){const c=CARDS.f[cz.key];if(cardDone(c)){CARDS.bonus+=DUPC[c.r];return {cz,c,dup:1,coin:DUPC[c.r]}}
+      if(!c)CARDS.f[cz.key]={n:1,r:cz.r,kind:cz.kind,id:cz.id,nm:cz.nm,sub:cz.sub};else c.n++;
+      const cc=CARDS.f[cz.key],done=cardDone(cc);if(done){CARDS.bonus+=DONEC[cc.r];expHit('a_cosm')}
+      return {cz,c:cc,isNew:cc.n===1,done,coin:done?DONEC[cc.r]:0}}
     const c=CARDS.f[e.key];
     if(cardDone(c)){CARDS.bonus+=DUPC[c.r];return {e,c,dup:1,coin:DUPC[c.r]}}
     if(!c)CARDS.f[e.key]={n:1,r:e.r,k:e.k,nm:e.p.n,s:{pos:e.p.pos||'',ppg:+e.p.ppg||0,rpg:+e.p.rpg||0,apg:+e.p.apg||0}};else c.n++;
@@ -3995,6 +4040,7 @@ const f1c=v=>(+v||0).toFixed(1).replace('.',',');
 // c = {r, n (partes), nm, k, s:{pos,ppg,rpg,apg}}; opt.newIdx = parte recém-ganha (0 = primeira)
 function tcard(c,opt){
   opt=opt||{};const r=c.r,N=needOf(r),n=Math.min(c.n||0,N),nm=accName?accName(c.nm):c.nm,s=c.s||{};
+  if(c.kind)return tcos(c,opt,n,N);
   if(!n)return '<div class="tc tlock" role="img" aria-label="Carta bloqueada de '+esc(nm)+' ('+RAR[r][1]+', 0 de '+N+' partes)"><div class="tcb" style="background-position:100% 0"></div><div class="tcn"><span>'+esc(nm)+'</span></div></div>';
   const nat=natOf(c.nm),fc=flagCss(nat),bc=bustCss(c.nm);
   let h='<div class="tc tr'+r+(n>=N?' tdone':'')+(opt.newIdx===0?' tnew':'')+'" role="img" aria-label="'+esc(nm)+' · carta '+RAR[r][1]+' · '+n+' de '+N+' partes'+(nat?' · '+(PAISN[nat]||nat.toUpperCase()):'')+' · '+f1c(s.ppg)+' pontos, '+f1c(s.rpg)+' rebotes e '+f1c(s.apg)+' assistências por jogo">';
@@ -4005,17 +4051,24 @@ function tcard(c,opt){
   (PEC[r]||[]).forEach((p,j)=>{const no=j+2,isNew=opt.newIdx===no-1;if(no>n||isNew)h+='<i class="tcx'+(isNew?' tcout':'')+'" style="'+pecCss(p)+'"></i>'});
   return h+'</div>';
 }
+// carta de tênis ou bola: mesma moldura da raridade, com o modelo na janela
+function tcos(c,opt,n,N){const r=c.r,i=c.kind==='t'?TENIS.findIndex(t=>t[0]===c.id):BOLAS.findIndex(b=>b[0]===c.id);
+  if(!n)return '<div class="tc tlock" role="img" aria-label="'+(c.kind==='t'?'Tênis':'Bola')+' bloqueado: '+esc(c.nm)+'"><div class="tcb" style="background-position:100% 0"></div><i class="tcf tcf0">'+(c.kind==='t'?'👟':'🏀')+'</i><div class="tcn"><span>'+esc(c.nm)+'</span></div></div>';
+  let h='<div class="tc tr'+r+(n>=N?' tdone':'')+(opt.newIdx===0?' tnew':'')+'" role="img" aria-label="'+(c.kind==='t'?'Tênis ':'Bola ')+esc(c.nm)+' · '+RAR[r][1]+' · '+n+' de '+N+' partes"><div class="tcb" style="background-position:'+(r*20)+'% 0"></div><i class="tcf tcf0">'+(c.kind==='t'?'👟':'🏀')+'</i>';
+  h+=c.kind==='t'?'<i class="tco tcoT" style="background-position:50% '+(i*100/(TENIS.length-1)).toFixed(3)+'%"></i>':'<i class="tco tcoB" style="background-position:'+(i*100/(BOLAS.length-1)).toFixed(3)+'% 0"></i>';
+  h+='<div class="tcn"><span>'+esc(c.nm)+'</span></div><div class="tcs2"><span>'+(c.kind==='t'?'TÊNIS · '+esc(c.sub||''):'BOLA DE BASQUETE')+'</span></div>';
+  (PEC[r]||[]).forEach((p,j)=>{const no=j+2,isNew=opt.newIdx===no-1;if(no>n||isNew)h+='<i class="tcx'+(isNew?' tcout':'')+'" style="'+pecCss(p)+'"></i>'});return h+'</div>'}
 const tback=()=>'<div class="tc tback" aria-hidden="true"><div class="tcb" style="background-position:80% 0"></div></div>';
 // ----- carta ampliada com reflexo de luz -----
 let tczSrc=null;
 function cardZoom(key,src){
-  const pool=cardPool(),pi=pool.find(x=>x.key===key),own=CARDS.f[key];if(!own&&!pi)return;
-  const c=own?own:{r:pi.r,n:0,nm:pi.p.n,k:pi.k,s:{pos:pi.p.pos,ppg:pi.p.ppg,rpg:pi.p.rpg,apg:pi.p.apg}};
+  const pool=cardPool(),pi=pool.find(x=>x.key===key),own=CARDS.f[key],cz=cosList().find(x=>x.key===key);if(!own&&!pi&&!cz)return;
+  const c=own?(cz?Object.assign({},cz,own):own):cz?Object.assign({n:0},cz):{r:pi.r,n:0,nm:pi.p.n,k:pi.k,s:{pos:pi.p.pos,ppg:pi.p.ppg,rpg:pi.p.rpg,apg:pi.p.apg}};
   const N=needOf(c.r),n=Math.min(c.n||0,N),nat=natOf(c.nm),nm=accName?accName(c.nm):c.nm;
   document.querySelectorAll('.tcz').forEach(x=>x.remove());tczSrc=src||null;
   const o=document.createElement('div');o.className='tcz r'+c.r+(RM?' rm':'');o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Carta de '+nm);
   o.innerHTML='<button type="button" class="tczx" aria-label="Fechar a carta">✕</button><div class="tczst"><div class="tczc"><div class="tczf">'+tcard(c)+'<i class="tczg"></i><i class="tczh"></i></div><div class="tczb">'+tback()+'</div></div></div>'+
-    '<div class="tczi"><b>'+esc(nm)+'</b><span>'+(T[c.k]?esc(T[c.k][0]):'')+(c.s&&c.s.pos?' · '+esc(c.s.pos):'')+(nat?' · '+(PAISN[nat]||nat.toUpperCase()):'')+'</span><span class="tczr" style="--rc:'+RAR[c.r][3]+'">'+RAR[c.r][1]+' · '+n+' de '+N+' partes'+(n>=N?' · completa ✅':'')+'</span></div>';
+    '<div class="tczi"><b>'+esc(nm)+'</b><span>'+(c.kind?(c.kind==='t'?'Tênis · '+esc(c.sub||''):'Bola de basquete')+(n>=N?' · liberado no Meu jogador':' · ganhe as partes nas caixas'):(T[c.k]?esc(T[c.k][0]):'')+(c.s&&c.s.pos?' · '+esc(c.s.pos):'')+(nat?' · '+(PAISN[nat]||nat.toUpperCase()):''))+'</span><span class="tczr" style="--rc:'+RAR[c.r][3]+'">'+RAR[c.r][1]+' · '+n+' de '+N+' partes'+(n>=N?' · completa ✅':'')+'</span></div>';
   document.body.appendChild(o);expHit('a_cartazoom');
   const st=o.querySelector('.tczst'),cd=o.querySelector('.tczc'),x=o.querySelector('.tczx');
   // entra saindo do lugar da carta no álbum, girando do verso para a frente
@@ -4038,6 +4091,7 @@ function cardZoom(key,src){
 // carta do álbum: selo da raridade + carta no modelo (toque amplia)
 function cardHTML(c,opt){opt=opt||{};const r=c.r,N=needOf(r),nm=accName?accName(c.nm):c.nm;
   return '<div class="rc r'+r+(cardDone(c)?' done':'')+'" style="--rc:'+RAR[r][3]+'" data-ck="'+esc(cardKey(c.nm))+'" tabindex="0" role="button" aria-label="Ampliar a carta de '+esc(nm)+'"><span class="rcl">'+RAR[r][1]+' · '+Math.min(c.n,N)+'/'+N+'</span><div class="rcw">'+tcard(c,opt)+'</div></div>'}
+function cosHTML(c){const r=c.r,N=needOf(r);return '<div class="rc r'+r+(cardDone(c)?' done':'')+'" style="--rc:'+RAR[r][3]+'" data-ck="'+c.key+'" tabindex="0" role="button" aria-label="Ampliar: '+esc(c.nm)+'"><span class="rcl">'+(c.kind==='t'?'👟 ':'🏀 ')+RAR[r][1]+' · '+Math.min(c.n||0,N)+'/'+N+'</span><div class="rcw">'+tcard(c)+'</div></div>'}
 function lockedHTML(x){const nm=accName?accName(x.p.n):x.p.n;
   return '<div class="rc r'+x.r+' lock" style="--rc:'+RAR[x.r][3]+'" data-ck="'+esc(x.key)+'" tabindex="0" role="button" aria-label="Ampliar a carta bloqueada de '+esc(nm)+'"><span class="rcl">'+RAR[x.r][1]+' · 0/'+needOf(x.r)+'</span><div class="rcw">'+tcard({r:x.r,n:0,nm:x.p.n,k:x.k})+'</div></div>'}
 function boxAnim(B,out){
@@ -4046,7 +4100,7 @@ function boxAnim(B,out){
   o.innerHTML='<div class="boxst"><div class="boxim" data-f="1"></div></div><div class="boxttl">'+B.ic+' '+B.nm+'</div><div class="boxres"></div><button type="button" class="bfbtn pri boxok" hidden>Guardar no álbum</button>';
   document.body.appendChild(o);const im=o.querySelector('.boxim'),rs=o.querySelector('.boxres'),ok=o.querySelector('.boxok');
   const done=()=>{o.remove();cardsUI()};ok.addEventListener('click',done);o.addEventListener('keydown',e=>{if(e.key==='Escape')done()});
-  const show=()=>{rs.innerHTML=out.map((x,i)=>{const msg=x.dup?'Repetida → +'+x.coin+' 🪙':x.done?'✅ Carta completa! +'+x.coin+' 🪙':x.isNew?'✨ Carta nova!':'+1 parte';
+  const show=()=>{rs.innerHTML=out.map((x,i)=>{const cz=!!x.cz,msg=x.dup?'Repetida → +'+x.coin+' 🪙':x.done?(cz?'✅ '+(x.cz.kind==='t'?'Tênis liberado!':'Bola liberada!')+' +':'✅ Carta completa! +')+x.coin+' 🪙':x.isNew?(cz?(x.cz.kind==='t'?'👟 Tênis novo!':'🏀 Bola nova!'):'✨ Carta nova!'):'+1 parte';
       return '<div class="boxit" style="animation-delay:'+(RM?0:i*.22)+'s">'+cardHTML(x.c,{newIdx:x.dup?-1:x.c.n-1})+'<span class="boxmsg">'+msg+'</span></div>'}).join('');
     ok.hidden=false;ok.focus();try{crowd(1,true)}catch(e){}};
   if(RM){im.dataset.f='4';show();return}
@@ -4065,7 +4119,7 @@ function misClaim(k){const d=todayBR(),id=d+':'+k;if(CARDS.mc[id]||!misDone(k))r
 function nextMidnight(){const n=new Date(),s=n.toLocaleString('en-US',{timeZone:'America/Sao_Paulo',hour12:false,hour:'2-digit',minute:'2-digit'}).split(':');const h=23-(+s[0]%24),m=59-(+s[1]);return h+'h'+String(m).padStart(2,'0')}
 function cardsUI(){
   const root=$('#v-cartas');if(!root)return;const pool=cardPool(),C=coinsEarned(),bal=Math.max(0,C.total-CARDS.spent),done=cardsDone(),tot=pool.length;
-  const byR=[0,1,2,3].map(r=>[pool.filter(x=>x.r===r).length,Object.values(CARDS.f).filter(c=>c.r===r&&cardDone(c)).length]);
+  const byR=[0,1,2,3].map(r=>[pool.filter(x=>x.r===r).length,Object.keys(CARDS.f).filter(k=>k.startsWith('c_')&&CARDS.f[k].r===r&&cardDone(CARDS.f[k])).length]);
   const daily=boxOk('diaria'),d=todayBR();
   let h='<div class="cdHead card"><div class="cdCoins"><b>🪙 '+bal.toLocaleString('pt-BR')+'</b><span>moedas</span></div><div class="cdProg"><b>'+done+' de '+tot+'</b> cartas completas<div class="cdBar"><i style="width:'+(tot?Math.round(done/tot*100):0)+'%"></i></div><div class="cdRars">'+RAR.map((x,r)=>'<span style="--rc:'+x[3]+'">'+x[1]+' '+byR[r][1]+'/'+byR[r][0]+'</span>').join('')+'</div></div></div>';
   h+='<div class="cdDaily card"><div class="boxim small" data-f="'+(daily?0:4)+'"></div><div><b>🎁 Caixa diária</b><span>'+(daily?'Grátis: 3 partes de cartas. Abra uma por dia.':'Você já abriu hoje. Volta em '+nextMidnight()+'.')+'</span><button type="button" class="bfbtn pri" data-box="diaria"'+(daily?'':' disabled')+'>'+(daily?'Abrir caixa diária':'Aberta hoje')+'</button></div></div>';
@@ -4074,18 +4128,20 @@ function cardsUI(){
   h+='<details class="card cdRules"><summary>📜 Regras: raridades, partes e moedas</summary>'+
    '<p><b>Raridade</b> pela média de pontos na temporada: os 2% melhores são <b style="color:'+RAR[3][3]+'">Lendária</b>, até 10% <b style="color:'+RAR[2][3]+'">Épica</b>, até 30% <b style="color:'+RAR[1][3]+'">Rara</b> e o resto <b>Comum</b>. Jogadores com menos de 3 jogos são Comuns.</p>'+
    '<p><b>Partes para completar</b>: Comum 3, Rara 4, Épica 5, Lendária 6. Cada caixa sorteia partes; quem já está começada tem mais chance de sair, e 1 em cada 5 sorteios tenta o seu Meu time.</p>'+
+   '<p><b>👟 Tênis e 🏀 bolas</b> também saem nas caixas: cada parte tem '+COS_P+'% de chance de ser de um tênis ou bola, com as mesmas raridades e partes das cartas. Modelo completo fica liberado no Meu jogador (o Aleatório diário sorteia só entre os liberados). Começam liberados o Air Jordan 1 "Chicago" e a Wilson NBA Official. <b>Troca de 21/12/2026:</b> antes todos os modelos estavam liberados; quem já usava recebeu 50 moedas por modelo usado e as moedas dos níveis de emblema que deixou de ter (linha "Compensação" abaixo). Os emblemas Colecionador de tênis e Dono da bola agora contam os modelos liberados.</p>'+
    '<p><b>Chances por parte</b>: caixa diária e comum 65% Comum, 25% Rara, 8% Épica, 2% Lendária · rara 50/33/13/4 · lendária 35/35/22/8.</p>'+
    '<p><b>Moedas 🪙</b>: tudo o que você faz no app vale moedas, inclusive o que já tinha feito antes. Palpites, ranking e convites contam para quem está no Basketball Friends. Missões diárias 15 a 40 · carta completa = Comum '+DONEC[0]+', Rara '+DONEC[1]+', Épica '+DONEC[2]+', Lendária '+DONEC[3]+' · parte repetida de carta já completa = '+DUPC.join(' / ')+'.</p>'+
    '<div class="cdLedger" role="table" aria-label="De onde vêm suas moedas"><div class="clh" role="row"><span role="columnheader">Fonte</span><span role="columnheader">Vale</span><span role="columnheader">Você</span><span role="columnheader">🪙</span></div>'+
    C.items.map(x=>'<div role="row" class="'+(x.c?'on':'')+'"><span role="cell">'+esc(x.lb)+'</span><span role="cell">'+(x.each===1?'—':x.each)+'</span><span role="cell">'+x.n.toLocaleString('pt-BR')+'</span><span role="cell"><b>'+x.c.toLocaleString('pt-BR')+'</b></span></div>').join('')+
    '<div class="clt" role="row"><span role="cell">Ganhas '+C.total.toLocaleString('pt-BR')+' − gastas em caixas '+CARDS.spent.toLocaleString('pt-BR')+'</span><span role="cell"></span><span role="cell"></span><span role="cell"><b>'+bal.toLocaleString('pt-BR')+'</b></span></div></div></details>';
   const teams=Object.keys(T).sort((a,b)=>T[a][0].localeCompare(T[b][0]));
-  h+='<div class="cdAlbH"><h3>🃏 Álbum</h3><div class="cdFil"><select data-f="show" aria-label="Mostrar"><option value="minhas">Minhas cartas</option><option value="andamento">Em andamento</option><option value="completas">Completas</option><option value="todas">Todas</option></select><select data-f="rar" aria-label="Raridade"><option value="all">Todas as raridades</option>'+RAR.map((x,r)=>'<option value="'+r+'">'+x[1]+'</option>').join('')+'</select><select data-f="team" aria-label="Time"><option value="all">Todos os times</option>'+teams.map(k=>'<option value="'+k+'">'+esc(T[k][0])+'</option>').join('')+'</select></div></div>';
-  let L;const own=Object.keys(CARDS.f).map(key=>Object.assign({key},CARDS.f[key]));
-  if(cdShow==='todas')L=pool.map(x=>CARDS.f[x.key]?Object.assign({key:x.key},CARDS.f[x.key]):{lock:x,r:x.r,k:x.k,key:x.key,nm:x.p.n});
+  h+='<div class="cdAlbH"><h3>🃏 Álbum</h3><div class="cdFil"><select data-f="show" aria-label="Mostrar"><option value="minhas">Minhas cartas</option><option value="andamento">Em andamento</option><option value="completas">Completas</option><option value="todas">Todas</option><option value="cosm">👟 Tênis e bolas</option></select><select data-f="rar" aria-label="Raridade"><option value="all">Todas as raridades</option>'+RAR.map((x,r)=>'<option value="'+r+'">'+x[1]+'</option>').join('')+'</select><select data-f="team" aria-label="Time"><option value="all">Todos os times</option>'+teams.map(k=>'<option value="'+k+'">'+esc(T[k][0])+'</option>').join('')+'</select></div></div>';
+  let L;const own=Object.keys(CARDS.f).filter(k=>k.startsWith('c_')).map(key=>Object.assign({key},CARDS.f[key]));
+  if(cdShow==='cosm')L=cosList().map(x=>Object.assign({},x,CARDS.f[x.key]||{n:0}));
+  else if(cdShow==='todas')L=pool.map(x=>CARDS.f[x.key]?Object.assign({key:x.key},CARDS.f[x.key]):{lock:x,r:x.r,k:x.k,key:x.key,nm:x.p.n});
   else L=own.filter(c=>cdShow==='minhas'||(cdShow==='completas'?cardDone(c):!cardDone(c)));
-  L=L.filter(c=>(cdRar==='all'||String(c.r)===cdRar)&&(cdTeam==='all'||c.k===cdTeam)).sort((a,b)=>(b.r-a.r)||((cardDone(b)?1:0)-(cardDone(a)?1:0))||String(a.nm).localeCompare(String(b.nm)));
-  h+='<div class="cdAlb" id="cdAlb">'+(L.length?L.slice(0,cdLim).map(c=>c.lock?lockedHTML(c.lock):cardHTML(c)).join(''):'<p class="note">'+(own.length?'Nenhuma carta com esse filtro.':'Seu álbum está vazio. Abra a caixa diária para ganhar as primeiras partes!')+'</p>')+'</div>'+(L.length>cdLim?'<div class="bfbtns"><button type="button" class="bfbtn" data-more="1">Ver mais ('+(L.length-cdLim)+')</button></div>':'');
+  L=L.filter(c=>(cdRar==='all'||String(c.r)===cdRar)&&(cdTeam==='all'||c.k===cdTeam||c.kind)).sort((a,b)=>(b.r-a.r)||((cardDone(b)?1:0)-(cardDone(a)?1:0))||String(a.nm).localeCompare(String(b.nm)));
+  h+='<div class="cdAlb" id="cdAlb">'+(L.length?L.slice(0,cdLim).map(c=>c.lock?lockedHTML(c.lock):c.kind?cosHTML(c):cardHTML(c)).join(''):'<p class="note">'+(own.length?'Nenhuma carta com esse filtro.':'Seu álbum está vazio. Abra a caixa diária para ganhar as primeiras partes!')+'</p>')+'</div>'+(L.length>cdLim?'<div class="bfbtns"><button type="button" class="bfbtn" data-more="1">Ver mais ('+(L.length-cdLim)+')</button></div>':'');
   root.innerHTML='<div class="h2"><h2>🎁 Cartas</h2><span>'+(CARDS.opened||0)+' caixas abertas</span></div>'+h;
   root.querySelector('[data-f=show]').value=cdShow;root.querySelector('[data-f=rar]').value=cdRar;root.querySelector('[data-f=team]').value=cdTeam;
 }
@@ -4258,13 +4314,13 @@ const EXPF=[['v_jogos','Abrir a tela Jogos'],['v_lances','Abrir a tela Lances'],
  ['a_fav','Escolher o Meu time'],['a_tema','Trocar o visual'],['a_som','Ajustar o som da torcida'],['a_notif','Ativar as notificações'],['a_jogo','Abrir um jogo'],['a_assisti','Usar o "Assisti?"'],['a_dia','Ver outro dia da semana'],
  ['a_costa','Trocar de costa na Tabela'],['a_elenco','Abrir o elenco de um time'],['a_stmode','Usar Abrir todos ou Recolher todos'],['a_lider','Trocar a estatística dos Líderes'],['a_recorde','Trocar o tipo de recorde'],['a_video','Filtrar os Lances'],['a_rodada','Ver outra rodada'],['a_grafico','Ver o gráfico de outro time'],
  ['j_nome','Pôr nome na camisa'],['j_num','Escolher o número'],['j_pele','Escolher o tom de pele'],['j_cabelo','Escolher o penteado'],['j_cor','Escolher a cor do cabelo'],['j_sexo','Escolher o sexo do jogador'],['j_vista','Girar o jogador'],['j_rosto','Escolher a expressão do rosto'],['j_tenis','Escolher o tênis'],['j_bola','Escolher a bola'],['j_aleatorio','Usar o jogador aleatório'],
- ['b_grupo','Criar ou entrar num grupo'],['b_palpite','Fazer um palpite'],['b_convite','Compartilhar um convite'],['a_prog','Tocar no seu progresso, no topo'],['v_cartas','Abrir a tela Cartas'],['a_caixa','Abrir uma caixa de presente'],['a_missao','Resgatar uma missão'],['v_comp','Abrir a tela Comparar'],['a_guia','Usar o índice do Guia'],['a_comp','Comparar dois jogadores'],['a_cmpsea','Comparar outra temporada (Temporada X vs. Y)'],['a_cmptot','Comparar Pontos totais da carreira'],['a_cmpall','Ver todos os jogadores da história no Comparar'],['a_cortina','Recolher ou mostrar o topo'],['a_cartazoom','Ampliar uma carta do álbum'],['a_todostimes','Ver todos os times juntos na Tabela'],['a_setas','Usar as setas do Meu jogador'],['a_atualizar','Atualizar o app pela Conta'],['a_misgo','Ir direto para uma missão (A fazer)'],['g_tour','Fazer o guia de boas-vindas']];
+ ['b_grupo','Criar ou entrar num grupo'],['b_palpite','Fazer um palpite'],['b_convite','Compartilhar um convite'],['a_prog','Tocar no seu progresso, no topo'],['v_cartas','Abrir a tela Cartas'],['a_caixa','Abrir uma caixa de presente'],['a_missao','Resgatar uma missão'],['v_comp','Abrir a tela Comparar'],['a_guia','Usar o índice do Guia'],['a_comp','Comparar dois jogadores'],['a_cmpsea','Comparar outra temporada (Temporada X vs. Y)'],['a_cmptot','Comparar Pontos totais da carreira'],['a_cmpall','Ver todos os jogadores da história no Comparar'],['a_cortina','Recolher ou mostrar o topo'],['a_cartazoom','Ampliar uma carta do álbum'],['a_todostimes','Ver todos os times juntos na Tabela'],['a_setas','Usar as setas do Meu jogador'],['a_cosm','Liberar um tênis ou bola nas caixas'],['a_atualizar','Atualizar o app pela Conta'],['a_misgo','Ir direto para uma missão (A fazer)'],['g_tour','Fazer o guia de boas-vindas']];
 const EXPK=new Map(EXPF);const expPts=k=>k==='g_tour'?20:5;
 const tryK=k=>/^(ts|bs|cp|hs|ha|vd)_[a-z0-9]+$/.test(k);
 const expCount=(X,p)=>Object.keys(X||{}).filter(k=>EXPK.has(k)&&(!p||k.startsWith(p))).length;
 // Emblemas com níveis (até 8): Bronze, Prata, Ouro, Platina, Diamante, Rubi, Esmeralda e Lenda. Os de dias seguidos vão até 365.
 const BDG=[['cesta','🏀','Cesta certa','Vencedores certos nos palpites',[1,10,50,100,250,500,1000]],['buzzer','⏱️','Buzzer Beater','Acertos em jogos decididos por até 3 pontos ou na prorrogação',[1,5,15,30,60,100]],['zebra','🦓','Caçador de Zebras','Acertos contra a estatística (time com menos chance)',[3,10,25,50,100,200]],['quente','🔥','Mão Quente','Vencedores certos em sequência',[5,10,15,20,30,40]],['perfeito','💯','Jogo Perfeito','Dias perfeitos com 5 jogos ou mais',[1,3,10,20,40,80]],['ferro','🛡️','Homem de Ferro','Dias seguidos com palpite',[7,30,60,100,180,270,365]],['rei','👑','Rei da Rodada','1º lugar do dia num grupo com 3 ou mais',[1,10,30,60,100,200]],['dinastia','🏆','Dinastia','Vezes em 1º lugar do dia 3 dias seguidos no mesmo grupo',[1,3,5,10,20]],['fiel','❤️','Torcedor Fiel','Vitórias do Meu time acertadas',[5,20,50,82,120,164]],['anfitriao','🤝','Anfitrião','Amigos que entraram pelo seu convite',[1,5,15,30,50]],['convidado','🎟️','Chegou de convite','Entrou num grupo pelo convite de um amigo',[1]],['maratona','📺','Maratonista','Jogos que você assistiu',[5,25,82,150,250,365,500,1000]],['pipoca','🍿','Sequência de pipoca','Dias seguidos assistindo jogos',[3,7,30,60,100,180,365]],['coruja','🦉','Coruja','Jogos assistidos que começam depois da meia-noite',[1,5,15,30,60,100]],['sofa','🛋️','Torcedor de sofá','Jogos do Meu time assistidos',[5,20,50,82,120,164]]];
-BDG.push(['colecao','👟','Colecionador de tênis','Modelos de tênis diferentes que o seu jogador já usou',[3,10,20,30]],['bolas','🏀','Dono da bola','Bolas diferentes que o seu jogador já usou',[3,7,10,14]],['olheiro','🔎','Olheiro','Jogadores diferentes que você já comparou',[2,10,25,50,100,200]],['historiador','📜','Historiador','Temporadas passadas de jogadores que você já comparou (Temporada X vs. Y)',[1,5,15,30,60,100,200]],['arqueologo','🏛️','Arqueólogo','Jogadores fora dos elencos atuais (lendas e ex-jogadores) que você já comparou em Todos os jogadores',[1,5,15,30,60,100,200]],['cartas','🃏','Colecionador de cartas','Cartas de jogadores completas no álbum',[1,5,15,30,60,100,200]]);
+BDG.push(['colecao','👟','Colecionador de tênis','Tênis liberados (ganhos nas caixas da aba Cartas)',[3,10,20,30]],['bolas','🏀','Dono da bola','Bolas liberadas (ganhas nas caixas da aba Cartas)',[3,7,10,14]],['olheiro','🔎','Olheiro','Jogadores diferentes que você já comparou',[2,10,25,50,100,200]],['historiador','📜','Historiador','Temporadas passadas de jogadores que você já comparou (Temporada X vs. Y)',[1,5,15,30,60,100,200]],['arqueologo','🏛️','Arqueólogo','Jogadores fora dos elencos atuais (lendas e ex-jogadores) que você já comparou em Todos os jogadores',[1,5,15,30,60,100,200]],['cartas','🃏','Colecionador de cartas','Cartas de jogadores completas no álbum',[1,5,15,30,60,100,200]]);
 BDG.push(['explorador','🧭','Explorador','Telas e opções usadas pela primeira vez',[10,20,30,EXPF.length]],['estilista','🎨','Estilista','Itens do Meu jogador personalizados',[2,5,8,EXPF.filter(f=>f[0].startsWith('j_')).length]],['aluno','🎓','Aluno aplicado','Fez o guia de boas-vindas',[1]]);
 // Colecionador de emblemas: soma dos níveis conquistados em todos os outros emblemas
 {const tot=BDG.reduce((a,b)=>a+b[4].length,0);BDG.push(['emblemas','🎖️','Colecionador de emblemas','Níveis conquistados somando todos os emblemas',[5,15,30,50,70,90,tot]])}
@@ -4272,7 +4328,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.21.3';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.21.4';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // Versão nova: limpa caches antigos sozinho (sem sair da conta nem apagar dados) e, ao voltar para o app, confere se há versão publicada mais nova.
 async function cacheClear(){try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
   try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}}catch(e){}}
@@ -4390,7 +4446,7 @@ function badges(uid){
   let rei=0,din=0;
   (((BF.players[uid]||{}).groups)||[]).forEach(gid=>{let r3=0;allDates().filter(d=>d<=META.dia).forEach(d=>{const gs=roundGames(d);if(!gs.length||!gs.every(g=>g.res))return;const rows=rankRows(gid,d,'d').filter(r=>r.made);if(rows.length<3)return;const me=rows.find(r=>r.u===uid);if(me&&me.rank===1&&me.pts>0){rei++;r3++;if(r3===3)din++}else r3=0})});
   const host=Object.keys(BF.players).filter(u=>u!==uid&&Object.values(BF.players[u].by||{}).includes(uid)).length;
-  const V={cesta:hits,buzzer:buzz,zebra:zeb,quente:hot,perfeito:perf,ferro:career(uid).best,rei,dinastia:din,fiel,anfitriao:host,convidado:Object.keys((BF.players[uid]||{}).by||{}).length?1:0,maratona:career(uid).wN,pipoca:career(uid).wBest,coruja:career(uid).wNight,sofa:career(uid).wFav,explorador:expCount(career(uid).X),colecao:Object.keys(career(uid).X).filter(k=>k.startsWith('ts_')).length,bolas:Object.keys(career(uid).X).filter(k=>k.startsWith('bs_')).length,olheiro:Object.keys(career(uid).X).filter(k=>k.startsWith('cp_')).length,historiador:Object.keys(career(uid).X).filter(k=>k.startsWith('hs_')).length,arqueologo:Object.keys(career(uid).X).filter(k=>k.startsWith('ha_')).length,cartas:uid===BF.uid?cardsDone():0,estilista:expCount(career(uid).X,'j_'),aluno:career(uid).X.g_tour?1:0};
+  const V={cesta:hits,buzzer:buzz,zebra:zeb,quente:hot,perfeito:perf,ferro:career(uid).best,rei,dinastia:din,fiel,anfitriao:host,convidado:Object.keys((BF.players[uid]||{}).by||{}).length?1:0,maratona:career(uid).wN,pipoca:career(uid).wBest,coruja:career(uid).wNight,sofa:career(uid).wFav,explorador:expCount(career(uid).X),colecao:uid===BF.uid?cosCount('t'):0,bolas:uid===BF.uid?cosCount('b'):0,olheiro:Object.keys(career(uid).X).filter(k=>k.startsWith('cp_')).length,historiador:Object.keys(career(uid).X).filter(k=>k.startsWith('hs_')).length,arqueologo:Object.keys(career(uid).X).filter(k=>k.startsWith('ha_')).length,cartas:uid===BF.uid?cardsDone():0,estilista:expCount(career(uid).X,'j_'),aluno:career(uid).X.g_tour?1:0};
   const L=BDG.filter(b=>b[0]!=='emblemas').map(([id,ic,nm,ds,th])=>{const v=V[id]||0;let t=0;th.forEach(x=>{if(v>=x)t++});return {id,ic,nm,ds,v,t,n:th.length,th,next:th[t],prev:t?th[t-1]:0}});
   const sum=L.reduce((a,b)=>a+b.t,0),E=BDG.find(b=>b[0]==='emblemas');let et=0;E[4].forEach(x=>{if(sum>=x)et++});
   L.push({id:'emblemas',ic:E[1],nm:E[2],ds:E[3],v:sum,t:et,n:E[4].length,th:E[4],next:E[4][et],prev:et?E[4][et-1]:0});
@@ -4756,7 +4812,7 @@ let EXP={},HELP=false,TOURD=false,PREFOK=false,TOUR=null,expQuiet=Date.now()+250
 try{EXP=JSON.parse(localStorage.getItem('nba-exp')||'{}')||{};HELP=localStorage.getItem('nba-help')==='1';TOURD=localStorage.getItem('nba-tour')==='1'}catch(e){}
 const expTier=(n,th)=>th.filter(x=>n>=x).length;
 // tênis e bolas usados (inclusive o do aleatório diário de cada dia) contam para Colecionador de tênis e Dono da bola
-function lookTry(){
+function lookTry(){return;
   const t=TENIS[shoeIdx()],b=ballIdx(),add=[];
   if(t&&!EXP['ts_'+t[0]])add.push('ts_'+t[0]);if(b>=0&&!EXP['bs_'+BOLAS[b][0]])add.push('bs_'+BOLAS[b][0]);
   if(!add.length)return;const n0=Object.keys(EXP).filter(k=>k.startsWith('ts_')).length,m0=Object.keys(EXP).filter(k=>k.startsWith('bs_')).length;

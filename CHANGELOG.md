@@ -2,6 +2,19 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.21.4
+
+**Etapa 3 do plano: tênis e bolas nas caixas**
+- Os 30 tênis e as 14 bolas agora saem nas caixas da aba Cartas. Cada parte de caixa tem 15% de chance de ser de um tênis ou bola, com as mesmas raridades, partes e moedas das cartas.
+  - **Raridades dos tênis:** Lendária = Kobe 6, Air Jordan 11 e 12; Épica = Air Jordan 3 e 4, Foamposite, Question e LeBron 20; Rara = Curry 11, KD 16, Luka 2, Freak 5, Kyrie 5, T-Mac 1, Way of Wade 10, Harden Vol. 8 e G.T. Hustle 2; o resto é Comum.
+  - **Raridades das bolas:** Lendária = Money Ball; Épica = Blackout, Nike Elite e Lakers; Rara = Evolution, Vintage White, South Beach e Wave Phenom; o resto é Comum.
+- **Liberados desde o começo:** Air Jordan 1 "Chicago" e a Wilson NBA Official (e "Sem bola"). O resto aparece com 🔒 e as partes (ex.: 2/4) no Meu jogador; tocar num bloqueado avisa onde ganhar. O Aleatório diário sorteia só entre os liberados.
+- Modelo novo colocado em `TENIS`/`BOLAS` entra sozinho no sorteio, com raridade Comum até ganhar uma em `COS_R`.
+- **Álbum:** nova opção "👟 Tênis e bolas", com cartas no mesmo modelo de moldura. A caixa mostra "Tênis novo!"/"Bola liberada!".
+- **Emblemas:** Colecionador de tênis e Dono da bola agora contam os modelos liberados. O uso antigo (`ts_`/`bs_`) deixou de contar e ficou só para a compensação.
+- **Compensação** (decisão do usuário): 50 moedas por modelo já usado antes, mais as moedas dos níveis de emblema perdidos. Esta segunda parte diminui sozinha quando os níveis são reconquistados, para não contar duas vezes. A linha "♻️ Compensação" fica no extrato, e há um aviso próprio uma vez (`nba-troca`). A regra da troca está em Cartas › Regras.
+- Nova primeira vez: liberar um tênis ou bola. Ajuda atualizada.
+
 ## 2026.12.21.3
 
 **Etapa 2 do plano**

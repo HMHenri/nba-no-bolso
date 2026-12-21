@@ -1,6 +1,6 @@
 # NBA no bolso — Documentação técnica
 
-Versão do app: **2026.12.21.3** · Atualizado em 16/12/2026
+Versão do app: **2026.12.21.4** · Atualizado em 16/12/2026
 
 Este documento explica como o NBA no bolso funciona e como montar tudo do zero, à mão ou com outra IA, **sem depender do Claude**. O histórico de versões fica em [`CHANGELOG.md`](../CHANGELOG.md).
 
@@ -243,6 +243,11 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
   - `cardZoom(key,src)` abre a ampliada (`.tcz`), com inclinação por `--rx/--ry` e reflexo por `--gx/--gy`.
   - Nacionalidade: `HIST[nome].c` (código ISO; `natOf`), vindo de `data/historico.json`.
 - Scripts que geram as imagens (precisam das imagens originais): `tools/cartas_molduras.py`, `tools/cartas_pecas.py` (usa `tools/comum_top.npy`), `tools/cartas_bustos.py` e `tools/cartas_bandeiras.py`.
+- Tênis e bolas nas caixas (desde 2026.12.21.4):
+  - Constantes: `COS_R` (raridade por id; o que não está na lista é Comum), `COS_START` (liberados: `aj1`, `wilson`), `COS_P` = 15%.
+  - Funções: `cosList()`, `cosOwned(kind,id)`, `cosCount(kind)`, `cosDraw(r)`, `cosComp()` (compensação), `tcos()` (carta de tênis ou bola), `cosHTML()`.
+  - Salvo em `CARDS.f` com chave `t_<id>`/`b_<id>`; `cardsDone()` conta só as chaves `c_`.
+  - `shoeIdx`/`ballIdx` usam só os modelos liberados; `lookTry()` foi desligado.
 - Setas do Meu jogador: botões `.arw` (`data-arw` = `wheel`, `hwheel`, `faces`, `sw`), com `arwStep`/`arwSync`.
 - Tabela: `conf='A'` mostra os 30 times; a costa vai na posição 11 de cada linha.
 - Ranking: em Temporada, `rankHTML` usa o dia mais recente (`ds[0]`), não o dia escolhido no filtro de Dia.
