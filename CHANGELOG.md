@@ -2,6 +2,14 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.21.9
+
+**📅 Sequência de dias com o app aberto** (bug relatado pelo usuário)
+- O 📅 do topo mostrava o total de dias contados desde 21/12, quando a marca diária (`vd_`) foi criada, e por isso aparecia 1.
+- Agora mostra os dias seguidos com o app aberto (`visitStreak`). O total aparece no toque/título.
+- O histórico de antes de 21/12 também conta (`visitSet`): todo dia com palpite (hora do palpite), jogo assistido ou primeira vez registrada entra como dia com o app aberto. Vale desde 13/12, nada é inventado e nenhum dado é alterado.
+- Ajuda atualizada.
+
 ## 2026.12.21.8
 
 **Semana de domingo a sábado e pontos só da semana** (pedido do usuário)

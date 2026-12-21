@@ -1,6 +1,6 @@
 # NBA no bolso — Documentação técnica
 
-Versão do app: **2026.12.21.8** · Atualizado em 16/12/2026
+Versão do app: **2026.12.21.9** · Atualizado em 16/12/2026
 
 Este documento explica como o NBA no bolso funciona e como montar tudo do zero, à mão ou com outra IA, **sem depender do Claude**. O histórico de versões fica em [`CHANGELOG.md`](../CHANGELOG.md).
 
@@ -243,6 +243,9 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
   - `cardZoom(key,src)` abre a ampliada (`.tcz`), com inclinação por `--rx/--ry` e reflexo por `--gx/--gy`.
   - Nacionalidade: `HIST[nome].c` (código ISO; `natOf`), vindo de `data/historico.json`.
 - Scripts que geram as imagens (precisam das imagens originais): `tools/cartas_molduras.py`, `tools/cartas_pecas.py` (usa `tools/comum_top.npy`), `tools/cartas_bustos.py` e `tools/cartas_bandeiras.py`.
+- Dias com o app aberto (desde 2026.12.21.9):
+  - `visitSet()` junta as chaves `vd_AAAAMMDD` (`EXP` e `picks.x`), as datas das horas guardadas em `EXP`/`picks.x`, as horas dos palpites (`picks.r.<dia>.g.*.t`) e os dias com jogos assistidos (`picks.w`, `nba-watch`).
+  - `visitStreak()` conta os dias seguidos até hoje; o 📅 do topo mostra esse número.
 - Semana (desde 2026.12.21.8): `weekOf(d)` devolve de domingo (`[0]`) a sábado (`[6]`). O índice `[6]` é a chave de "semana fechada" em `coinBF` e `btWeekly`.
   - Batalha: `btWeek(u)` = estatísticas só da semana atual (`btStats(u,H,maxD,minD)`), com `lv`/`nm`/`tot` do acumulado.
   - Topo da Batalha e Top 10 usam `btWeek`.
