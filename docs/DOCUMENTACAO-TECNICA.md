@@ -249,7 +249,10 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
     - marcações do centro em `SL`;
     - placas em `PL`;
     - fichas em `CH`;
-    - mãos dos adversários em `.btOHt/.btOHl/.btOHr`, sprite `img/maos_adv.webp` de 958×340 (topo 420×242 em x 0; esquerda 269×340 em x 420; direita em x 689).
+    - mãos dos adversários em `.btOHt/.btOHl/.btOHr` (desde 2026.12.21.12): `img/maos_t.webp` (3º, em cima, 280×255 por quadro), `img/maos_r.webp` (2º, direita, 280×251) e `img/maos_l.webp` (4º, esquerda, 280×257), 10 quadros cada = 5 a 14 cartas na mão. A variável `--f` (0–9) escolhe o quadro: `min(14,max(5,cartas))−5`. Ao mudar de quadro entra a classe `.chg` (leve pulso; nada com `prefers-reduced-motion`). As bordas do punho somem num degradê (`mask`). Gerado por `tools/batalha_maos_adv.py` a partir das imagens "Jogador 2/3/4 - Mãos com cada quantidade de cartas". `img/maos_adv.webp` fica só para versões antigas em cache.
+    - Sua mão continua com as suas cartas de verdade (precisa tocar nelas) e as mãos de `img/maos.webp` (classes `.bhd*`; antes `.bth*`, que colidia com a linha de título do Top 10 e desenhava uma mão gigante na tela inicial — corrigido em 2026.12.21.12 e o CSS agora vale só dentro de `#btArena`).
+    - A placa do 3º jogador fica ao lado das mãos (`PL.t`), não por cima.
+    - `btPreload()` carrega mesa, mãos e fichas ao abrir a Batalha.
   - **Fichas:** `.btChips`, sprite `img/fichas.webp` com 14 células de 120×280 alinhadas por baixo; `--n` = cartas − 1.
     - `.btFly` (`img/ficha_topo.webp`) voa até a marcação quando a quantidade cai (`BT.chips`).
     - Carta que acabou de cair: classe `.land` (`BT.land`).
@@ -293,13 +296,23 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
     - `rid` (sala), `j` (entrada), `ts` (sinal de vida a cada 30 s), `v` (versão local);
     - `rd` (pronto), `dk` (baralho congelado: key, nm, k, r, p, b, a, bor);
     - `mv` (carta jogada em cada passo, `-1` = ainda não), `au` (jogadas por tempo, `"passo:jogador:carta"`), `gone` (saiu da partida);
-    - `room` (só no anfitrião): `pub`, `st` (lobby/play), `seats`, `seed`, `t`, `dk` (cópia dos baralhos).
+    - `ab` (sala que a pessoa abandonou) e `cd` (horário até quando não pode entrar em outra batalha), desde 2026.12.21.12;
+    - `room` (só no anfitrião): `pub`, `st` (lobby/play), `seats`, `seed`, `t`, `dk` (cópia dos baralhos), `out` (quem saiu → passo a partir do qual não joga mais), `res` (`{o, s}` ordem e pontos; `end:'host'` quando o anfitrião saiu).
     - Gravado inteiro a cada mudança (`btSave`), então a mesclagem do Firestore não deixa restos.
   - **Partida:** `btSim` recalcula a partida igual em todos os aparelhos a partir da semente (mulberry32), dos baralhos e das jogadas.
     - Quem não jogar em 15 s recebe uma carta sorteada por `btHash` (a mesma em todos os aparelhos). O próprio aparelho joga por ele, e os outros gravam em `au` depois de mais 5 s.
     - Desempates em pilha, só entre os empatados; depois de 6 empates seguidos, decide a semente.
   - **Tempo real:** o `onSnapshot` de `picks` do Basketball Friends chama `btData()`. `btTick` roda a cada 0,5 s com a tela aberta.
-  - **Resultado:** `picks/<id>.bh.<sala>` = `{d, p, n, s}`; o anfitrião grava também `all`. A função `btHist` junta tudo.
+  - **Resultado:** `picks/<id>.bh.<sala>` = `{d, p, n, s}` (+ `ab:1` em abandono); o anfitrião grava também `all`. A função `btHist` junta tudo.
+  - **Saída e abandono (desde 2026.12.21.12):**
+    - `btLeave` no meio da partida abre `btAskLeave` (diálogo `.btCf` com as consequências); fora da partida sai direto.
+    - `btAbandon(rid)`: grava na hora `bh.<sala> = {p: último, s: 0, ab: 1}`, marca `BT.rec` (não passa por `btRecord`: sem XP, `a_btjogo`, emblemas nem prêmio), grava `bt = {gone:1, ab, cd}`, tira `#batalha=SALA` do endereço (`btHashClear`), sai da tela cheia e libera a rotação.
+    - Anfitrião que sai: grava `room.res` com a ordem dos pontos até ali (quem saiu por último) e `end:'host'` → a partida acaba para todos e cada um grava o próprio resultado.
+    - Jogador que sai: o anfitrião, no `btTick`, grava `room.out[u] = passo atual`; `btSim` (parâmetro `out`) tira a pessoa dos passos seguintes e, se sobrar 1 jogador ativo, termina com ele em 1º. Quem saiu fica no fim da ordem.
+    - `btStats`/`btWeekly`: entrada com `ab` conta derrota e 0 pontos de batalha.
+    - Espera: `btCdMs()` = 3 min (10 s no Modo Teste); `btCdChk()` bloqueia `btNew`/`btJoin`; aviso com contagem (`#btCd`) na tela inicial.
+    - Correção: antes o relógio jogava a carta por tempo com `btPlay`, que gravava `gone:0` e devolvia a pessoa para a partida. Agora `btTick` e `btPlay` ignoram quem saiu e `btJoin` recusa a sala abandonada.
+    - Modo Teste: botão "🤖🚪 Robô sai" na mesa (`tbLeave`).
     - Pontos de batalha: `btPts`; níveis: `BT_LV`; prêmio semanal: `btWeekly`, linha `batalha` do `COINR`; emblema `duelista`.
   - **Baralho:** `CARDS.deck = {n, k}`, salvo com as cartas. Distribuição em `BT_Q(n)`; `btSnap` completa as vagas e pega emprestadas.
   - **Mãos:** `BT_HAND=true`, desde 2026.12.21.6.
@@ -322,7 +335,10 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
 - Cartas (`#v-cartas`, rota `#cartas`):
   - Constantes: `RAR` [id, nome, partes, cor], `BOXES` (preço, nº de partes, chances, mínimo garantido), `MIS` (missões), `DUPC`/`DONEC` (moedas por repetida e por carta completa), `COIN_LV`=50, `COIN_EXP`=10.
   - `cardPool()` ordena os jogadores de `rostGet()` pela média de pontos e define a raridade.
-  - `openBox(tipo)` sorteia com `rollR()`/`drawFrag()`, atualiza `CARDS` {f: chave → {n partes, r raridade, k time, nm nome, s estatísticas}, spent, bonus, daily, mc missões resgatadas, opened} e chama `boxAnim()` (sprite `img/caixa.webp` com 5 quadros, `data-f` 0–4).
+  - `openBox(tipo)` sorteia com `rollR()`/`drawFrag()`, atualiza `CARDS` {f: chave → {n partes, r raridade, k time, nm nome, s estatísticas}, spent, bonus, daily, mc missões resgatadas, opened} e chama `boxAnim(B,out,tipo)`.
+    - Desde 2026.12.21.12: vitrine com a arte individual de cada caixa (`img/caixas.webp`: Comum, Rara, Lendária em quadrados de 360 px; classes `.bx-rara`/`.bx-lendaria`; a diária usa a Comum e, depois de aberta, mostra o último quadro da abertura com `.open`).
+    - Abertura: `.boxan` com `img/caixa-comum|rara|lendaria.webp` (12 quadros de 300×381 lado a lado); `--f` (0–11) avança por `setTimeout` + `requestAnimationFrame` com o tempo de cada quadro em `T` (~1,4 s); `boxSprite(tipo)` pré-carrega e decodifica (`img.decode`) ao abrir a aba Cartas. Com `prefers-reduced-motion` vai direto ao quadro 12 e ao resultado.
+    - Gerados por `tools/caixas_frames.py` (alinha a 2ª linha da grade, que fica 30 px mais baixa, e casa o corpo da caixa quadro a quadro) e `tools/caixas_arte.py`. `img/caixa.webp` (caixa antiga com laço) fica só para versões antigas em cache.
   - Saldo = `coinsEarned().total − CARDS.spent`.
   - Missões: `todayMis()` (sorteio por dia com `SEED`), `dayAct(ação)` registra ações do dia (`nba-dayact`), `misClaim()`.
   - Nuvem: `cardsInit()` lê e grava `data/users/<id>/cartas` (junta pegando o maior de cada contador). Emblema `cartas` = `cardsDone()`.

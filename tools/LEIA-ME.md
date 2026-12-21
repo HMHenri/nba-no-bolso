@@ -12,3 +12,7 @@
 
 - `tools/detectar_cartoes.py` e `tools/recortar_elencos.py`: acham os cartões nas imagens de elenco ("<TIME> - Elenco - NBA no bolso") e recortam os rostos; os nomes são digitados na ordem dos cartões. Jogador que já tem desenho é pulado.
 - Para acrescentar rostos: adicionar no fim de `FACE_ORD`, aumentar a grade e atualizar `FACE_COLS`/`FACE_ROWS` e o `background-size` das classes `.av.ph` e `.phi`.
+
+- `tools/caixas_frames.py`: recorta os 12 quadros de cada caixa ("Caixa comum/rara/lendária frame a frame", pasta `imagens\Caixas`) → `img/caixa-comum|rara|lendaria.webp`.
+- `tools/caixas_arte.py`: arte individual de cada caixa, sem o nome → `img/caixas.webp`.
+- `tools/batalha_maos_adv.py`: mãos dos adversários com 5 a 14 cartas ("Jogador 2/3/4 - Mãos com cada quantidade de cartas", pasta `imagens\Batalha`) → `img/maos_t|r|l.webp`.

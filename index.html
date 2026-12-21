@@ -80,8 +80,9 @@ button,select{font:inherit;color:inherit}
 .btHc.sel .btcd{box-shadow:0 0 0 3px #ffd43b;border-radius:6px}
 /* mãos segurando o leque: imagem do usuário (img/maos.webp = mão esq., polegar esq., mão dir., polegar dir.); os polegares ficam por cima das cartas */
 .btFanH{position:relative;z-index:1}.btHands{position:absolute;left:0;right:0;margin:0 auto;bottom:0;height:100%;pointer-events:none}
-.bth{position:absolute;aspect-ratio:300/370;background:url("img/maos.webp?v=1") 0 0/400% 100% no-repeat;z-index:0}
-.bthLf{background-position:33.333% 0;z-index:2}.bthR{background-position:66.667% 0}.bthRf{background-position:100% 0;z-index:2}
+/* .bhd = mãos do leque (antes .bth, que colidia com a linha de título do Top 10 e desenhava uma mão gigante na tela inicial) */
+#btArena .bhd{position:absolute;aspect-ratio:300/370;background:url("img/maos.webp?v=1") 0 0/400% 100% no-repeat;z-index:0}
+#btArena .bhdLf{background-position:33.333% 0;z-index:2}#btArena .bhdR{background-position:66.667% 0}#btArena .bhdRf{background-position:100% 0;z-index:2}
 .btT .btH{bottom:84px}.btT .btHc{width:70px;flex-basis:70px}.btT .btAct{bottom:206px}.btT .btAct .bfbtn{padding:7px 14px;font-size:14px;min-height:0}.btT .btc{top:112px;bottom:250px;grid-template-rows:auto auto 1fr}.btT .btScore{position:static;margin:4px 0 2px}.btT .btSlot{width:64px}.btT .n3 .btSlot{width:58px}.btT .n4 .btSlot{width:50px}
 .btAct{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:8px;justify-content:center;align-items:center;z-index:6}.btAct .note{color:#fff;margin:0;text-shadow:0 1px 2px #000;flex:1;text-align:center}
 .at-p .btHc .tcs b:nth-child(1),.at-b .btHc .tcs b:nth-child(2),.at-a .btHc .tcs b:nth-child(3),.at-p .btSlot .tcs b:nth-child(1),.at-b .btSlot .tcs b:nth-child(2),.at-a .btSlot .tcs b:nth-child(3){color:#ffd43b;text-shadow:0 0 6px #000,0 0 2px #000}
@@ -102,11 +103,20 @@ body.btPlay{overflow:hidden}body.btPlay #testBar{display:none}
 .btPlate{position:absolute;z-index:10;display:flex;align-items:center;gap:.7cqw;padding:.45cqw 1.1cqw .45cqw .5cqw;background:linear-gradient(#202c42,#141c2b);border:.22cqw solid #e8740c;border-radius:1cqw;box-shadow:0 .3cqw .8cqw rgba(0,0,0,.5);max-width:17cqw}
 .btPlate>span{display:grid;min-width:0}.btPlate b{font:800 1.25cqw/1.1 system-ui;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}.btPlate small{font:700 1.1cqw system-ui;color:#ffd43b}
 .btPlate svg,.btPlate img,.btPlate canvas{width:2.6cqw!important;height:2.6cqw!important;flex:0 0 auto}.btPlate.out{opacity:.55}
-.btOH{position:absolute;z-index:3;background:url("img/maos_adv.webp?v=1") no-repeat;pointer-events:none;filter:drop-shadow(0 .5cqw .8cqw rgba(0,0,0,.4))}
-.btOHt{left:50%;top:9.2%;width:18cqw;aspect-ratio:420/242;transform:translateX(-50%);background-size:228.1% auto;background-position:0 0}
-.btOHl{left:8.4%;top:34%;width:13.3cqw;aspect-ratio:269/340;background-size:356.1% auto;background-position:60.9% 0}
-.btOHr{right:8.4%;top:34%;width:13.3cqw;aspect-ratio:269/340;background-size:356.1% auto;background-position:100% 0}
-.btOH.out{opacity:.5}
+/* mãos dos adversários: img/maos_t|r|l.webp = 10 quadros (5 a 14 cartas) de "Jogador 3/2/4 - Mãos com cada quantidade de cartas"; --f = quadro */
+.btOH{position:absolute;z-index:3;background-repeat:no-repeat;background-size:1000% 100%;background-position:calc(var(--f,0)*100%/9) 0;pointer-events:none;filter:drop-shadow(0 .5cqw .8cqw rgba(0,0,0,.4))}
+.btOHt{left:50%;top:6%;width:14.6cqw;aspect-ratio:280/255;transform:translateX(-50%);background-image:url("img/maos_t.webp?v=1");-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
+.btOHr{right:2.6%;top:28%;width:15cqw;aspect-ratio:280/251;background-image:url("img/maos_r.webp?v=1");-webkit-mask:linear-gradient(to left,transparent,#000 16%);mask:linear-gradient(to left,transparent,#000 16%)}
+.btOHl{left:2.6%;top:28%;width:15cqw;aspect-ratio:280/257;background-image:url("img/maos_l.webp?v=1");-webkit-mask:linear-gradient(to right,transparent,#000 16%);mask:linear-gradient(to right,transparent,#000 16%)}
+.btOH.out{opacity:.5}.btOH.chg{animation:btOHc .35s ease-out}@keyframes btOHc{0%{scale:.94}100%{scale:1}}
+@media (prefers-reduced-motion:reduce){.btOH.chg,.boxan{animation:none!important}}
+/* confirmação de saída */
+.btCf{position:fixed;inset:0;z-index:9800;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:12px}
+.btCfB{font:14px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px 16px;max-width:440px;width:100%;max-height:94vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.btCfB h3{margin:0 0 6px;font-size:18px}.btCfB p{margin:0 0 4px;font-size:14px}.btCfB ul{margin:4px 0 10px;padding-left:20px;font-size:13.5px}.btCfB li{margin:2px 0}.btCfB .bfbtns{justify-content:flex-end}
+#btArena .btBotOut{top:5.6cqw;background:#7048e8}
+.bfbtn.dang{background:#c92a2a;border-color:#c92a2a;color:#fff}
+.btRes .btAb{opacity:.7}.btRes .btEnd{margin:2px 0 8px;font-weight:700;color:#c92a2a}
 .btChips{position:absolute;z-index:4;width:4.3cqw;aspect-ratio:120/280;transform:translate(-50%,-100%);background:url("img/fichas.webp?v=1") no-repeat;background-size:1400% 100%;background-position:calc(var(--n)*100%/13) 0;filter:drop-shadow(0 .35cqw .4cqw rgba(0,0,0,.45));overflow:hidden}
 .btChips::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:btShine 4.5s ease-in-out infinite;mix-blend-mode:screen;-webkit-mask:url("img/fichas.webp?v=1") no-repeat;-webkit-mask-size:1400% 100%;-webkit-mask-position:calc(var(--n)*100%/13) 0}
 @keyframes btShine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
@@ -295,8 +305,8 @@ header.top.tbar.v2 .tstats,header.top.tbar.v2 .tstats b,header.top.tbar.v2 .prog
       <p><b>Topo</b> · ⭐ nível com a barra até o próximo, 🔥 dias seguidos e 📺 jogos assistidos (toque para ver os níveis). Embaixo, a temporada fica fixa à esquerda e uma esteira mostra o Meu time no dia escolhido em Jogos (hoje, por padrão): jogo ou resultado, chance de vitória, ginásio e TV, último e próximo jogo, campanha, sequência, casa e fora, pontos e cestinhas. Toque na esteira para pausar e toque de novo para continuar. Ela fica girando as mesmas informações e só troca quando surge algo novo do dia (no fim da volta) ou quando você escolhe outro dia. ⭐ Meu time pinta o app nas cores do time.</p>
       <p><b>Topo</b> · seu nível com a barra e o título; embaixo 📅 dias seguidos com o app aberto (contando também os dias com palpites, jogos assistidos e primeiras vezes), 📺 jogos assistidos, 🏆 1º lugares nos grupos, 🎯 palpites certos e 🃏 cartas completas (toque para ver os níveis); ⭐ Meu time; temporada e notícias do seu time passando. A seta ⌃ no fim do topo recolhe tudo, deixando só o nome e as notícias; ⌄ mostra de novo.</p>
       <p><b>Jogos</b> · dias da semana, jogos de hoje (toque para o placar por quarto; antes do jogo, a chance de vitória), 📺 "Assisti?" (vale XP e moedas; mais de um jogo no mesmo dia só se não forem no mesmo horário) e resultados de ontem.</p>
-      <p><b>Cartas</b> · as cartas seguem os modelos de cada raridade (Comum, Rara, Épica e Lendária) com o escudo do time à esquerda, a bandeira do país no meio e a posição à direita, no topo; as partes que faltam ficam cobertas por peças com cadeado. Toque numa carta para ampliar, com reflexo de luz. Abra a 🎁 caixa diária (grátis) e as caixas da loja para ganhar partes das cartas dos jogadores; complete cartas Comuns (3 partes), Raras (4), Épicas (5) e Lendárias (6). Tênis e bolas também saem nas caixas (Comum a Lendária) e liberam no Meu jogador quando completos. Moedas 🪙 vêm de tudo o que você faz, inclusive do que já tinha feito antes: palpite certo (3), margem certa (2), acerto contra a estatística (5), dia perfeito (20), 1º/2º/3º do dia no grupo (30/15/8), 1º da semana no grupo (100), jogo assistido (3), cada nível (100), nível de emblema (50), primeira vez (10), missões diárias e cartas completas. O extrato completo fica em Cartas › Regras. Emblema 🃏 Colecionador de cartas.</p>
-      <p><b>Batalha</b> · ⚔️ Batalha de Cartas online (a partida abre em tela cheia, com o celular deitado; cada jogador tem um lugar fixo na quadra: você embaixo, o 2º à direita, o 3º em cima e o 4º à esquerda; as fichas de basquete na frente de cada um mostram quantas cartas ele ainda tem) com os amigos do Basketball Friends: salas públicas ou privadas (link), 2 a 4 jogadores, baralho de 5 a 14 cartas completas (2 Lendárias, 3 Épicas, 4 Raras e 5 Comuns em 14), atributo sorteado a cada rodada, 15 s para escolher (senão sai uma carta aleatória), última rodada com os 3 atributos valendo 2, desempate só entre os empatados, rank, Top 10 e prêmio semanal em moedas.</p>
+      <p><b>Cartas</b> · as cartas seguem os modelos de cada raridade (Comum, Rara, Épica e Lendária) com o escudo do time à esquerda, a bandeira do país no meio e a posição à direita, no topo; as partes que faltam ficam cobertas por peças com cadeado. Toque numa carta para ampliar, com reflexo de luz. Abra a 🎁 caixa diária (grátis) e as caixas da loja para ganhar partes das cartas dos jogadores; complete cartas Comuns (3 partes), Raras (4), Épicas (5) e Lendárias (6). Tênis e bolas também saem nas caixas (Comum a Lendária) e liberam no Meu jogador quando completos. Cada caixa tem a sua arte (a diária usa a da Comum) e abre com uma animação de 12 quadros (direto no resultado se o aparelho pedir menos movimento). Moedas 🪙 vêm de tudo o que você faz, inclusive do que já tinha feito antes: palpite certo (3), margem certa (2), acerto contra a estatística (5), dia perfeito (20), 1º/2º/3º do dia no grupo (30/15/8), 1º da semana no grupo (100), jogo assistido (3), cada nível (100), nível de emblema (50), primeira vez (10), missões diárias e cartas completas. O extrato completo fica em Cartas › Regras. Emblema 🃏 Colecionador de cartas.</p>
+      <p><b>Batalha</b> · ⚔️ Batalha de Cartas online (a partida abre em tela cheia, com o celular deitado; cada jogador tem um lugar fixo na quadra: você embaixo, o 2º à direita, o 3º em cima e o 4º à esquerda; as fichas de basquete na frente de cada um mostram quantas cartas ele ainda tem) com os amigos do Basketball Friends: salas públicas ou privadas (link), 2 a 4 jogadores, baralho de 5 a 14 cartas completas (2 Lendárias, 3 Épicas, 4 Raras e 5 Comuns em 14), atributo sorteado a cada rodada, 15 s para escolher (senão sai uma carta aleatória), última rodada com os 3 atributos valendo 2, desempate só entre os empatados, rank, Top 10 e prêmio semanal em moedas. Sair no meio pede confirmação: o anfitrião que sai encerra a partida para todos; um jogador que sai deixa os outros seguirem (se sobrar um, ele vence). Quem sai leva derrota com 0 pontos, sem XP, emblemas e prêmios da partida, e espera 3 minutos para jogar de novo.</p>
       <p><b>Lances</b> · vídeos oficiais, com filtros. <b>Rodadas</b> · resultados, cestinhas e gráfico de um time. <b>Tabela</b> · Costa Leste e Oeste; toque num time para o elenco; Um por vez, Abrir todos e Recolher todos. <b>Líderes</b> e <b>Recordes</b> · escolha a estatística. <b>Comparar</b> · escolha time e jogador dos dois lados; Comparação da temporada (com Temporada X e Temporada Y, uma para cada jogador) ou Pontos totais da carreira (com "Todos os jogadores existentes?": Sim traz todos que já jogaram pelo time, com busca pelo nome); cartas nas cores dos times, barras com quem leva vantagem em cada estatística e 👑 coroa para o vencedor da comparação. <b>Guia</b> · índice de tópicos no topo, com regras, pontos, faltas, posições, temporada, tabela, estatísticas, termos, draft e horários, sempre com exemplos. No celular, arraste a barra de abas para ver todas.</p>
       <p><b>Meu jogador</b> · nome, número (joinha), cor do cabelo (olha para cima), rosto com 10 expressões (cada uma com a sua reação), pele (dois joinhas), 👟 30 tênis e 🏀 14 bolas (arraste ou use as setas ‹ ›, que pulam para o próximo modelo liberado; 🎲 Aleatório diário troca todo dia sem repetir), Frente/Costas/Lado, sexo, 🎲 Aleatório, penteado e som da torcida. Vitória e derrota usam o seu visual, o tênis e a bola.</p>
       <p><b>Basketball Friends</b> · grupos e convites, palpites antes do jogo, Ficha de Ouro e bônus contra a estatística, ranking por dia, semana (domingo a sábado) e temporada.</p>
@@ -649,15 +659,19 @@ header.top.tbar .subbar{background:color-mix(in srgb,#000 25%,var(--tb-bg));bord
 .cbar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--line)}.cbar i{display:flex;align-items:center;justify-content:center;min-width:0;transition:width .4s}.cbar em{font:800 10px Barlow,sans-serif;font-style:normal;color:inherit}
 .chead .cnm{display:inline-block;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 9px;border-radius:999px;border:2px solid;font-size:12.5px}
 @media (min-width:640px){.cmpCards{padding:26px 10px}.crow{grid-template-columns:70px minmax(0,1fr) 70px}}
-.boxim{width:150px;height:150px;background:url("img/caixa.webp") no-repeat;background-size:500% 100%;flex:none}
-.boxim[data-f="0"]{background-position:0 0}.boxim[data-f="1"]{background-position:25% 0}.boxim[data-f="2"]{background-position:50% 0}.boxim[data-f="3"]{background-position:75% 0}.boxim[data-f="4"]{background-position:100% 0}
+/* caixas: img/caixas.webp = Comum, Rara e Lendária (arte da pasta imagens/Caixas; a diária usa a Comum); img/caixa-*.webp = 12 quadros da abertura */
+.boxim{width:150px;height:150px;background:url("img/caixas.webp?v=1") 0 0/300% 100% no-repeat;flex:none}
+.boxim.bx-rara{background-position:50% 0}.boxim.bx-lendaria{background-position:100% 0}
+.boxim.open{background:url("img/caixa-comum.webp?v=1") 100% 0/1200% 100% no-repeat;background-size:1200% 100%}
+.boxan{width:min(250px,60vw);aspect-ratio:300/381;margin-top:2vh;background:url("img/caixa-comum.webp?v=1") 0 0/1200% 100% no-repeat;background-position:calc(var(--f,0)*100%/11) 0}
+.boxan.bx-rara{background-image:url("img/caixa-rara.webp?v=1")}.boxan.bx-lendaria{background-image:url("img/caixa-lendaria.webp?v=1")}
 .boxim.small{width:92px;height:92px}
 .cdHead{display:flex;gap:14px;align-items:center;padding:12px;margin-bottom:12px}.cdCoins{display:flex;flex-direction:column;align-items:center;background:linear-gradient(135deg,#f5c242,#e8590c);color:#fff;border-radius:14px;padding:8px 14px;min-width:86px}.cdCoins b{font:800 24px/1 "Barlow Condensed",sans-serif}.cdCoins span{font-size:11px}
 .cdProg{flex:1;min-width:0;font-size:13px}.cdBar{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin:5px 0}.cdBar i{display:block;height:100%;background:var(--org)}
 .cdRars{display:flex;flex-wrap:wrap;gap:4px}.cdRars span{font-size:11px;border:1.5px solid var(--rc);border-radius:999px;padding:0 7px;color:var(--ink)}
 .cdDaily{display:flex;gap:12px;align-items:center;padding:12px;margin-bottom:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--org) 14%,var(--card)),var(--card))}.cdDaily b{display:block;font-size:17px}.cdDaily span{display:block;font-size:13px;color:var(--mut);margin:2px 0 8px}
 .cdShop h3,.cdMis h3,.cdAlbH h3{font:800 20px "Barlow Condensed",sans-serif;margin:4px 0 8px}
-.cdBoxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}.cdBox{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 6px;gap:3px}.cdBox b{font-size:13.5px}.cdBox span{font-size:11px;color:var(--mut);min-height:28px}.cdBox .boxim.small{width:74px;height:74px}
+.cdBoxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}.cdBox{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 6px;gap:3px}.cdBox b{font-size:13.5px}.cdBox span{font-size:11px;color:var(--mut);min-height:28px}.cdBox .boxim.small{width:74px;height:74px}.cdDaily .boxim.open{width:72px;height:92px}
 .cdBox.brara{border-color:#3b82f6}.cdBox.blendaria{border-color:#f5c242;box-shadow:0 0 0 2px rgba(245,194,66,.25)}
 .cdMis{padding:12px;margin-bottom:12px}.msr{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.msr.cl{opacity:.65}.msi{font-size:20px}.mst{font-size:14px}.msc{font:800 14px Barlow,sans-serif;color:var(--org);white-space:nowrap}.msok{font-size:12px;color:var(--mut)}.msr .bfbtn{min-height:36px;padding:4px 10px;font-size:13px}.msr .bfbtn.go{border-style:dashed}.msr .bfbtn.go:hover{border-color:var(--org);color:var(--org)}.cdflash{animation:cdfl 1.4s ease-out 2}@keyframes cdfl{0%{box-shadow:0 0 0 0 rgba(232,89,12,.8)}100%{box-shadow:0 0 0 14px rgba(232,89,12,0)}}
 .cdRules{padding:10px 12px;margin-bottom:12px}.cdRules summary{font-weight:800;cursor:pointer}.cdLedger{display:grid;gap:2px;font-size:13px;margin-top:8px}.cdLedger>div{display:grid;grid-template-columns:minmax(0,1fr) 38px 46px 54px;gap:6px;align-items:center;padding:5px 6px;border-radius:8px}.cdLedger>div>span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.cdLedger>div:not(.on):not(.clh):not(.clt){opacity:.55}.cdLedger .clh{font-weight:800;color:var(--mut);font-size:12px}.cdLedger .on{background:rgba(201,154,6,.12)}.cdLedger .clt{border-top:2px solid var(--line);margin-top:4px;font-weight:700}.cdLedger b{color:#b07d00}[data-theme=dark] .cdLedger b{color:#f5c242}.cdRules p{font-size:13.5px;line-height:1.45;margin:8px 0 0}
@@ -4138,7 +4152,7 @@ function openBox(t){
   });
   if(t==='diaria')CARDS.daily=todayBR();else CARDS.spent+=B.price;CARDS.opened=(CARDS.opened||0)+1;
   cardsSave();expHit('a_caixa');bfMemo={};
-  boxAnim(B,out);
+  boxAnim(B,out,t);
 }
 // ===== Cartas no modelo do usuário (pasta "imagens/Cartas": Layout completo e Bloqueio) =====
 // img/cartas.webp: 6 molduras de 600×800 (Comum, Rara, Épica, Lendária, Verso, Bloqueada), com o jogador de exemplo e a bandeira tirados.
@@ -4218,17 +4232,21 @@ function cardHTML(c,opt){opt=opt||{};const r=c.r,N=needOf(r),nm=accName?accName(
 function cosHTML(c){const r=c.r,N=needOf(r);return '<div class="rc r'+r+(cardDone(c)?' done':'')+'" style="--rc:'+RAR[r][3]+'" data-ck="'+c.key+'" tabindex="0" role="button" aria-label="Ampliar: '+esc(c.nm)+'"><span class="rcl">'+(c.kind==='t'?'👟 ':'🏀 ')+RAR[r][1]+' · '+Math.min(c.n||0,N)+'/'+N+'</span><div class="rcw">'+tcard(c)+'</div></div>'}
 function lockedHTML(x){const nm=accName?accName(x.p.n):x.p.n;
   return '<div class="rc r'+x.r+' lock" style="--rc:'+RAR[x.r][3]+'" data-ck="'+esc(x.key)+'" tabindex="0" role="button" aria-label="Ampliar a carta bloqueada de '+esc(nm)+'"><span class="rcl">'+RAR[x.r][1]+' · 0/'+needOf(x.r)+'</span><div class="rcw">'+tcard({r:x.r,n:0,nm:x.p.n,k:x.k})+'</div></div>'}
-function boxAnim(B,out){
+// pré-carrega e decodifica a sprite de cada caixa (sem engasgar no primeiro toque)
+const BXI={};function boxSprite(k){if(!BXI[k]){const i=new Image();i.src='img/caixa-'+k+'.webp?v=1';BXI[k]=(i.decode?i.decode():new Promise(r=>{i.onload=r;i.onerror=r})).catch(()=>{})}return Promise.race([BXI[k],new Promise(r=>setTimeout(r,1500))])}
+function boxAnim(B,out,t){const k=t==='rara'||t==='lendaria'?t:'comum';
   document.querySelectorAll('.boxov').forEach(x=>x.remove());
   const o=document.createElement('div');o.className='boxov';o.setAttribute('role','dialog');o.setAttribute('aria-label','Abrindo '+B.nm);
-  o.innerHTML='<div class="boxst"><div class="boxim" data-f="1"></div></div><div class="boxttl">'+B.ic+' '+B.nm+'</div><div class="boxres"></div><button type="button" class="bfbtn pri boxok" hidden>Guardar no álbum</button>';
-  document.body.appendChild(o);const im=o.querySelector('.boxim'),rs=o.querySelector('.boxres'),ok=o.querySelector('.boxok');
+  o.innerHTML='<div class="boxst"><div class="boxan bx-'+k+'" style="--f:0" role="img" aria-label="'+esc(B.nm)+'"></div></div><div class="boxttl">'+B.ic+' '+B.nm+'</div><div class="boxres"></div><button type="button" class="bfbtn pri boxok" hidden>Guardar no álbum</button>';
+  document.body.appendChild(o);const im=o.querySelector('.boxan'),rs=o.querySelector('.boxres'),ok=o.querySelector('.boxok');
   const done=()=>{o.remove();cardsUI()};ok.addEventListener('click',done);o.addEventListener('keydown',e=>{if(e.key==='Escape')done()});
   const show=()=>{rs.innerHTML=out.map((x,i)=>{const cz=!!x.cz,msg=x.dup?'Repetida → +'+x.coin+' 🪙':x.done?(cz?'✅ '+(x.cz.kind==='t'?'Tênis liberado!':'Bola liberada!')+' +':'✅ Carta completa! +')+x.coin+' 🪙':x.isNew?(cz?(x.cz.kind==='t'?'👟 Tênis novo!':'🏀 Bola nova!'):'✨ Carta nova!'):'+1 parte';
       return '<div class="boxit" style="animation-delay:'+(RM?0:i*.22)+'s">'+cardHTML(x.c,{newIdx:x.dup?-1:x.c.n-1})+'<span class="boxmsg">'+msg+'</span></div>'}).join('');
     ok.hidden=false;ok.focus();try{crowd(1,true)}catch(e){}};
-  if(RM){im.dataset.f='4';show();return}
-  setTimeout(()=>{im.dataset.f='2'},900);setTimeout(()=>{im.dataset.f='3'},1300);setTimeout(()=>{im.dataset.f='4';o.classList.add('bxopen')},1750);setTimeout(show,2050);
+  if(RM){im.style.setProperty('--f',11);show();return}
+  // 12 quadros: segura a caixa fechada, treme, abre, explode e assenta (ms de cada quadro)
+  const T=[320,110,110,120,120,100,100,110,120,130,150];
+  boxSprite(k).then(()=>{let f=0;const step=()=>{if(!o.isConnected)return;im.style.setProperty('--f',f);if(f>=11){setTimeout(show,240);return}setTimeout(()=>{f++;requestAnimationFrame(step)},T[f])};requestAnimationFrame(step)});
 }
 function todayMis(){
   const d=todayBR(),bf=BF.ok&&BF.uid&&BF.players[BF.uid],pool=Object.keys(MIS).filter(k=>k!=='m_caixa'&&(k!=='m_palpite'||bf));
@@ -4246,8 +4264,8 @@ function cardsUI(){
   const byR=[0,1,2,3].map(r=>[pool.filter(x=>x.r===r).length,Object.keys(CARDS.f).filter(k=>k.startsWith('c_')&&CARDS.f[k].r===r&&cardDone(CARDS.f[k])).length]);
   const daily=boxOk('diaria'),d=todayBR();
   let h='<div class="cdHead card"><div class="cdCoins"><b>🪙 '+bal.toLocaleString('pt-BR')+'</b><span>moedas</span></div><div class="cdProg"><b>'+done+' de '+tot+'</b> cartas completas<div class="cdBar"><i style="width:'+(tot?Math.round(done/tot*100):0)+'%"></i></div><div class="cdRars">'+RAR.map((x,r)=>'<span style="--rc:'+x[3]+'">'+x[1]+' '+byR[r][1]+'/'+byR[r][0]+'</span>').join('')+'</div></div></div>';
-  h+='<div class="cdDaily card"><div class="boxim small" data-f="'+(daily?0:4)+'"></div><div><b>🎁 Caixa diária</b><span>'+(daily?'Grátis: 3 partes de cartas. Abra uma por dia.':'Você já abriu hoje. Volta em '+nextMidnight()+'.')+'</span><button type="button" class="bfbtn pri" data-box="diaria"'+(daily?'':' disabled')+'>'+(daily?'Abrir caixa diária':'Aberta hoje')+'</button></div></div>';
-  h+='<div class="cdShop"><h3>🛒 Loja de caixas</h3><div class="cdBoxes">'+['comum','rara','lendaria'].map(t=>{const B=BOXES[t];return '<div class="card cdBox b'+t+'"><div class="boxim small" data-f="0"></div><b>'+B.ic+' '+B.nm+'</b><span>'+B.n+' partes'+(B.min?' · garante 1 '+RAR[B.min][1]+' ou melhor':'')+'</span><button type="button" class="bfbtn'+(bal>=B.price?' pri':'')+'" data-box="'+t+'"'+(bal>=B.price?'':' disabled')+'>🪙 '+B.price+'</button></div>'}).join('')+'</div></div>';
+  h+='<div class="cdDaily card"><div class="boxim small'+(daily?'':' open')+'" role="img" aria-label="Caixa diária'+(daily?'':' (já aberta)')+'"></div><div><b>🎁 Caixa diária</b><span>'+(daily?'Grátis: 3 partes de cartas. Abra uma por dia.':'Você já abriu hoje. Volta em '+nextMidnight()+'.')+'</span><button type="button" class="bfbtn pri" data-box="diaria"'+(daily?'':' disabled')+'>'+(daily?'Abrir caixa diária':'Aberta hoje')+'</button></div></div>';
+  h+='<div class="cdShop"><h3>🛒 Loja de caixas</h3><div class="cdBoxes">'+['comum','rara','lendaria'].map(t=>{const B=BOXES[t];return '<div class="card cdBox b'+t+'"><div class="boxim small bx-'+t+'" role="img" aria-label="Caixa '+esc(B.nm)+'"></div><b>'+B.ic+' '+B.nm+'</b><span>'+B.n+' partes'+(B.min?' · garante 1 '+RAR[B.min][1]+' ou melhor':'')+'</span><button type="button" class="bfbtn'+(bal>=B.price?' pri':'')+'" data-box="'+t+'"'+(bal>=B.price?'':' disabled')+'>🪙 '+B.price+'</button></div>'}).join('')+'</div></div>';
   h+='<div class="cdMis card"><h3>🎯 Missões de hoje</h3>'+todayMis().map(k=>{const m=MIS[k],ok=misDone(k),cl=!!CARDS.mc[d+':'+k];return '<div class="msr'+(cl?' cl':'')+'"><span class="msi">'+m[0]+'</span><span class="mst">'+esc(m[1])+'</span><span class="msc">+'+m[2]+' 🪙</span>'+(cl?'<span class="msok">✓ Resgatada</span>':(ok?'<button type="button" class="bfbtn pri" data-mis="'+k+'">Resgatar</button>':'<button type="button" class="bfbtn go" data-go="'+k+'" title="Ir para a tela desta missão">A fazer ›</button>'))+'</div>'}).join('')+'<p class="note">As missões trocam todo dia à meia-noite (Brasília).</p></div>';
   h+='<details class="card cdRules"><summary>📜 Regras: raridades, partes e moedas</summary>'+
    '<p><b>Raridade</b> pela média de pontos na temporada: os 2% melhores são <b style="color:'+RAR[3][3]+'">Lendária</b>, até 10% <b style="color:'+RAR[2][3]+'">Épica</b>, até 30% <b style="color:'+RAR[1][3]+'">Rara</b> e o resto <b>Comum</b>. Jogadores com menos de 3 jogos são Comuns.</p>'+
@@ -4367,7 +4385,7 @@ function route(){
   if(ok==='rodadas')chart();
   if(ok==='admin'&&!$('#adEm'))adPanel();
   if(ok==='comp'){cmpInit();rostLoad();histLoad()}
-  if(ok==='cartas'){cardsUI();histLoad()}if(ok==='batalha'){rostLoad();histLoad();btOpen(barg)}else clearInterval(BT.tk);if(nv==='lances')dayAct('lances');
+  if(ok==='cartas'){cardsUI();histLoad();try{['comum','rara','lendaria'].forEach(boxSprite)}catch(e){}}if(ok==='batalha'){rostLoad();histLoad();btOpen(barg)}else clearInterval(BT.tk);if(nv==='lances')dayAct('lances');
   {const a=document.querySelector('nav.tabs a[data-v="'+nv+'"]'),inr=document.querySelector('nav.tabs .in');if(a&&inr&&inr.scrollWidth>inr.clientWidth+4){const l=a.offsetLeft-inr.clientWidth/2+a.clientWidth/2;inr.scrollTo({left:Math.max(0,l),behavior:'smooth'})}}
   if(ok!=='admin'){expHit('v_'+nv);helpScreen('v_'+nv)}
 }
@@ -4456,7 +4474,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.21.11';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.21.12';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // Versão nova: limpa caches antigos sozinho (sem sair da conta nem apagar dados) e, ao voltar para o app, confere se há versão publicada mais nova.
 async function cacheClear(){try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
   try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}}catch(e){}}
@@ -5035,7 +5053,7 @@ const GUIDE={
  v_recordes:[['#rcats','📜 Tipo de recorde','Escolha o tipo de pontuação.'],['#rscope','🔎 Onde vale','Troque entre os recordes disponíveis.']],
  v_guia:[['.gidx','📑 Tópicos','Toque num tópico para ir direto à explicação: regras, pontos, faltas, posições, temporada, tabela, estatísticas, termos e mais, sempre com exemplos.'],['.gtour','▶️ Tutorial do app','Já sabe o básico? Veja onde fica cada coisa no app.']],
  v_cartas:[['#cdAlb','🃏 Álbum','Cada carta segue o modelo da raridade: bandeira do país do jogador no topo, foto, nome e pontos, rebotes e assistências por jogo. As partes que faltam ficam cobertas por peças com cadeado. No topo: escudo do time, bandeira do país e posição. Toque numa carta para ampliar e arraste o dedo (ou o mouse) sobre ela para ver o relevo e o reflexo; ao soltar, ela volta ao lugar.'],['.cdHead','🪙 Moedas e coleção','Suas moedas e quantas cartas você já completou em cada raridade. Moedas vêm de tudo: palpites certos, ranking do dia e da semana nos grupos, jogos assistidos, níveis, emblemas, primeiras vezes e missões. Em Regras você vê o extrato.'],['.cdDaily','🎁 Caixa diária','Grátis, uma por dia: 3 partes de cartas de jogadores.'],['.cdShop','🛒 Loja','Troque moedas por caixas comum, rara ou lendária. As melhores garantem cartas mais raras.'],['.cdMis','🎯 Missões','3 por dia. Toque em "A fazer" para ir direto à tela da missão; quando cumprir, volte e toque em Resgatar.'],['.cdAlbH','🃏 Álbum','Todas as suas cartas. As partes que faltam ficam cobertas; filtre por raridade, time ou situação.']],
- v_batalha:[['#btTop','⭐ Sua semana e seu rank','Pontos de batalha da semana (domingo a sábado): 10 por adversário que ficou atrás de você + 5 por partida. O rank (Calouro a Hall da Fama) soma todas as semanas.'],['#btRooms','🏟️ Salas','Crie uma sala pública (aparece para os amigos) ou privada (só com o link ou o código). De 2 a 4 jogadores; todos marcam Pronto e o anfitrião toca em Jogar.'],['#btDeck','🃏 Meu baralho','De 5 a 14 cartas completas, com 2 Lendárias, 3 Épicas, 4 Raras e 5 Comuns em 14 (proporcional com menos). Filtre por raridade, time e força (PTS + REB + AST).'],['#btRank','🏆 Top 10 da semana','Vitórias, derrotas e pontos só desta semana (domingo a sábado). Quando a semana fecha, o top 3 ganha moedas.']],
+ v_batalha:[['#btTop','⭐ Sua semana e seu rank','Pontos de batalha da semana (domingo a sábado): 10 por adversário que ficou atrás de você + 5 por partida. O rank (Calouro a Hall da Fama) soma todas as semanas.'],['#btRooms','🏟️ Salas','Crie uma sala pública (aparece para os amigos) ou privada (só com o link ou o código). De 2 a 4 jogadores; todos marcam Pronto e o anfitrião toca em Jogar.'],['#btDeck','🃏 Meu baralho','De 5 a 14 cartas completas, com 2 Lendárias, 3 Épicas, 4 Raras e 5 Comuns em 14 (proporcional com menos). Filtre por raridade, time e força (PTS + REB + AST).'],['#btRank','🏆 Top 10 da semana','Vitórias, derrotas e pontos só desta semana (domingo a sábado). Quando a semana fecha, o top 3 ganha moedas.'],['.btRules','🚪 Sair da partida','Sair no meio pede confirmação. O anfitrião que sai encerra a partida para todos; um jogador que sai deixa os outros seguirem. Quem sai leva derrota com 0 pontos, sem XP, emblemas e prêmios, e espera 3 minutos.']],
  v_comp:[['.cmpMode','📅 Tipo de comparação','Comparação da temporada (médias por jogo de uma temporada) ou Σ Pontos totais (tudo o que cada um fez na carreira).'],['.cmpAll','🏛️ Todos os jogadores existentes?','Só em Pontos totais. Sim: a lista do time traz todos que já jogaram pela franquia desde 1946-47, com uma busca pelo nome no topo da lista. Não: só o elenco atual. Cada lenda comparada conta para o emblema 🏛️ Arqueólogo.'],['.cmpF','⚖️ Escolha os jogadores','Para cada lado, o time, o jogador e a temporada: Temporada X para o jogador 1 e Temporada Y para o jogador 2. Dá para comparar anos diferentes, como um novato hoje contra um astro no ano de estreia. Cada temporada passada vista conta para o emblema 📜 Historiador.'],['#cmpCards','🃏 Cartas','Cada jogador vira uma carta colecionável nas cores do time dele.'],['#cmpTab','📊 Comparativo','Números de cada um e barras com a fatia de cada jogador. Quem vence mais estatísticas ganha a 👑 coroa na carta. Cada jogador novo comparado conta para o emblema 🔎 Olheiro.']],
  m_ct:[['#ctNav','⚙️ Sua conta','Visual (claro, escuro ou automático), Avisos, Emblemas (cada um com até 8 níveis, mais o Colecionador de emblemas), Níveis e itens e Ajuda, onde você liga ou desliga estas dicas.']],
  m_me:[['#pname','✍️ Nome na camisa','Até 12 letras.'],['#wheel','🔢 Número','A roleta mostra só os números disponíveis no seu time. Trocou? Ele faz joinha.'],['#faces','😊 Rosto','10 expressões, cada uma com a sua reação: feliz pula, triste abaixa a cabeça, bravo cruza os braços, determinado bate bola…'],['#sw','🎨 Tom de pele','Escolha um dos 6 tons.'],['#shoeW','👟 Tênis','Arraste para escolher. No 🎲 Aleatório diário ele troca de tênis todo dia, sem repetir o do dia anterior.'],['#ballW','🏀 Bola','Com uma bola escolhida, o jogador segura e usa a bola nas reações e na comemoração.'],['#rndBtn','🎲 Aleatório','Sorteia tudo de uma vez.'],['#hcats','💇 Penteado','Escolha o cabelo. A cor fica na roleta ao lado do número.']],
@@ -5087,7 +5105,8 @@ function btHash(s){let h=2166136261;for(const ch of String(s)){h^=ch.charCodeAt(
 const btVal=(c,a)=>+(c&&c[a])||0;
 // recalcula a partida inteira: rodadas normais (atributo sorteado), última com os 3 atributos (vale 2) e desempates só entre os empatados
 function btSim(G){
-  const S=G.seats,n=S.length,D=G.dk,rng=btRng(G.seed),N=Math.min(...S.map(u=>(D[u]||[]).length));
+  const S=G.seats,n=S.length,D=G.dk,rng=btRng(G.seed),N=Math.min(...S.map(u=>(D[u]||[]).length)),OUT=G.out||{},isOut=(u,i)=>OUT[u]!=null&&OUT[u]<=i,act=i=>S.filter(u=>!isOut(u,i));
+  const outsOf=A=>S.filter(u=>!A.includes(u)).sort((a,b)=>(OUT[b]||0)-(OUT[a]||0)||S.indexOf(a)-S.indexOf(b));
   const used={},score={};S.forEach(u=>{used[u]=new Set();score[u]=0});
   const steps=[],first=Math.floor(rng()*n);
   const hand=u=>{const all=(D[u]||[]).map((_,j)=>j),rest=all.filter(j=>!used[u].has(j));return rest.length?rest:all};
@@ -5099,20 +5118,27 @@ function btSim(G){
     if(attr==='all'){const w={};players.forEach(u=>w[u]=0);BT_AT.forEach(([a])=>{const mx=Math.max(...players.map(u=>btVal(D[u][pl[u]],a)));players.forEach(u=>{if(btVal(D[u][pl[u]],a)===mx)w[u]++})});const mw=Math.max(...players.map(u=>w[u]));st.win=players.filter(u=>w[u]===mw);st.wins=w}
     else{const mx=Math.max(...players.map(u=>btVal(D[u][pl[u]],attr)));st.win=players.filter(u=>btVal(D[u][pl[u]],attr)===mx)}
     return st};
-  for(let i=0;i<N;i++){const last=i===N-1,lead=S[(first+i)%n],attr=last?'all':BT_AT[Math.floor(rng()*3)][0],st=run(i,S,attr,lead,last?'last':'main');steps.push(st);
+  for(let i=0;i<N;i++){const A=act(i);if(A.length<=1)return {steps,score,N,order:A.concat(outsOf(A)),done:true};
+    const last=i===N-1;let li=(first+i)%n;while(isOut(S[li],i))li=(li+1)%n;const lead=S[li],attr=last?'all':BT_AT[Math.floor(rng()*3)][0],st=run(i,A,attr,lead,last?'last':'main');steps.push(st);
     if(st.miss.length)return {steps,score,N,cur:st,done:false};st.win.forEach(u=>score[u]+=last?2:1)}
-  const grp={};S.forEach(u=>(grp[score[u]]=grp[score[u]]||[]).push(u));
+  const A0=act(N);if(A0.length<=1)return {steps,score,N,order:A0.concat(outsOf(A0)),done:true};
+  const grp={};A0.forEach(u=>(grp[score[u]]=grp[score[u]]||[]).push(u));
   const stack=Object.keys(grp).map(Number).sort((a,b)=>a-b).map(s=>({g:grp[s],k:0})),order=[];let i=N;
-  while(stack.length){const t=stack.pop();if(t.g.length===1){order.push(t.g[0]);continue}
+  while(stack.length){const t=stack.pop();t.g=t.g.filter(u=>!isOut(u,i));if(!t.g.length)continue;if(t.g.length===1){order.push(t.g[0]);continue}
     if(t.k>=6){order.push(...t.g.slice().sort((a,b)=>btHash(G.seed+a)-btHash(G.seed+b)));continue}
     const attr=BT_AT[Math.floor(rng()*3)][0],lead=S.find(u=>t.g.includes(u)),st=run(i,S.filter(u=>t.g.includes(u)),attr,lead,'tie');steps.push(st);
     if(st.miss.length)return {steps,score,N,cur:st,done:false,order};i++;
     if(st.win.length===t.g.length){stack.push({g:t.g,k:t.k+1});continue}
     stack.push({g:t.g.filter(u=>!st.win.includes(u)),k:0});stack.push({g:st.win,k:0})}
-  return {steps,score,N,order,done:true}}
+  return {steps,score,N,order:order.concat(outsOf(order)),done:true}}
 // ----- dados -----
 function btMe(){const s=((BF.picks||{})[BF.uid]||{}).bt||null;if(!BT.me||(s&&(s.v||0)>(BT.me.v||0)))BT.me=s;return BT.me}
-function btSave(o,quiet){if(!bfReady()||BF.ro)return;o=Object.assign({rid:'',j:0,rd:0,dk:[],mv:[],au:[],room:null,gone:0},o);o.v=Date.now();o.ts=o.v;BT.me=o;
+const btCdMs=()=>window.TESTMODE?10000:180000;// espera depois de abandonar: 3 min (10 s no Modo Teste)
+const btCdLeft=()=>Math.max(0,((btMe()||{}).cd||0)-Date.now());
+const btCdTxt=ms=>{const t=Math.ceil((ms==null?btCdMs():ms)/1000);return t>=60?Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+' min':t+' s'};
+function btCdChk(){const l=btCdLeft();if(l>0){toast('⏳ Você saiu de uma partida no meio. Espere '+btCdTxt(l)+' para jogar de novo.','#e8590c',{ms:3200});return true}return false}
+function btHashClear(){try{if(location.hash.startsWith('#batalha='))history.replaceState(null,'','#batalha')}catch(e){}}
+function btSave(o,quiet){if(!bfReady()||BF.ro)return;{const pv=BT.me||{};if(o.cd==null&&(pv.cd||0)>Date.now())o.cd=pv.cd}o=Object.assign({rid:'',j:0,rd:0,dk:[],mv:[],au:[],room:null,gone:0},o);o.v=Date.now();o.ts=o.v;BT.me=o;
   try{const r=writePick(null,{bt:JSON.parse(JSON.stringify(o))});if(r&&r.catch)r.catch(()=>{})}catch(e){}if(!quiet)btRender(true)}
 const btUp=(p,quiet)=>btSave(Object.assign({},btMe()||{},p),quiet);
 const btB=u=>u===BF.uid?(btMe()||{}):(((BF.picks||{})[u]||{}).bt||{});
@@ -5128,51 +5154,79 @@ function btCtx(){
   else{seats=room.seats||[];(room.dk||[]).forEach(x=>{if(x&&x.u)dk[x.u]=x.c||[]})}
   return {rid:me.rid,host,room,seats,dk,isHost:host===BF.uid,full:room.st==='lobby'&&seats.indexOf(BF.uid)>=BT_MAX}}
 function btGame(c){if(BT.last&&BT.last.c.rid===c.rid)return BT.last.g;const rs=c.room&&c.room.res;if(rs&&rs.o){const score={};rs.o.forEach((u,i)=>score[u]=(rs.s||[])[i]||0);return {steps:[],score,N:0,order:rs.o,done:true}}const mv={},au={};c.seats.forEach(u=>{const b=btB(u);if(b.rid===c.rid){mv[u]=b.mv||[];(b.au||[]).forEach(s=>{const p=String(s).split(':');if(p.length>=3)au[p[0]+':'+p.slice(1,-1).join(':')]=+p[p.length-1]})}});
-  return btSim({seats:c.seats,seed:c.room.seed,dk:c.dk,mv,au})}
+  return btSim({seats:c.seats,seed:c.room.seed,dk:c.dk,mv,au,out:c.room.out||{}})}
 let btHM=null,btHP=null;
 function btHist(){const P=BF.picks||{};if(btHP===P&&btHM)return btHM;const H={};
-  Object.keys(P).forEach(u=>{const bh=P[u]&&P[u].bh;if(!bh)return;Object.keys(bh).forEach(rid=>{const e=bh[rid];if(!e||!e.d)return;H[u]=H[u]||{};H[u][rid]={d:e.d,p:e.p,n:e.n,s:e.s};
+  Object.keys(P).forEach(u=>{const bh=P[u]&&P[u].bh;if(!bh)return;Object.keys(bh).forEach(rid=>{const e=bh[rid];if(!e||!e.d)return;H[u]=H[u]||{};H[u][rid]={d:e.d,p:e.p,n:e.n,s:e.s,ab:e.ab?1:0};
     (e.all||[]).forEach(a=>{if(a&&a.u){H[a.u]=H[a.u]||{};if(!H[a.u][rid])H[a.u][rid]={d:e.d,p:a.p,n:e.n,s:a.s}}})})});
   const own={};Object.keys(P).forEach(u=>{const bh=P[u]&&P[u].bh;if(bh)Object.keys(bh).forEach(rid=>{if(bh[rid]&&bh[rid].d)own[rid]=(own[rid]||0)+1})});
   Object.keys(H).forEach(u=>Object.keys(H[u]).forEach(rid=>{if((own[rid]||0)<2)delete H[u][rid]}));
-  Object.keys(H).forEach(u=>{Object.keys(H[u]).forEach(rid=>{const P2=(P[u]||{}).bh;if(P2&&P2[rid])H[u][rid]=Object.assign({},H[u][rid],{p:P2[rid].p,s:P2[rid].s})})});
+  Object.keys(H).forEach(u=>{Object.keys(H[u]).forEach(rid=>{const P2=(P[u]||{}).bh;if(P2&&P2[rid])H[u][rid]=Object.assign({},H[u][rid],{p:P2[rid].p,s:P2[rid].s,ab:P2[rid].ab?1:0})})});
   btHP=P;return btHM=H}
-function btStats(u,H,maxD,minD){const L=Object.values((H||btHist())[u]||{}).filter(e=>(!maxD||e.d<=maxD)&&(!minD||e.d>=minD));let bp=0,w=0,l=0;L.forEach(e=>{bp+=btPts(e.p,e.n);if(e.p===1)w++;else l++});let lv=0;BT_LV.forEach((x,i)=>{if(bp>=x)lv=i});return {bp,w,l,m:L.length,lv,nm:LVL[lv][1]}}
+function btStats(u,H,maxD,minD){const L=Object.values((H||btHist())[u]||{}).filter(e=>(!maxD||e.d<=maxD)&&(!minD||e.d>=minD));let bp=0,w=0,l=0;L.forEach(e=>{if(e.ab){l++;return}bp+=btPts(e.p,e.n);if(e.p===1)w++;else l++});let lv=0;BT_LV.forEach((x,i)=>{if(bp>=x)lv=i});return {bp,w,l,m:L.length,lv,nm:LVL[lv][1]}}
 // prêmio semanal (semanas já fechadas): top 3 em pontos de batalha recebe 150/90/50 moedas + 10 por nível de rank no fim da semana
 const btWk=()=>weekOf(todayBR());
 function btWeek(u,H){const w=btWk(),a=btStats(u,H||btHist()),s=btStats(u,H||btHist(),w[6],w[0]);return Object.assign({},s,{lv:a.lv,nm:a.nm,tot:a.bp})}
 function btWeekly(u){const H=btHist(),W={},t=todayBR();
-  Object.keys(H).forEach(x=>Object.values(H[x]).forEach(e=>{const s=weekOf(e.d)[6];if(s>=t)return;(W[s]=W[s]||{})[x]=(W[s][x]||0)+btPts(e.p,e.n)}));
+  Object.keys(H).forEach(x=>Object.values(H[x]).forEach(e=>{const s=weekOf(e.d)[6];if(s>=t)return;(W[s]=W[s]||{})[x]=(W[s][x]||0)+(e.ab?0:btPts(e.p,e.n))}));
   let c=0,n=0;Object.keys(W).forEach(s=>{const R=Object.entries(W[s]).sort((a,b)=>b[1]-a[1]);const i=R.findIndex(r=>r[0]===u);if(i>=0&&i<3&&R.length>=2){c+=BT_PRIZE[i]+10*btStats(u,H,s).lv;n++}});return {c,n}}
 const btWins=u=>btStats(u).w;
 // ----- ações -----
 function btOk(){if(!BF.ok||!BF.uid||!(BF.players||{})[BF.uid])return 'bf';if(!bfReady())return 'load';if(BF.ro)return 'ro';if(btOwn().length<5)return 'cards';return ''}
-function btBusy(){const me=btMe();if(!me||!me.rid)return false;const c=btCtx();if(!c||c.gone)return false;if(c.room.st!=='play'||!c.seats.includes(BF.uid))return false;
+function btBusy(){const me=btMe();if(!me||!me.rid||me.gone)return false;const c=btCtx();if(!c||c.gone)return false;if(c.room.st!=='play'||!c.seats.includes(BF.uid))return false;
   if(BT.rec[c.rid]||c.room.res)return false;try{return !btGame(c).done&&Date.now()-(c.room.t||0)<3600000}catch(e){return false}}
-function btNew(pub){if(btOk())return;if(btBusy()){toast('⚔️ Sua partida ainda está rolando. Volte para ela ou espere terminar.','#e8590c');return}
+function btNew(pub){if(btOk()||btCdChk())return;if(btBusy()){toast('⚔️ Sua partida ainda está rolando. Volte para ela ou espere terminar.','#e8590c');return}
   const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let rid='';for(let i=0;i<6;i++)rid+=A[Math.floor(Math.random()*A.length)];
   btSave({rid,j:Date.now(),room:{pub:pub?1:0,st:'lobby',seats:[],seed:0,t:0,dk:[]}});BT.sel=-1}
 function btJoin(rid){rid=String(rid||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(rid.length!==6){toast('Código da sala inválido: são 6 letras e números.','#c92a2a');return}
   if(btOk()){BT.pend=rid;btRender(true);return}const me=btMe();if(me&&me.rid===rid&&!me.gone)return;
+  if(me&&me.ab===rid){btHashClear();BT.pend='';toast('🚪 Você saiu dessa partida e não pode voltar para ela.','#c92a2a',{ms:3000});return}if(btCdChk()){btHashClear();return}
   if(btBusy()){toast('⚔️ Sua partida ainda está rolando. Volte para ela ou espere terminar.','#e8590c');return}btSave({rid,j:Date.now()});BT.sel=-1;BT.pend=''}
-function btLeave(){const c=btCtx(),me=btMe();if(c&&!c.gone&&c.room.st==='play'&&c.seats.includes(BF.uid)){try{if(btGame(c).done&&!c.isHost){btUp({gone:1});BT.sel=-1;return}if(!btGame(c).done){if(BT.leaveArm!==c.rid){BT.leaveArm=c.rid;toast('Toque de novo em Sair: a partida continua e o tempo joga cartas aleatórias por você.','#e8590c');setTimeout(()=>BT.leaveArm='',4000);return}btUp({gone:1});return}}catch(e){}}
-  btSave({});BT.sel=-1}
+function btLeave(){const c=btCtx(),me=btMe();BT.sel=-1;
+  if(c&&!c.gone&&c.room.st==='play'&&c.seats.includes(BF.uid)&&!(me&&me.gone)){let g=null;try{g=btGame(c)}catch(e){}
+    if(g&&!g.done){btAskLeave(c);return}
+    if(g&&g.done&&!c.isHost){btUp({gone:1});btHashClear();return}}
+  btSave({});btHashClear()}
+// confirmação antes de abandonar (some se a partida acabar enquanto ela está aberta)
+function btAskLeave(c){document.querySelectorAll('.btCf').forEach(x=>x.remove());const o=document.createElement('div');o.className='btCf';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','btCfT');
+  const n=c.seats.length;o.innerHTML='<div class="btCfB"><h3 id="btCfT">🚪 Sair da partida?</h3><p>'+(c.isHost?'Você é o anfitrião: <b>a partida acaba para todos</b> e vale a ordem dos pontos até agora.':n===2?'A partida acaba e <b>o outro jogador vence</b>.':'A partida continua com os outros jogadores; se sobrar só um, ele vence.')+'</p>'+
+    '<ul><li>Você fica em último, com <b>0 pontos de batalha</b>.</li><li>Sem XP, emblemas, conquistas e prêmios desta partida.</li><li>A derrota conta no ranking da semana.</li><li>Você espera <b>'+btCdTxt()+'</b> para entrar em outra batalha.</li></ul>'+
+    '<div class="bfbtns"><button type="button" class="bfbtn pri" data-cf="no">Continuar jogando</button><button type="button" class="bfbtn dang" data-cf="yes">Sair mesmo assim</button></div></div>';
+  document.body.appendChild(o);const no=o.querySelector('[data-cf=no]');no.focus();
+  const close=()=>o.remove();o.addEventListener('click',e=>{const b=e.target.closest('[data-cf]');if(e.target===o||(b&&b.dataset.cf==='no'))close();else if(b&&b.dataset.cf==='yes'){close();btAbandon(c.rid)}});
+  o.addEventListener('keydown',e=>{if(e.key==='Escape')close()})}
+// abandono: derrota com 0 pontos gravada na hora, sem passar por btRecord (sem XP, emblemas nem prêmios); o anfitrião encerra a sala para todos
+function btAbandon(rid){const c=btCtx();if(!c||c.gone||c.rid!==rid||!c.seats.includes(BF.uid))return;let g;try{g=btGame(c)}catch(e){g={score:{},done:false}}
+  if(g.done){btLeave();return}
+  const now=Date.now(),n=c.seats.length;BT.rec[rid]=1;BT.last=null;BT.sel=-1;
+  const d0=new Date(c.room.t||now).toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'}),e={d:/^\d{4}-\d\d-\d\d$/.test(d0)?d0:todayBR(),p:n,n,s:0,ab:1};
+  if(bfReady()&&!BF.ro){try{const r=writePick(null,{bh:{[rid]:e}});if(r&&r.catch)r.catch(()=>{})}catch(er){}const P=BF.picks[BF.uid]||{};BF.picks[BF.uid]=Object.assign({},P,{bh:Object.assign({},P.bh,{[rid]:e})});btHM=null}
+  const o={gone:1,ab:rid,cd:now+btCdMs()};
+  if(c.isHost){const O=c.room.out||{},sc=g.score||{},rest=c.seats.filter(u=>u!==BF.uid&&O[u]==null).sort((a,b)=>(sc[b]||0)-(sc[a]||0)||btHash(c.room.seed+a)-btHash(c.room.seed+b)),outs=c.seats.filter(u=>u!==BF.uid&&O[u]!=null),ord=rest.concat(outs,[BF.uid]);
+    o.room=Object.assign({},c.room,{res:{o:ord,s:ord.map(u=>sc[u]||0),end:'host'}})}
+  btUp(o,true);btHashClear();document.body.classList.remove('btPlay');btFullExit();BT.sig='';btRender(true);
+  toast('🚪 Você saiu da partida'+(c.isHost?' e ela acabou para todos':'')+'.<small style="display:block;font-size:14px">Derrota no ranking, 0 pontos de batalha e '+btCdTxt()+' de espera.</small>','#c92a2a',{ms:4500})}
 function btReady(){const me=btMe()||{};if(me.rd){btUp({rd:0,dk:[]});return}if(btOwn().length<5){toast('Você precisa de pelo menos 5 cartas completas.','#c92a2a');return}
   const dk=btSnap();if(dk.length<5){toast('Não deu para montar o baralho.','#c92a2a');return}btUp({rd:1,dk});expHit('a_btdeck')}
 function btStart(){const c=btCtx();if(!c||!c.isHost||c.room.st!=='lobby')return;btFull();const S=c.seats.slice(0,BT_MAX);
   if(S.length<2||!S.every(u=>btB(u).rd&&(btB(u).dk||[]).length>=5)){toast('Precisa de 2 a 4 jogadores, todos prontos.','#e8590c');return}
   btUp({mv:[],au:[],room:Object.assign({},c.room,{st:'play',seats:S,seed:Math.floor(Math.random()*2147483647)+1,t:Date.now(),dk:S.map(u=>({u,c:(btB(u).dk||[]).slice(0,14).map(x=>{const pe=btPool()[x.key];return pe?Object.assign({},x,{p:+pe.p.ppg||0,b:+pe.p.rpg||0,a:+pe.p.apg||0}):x})}))})})}
-function btPlay(idx){const c=btCtx();if(!c||c.gone)return;const g=btGame(c),s=g.cur;if(!s||!s.miss.includes(BF.uid))return;
-  const me=btMe(),mv=(me.mv||[]).slice();while(mv.length<s.i)mv.push(-1);mv[s.i]=idx;BT.sel=-1;btUp({mv,gone:0});try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}}
+function btPlay(idx){const c=btCtx();if(!c||c.gone||(btMe()||{}).gone)return;const g=btGame(c),s=g.cur;if(!s||!s.miss.includes(BF.uid))return;
+  const me=btMe(),mv=(me.mv||[]).slice();while(mv.length<s.i)mv.push(-1);mv[s.i]=idx;BT.sel=-1;btUp({mv});try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}}
 // ----- relógio: tempo de cada passo, jogada automática e sinal de vida -----
 function btTick(){
   if(!$('#v-batalha')||!$('#v-batalha').classList.contains('on'))return;const me=btMe();
   const c=btCtx();if(me&&me.rid&&Date.now()-(me.ts||0)>BT_HB&&!me.gone&&c&&!c.gone&&c.room.st==='lobby')btUp({},true);
-  if(window.TESTMODE)try{tbTick(c)}catch(e){}if(c&&!c.gone&&c.room.st==='play'&&c.seats.includes(BF.uid)){try{const g=btGame(c),s=g.cur;
+  {const cd=$('#btCd');if(cd){const l=btCdLeft();cd.textContent=l>0?btCdTxt(l):'agora';if(!l)BT.sig=''}}
+  if(document.querySelector('.btCf')){const ok=c&&!c.gone&&c.room.st==='play';let dn=!ok;try{if(ok)dn=btGame(c).done}catch(e){}if(dn)document.querySelectorAll('.btCf').forEach(x=>x.remove())}
+  if(window.TESTMODE)try{tbTick(c)}catch(e){}
+  if(c&&!c.gone&&c.isHost&&c.room.st==='play'&&!c.room.res&&!(me&&me.gone)){try{const g0=btGame(c);if(!g0.done){const O=Object.assign({},c.room.out||{});let ch=0;
+    c.seats.forEach(u=>{if(u===BF.uid||O[u]!=null)return;const b=btB(u);if(b.ab===c.rid||(b.gone&&b.rid===c.rid)){O[u]=g0.cur?g0.cur.i:g0.steps.length;ch=1}});if(ch)btUp({room:Object.assign({},c.room,{out:O})},true)}}catch(e){}}
+  if(c&&!c.gone&&c.room.st==='play'&&c.seats.includes(BF.uid)&&!(me&&me.gone)){try{const g=btGame(c),s=g.cur;
     if(s){const key=c.rid+':'+s.i,now=Date.now();if(!BT.seen[key])BT.seen[key]=now+(s.i>0?BT_REV:0);const dl=BT.seen[key]+BT_T,left=Math.max(0,Math.ceil((dl-now)/1000));
       const tm=$('#btTimer');if(tm){tm.textContent=now<BT.seen[key]?'':left;tm.style.setProperty('--p',now<BT.seen[key]?1:Math.max(0,(dl-now)/BT_T));tm.classList.toggle('hot',left<=5&&now>=BT.seen[key])}
       if(s.miss.includes(BF.uid)&&now>dl)btPlay(s.auto[BF.uid]);
-      {const away=u=>btB(u).rid!==c.rid,add=s.miss.filter(u=>u!==BF.uid&&!BT.auto[key+':'+u]&&(now>dl+BT_GRACE||away(u))).map(u=>{BT.auto[key+':'+u]=1;return s.i+':'+u+':'+s.auto[u]});if(add.length)btUp({au:(me.au||[]).concat(add)})}}
+      {const away=u=>btB(u).rid!==c.rid||!!btB(u).gone,add=s.miss.filter(u=>u!==BF.uid&&!BT.auto[key+':'+u]&&(now>dl+BT_GRACE||away(u))).map(u=>{BT.auto[key+':'+u]=1;return s.i+':'+u+':'+s.auto[u]});if(add.length)btUp({au:(me.au||[]).concat(add)})}}
     if(g.done&&btDisp(c,g).end)btRecord(c,g)}catch(e){}}
   btRender()}
 function btRecord(c,g){if(BT.rec[c.rid]||!bfReady()||BF.ro)return;BT.rec[c.rid]=1;const pos=g.order.indexOf(BF.uid)+1;if(!pos)return;
@@ -5197,7 +5251,7 @@ function btRender(force){
       else{sig='gone'+c.rid;if(!force&&sig===BT.sig)return;h='<div class="card btMsg"><b>🚪 Sala '+esc(c.rid)+' não encontrada ou fechada.</b><p>O anfitrião saiu ou o código está errado.</p><button type="button" class="bfbtn pri" data-bt="leave">Voltar</button></div>'}}
     else if(c&&c.full){sig='full';if(!force&&sig===BT.sig)return;h='<div class="card btMsg"><b>🈵 Sala cheia (4 jogadores).</b><button type="button" class="bfbtn pri" data-bt="leave">Voltar</button></div>'}
     else if(c){sig='l'+JSON.stringify([c.seats.map(u=>[u,btB(u).rd]),c.room.pub,BT.deckOpen,BT.f,btDeck()]);if(!force&&sig===BT.sig)return;h=btRoomHTML(c)}
-    else{sig='h'+JSON.stringify([ok,btPublic().map(r=>r.rid+r.n),BT.deckOpen,BT.f,btDeck(),Object.values(btHist()).map(x=>Object.keys(x).length),(btMe()||{}).gone,BT.pend,btBusy()]);if(!force&&sig===BT.sig)return;h=btHomeHTML(ok)}
+    else{sig='h'+JSON.stringify([ok,btPublic().map(r=>r.rid+r.n),BT.deckOpen,BT.f,btDeck(),Object.values(btHist()).map(x=>Object.keys(x).length),(btMe()||{}).gone,BT.pend,btBusy(),btCdLeft()>0]);if(!force&&sig===BT.sig)return;h=btHomeHTML(ok)}
   }catch(e){h='<div class="card btMsg"><b>Algo deu errado na Batalha.</b><p class="note">'+esc(String(e&&e.message||e))+'</p><button type="button" class="bfbtn" data-bt="leave">Voltar</button></div>';sig='err'}
   BT.sig=sig;const sy=window.scrollY,inG=sig[0]==='g'&&h.indexOf('id="btArena"')>=0;root.innerHTML=inG?h:'<div class="h2"><h2>⚔️ Batalha de Cartas</h2><span>online · 2 a 4 jogadores</span></div>'+h;
   if(inG)document.body.classList.add('btPlay');else if(document.body.classList.contains('btPlay')){document.body.classList.remove('btPlay');btFullExit();setTimeout(()=>{try{root.scrollIntoView({block:'start'})}catch(e){}},60)}
@@ -5212,7 +5266,7 @@ function btHomeHTML(ok){
   if(ok==='bf')h+='<div class="card btMsg"><b>🤝 Para jogar online, entre no Basketball Friends.</b><p>'+(WEB?'Entre com Google e crie o seu apelido':'Crie o seu apelido')+' no Basketball Friends (menu do seu jogador). Os amigos de lá são os seus adversários.</p><button type="button" class="bfbtn pri" data-bt="bf">Abrir o Basketball Friends</button></div>';
   else if(ok==='cards')h+='<div class="card btMsg"><b>🃏 Você tem '+btOwn().length+' carta(s) completa(s). Precisa de 5 para jogar.</b><p>Abra caixas na aba Cartas para completar mais.</p><a class="bfbtn pri" href="#cartas">Ir para Cartas</a></div>';
   if(BT.pend&&!ok)h+='<div class="card btMsg"><b>Convite para a sala '+esc(BT.pend)+'</b><button type="button" class="bfbtn pri" data-bt="join" data-rid="'+esc(BT.pend)+'">Entrar na sala</button></div>';
-  const m=btMe();if(m&&m.gone&&m.rid&&btBusy())h+='<div class="card btMsg"><b>⚔️ Você saiu de uma partida em andamento.</b><button type="button" class="bfbtn pri" data-bt="back">Voltar para a partida</button></div>';
+  if(btCdLeft()>0)h+='<div class="card btMsg btCdM"><b>🚪 Você saiu de uma partida no meio.</b><p>A derrota ficou no ranking (0 pontos). Você pode jogar de novo em <b id="btCd">'+btCdTxt(btCdLeft())+'</b>.</p></div>';
   if(st)h+='<div class="card btTop" id="btTop">'+btAv(me,44)+'<div><b>'+esc(btNick(me))+'</b><span>🗓️ Nesta semana ('+fd(btWk()[0])+' a '+fd(btWk()[6])+'): <b>'+st.bp+'</b> pontos de batalha · 🏆 '+st.w+' vitórias · '+st.l+' derrotas</span><span>⭐ Rank <b>'+esc(st.nm)+'</b> (soma de todas as semanas: '+st.tot+')'+(st.lv<9?' · faltam '+(BT_LV[st.lv+1]-st.tot)+' para '+esc(LVL[st.lv+1][1]):'')+'</span></div></div>';
   if(!ok){h+='<div class="card btRooms" id="btRooms"><h3>🏟️ Salas</h3><div class="bfbtns"><button type="button" class="bfbtn pri" data-bt="new" data-pub="1">🌐 Criar sala pública</button><button type="button" class="bfbtn" data-bt="new" data-pub="0">🔒 Criar sala privada</button></div>'+
     '<div class="btJoin"><input id="btCode" maxlength="6" placeholder="Código da sala" autocomplete="off" aria-label="Código da sala"><button type="button" class="bfbtn" data-bt="code">Entrar</button></div>';
@@ -5244,6 +5298,7 @@ function btRulesHTML(){return '<details class="card btRules"><summary>📜 Regra
   '<p><b>Rodadas</b>: o primeiro jogador é sorteado e o atributo (PTS, REB ou AST) também. Cada um tem 15 segundos para escolher uma carta; quem não escolher joga uma carta aleatória da mão. As cartas são reveladas no sentido horário e o maior valor ganha 1 ponto (empate: todos os empatados ganham). As rodadas são tantas quanto o menor baralho da mesa.</p>'+
   '<p><b>Última rodada</b>: compara os 3 atributos (melhor de 3) e vale 2 pontos.</p>'+
   '<p><b>Empate no total</b>: rodadas extras só entre os empatados, até sair a ordem. Os outros assistem ou saem.</p>'+
+  '<p><b>Sair da partida</b>: aparece uma confirmação. Se um jogador sai, a partida continua com os outros (se sobrar só um, ele vence). Se o anfitrião sai, a partida acaba para todos e vale a ordem dos pontos até ali. Quem sai fica em último, com 0 pontos de batalha, sem XP, emblemas, conquistas e prêmios da partida, a derrota conta no ranking e espera 3 minutos para entrar em outra batalha.</p>'+
   '<p><b>Pontos e rank</b>: pontos de batalha = 10 por adversário que ficou atrás de você + 5 por partida. Os pontos, as vitórias e o Top 10 mostram só a semana (domingo a sábado) e zeram quando ela vira. O rank soma todas as semanas e segue os níveis do jogador: '+BT_LV.map((x,i)=>LVL[i][1]+' '+x).join(' · ')+'.</p></details>'}
 function btRoomHTML(c){
   const me=btMe()||{},S=c.seats.slice(0,BT_MAX),all=S.length>=2&&S.every(u=>btB(u).rd),link=location.origin+location.pathname+'#batalha='+c.rid;
@@ -5276,7 +5331,7 @@ function btTableHTML(c,g){
   const ord=[];{const L=s.players,st0=c.seats.indexOf(s.lead);for(let k=0;k<n;k++){const u=c.seats[(st0+k)%n];if(L.includes(u))ord.push(u)}}
   const el=D.rev?(Date.now()-D.t0)/1000:0;
   const SL={t:[46.8,30.2,6.25,11.4],l:[37.5,43.5,6.4,13.9],r:[56,43.5,6.4,13.9],b:[46.6,64.8,6.6,14.5]};
-  const PL={t:'left:50%;top:5.2%;transform:translateX(-50%)',l:'left:1.6%;top:47.4%',r:'right:1.6%;top:47.4%',b:''};
+  const PL={t:'right:57.6%;top:7%',l:'left:1.6%;top:47.4%',r:'right:1.6%;top:47.4%',b:''};
   const CH={t:[61,27.5],l:[26,65],r:[74,38],b:[60.5,80]};// fichas: ponto de apoio (x%, y% da base da pilha)
   const ttl=s.kind==='tie'?'DESEMPATE · ATRIBUTO: <b>'+btAtN(s.attr)+'</b>':s.kind==='last'?'ÚLTIMA RODADA · <b>3 ATRIBUTOS</b> · VALE 2':'RODADA '+(s.i+1)+'/'+g.N+' · ATRIBUTO: <b>'+btAtN(s.attr)+'</b>';
   const myTurn=!D.rev&&s.miss.includes(BF.uid),inHand=s.players.includes(BF.uid);
@@ -5284,14 +5339,15 @@ function btTableHTML(c,g){
   h+='<div class="btBan"><span>'+ttl+'</span>'+(D.rev?'':'<i class="btTimer" id="btTimer" role="timer" aria-label="Segundos para escolher"></i>')+'</div>';
   if(!document.fullscreenElement&&document.documentElement.requestFullscreen)h+='<button type="button" class="btFs" data-bt="full" aria-label="Tela cheia">⛶</button>';
   // adversários: mãos (vistas de frente ou de lado, cartas de costas), placa e fichas
-  c.seats.forEach(u=>{if(u===BF.uid)return;const p=pos[u],k=cnt(u),off=btB(u).gone||btB(u).rid!==c.rid,out=!s.players.includes(u);
-    if(k>0)h+='<i class="btOH btOH'+p+(out?' out':'')+'" aria-hidden="true"></i>';
-    h+='<div class="btPlate p'+p+(out?' out':'')+'" style="'+PL[p]+'">'+btAv(u,26)+'<span><b>'+esc(btNick(u))+(off?' 💤':'')+'</b><small>'+(sc[u]||0)+' pts</small></span></div>'});
+  const AB=c.room.out||{};BT.ohk=BT.ohk||{};
+  c.seats.forEach(u=>{if(u===BF.uid)return;const p=pos[u],k=cnt(u),ab=AB[u]!=null,off=!ab&&(btB(u).gone||btB(u).rid!==c.rid),out=!s.players.includes(u);
+    if(k>0&&!ab){const f=Math.min(14,Math.max(5,k))-5,hk=c.rid+':'+u,chg=BT.ohk[hk]!=null&&BT.ohk[hk]!==f;BT.ohk[hk]=f;h+='<i class="btOH btOH'+p+(out?' out':'')+(chg?' chg':'')+'" style="--f:'+f+'" aria-hidden="true"></i>'}
+    h+='<div class="btPlate p'+p+(out?' out':'')+'" style="'+PL[p]+'">'+btAv(u,26)+'<span><b>'+esc(btNick(u))+(ab?' 🚪':off?' 💤':'')+'</b><small>'+(ab?'saiu':(sc[u]||0)+' pts')+'</small></span></div>'});
   // fichas = cartas na mão de cada um
   BT.chips=BT.chips||{};
-  c.seats.forEach(u=>{const p=pos[u],k=cnt(u),[x,y]=CH[p],key=c.rid+':'+u,prev=BT.chips[key];
+  c.seats.forEach(u=>{const p=pos[u],k=AB[u]!=null?0:cnt(u),[x,y]=CH[p],key=c.rid+':'+u,prev=BT.chips[key];
     if(k>0)h+='<div class="btChips" style="left:'+x+'%;top:'+y+'%;--n:'+(Math.min(14,k)-1)+'" title="'+k+' carta(s) na mão"><em>'+k+'</em></div>';
-    if(prev!=null&&k<prev){const sl=SL[p],dx=(sl[0]+sl[2]/2)-x,dy=((sl[1]+sl[3]/2)-y)*.5625;h+='<i class="btFly" style="left:'+x+'%;top:'+y+'%;--dx:'+dx.toFixed(2)+';--dy:'+dy.toFixed(2)+'" aria-hidden="true"></i>'}
+    if(prev!=null&&k<prev&&AB[u]==null){const sl=SL[p],dx=(sl[0]+sl[2]/2)-x,dy=((sl[1]+sl[3]/2)-y)*.5625;h+='<i class="btFly" style="left:'+x+'%;top:'+y+'%;--dx:'+dx.toFixed(2)+';--dy:'+dy.toFixed(2)+'" aria-hidden="true"></i>'}
     BT.chips[key]=k});
   // marcações do centro: cartas jogadas viradas para cima na revelação
   BT.land=BT.land||{};
@@ -5308,22 +5364,22 @@ function btTableHTML(c,g){
   const SW=Math.max(320,Math.min(innerWidth,innerHeight*16/9)),cw=Math.round(Math.max(52,Math.min(118,SW*.078))),m=H.length,tw=Math.round(SW*.34),ov=m>1?Math.min(6,(tw-cw)/(m-1)-cw):0,fw=m*cw+Math.max(0,m-1)*ov,hw=Math.round(cw*2.05),hb=Math.round(.3*cw*4/3-.703*hw*370/300),
     hx=Math.round(Math.min(SW/2-.85*hw,(SW-fw)/2+.2*cw-.70*hw)),hxr=Math.round(Math.min(SW/2-.85*hw,(SW-fw)/2+.2*cw-.717*hw));
   h+='<div class="btH2'+(myTurn?' turn':'')+'" style="--cw:'+cw+'px;bottom:'+Math.round(SW*9/16*.02)+'px">';
-  if(m)h+='<div class="btHands2">'+['L','R'].map(x=>{const st='width:'+hw+'px;bottom:'+hb+'px;'+(x==='L'?'left:'+hx:'right:'+hxr)+'px';return '<i class="bth bth'+x+'" style="'+st+'" aria-hidden="true"></i><i class="bth bth'+x+'f" style="'+st+'" aria-hidden="true"></i>'}).join('')+'</div>';
+  if(m)h+='<div class="btHands2">'+['L','R'].map(x=>{const st='width:'+hw+'px;bottom:'+hb+'px;'+(x==='L'?'left:'+hx:'right:'+hxr)+'px';return '<i class="bhd bhd'+x+'" style="'+st+'" aria-hidden="true"></i><i class="bhd bhd'+x+'f" style="'+st+'" aria-hidden="true"></i>'}).join('')+'</div>';
   h+='<div class="btFanH">'+H.map((j,k)=>{const a=(k-(m-1)/2)*(m>8?4:6),y=Math.abs(k-(m-1)/2)*(m>8?2:3);
     return '<button type="button" class="btHc'+(BT.sel===j?' sel':'')+'" data-bt="pick" data-i="'+j+'"'+(myTurn&&inHand?'':' disabled')+' style="margin-left:'+(k?ov:0)+'px;transform:translateY('+(BT.sel===j?-Math.round(cw*.45):y)+'px) rotate('+a+'deg);z-index:'+(BT.sel===j?40:k+1)+'" aria-label="'+esc(dk[BF.uid][j].nm)+'">'+btMini(dk[BF.uid][j])+'</button>'}).join('')+'</div></div>';
-  h+='<div class="btPlate pb" style="left:1.6%;bottom:2%">'+btAv(BF.uid,24)+'<span><b>Você</b><small>'+(sc[BF.uid]||0)+' pts</small></span></div><button type="button" class="btExit" data-bt="leave">⏏ Sair</button>';
+  h+='<div class="btPlate pb" style="left:1.6%;bottom:2%">'+btAv(BF.uid,24)+'<span><b>Você</b><small>'+(sc[BF.uid]||0)+' pts</small></span></div><button type="button" class="btExit" data-bt="leave">⏏ Sair</button>'+(window.TESTMODE?'<button type="button" class="btExit btBotOut" data-bt="botout">🤖🚪 Robô sai</button>':'');
   if(myTurn&&inHand&&BT.sel>=0)h+='<button type="button" class="btGo" data-bt="play">🃏 Jogar</button>';
   return h+'</div></div>'}
 // tela cheia + paisagem (quando o aparelho deixa); no iPhone fica o aviso para virar
 function btFull(){try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen){const p=d.requestFullscreen({navigationUI:'hide'});if(p&&p.then)p.then(()=>{try{const q=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');if(q&&q.catch)q.catch(()=>{})}catch(e){}btRender(true)}).catch(()=>{})}else{const q=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');if(q&&q.catch)q.catch(()=>{})}}catch(e){}}
 function btFullExit(){try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}catch(e){}}
-function btResHTML(c,g){const n=c.seats.length,O=g.order||[];
-  let h='<div class="card btRes"><h3>🏁 Resultado</h3>'+O.map((u,i)=>'<div class="btPod p'+(i+1)+(u===BF.uid?' me':'')+'"><span class="btPos">'+['🥇','🥈','🥉','4º'][i]+'</span>'+btAv(u,40)+'<span><b>'+esc(btNick(u))+'</b><small>'+(g.score[u]||0)+' pontos na partida · +'+btPts(i+1,n)+' pontos de batalha</small></span></div>').join('')+
+function btResHTML(c,g){const n=c.seats.length,O=g.order||[],rs=c.room&&c.room.res||{},ab=u=>(c.room&&c.room.out&&c.room.out[u]!=null)||(rs.end==='host'&&u===c.host);
+  let h='<div class="card btRes"><h3>🏁 Resultado</h3>'+(rs.end==='host'?'<p class="btEnd">🚪 O anfitrião saiu: a partida acabou e valeu a ordem dos pontos até ali.</p>':'')+O.map((u,i)=>'<div class="btPod p'+(i+1)+(u===BF.uid?' me':'')+(ab(u)?' btAb':'')+'"><span class="btPos">'+['🥇','🥈','🥉','4º'][i]+'</span>'+btAv(u,40)+'<span><b>'+esc(btNick(u))+(ab(u)?' 🚪':'')+'</b><small>'+(ab(u)?'saiu da partida · 0 pontos de batalha':(g.score[u]||0)+' pontos na partida · +'+btPts(i+1,n)+' pontos de batalha')+'</small></span></div>').join('')+
    '<div class="bfbtns"><button type="button" class="bfbtn pri" data-bt="leave">Voltar ao lobby</button></div></div>';return h}
 $('#v-batalha').addEventListener('click',e=>{const b=e.target.closest('[data-bt]');if(!b||b.disabled)return;const a=b.dataset.bt;
   if(a==='new')btNew(b.dataset.pub==='1');else if(a==='join')btJoin(b.dataset.rid);else if(a==='code')btJoin(($('#btCode')||{}).value);
   else if(a==='leave'){if(BT.last&&BT.last.c.rid===(btMe()||{}).rid)BT.last=null;btLeave()}
-  else if(a==='ready')btReady();else if(a==='bot')tbAdd();else if(a==='nobot')tbClear();else if(a==='start')btStart();else if(a==='back')btUp({gone:0});
+  else if(a==='ready')btReady();else if(a==='bot')tbAdd();else if(a==='botout')tbLeave();else if(a==='nobot')tbClear();else if(a==='start')btStart();else if(a==='back')btUp({gone:0});
   else if(a==='bf'){BF.tab='bf';$('#skinBtn').click()}
   else if(a==='copy'){const i=$('.btInv input');try{navigator.clipboard.writeText(i.value);toast('🔗 Link copiado','#2b8a3e')}catch(er){i.select()}}
   else if(a==='pick'){const j=+b.dataset.i;if(BT.sel===j){btPlay(j);return}BT.sel=j;btRender(true)}else if(a==='full')btFull();
@@ -5339,7 +5395,8 @@ $('#v-batalha').addEventListener('change',e=>{const s=e.target.closest('[data-bt
   if(f==='n'){const d=btDeck(),n=+s.value,ks=[];[3,2,1,0].forEach(r=>d.k.filter(k=>CARDS.f[k]&&CARDS.f[k].r===r).slice(0,btQr(n,r)).forEach(k=>ks.push(k)));btSetDeck({n,k:ks})}else BT.f[f]=s.value;btRender(true)});
 $('#v-batalha').addEventListener('toggle',e=>{if(e.target.id==='btDeck')BT.deckOpen=e.target.open},true);
 $('#v-batalha').addEventListener('keydown',e=>{if(e.target.id==='btCode'&&e.key==='Enter'){e.preventDefault();btJoin(e.target.value)}});
-function btOpen(arg){if(arg)btJoin(arg);btRender(true);clearInterval(BT.tk);BT.tk=setInterval(btTick,500)}
+let btPre=0;function btPreload(){if(btPre)return;btPre=1;['mesa.webp','maos.webp','maos_t.webp','maos_r.webp','maos_l.webp','fichas.webp','ficha_topo.webp'].forEach(f=>{const i=new Image();i.decoding='async';i.src='img/'+f+'?v=1'})}
+function btOpen(arg){btPreload();if(arg)btJoin(arg);btRender(true);clearInterval(BT.tk);BT.tk=setInterval(btTick,500)}
 
 // ===== Modo Teste (só o super administrador, só no site) =====
 // Liga em #admin › "Entrar no Modo Teste". Tudo fica neste aparelho: localStorage com o prefixo "teste:" (script no <head>)
@@ -5391,6 +5448,9 @@ function tbSave(u,o){o=Object.assign({rid:'',j:0,rd:0,dk:[],mv:[],au:[],room:nul
 function tbDeck(n){const P=cardPool(),out=[];for(let r=3;r>=0;r--){const L=P.filter(x=>x.r===r);for(let i=0;i<btQr(n,r)&&L.length;i++){const x=L.splice(Math.floor(Math.random()*L.length),1)[0];out.push({key:x.key,nm:x.p.n,k:x.k,r:x.r,p:+x.p.ppg||0,b:+x.p.rpg||0,a:+x.p.apg||0,bor:0})}}return out}
 function tbAdd(){if(!window.TESTMODE)return;const c=btCtx();if(!c||c.gone||!c.isHost||c.room.st!=='lobby')return;if(c.seats.length>=BT_MAX){toast('A sala já tem 4 jogadores.','#e8590c');return}
   const u=tbIds().find(b=>!c.seats.includes(b)&&!btB(b).rid);if(!u)return;tbSave(u,{rid:c.rid,j:Date.now(),rd:1,dk:tbDeck(btDeck().n)});btRender(true)}
+function tbLeave(){if(!window.TESTMODE)return;const c=btCtx();if(!c||c.gone||c.room.st!=='play')return;const O=c.room.out||{},u=c.seats.find(x=>tbIds().includes(x)&&O[x]==null&&btB(x).ab!==c.rid);if(!u){toast('Nenhum robô para sair.','#3a3a3c');return}
+  const b=btB(u),d0=new Date(c.room.t||Date.now()).toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'});try{BF.db.doc('picks/'+u).update({bh:{[c.rid]:{d:d0,p:c.seats.length,n:c.seats.length,s:0,ab:1}}})}catch(e){}
+  tbSave(u,Object.assign({},b,{gone:1,ab:c.rid}));toast('🤖🚪 '+btNick(u)+' saiu da partida.','#7048e8');btRender(true)}
 function tbClear(){tbIds().forEach(u=>{if(btB(u).rid)tbSave(u,{})});btRender(true)}
 function tbChoose(c,g,s,u){const D=c.dk[u]||[],used=new Set();g.steps.forEach(st=>{if(st!==s&&!st.miss.length&&st.pl[u]!=null)used.add(st.pl[u])});let h=D.map((_,j)=>j).filter(j=>!used.has(j));if(!h.length)h=D.map((_,j)=>j);
   if(s.attr==='all')return h.reduce((a,b)=>btStr(D[b])>btStr(D[a])?b:a,h[0]);if(Math.random()<.3)return h[Math.floor(Math.random()*h.length)];return h.reduce((a,b)=>btVal(D[b],s.attr)>btVal(D[a],s.attr)?b:a,h[0])}
@@ -5399,7 +5459,7 @@ function tbTick(c){
   tbIds().forEach(u=>{const b=btB(u);if(!b.rid)return;
     if(!c||c.gone||b.rid!==c.rid){tbSave(u,{});return}
     if(c.room.st==='lobby'){if(now-(b.ts||0)>BT_HB)tbSave(u,Object.assign({},b));return}
-    if(!c.seats.includes(u))return;let g;try{g=btGame(c)}catch(e){return}
+    if(!c.seats.includes(u)||b.ab===c.rid)return;let g;try{g=btGame(c)}catch(e){return}
     if(g.done){if(!b.rec&&g.order){const pos=g.order.indexOf(u)+1,d0=new Date(c.room.t||now).toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'});
       if(pos)try{BF.db.doc('picks/'+u).update({bh:{[c.rid]:{d:d0,p:pos,n:c.seats.length,s:g.score[u]||0}}})}catch(e){}tbSave(u,Object.assign({},b,{rec:1}))}return}
     const s=g.cur;if(!s||!s.miss.includes(u))return;const key=c.rid+':'+s.i,st=BT.seen[key];if(!st)return;

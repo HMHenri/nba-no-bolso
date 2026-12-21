@@ -2,6 +2,23 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.21.12
+
+**Batalha: correções de saída, regra de abandono e mãos com cada quantidade de cartas · Cartas: caixas novas animadas**
+- **Correção — mão gigante depois da partida:** a classe das mãos (`.bth`) era a mesma da linha de título do Top 10 da semana; por isso uma mão enorme aparecia na tela inicial da Batalha, no celular e no computador. As mãos agora usam `.bhd` e o estilo só vale dentro da mesa.
+- **Correção — Sair voltava para a partida:** quando o tempo da rodada acabava, o app jogava uma carta por você e isso marcava que você tinha voltado. Agora, depois de sair, o relógio para de jogar por você, o endereço `#batalha=SALA` é limpo, a tela cheia e a rotação são liberadas e não dá para entrar de novo na mesma sala.
+- **Nova regra de saída:**
+  - Ao tocar em Sair no meio da partida aparece uma confirmação com as consequências.
+  - Um jogador sai: a partida continua com os outros (ele some da mesa com 🚪). Se sobrar só um, ele vence.
+  - O anfitrião sai: a partida acaba para todos e vale a ordem dos pontos até ali (aviso no resultado).
+  - Quem sai: último lugar, 0 pontos de batalha, sem XP, emblemas, conquistas e prêmios da partida, a derrota conta no ranking e espera de 3 minutos para entrar em outra batalha (10 segundos no Modo Teste, para não travar os testes).
+  - Modo Teste: botão "🤖🚪 Robô sai" na mesa para testar a regra.
+- **Mãos dos adversários:** um desenho para cada quantidade de cartas, de 5 a 14, das imagens "Jogador 2 (direita), 3 (em cima) e 4 (esquerda) - Mãos com cada quantidade de cartas". O leque diminui conforme as cartas saem. As imagens são pré-carregadas ao abrir a Batalha. A placa do jogador de cima foi para o lado das mãos.
+  - Sua mão continua com as suas cartas de verdade (para você escolher), seguras pelas mãos de antes.
+- **Caixas:** arte nova de cada caixa (Comum, Rara e Lendária; a diária usa a Comum) na loja e na caixa diária.
+  - Ao abrir, cada caixa toca a própria animação de 12 quadros, alinhados para não tremer, com as imagens pré-carregadas ao abrir a aba Cartas. Com "reduzir movimento" ligado no aparelho, vai direto ao resultado.
+- Ajuda, guia da tela e regras da Batalha atualizados.
+
 ## 2026.12.21.11
 
 **Batalha: mesa nova em tela cheia, mãos dos adversários e fichas**
