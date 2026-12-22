@@ -2,6 +2,15 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.22.9
+
+**Caixas: Vintage com menos de 150 jogos por último**
+- Nas caixas (Vintage e Diamante), carta Vintage nova só sai de quem tem 150+ jogos na carreira (2.105 jogadores). Os 2.563 com menos de 150 jogos só começam a sair depois que todas essas estiverem completas.
+- Cartas já começadas continuam recebendo partes normalmente, inclusive as de quem tem menos de 150 jogos.
+- No álbum, todos os 4.668 continuam aparecendo (filtro Vintage).
+- Regras e Ajuda atualizadas.
+- Revisão de progressão: sem mudança.
+
 ## 2026.12.22.8
 
 **Vintage com todos os aposentados**

@@ -450,3 +450,6 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 
 ### Ajustes de 2026.12.22.8
 - `VIN_MIN=1`: todos os aposentados do cadastro viram Vintage (4.668). Em `vinPool()`, nome igual a alguém dos elencos ao vivo só exclui quem tem última temporada ≥ `CUR_Y-2` (homônimos antigos ficam).
+
+### Ajustes de 2026.12.22.9
+- `VIN_PRI=150`: em `drawFrag`, para a raridade 5, quando não cai na preferência pelas cartas começadas, a lista fica só com quem tem `gp >= VIN_PRI` (se houver alguma ainda não completa). Os demais só entram quando essa lista acaba.
