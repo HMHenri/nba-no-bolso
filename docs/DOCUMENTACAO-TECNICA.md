@@ -386,3 +386,17 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 | Dados parados | Aba Actions: ver se "Atualizar dados da NBA" está rodando; rodar à mão |
 | ESPN mudou o formato | Ajustar `scripts/nba-dados.mjs` e as funções `espnDay`, `espnStandings`, `espnLeaders`, `rostLoad` no `index.html` |
 | Rosto errado num jogador | Conferir a ordem de `FACE_ORD` contra a grade `img/jogadores.webp` |
+
+### Carta Diamante 💎 (desde 2026.12.21.14)
+- `RAR[4]` = Diamante (8 partes, cor `#5ee0ff`); `DONEC[4]` = 600 moedas ao completar; `DUPC[4]` = 150 por parte repetida.
+- Cada jogador tem duas cartas: a da temporada (`c_<nome>`, raridade 0–3 pela média de pontos) e a Diamante (`d_<nome>`, r = 4) com os **totais da carreira**.
+  - `diaPool()`: os mesmos jogadores de `cardPool()` com chave `d_`; `diaS(nome, jogadorDoElenco)` soma `data/historico.json` (temporadas < `CUR_Y`: jogos, pontos, rebotes, assistências) + a temporada atual do elenco ao vivo (`pts`, `rpg×gp`, `apg×gp`). Sem histórico carregado, usa a cópia guardada na carta (`CARDS.f[d_...].s`).
+  - Os campos `s.ppg/rpg/apg` da Diamante guardam os totais (nomes mantidos para reaproveitar `tcard`, `btCard`, `btMini`); `tcard` mostra números inteiros e recalcula ao vivo (`diaLive`), menos na Batalha (`fix:1`, valor congelado da partida).
+- Imagens: `img/cartas.webp?v=2` agora tem 7 quadros de 600×800 (Comum, Rara, Épica, Lendária, Verso, Bloqueada, **Diamante**); `tcbX(r)` dá a posição (r 0–3 → r×100/6 %, Diamante → 100%; Verso 66,667%; Bloqueada 83,333%). Moldura gerada por `tools/cartas_diamante.py` a partir de `assets/carta-diamante.jpg` (imagem do usuário).
+  - Peças com cadeado: `PEC[4]` = grade 2×4 (7 peças de 300×184; a última linha deixa o selo "DIAMANTE" à mostra), tile em `img/pecas.webp?v=2` (y = 1000; `PEC_H` = 1184).
+  - Brilho: `.tc.tr4::after` (faixa que passa, parada com `prefers-reduced-motion`); no álbum, contorno azul (`.rc.r4`); selo 💎 e texto escuro sobre o azul (`fgOn`).
+- Caixas (`BOXES[*].odds`, 5 valores, soma 100): diária e comum 65/25/8/1,6/0,4 · rara 50/33/13/3/1 · lendária 35/35/21/7/2. `rollR` percorre `odds.length`. Partes Diamante vão para uma Diamante já começada 85% das vezes (`drawFrag`); tênis e bolas não saem como Diamante.
+  - Tabela de chances em Cartas › Regras (`.cdOdds`).
+- Álbum: filtro Diamante; "Todas" + Diamante lista as 500 bloqueadas; "Todas" sem filtro continua só com as da temporada. `cardsDone`/`btOwn`/álbum aceitam chaves `c_` e `d_` (Colecionador de cartas conta as Diamante).
+- Batalha: `BT_Q` com pesos `[1,2,3,4,4]` → `[D,L,E,R,C]` (14 = 1/2/3/4/4; Diamante a partir de 8 cartas, no máximo 1); `btQr(n,r)=BT_Q(n)[4-r]`. Sem Diamante completa, entra uma emprestada 🔁 de `diaBorrow()` (totais de carreira entre 50% e 90% da liga). Na hora de Jogar, o anfitrião recalcula os valores pela chave (Diamante = `diaS`), fixa `r` pela chave e corta Diamante a mais. Na mesa: `.btcd.btDia` (contorno azul) e selo 💎.
+- Primeira vez `a_diamante`; Modo Teste: botão "🧪 Ganhar uma carta Diamante completa" (`testDia`) e bots com Diamante (`tbDeck`).

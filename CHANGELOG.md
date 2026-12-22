@@ -2,6 +2,18 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.21.14
+
+**Nova raridade: carta Diamante 💎 (Cartas e Batalha)**
+- Cada jogador agora tem duas cartas: a **da temporada** (Comum, Rara, Épica ou Lendária, como antes) e a **Diamante 💎**, acima da Lendária e a mais forte do jogo, com os **totais da carreira** (pontos, rebotes e assistências de todas as temporadas na NBA, com a atual ao vivo).
+- Moldura fiel à imagem enviada (carta Diamante), com o brilho passando (parado com "reduzir movimento"), contorno azul no álbum e selo 💎. Ao ampliar: "💎 totais da carreira".
+- **8 partes** para completar, **600 moedas** ao completar e **150** por parte repetida. As partes que faltam ficam cobertas por 7 peças com cadeado no estilo da carta.
+- **Caixas (chance de cada parte):** diária e comum 65% / 25% / 8% / 1,6% / 0,4% (Diamante) · rara 50 / 33 / 13 / 3 / 1 · lendária 35 / 35 / 21 / 7 / 2. Depois da primeira parte, as próximas partes Diamante tendem a ir para a mesma carta. A tabela de chances está em Cartas › Regras.
+- Álbum e escolha de baralho com o filtro Diamante; o Colecionador de cartas conta as Diamante completas.
+- **Batalha:** no máximo **1 Diamante por baralho**. Com 14 cartas: 1 Diamante, 2 Lendárias, 3 Épicas, 4 Raras e 4 Comuns; a Diamante entra a partir de 8 cartas (tabela nas regras). Quem não tem uma Diamante completa recebe uma emprestada 🔁 (de um jogador entre os 50% e 90% da liga em pontos na carreira). A Diamante joga com os totais da carreira, sem ajuste, e aparece com brilho azul e 💎. O anfitrião confere os valores e corta Diamante a mais.
+- Modo Teste: botão "🧪 Ganhar uma carta Diamante completa" na aba Cartas; os robôs também levam Diamante.
+- Primeira vez nova: "Ganhar uma parte de carta Diamante 💎". Ajuda, guia da tela, regras das Cartas e da Batalha atualizados.
+
 ## 2026.12.21.13
 
 **Jogos assistidos: limite de 3 telas simultâneas (no lugar de "um jogo de cada vez")**
