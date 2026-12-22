@@ -2,6 +2,20 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.22
+
+**Correções e novidades (Batalha, Cartas, ranking e avatar)**
+- **Batalha no computador:** clicar numa carta da mão às vezes não escolhia nada. Quando a mesa era redesenhada entre apertar e soltar o botão do mouse, o clique se perdia. Agora a escolha funciona com mouse e com toque, mesmo nesse caso, e a mesa só se redesenha quando a janela muda de tamanho de verdade. Ao passar o mouse, a carta ganha contorno amarelo.
+- **Cartas › Regras (moedas) fechando sozinha:** a aba Cartas se atualizava a cada 5 segundos e fechava as Regras e o extrato. Agora ela só se redesenha quando algo muda e mantém aberto o que você abriu.
+- **Coroa no ranking:** antes a coroa ia para quem venceu o último dia fechado, e por isso aparecia em quem não estava em 1º no ranking mostrado. Agora o ranking tem **coroas de ouro, prata e bronze** para o 1º, 2º e 3º do período escolhido (dia, semana ou temporada).
+- **Ícone do jogador no menu:** o desenho não passa mais da borda do círculo.
+- **Cabelo comprido:** fica atrás da camisa, no ícone do menu e nos rankings.
+- **Batalha, sua mão maior:** suas cartas e suas mãos ficaram cerca de 20% maiores, no celular e no computador; as dos adversários continuam do mesmo tamanho.
+- **Batalha, cartas por jogador:** na sala, o anfitrião escolhe com quantas cartas cada um joga (5 a 14), com a mesma distribuição de raridades para todos. Os baralhos de quem já está pronto se ajustam sozinhos.
+- **Álbum, filtro de tênis e bolas:** em "👟 Tênis e bolas" há filtros próprios: tênis ou bolas, raridade (com quantos já estão liberados em cada uma) e liberados ou faltando.
+- Primeiras vezes novas: escolher a quantidade de cartas da sala e filtrar tênis e bolas. Ajuda, guia das telas e regras da Batalha atualizados.
+- Revisão de progressão: níveis e emblemas continuam equilibrados (as novidades não mudam o XP, e o emblema Explorador acompanha as 2 primeiras vezes novas sozinho).
+
 ## 2026.12.21.14
 
 **Nova raridade: carta Diamante 💎 (Cartas e Batalha)**
