@@ -16,3 +16,7 @@
 - `tools/caixas_frames.py`: recorta os 12 quadros de cada caixa ("Caixa comum/rara/lendária frame a frame", pasta `imagens\Caixas`) → `img/caixa-comum|rara|lendaria.webp`.
 - `tools/caixas_arte.py`: arte individual de cada caixa, sem o nome → `img/caixas.webp`.
 - `tools/batalha_maos_adv.py`: mãos dos adversários com 5 a 14 cartas ("Jogador 2/3/4 - Mãos com cada quantidade de cartas", pasta `imagens\Batalha`) → `img/maos_t|r|l.webp`.
+
+- `jogadores_json.py` — gera `data/jogadores.json` (cadastro dos 5.169 jogadores) a partir da planilha histórica.
+- `plugar_imagens.py` — pluga as imagens 32 bits (`busto_<ID>.png`) em `img/32bits/<ID>.webp` e marca no cadastro.
+- `cartas_vintage.py` — moldura e peça da carta Vintage.

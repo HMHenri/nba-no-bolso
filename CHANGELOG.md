@@ -2,6 +2,18 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.22.7
+
+**Cadastro de todos os jogadores da história e auditoria das cartas**
+- **`data/jogadores.json`** (417 KB, ~137 KB comprimido; fora do `index.html`): os 5.169 jogadores da planilha histórica, com ID único da Basketball-Reference (separa os 37 nomes com homônimos), nome no app, país, posição, franquias, temporadas, totais da carreira, situação (501 no elenco atual, 4.668 fora da liga) e imagem 32 bits (pronta ou pendente). Carregado só ao abrir Cartas ou Batalha.
+- **Imagens 32 bits plugáveis:** quando `img/32bits/<ID>.webp` existe e o cadastro marca pronta, a carta usa essa imagem no lugar do desenho atual. `tools/plugar_imagens.py` lê `busto_<ID>.png` (ou o nome do jogador, se não tiver homônimo), tira o fundo magenta/verde do guia, gera o webp 256×256 e marca no cadastro. Hoje: 0 de 5.169 prontas.
+- **Vintage** passa a sair do cadastro (antes, do arquivo do Comparar): continuam 1.528 cartas; a bandeira também vem do cadastro quando houver país.
+- **Auditoria:** nenhum ID repetido; 1 duplicata unida (Ronald Holland II = hollaro01); Tobias Harris e Kevin Porter Jr. ficam como ativos (não Vintage); totais anteriores da Diamante conferem 100% com a Basketball-Reference (436 de 436).
+- **Emblema 🃏 Colecionador de cartas:** ganha o 8º nível (Lenda) com 500 cartas completas, porque agora são 2.530 cartas de jogadores; o teto do Colecionador de emblemas continua o mesmo.
+- Cartas › Regras explica a base de jogadores.
+- Planilha atualizada com a aba Auditoria e as colunas "ID no app" e "Imagem 32 bits no app".
+- Revisão de progressão: só o Colecionador de cartas ganhou um nível no topo; nada foi tirado.
+
 ## 2026.12.22.6
 
 **Cartas: Vintage 🏆 e duas caixas novas**

@@ -54,3 +54,9 @@ Definições em `.claude/agents/` (no PC, em `codigo-fonte\agentes-claude\`, por
 - Ler só os trechos necessários do `index.html` (grep + sed), não o arquivo todo.
 - Imagens que faltarem: prompt para o Gemini, nada desenhado à mão.
 - Memória: até 10 GB de RAM do PC liberados pelo dono para testes. Hoje os testes rodam na nuvem do Claude; o PC só recebe as cópias.
+
+## Imagens 32 bits dos jogadores (desde 22/12/2026)
+1. Coloque as imagens de um lote numa pasta (nome `busto_<ID>.png`, com o ID da coluna "ID no app" da planilha).
+2. `python3 tools/plugar_imagens.py <pasta> img/32bits data/jogadores.json` (diz quantas plugou e quais não achou).
+3. Teste uma carta no álbum (390 px e Web), suba `APP_VER`, CHANGELOG, commit de `img/32bits/` e `data/jogadores.json`, envie os mesmos arquivos ao artifact e copie para o PC.
+4. Se a planilha mudar (país, nomes), gere de novo: `python3 tools/jogadores_json.py <planilha> data/nba.json img/32bits data/jogadores.json`.

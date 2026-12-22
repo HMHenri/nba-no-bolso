@@ -149,6 +149,7 @@ body.btPlay{overflow:hidden}body.btPlay #testBar{display:none}
 .tcf{left:40.2%;top:4.46%;width:20.1%;height:10.2%;background:url("img/bandeiras.webp?v=1") no-repeat;border-radius:1px}
 .tcf0{display:grid;place-items:center;font-size:8cqw;font-style:normal;background:none}
 .tcp{left:21.1%;top:23.1%;width:57.7%;height:38.15%;background:url("img/bustos.webp?v=2") no-repeat;background-size:2300% 2200%}
+.tcp.tcp32{background-size:cover!important;background-position:50% 50%!important;image-rendering:pixelated}
 .tcp0{display:grid;place-items:center;font:800 15cqw/1 "Barlow Condensed",sans-serif;color:rgba(255,255,255,.75);font-style:normal;background:none}
 .tcn{left:13.5%;top:65.9%;width:73%;height:7.55%;display:flex;align-items:center;justify-content:center;padding:0 3%}
 .tcn span{font:800 6.4cqw/1 "Barlow Condensed",sans-serif;color:#fff;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em;text-shadow:0 1px 2px rgba(0,0,0,.7)}
@@ -4096,11 +4097,25 @@ let DPOOL=null,DPOOLS=null,CPM=null,CPMs=null;
 const isDia=k=>String(k||'').startsWith('d_');
 function diaPool(){const P=cardPool();if(DPOOLS===P&&DPOOL)return DPOOL;DPOOLS=P;return DPOOL=P.map(x=>({k:x.k,p:x.p,key:'d'+x.key.slice(1),r:4,dia:1}))}
 const VIN_MIN=300,isVin=k=>String(k||'').startsWith('v_');let VPOOL=null,VPOOLS=null,vinTry=0;
-function vinPool(){if(!TODOS||!TODOS.p)return [];if(VPOOLS===TODOS&&VPOOL)return VPOOL;const act=new Set(cardPool().map(x=>fnorm(x.p.n))),L=[];
+// Cadastro dos 5.169 jogadores da história (data/jogadores.json, gerado por tools/jogadores_json.py a partir da planilha): id único (Basketball-Reference),
+// nome, país, posição, franquias, temporadas, totais da carreira, situação ('a' elenco atual / 'r' fora da liga) e imagem 32 bits (1 pronta em img/32bits/<id>.webp).
+let JOG=null,jogBusy=false,JOGN=null,jogTry=0;
+async function jogLoad(){if(JOG||jogBusy||jogTry>2)return;jogBusy=true;jogTry++;
+  try{const j=await fetch('data/jogadores.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});if(j&&j.p){JOG=j;const m={};Object.keys(j.p).forEach(id=>{const k=fnorm(j.p[id][0]);if(!m[k]||j.p[id][10]==='a')m[k]=id});JOGN=m}}catch(e){}
+  finally{jogBusy=false}VPOOL=null;btPM=null;if($('#v-cartas')&&$('#v-cartas').classList.contains('on'))cardsUI();if($('#v-batalha')&&$('#v-batalha').classList.contains('on'))btRender(true)}
+const jogId=(nm,key)=>{if(key&&String(key).startsWith('v_'))return String(key).slice(2);return (JOGN&&JOGN[fnorm(nm)])||''};
+const jogImg=id=>{const v=JOG&&id&&JOG.p[id];return v&&v[11]?String(JOG.img||'img/32bits/{id}.webp').replace('{id}',id)+'?v='+(JOG.iv||1):''};
+const jogPais=id=>{const v=JOG&&id&&JOG.p[id];return (v&&v[1])||''};
+function vinPool(){if(JOG&&JOG.p){if(VPOOLS===JOG&&VPOOL)return VPOOL;const act=new Set(cardPool().map(x=>fnorm(x.p.n))),L=[];
+    Object.keys(JOG.p).forEach(id=>{const v=JOG.p[id];if(!v||v[10]==='a'||+v[5]>=CUR_Y||(+v[6]||0)<VIN_MIN||act.has(fnorm(v[0])))return;const g=+v[6]||1,t=String(v[3]||'').split('/')[0];
+      L.push({k:T[t]?t:'',key:'v_'+String(id).replace(/[^a-z0-9]/gi,'').toLowerCase(),r:5,vin:1,id,p:{n:v[0],pos:String(v[2]||''),gp:g,ppg:Math.round(v[7]/g*10)/10,rpg:Math.round(v[8]/g*10)/10,apg:Math.round(v[9]/g*10)/10,y0:+v[4],y1:+v[5]}})});
+    VPOOLS=JOG;return VPOOL=L}
+  // reserva: base dos Comparar (data/todos-jogadores.json) se o cadastro não carregar
+  if(!TODOS||!TODOS.p)return [];if(VPOOLS===TODOS&&VPOOL)return VPOOL;const act=new Set(cardPool().map(x=>fnorm(x.p.n))),L=[];
   Object.keys(TODOS.p).forEach(id=>{const v=TODOS.p[id];if(!v||+v[4]>=CUR_Y||(+v[6]||0)<VIN_MIN||act.has(fnorm(v[0])))return;const g=+v[6]||1,t=String(v[2]||'').split('/')[0];
     L.push({k:T[t]?t:'',key:'v_'+String(id).replace(/[^a-z0-9]/gi,'').toLowerCase(),r:5,vin:1,id,p:{n:v[0],pos:v[1]==='NA'?'':String(v[1]||''),gp:g,ppg:Math.round(v[8]/g*10)/10,rpg:Math.round(v[9]/g*10)/10,apg:Math.round(v[10]/g*10)/10,y0:+v[3],y1:+v[4]}})});
   VPOOLS=TODOS;return VPOOL=L}
-function vinLoad(){if(TODOS||todBusy||vinTry>2)return;vinTry++;todLoad().then(()=>{VPOOL=null;if($('#v-cartas')&&$('#v-cartas').classList.contains('on'))cardsUI();if($('#v-batalha')&&$('#v-batalha').classList.contains('on'))btRender(true)})}
+function vinLoad(){if(jogBusy)return;if(!JOG&&jogTry<3){jogLoad().then(()=>{if(!JOG&&jogTry>=3)vinLoad()});return}if(JOG||TODOS||todBusy||vinTry>2)return;vinTry++;todLoad().then(()=>{VPOOL=null;if($('#v-cartas')&&$('#v-cartas').classList.contains('on'))cardsUI();if($('#v-batalha')&&$('#v-batalha').classList.contains('on'))btRender(true)})}
 const vinYrs=s=>s&&s.y0?(s.y0-1)+'–'+String(s.y1):'';
 function cpMap(){const P=cardPool();if(CPMs!==P||!CPM){CPM={};P.forEach(x=>CPM[x.key]=x);CPMs=P}return CPM}
 // totais da carreira: temporadas passadas (data/historico.json) + temporada atual do elenco ao vivo
@@ -4241,13 +4256,13 @@ function tcard(c,opt){
   opt=opt||{};const r=c.r,N=needOf(r),n=Math.min(c.n||0,N),nm=accName?accName(c.nm):c.nm,s=(r===4&&!c.kind&&!c.fix&&n)?diaLive(c):(c.s||{}),fv=r===4?(v=>Math.round(+v||0).toLocaleString('pt-BR')):f1c;
   if(c.kind)return tcos(c,opt,n,N);
   if(!n)return '<div class="tc tlock" role="img" aria-label="Carta bloqueada de '+esc(nm)+' ('+RAR[r][1]+', 0 de '+N+' partes)"><div class="tcb" style="background-position:83.333% 0"></div><div class="tcn"><span>'+esc(nm)+'</span></div></div>';
-  const nat=natOf(c.nm),fc=flagCss(nat),bc=bustCss(c.nm);
+  const jid=jogId(c.nm,c.key||(c.id?'v_'+c.id:'')),i32=jogImg(jid),nat=natOf(c.nm)||jogPais(jid),fc=flagCss(nat),bc=bustCss(c.nm);
   let h='<div class="tc tr'+r+(n>=N?' tdone':'')+(opt.newIdx===0?' tnew':'')+'" role="img" aria-label="'+esc(nm)+' · carta '+RAR[r][1]+' · '+n+' de '+N+' partes'+(nat?' · '+(PAISN[nat]||nat.toUpperCase()):'')+' · '+fv(s.ppg)+' pontos, '+fv(s.rpg)+' rebotes e '+fv(s.apg)+' assistências '+(r===4?'na carreira (carta Diamante)':r===5?'por jogo na carreira (carta Vintage'+(vinYrs(s)?', '+vinYrs(s):'')+')':'por jogo')+'">';
   h+='<div class="tcb" style="background-position:'+tcbX(r)+'% 0"></div>';
   h+=fc?'<i class="tcf" style="'+fc+'"></i>':'<i class="tcf tcf0">🏀</i>';
   if(c.k&&T[c.k])h+='<i class="tct" style="'+lpos(c.k)+';--tc:'+T[c.k][1]+'" title="'+esc(T[c.k][0])+'"></i>';
   {const po=String(s.pos||c.pos||'').toUpperCase().slice(0,2);if(po)h+='<i class="tcpo">'+esc(po)+'</i>'}
-  h+=bc?'<i class="tcp" style="'+bc+'"></i>':'<i class="tcp tcp0">'+esc(ini(c.nm))+'</i>';
+  h+=i32?'<i class="tcp tcp32" style="background-image:url('+i32+')"></i>':bc?'<i class="tcp" style="'+bc+'"></i>':'<i class="tcp tcp0">'+esc(ini(c.nm))+'</i>';
   h+='<div class="tcn"><span>'+esc(nm)+'</span></div><div class="tcs"><b>'+fv(s.ppg)+'</b><b>'+fv(s.rpg)+'</b><b>'+fv(s.apg)+'</b></div>';
   (PEC[r]||[]).forEach((p,j)=>{const no=j+2,isNew=opt.newIdx===no-1;if(no>n||isNew)h+='<i class="tcx'+(isNew?' tcout':'')+'" style="'+pecCss(p)+'"></i>'});
   return h+'</div>';
@@ -4345,6 +4360,7 @@ function cardsUI(){
    '<p><b>Raridade</b> pela média de pontos na temporada: os 2% melhores são <b style="color:'+RAR[3][3]+'">Lendária</b>, até 10% <b style="color:'+RAR[2][3]+'">Épica</b>, até 30% <b style="color:'+RAR[1][3]+'">Rara</b> e o resto <b>Comum</b>. Jogadores com menos de 3 jogos são Comuns.</p>'+
    '<p><b>💎 Diamante</b>, acima da Lendária, é a carta mais forte do jogo: cada jogador tem também uma carta Diamante, com os <b>totais da carreira</b> (pontos, rebotes e assistências somados de todas as temporadas na NBA, com a atual ao vivo). A carta da temporada continua com a raridade dela. A Diamante é bem mais difícil de sair: depois da primeira parte, as próximas partes Diamante tendem a ir para a mesma carta.</p>'+
    '<p><b>🏆 Vintage</b>: cartas de <b>jogadores aposentados</b> (fora da NBA nesta temporada) com pelo menos '+VIN_MIN+' jogos na carreira, da base histórica desde 1946-47 (Basketball-Reference). Mostram a <b>média por jogo da carreira</b> (pontos, rebotes e assistências; nos primeiros anos a NBA não contava rebotes, então pode aparecer 0) e o primeiro time da carreira. São 8 partes, como a Diamante: depois da primeira parte, as próximas tendem a ir para a mesma carta. Saem na <b>Caixa Vintage</b> (só Vintage) e na <b>Caixa Diamante</b>.</p>'+
+   '<p><b>Base de jogadores</b>: o app tem o cadastro dos '+(JOG?Object.keys(JOG.p).length.toLocaleString('pt-BR'):'5.169')+' jogadores da história da NBA (cada um com um identificador único, que separa os homônimos). Viram carta os do elenco atual (cartas da temporada e Diamante) e os aposentados com '+VIN_MIN+'+ jogos (Vintage). As imagens novas em 32 bits entram sozinhas quando ficam prontas.</p>'+
    '<p><b>Caixas novas</b>: 🏆 <b>Vintage</b> ('+BOXES.vintage.price+' moedas, '+BOXES.vintage.n+' partes, todas Vintage) e 💠 <b>Diamante</b> ('+BOXES.diamante.price.toLocaleString('pt-BR')+' moedas, '+BOXES.diamante.n+' partes, só Épica, Lendária, Diamante e Vintage, garante 1 Lendária ou melhor). Nelas não saem tênis e bolas.</p>'+
    '<p><b>Partes para completar</b>: Comum 3, Rara 4, Épica 5, Lendária 6, Diamante 8, Vintage 8. Cada caixa sorteia partes; quem já está começada tem mais chance de sair, e 1 em cada 5 sorteios tenta o seu Meu time.</p>'+
    '<p><b>👟 Tênis e 🏀 bolas</b> também saem nas caixas: cada parte tem '+COS_P+'% de chance de ser de um tênis ou bola, com as mesmas raridades e partes das cartas. Modelo completo fica liberado no Meu jogador (o Aleatório diário sorteia só entre os liberados). Começam liberados o Air Jordan 1 "Chicago" e a Wilson NBA Official. <b>Troca de 21/12/2026:</b> antes todos os modelos estavam liberados; quem já usava recebeu 50 moedas por modelo usado e as moedas dos níveis de emblema que deixou de ter (linha "Compensação" abaixo). Os emblemas Colecionador de tênis e Dono da bola agora contam os modelos liberados.</p>'+
@@ -4543,15 +4559,15 @@ const tryK=k=>/^(ts|bs|cp|hs|ha|vd)_[a-z0-9]+$/.test(k);
 const expCount=(X,p)=>Object.keys(X||{}).filter(k=>EXPK.has(k)&&(!p||k.startsWith(p))).length;
 // Emblemas com níveis (até 8): Bronze, Prata, Ouro, Platina, Diamante, Rubi, Esmeralda e Lenda. Os de dias seguidos vão até 365.
 const BDG=[['cesta','🏀','Cesta certa','Vencedores certos nos palpites',[1,10,50,100,250,500,1000]],['buzzer','⏱️','Buzzer Beater','Acertos em jogos decididos por até 3 pontos ou na prorrogação',[1,5,15,30,60,100]],['zebra','🦓','Caçador de Zebras','Acertos contra a estatística (time com menos chance)',[3,10,25,50,100,200]],['quente','🔥','Mão Quente','Vencedores certos em sequência',[5,10,15,20,30,40]],['perfeito','💯','Jogo Perfeito','Dias perfeitos com 5 jogos ou mais',[1,3,10,20,40,80]],['ferro','🛡️','Homem de Ferro','Dias seguidos com palpite',[7,30,60,100,180,270,365]],['rei','👑','Rei da Rodada','1º lugar do dia num grupo com 3 ou mais',[1,10,30,60,100,200]],['dinastia','🏆','Dinastia','Vezes em 1º lugar do dia 3 dias seguidos no mesmo grupo',[1,3,5,10,20]],['fiel','❤️','Torcedor Fiel','Vitórias do Meu time acertadas',[5,20,50,82,120,164]],['anfitriao','🤝','Anfitrião','Amigos que entraram pelo seu convite',[1,5,15,30,50]],['convidado','🎟️','Chegou de convite','Entrou num grupo pelo convite de um amigo',[1]],['maratona','📺','Maratonista','Jogos que você assistiu',[5,25,82,150,250,365,500,1000]],['pipoca','🍿','Sequência de pipoca','Dias seguidos assistindo jogos',[3,7,30,60,100,180,365]],['coruja','🦉','Coruja','Jogos assistidos que começam depois da meia-noite',[1,5,15,30,60,100]],['sofa','🛋️','Torcedor de sofá','Jogos do Meu time assistidos',[5,20,50,82,120,164]]];
-BDG.push(['colecao','👟','Colecionador de tênis','Tênis liberados (ganhos nas caixas da aba Cartas)',[3,10,20,30]],['bolas','🏀','Dono da bola','Bolas liberadas (ganhas nas caixas da aba Cartas)',[3,7,10,14]],['olheiro','🔎','Olheiro','Jogadores diferentes que você já comparou',[2,10,25,50,100,200]],['historiador','📜','Historiador','Temporadas passadas de jogadores que você já comparou (Temporada X vs. Y)',[1,5,15,30,60,100,200]],['arqueologo','🏛️','Arqueólogo','Jogadores fora dos elencos atuais (lendas e ex-jogadores) que você já comparou em Todos os jogadores',[1,5,15,30,60,100,200]],['cartas','🃏','Colecionador de cartas','Cartas de jogadores completas no álbum',[1,5,15,30,60,100,200]],['lapidador','💎','Lapidador','Cartas Diamante completas no álbum (totais da carreira)',[1,2,3,5,10,20]],['velhaguarda','🏆','Velha Guarda','Cartas Vintage completas no álbum (jogadores aposentados)',[1,2,3,5,10,20]],['duelista','⚔️','Duelista','Batalhas de Cartas vencidas (1º lugar)',[1,5,15,30,60,100,200]]);
+BDG.push(['colecao','👟','Colecionador de tênis','Tênis liberados (ganhos nas caixas da aba Cartas)',[3,10,20,30]],['bolas','🏀','Dono da bola','Bolas liberadas (ganhas nas caixas da aba Cartas)',[3,7,10,14]],['olheiro','🔎','Olheiro','Jogadores diferentes que você já comparou',[2,10,25,50,100,200]],['historiador','📜','Historiador','Temporadas passadas de jogadores que você já comparou (Temporada X vs. Y)',[1,5,15,30,60,100,200]],['arqueologo','🏛️','Arqueólogo','Jogadores fora dos elencos atuais (lendas e ex-jogadores) que você já comparou em Todos os jogadores',[1,5,15,30,60,100,200]],['cartas','🃏','Colecionador de cartas','Cartas de jogadores completas no álbum',[1,5,15,30,60,100,200,500]],['lapidador','💎','Lapidador','Cartas Diamante completas no álbum (totais da carreira)',[1,2,3,5,10,20]],['velhaguarda','🏆','Velha Guarda','Cartas Vintage completas no álbum (jogadores aposentados)',[1,2,3,5,10,20]],['duelista','⚔️','Duelista','Batalhas de Cartas vencidas (1º lugar)',[1,5,15,30,60,100,200]]);
 BDG.push(['explorador','🧭','Explorador','Telas e opções usadas pela primeira vez',[10,20,30,EXPF.length-1]]/* -1: a_vintage (22/12) não tira o nível máximo de quem já tinha */,['estilista','🎨','Estilista','Itens do Meu jogador personalizados',[2,5,8,EXPF.filter(f=>f[0].startsWith('j_')).length]],['aluno','🎓','Aluno aplicado','Fez o guia de boas-vindas',[1]]);
 // Colecionador de emblemas: soma dos níveis conquistados em todos os outros emblemas
-{const tot=BDG.reduce((a,b)=>a+(b[0]==='lapidador'||b[0]==='velhaguarda'?0:b[4].length),0);/* teto sem o Lapidador (22/12): ninguém perde o nível máximo que já tinha */BDG.push(['emblemas','🎖️','Colecionador de emblemas','Níveis conquistados somando todos os emblemas',[5,15,30,50,70,90,tot]])}
+{const tot=BDG.reduce((a,b)=>a+(b[0]==='lapidador'||b[0]==='velhaguarda'?0:b[0]==='cartas'?7:b[4].length),0);/* teto sem o Lapidador (22/12): ninguém perde o nível máximo que já tinha */BDG.push(['emblemas','🎖️','Colecionador de emblemas','Níveis conquistados somando todos os emblemas',[5,15,30,50,70,90,tot]])}
 const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.22.6';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.22.7';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // Versão nova: limpa caches antigos sozinho (sem sair da conta nem apagar dados) e, ao voltar para o app, confere se há versão publicada mais nova.
 async function cacheClear(){try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
   try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}}catch(e){}}

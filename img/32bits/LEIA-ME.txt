@@ -1,0 +1,1 @@
+Imagens 32 bits dos jogadores: <id>.webp (256x256), geradas por tools/plugar_imagens.py.
