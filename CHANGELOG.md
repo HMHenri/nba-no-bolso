@@ -2,6 +2,16 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.22.3
+
+**Batalha e cartas Diamante**
+- **Sua mão depois da última carta:** assim que você joga sua última carta, suas mãos saem da mesa deslizando para baixo e ficam escondidas enquanto os outros jogam, na revelação e nos pontos. Antes, elas voltavam com o baralho inteiro enquanto você esperava.
+- **Desempate:** se você está no desempate, suas mãos voltam deslizando com as cartas para escolher e saem de novo depois que você joga. Se não está (ou a partida acabou), elas continuam escondidas e nunca ficam por cima do Resultado.
+- Com "reduzir movimento" ligado no aparelho, as mãos somem e aparecem sem animação.
+- **Cartas Diamante bloqueadas:** as peças com cadeado não cobriam a faixa de baixo da carta (onde fica "DIAMANTE"). Agora cobrem a carta inteira, no álbum e na carta ampliada, como nas outras raridades.
+- Regras da Batalha atualizadas.
+- Revisão de progressão: níveis e emblemas continuam equilibrados (foram só correções visuais).
+
 ## 2026.12.22.2
 
 **Batalha: mesa reorganizada**

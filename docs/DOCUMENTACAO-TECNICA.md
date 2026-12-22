@@ -416,3 +416,8 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 - **Sua mão:** `cw` = 11,6% da largura da mesa (64 a 170 px), leque em até 50% da largura, `bottom` = 7,5% da altura da mesa (antes 0,6%).
 - **Mão do jogador de cima:** `.btOHt` com `rotate(180deg)` (pulsos para a borda, cartas para o centro) e `top:2,4%`; a máscara gira junto.
 - **Suas fichas:** `CH.b` = [91,2; 79] (canto de baixo à direita, acima do botão Jogar).
+
+### Ajustes de 2026.12.22.3
+- **Mão na Batalha:** `H` só tem cartas quando é sua vez num lance de que você participa (`myTurn&&inHand`, inclusive desempate, em que `handOf` devolve o baralho inteiro) ou quando ainda restam cartas nas rodadas normais (`cnt>0`). Antes, `inHand&&!D.rev` mostrava o baralho inteiro depois da última carta e depois da jogada no desempate.
+- **Transição:** `BT.hm`/`BT.hT`/`BT.hDir` (por sala, `BT.hk`) marcam quando a mão passa de vazia para cheia (`.btH2.hIn`) ou o contrário (`.btH2.hOut`, desenhada com as mãos do último desenho guardadas em `BT.hLast`). Animações de 0,55 s com `translateY(calc(var(--cw)*3))`; redesenhos no meio usam `animation-delay` negativo. Com `prefers-reduced-motion`, `.hOut` fica `display:none` e `.hIn` sem animação.
+- **Peças da Diamante:** `PEC_D` ganhou o 7º valor (altura na carta, 200 em 800); `pecCss` usa `p[6]` para a altura e estica a peça de 184 do `img/pecas.webp`. As 7 peças cobrem as 4 linhas da carta inteira (antes sobravam 64 de 800 embaixo).
