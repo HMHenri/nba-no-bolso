@@ -16,3 +16,5 @@ Checklist de entrega (sempre):
 7. QA passou (sem erros no console, capturas de 390 px).
 
 Divida o trabalho, aponte riscos e diga o que falta no checklist.
+
+- Recompensa de atualização: se a entrega mudar regras/economia, confira se entrou uma entrada nova em `UPREW` (docs/ROTINAS.md).

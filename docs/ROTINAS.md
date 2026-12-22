@@ -60,3 +60,9 @@ Definições em `.claude/agents/` (no PC, em `codigo-fonte\agentes-claude\`, por
 2. `python3 tools/plugar_imagens.py <pasta> img/32bits data/jogadores.json` (diz quantas plugou e quais não achou).
 3. Teste uma carta no álbum (390 px e Web), suba `APP_VER`, CHANGELOG, commit de `img/32bits/` e `data/jogadores.json`, envie os mesmos arquivos ao artifact e copie para o PC.
 4. Se a planilha mudar (país, nomes), gere de novo: `python3 tools/jogadores_json.py <planilha> data/nba.json img/32bits data/jogadores.json`.
+
+## Recompensa de atualização (regra permanente, desde 22/12/2026)
+Toda versão que mude regras, economia ou rebalanceie algo que afete quem já joga:
+1. Acrescente uma entrada em `UPREW` no `index.html`: `{id:'<APP_VER>', c:<moedas>, x:<caixas diárias extras>, t:'<o que mudou, curto>'}`. Referência: mudança grande = 500 moedas + 3 caixas; média = 250 + 1; pequena = 100.
+2. Não mude nem apague entradas antigas (o id é o que garante que cada conta receba uma vez só).
+3. Atualize Cartas › Regras (a lista sai sozinha de `UPREW`), CHANGELOG e a doc do projeto, e diga na entrega qual recompensa entrou.

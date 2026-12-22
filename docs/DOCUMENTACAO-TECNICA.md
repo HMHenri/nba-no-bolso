@@ -453,3 +453,9 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 
 ### Ajustes de 2026.12.22.9
 - `VIN_PRI=150`: em `drawFrag`, para a raridade 5, quando não cai na preferência pelas cartas começadas, a lista fica só com quem tem `gp >= VIN_PRI` (se houver alguma ainda não completa). Os demais só entram quando essa lista acaba.
+
+### Ajustes de 2026.12.22.10 — caixa diária e recompensas de atualização
+- `BOXES.diaria` = 6 partes, `odds [60,27,10,2.6,0.4]`, `min:1`; `BOXES.comum.n` = 4. Em `drawFrag`, a preferência pelas cartas começadas nas raridades 0–3 subiu de 0,35 para 0,6.
+- **`UPREW`** (lista de recompensas por versão: `{id, c: moedas, x: caixas diárias extras, t: texto}`). `upRewCheck()` roda 1,8 s depois de `cardsInit` (já com os dados da conta juntados): para cada id ainda sem registro, grava `CARDS.rw[id]` = 1 (quem já jogava: caixas abertas, cartas, 8+ primeiras vezes ou Basketball Friends) ou 0 (conta nova), soma `x` em `CARDS.xg` e mostra a janela `.upRew` (`upRewShow`). `cardsMerge` junta `rw` (maior valor por id) e `xg`/`xu` (máximo), então outro aparelho não recebe de novo.
+- `coinsEarned`: linha `atualiz` = soma de `c` dos ids com `rw[id] === 1`; `nba-coinseen` é ajustado para o aviso genérico de moedas não repetir o valor.
+- Caixas extras: `xdLeft() = xg - xu`; `boxOk('diaria')` aceita se a de hoje já foi aberta e há extra; `openBox('diaria')` usa a de hoje primeiro, depois soma em `xu`.

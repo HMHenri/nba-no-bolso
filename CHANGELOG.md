@@ -2,6 +2,18 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.22.10
+
+**Caixa diária maior + recompensa de atualização**
+- **Caixa diária:** de 3 para **6 partes por dia**, com pelo menos 1 Rara ou melhor. Chances por parte: Comum 65→60%, Rara 25→27%, Épica 8→10%, Lendária 1,6→2,6%, Diamante 0,4% (igual), Vintage 0% (igual).
+- **Partes vão mais para as cartas começadas:** nas cartas da temporada, 35% → 60% (Diamante e Vintage seguem em 85%). Vale para todas as caixas.
+- **Estimativa só com a caixa diária** (simulação, média de 16 temporadas): antes cerca de 6 cartas completas por mês e 58 por temporada (180 dias); agora cerca de 32 por mês e 225 por temporada (cerca de 160 Comuns, 50 Raras, 12 Épicas e 1 Lendária). Diamante continua perto de 0 só com a diária.
+- **Caixa comum da loja:** de 3 para 4 partes (100 moedas), para continuar valendo a pena.
+- **Recompensa de atualização:** quem já joga recebe uma vez por conta **500 moedas + 3 caixas diárias extras**, com janela de aviso. As moedas entram na linha "🎉 Recompensas de atualização" do extrato (sem contar duas vezes, mesmo em outro aparelho); as caixas extras aparecem no botão da caixa diária depois da de hoje.
+- **Rotina permanente:** toda mudança de regras/economia ganha uma entrada em `UPREW` (ver `docs/ROTINAS.md`).
+- Regras, GUIDE e Ajuda atualizados.
+- Revisão de progressão: níveis e emblemas iguais; o Colecionador de cartas (até 500) continua uma meta longa, mesmo com a diária maior.
+
 ## 2026.12.22.9
 
 **Caixas: Vintage com menos de 150 jogos por último**
