@@ -2,6 +2,15 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.22.8
+
+**Vintage com todos os aposentados**
+- A pedido do usuário, a carta 🏆 Vintage passa a incluir **todos** os 4.668 jogadores aposentados do cadastro (antes, só quem tinha 300+ jogos: 1.528). Cartas Vintage já ganhas continuam iguais (mesma chave).
+- Homônimo antigo de alguém do elenco atual (ex. Brandon Williams de 1998-2003) agora também entra; o nome igual só tira quem jogou nas duas últimas temporadas.
+- Total de cartas de jogadores: 501 da temporada + 501 Diamante + 4.668 Vintage = 5.670.
+- Regras e Ajuda atualizadas.
+- Revisão de progressão: níveis e emblemas continuam equilibrados (Velha Guarda vai até 20 e o Colecionador de cartas até 500, metas que continuam fazendo sentido com mais cartas).
+
 ## 2026.12.22.7
 
 **Cadastro de todos os jogadores da história e auditoria das cartas**

@@ -447,3 +447,6 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 - **`vinPool()`** usa o cadastro (situação ≠ 'a', última < `CUR_Y`, jogos ≥ `VIN_MIN`, nome fora dos elencos ao vivo); se o cadastro não carregar, volta ao `data/todos-jogadores.json`. A chave `v_<id>` não mudou (cartas já ganhas continuam).
 - **Plugar imagens:** `python3 tools/plugar_imagens.py <pasta> img/32bits data/jogadores.json` → aceita `busto_<ID>.png`, `<ID>.png` ou `<Nome>.png` (sem homônimo); fundo `#FF00FF`/`#00FF00` vira transparente; 256×256 (vizinho mais próximo quando o lado é múltiplo de 256); marca imagem = 1 e sobe `iv`. Depois: commit de `img/32bits/` + `data/jogadores.json` e enviar os mesmos arquivos ao artifact (`publish_files`).
 - **Colecionador de cartas:** metas `[1,5,15,30,60,100,200,500]`; no teto do Colecionador de emblemas ele conta como 7 níveis.
+
+### Ajustes de 2026.12.22.8
+- `VIN_MIN=1`: todos os aposentados do cadastro viram Vintage (4.668). Em `vinPool()`, nome igual a alguém dos elencos ao vivo só exclui quem tem última temporada ≥ `CUR_Y-2` (homônimos antigos ficam).
