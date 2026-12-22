@@ -410,3 +410,9 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 - **Cartas por jogador na sala:** `room.n` (5–14, padrão = baralho de quem criou; salas antigas = 14, `btRoomN`). O anfitrião escolhe em `.btRn` (`data-btf="rn"`); `btSnap(n)`; no lobby, o `btTick` ajusta o baralho de quem já está pronto quando `n` muda (uma vez por sala e quantidade, `BT.rsn`), e os robôs do Modo Teste também. `btStart` exige todos com `n` cartas e corta em `n`. Assinatura do lobby inclui `n` e o tamanho dos baralhos.
 - **Filtro de tênis e bolas:** com Mostrar = 👟 Tênis e bolas, o álbum troca os filtros gerais por `cdCzFil()`: tipo (`cdCzK` t/b), raridade Comum–Lendária com liberados/total (`cdCzR`) e situação (`cdCzS` lib/falta).
 - Primeiras vezes novas: `a_btqtd`, `a_cosfil`.
+
+### Ajustes de 2026.12.22.2
+- **Centro da mesa (`SL`):** 1 em cima + 3 embaixo. `t` [46,8; 27,8; 6,4; 11,6], `l` [37,2; 44,7], `b` (você) [46,7; 44,7] sobre a bola, `r` [56,2; 44,7] (largura 6,6, altura 13,9). `.btMid` desceu para `top:59,6%` (cobre o rótulo da imagem). `img/mesa.webp?v=2`: a marcação tracejada de baixo foi apagada com `tools/mesa_slot.py` (copia o piso das mesmas linhas 150 px à direita e refaz a linha central).
+- **Sua mão:** `cw` = 11,6% da largura da mesa (64 a 170 px), leque em até 50% da largura, `bottom` = 7,5% da altura da mesa (antes 0,6%).
+- **Mão do jogador de cima:** `.btOHt` com `rotate(180deg)` (pulsos para a borda, cartas para o centro) e `top:2,4%`; a máscara gira junto.
+- **Suas fichas:** `CH.b` = [91,2; 79] (canto de baixo à direita, acima do botão Jogar).

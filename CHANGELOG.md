@@ -2,6 +2,16 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.22.2
+
+**Batalha: mesa reorganizada**
+- **Sua mão mais alta e maior:** o leque e as mãos saíram da borda de baixo e subiram para o meio da sua área; as cartas ficaram maiores de novo (cerca de 23% sobre a versão anterior), no celular e no computador.
+- **Centro da mesa:** agora fica 1 carta em cima (a do jogador de cima) e 3 numa fileira embaixo (esquerda, a sua no meio, direita), com espaço entre elas. A marcação tracejada de baixo foi tirada da imagem da mesa.
+- **Mão do jogador de cima:** estava de ponta-cabeça; agora fica virada para o centro.
+- **Suas fichas:** foram para o canto de baixo à direita da mesa, sem cobrir o leque, o botão Sair nem o Jogar.
+- Ajuda e regras da Batalha atualizadas.
+- Revisão de progressão: níveis e emblemas continuam equilibrados (só mudou a arrumação da mesa).
+
 ## 2026.12.22
 
 **Correções e novidades (Batalha, Cartas, ranking e avatar)**
