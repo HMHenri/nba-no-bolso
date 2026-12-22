@@ -1,6 +1,6 @@
 # Caixas: recorta os 12 quadros de cada caixa ("Caixa comum/rara/lendária frame a frame.jpeg", 2720x1530, pasta imagens/Caixas)
 # Saída: caixa_comum|rara|lend.webp (12 x 300x381, fundo transparente). No app: img/caixa-comum|rara|lendaria.webp
-# Uso: python3 tools/caixas_frames.py <pasta com cf_comum.jpg cf_rara.jpg cf_lend.jpg> <pasta de saída>
+# Uso: python3 tools/caixas_frames.py <pasta com cf_comum.jpg cf_rara.jpg cf_lend.jpg> <pasta de saída> [nomes, ex. vintage,diamante]
 # Alinhamento: a 2ª linha da grade fica 30 px mais baixa; o corpo da caixa é casado quadro a quadro (matchTemplate) para não tremer.
 # Fundo: máscara do rembg (isnet-general-use) + "cor para alfa" no brilho e nos confetes.
 import sys
@@ -31,7 +31,7 @@ def c2a(img,B,mask):
     F=np.where(mask[...,None]>0.5,C,F)
     return np.dstack([np.clip(F,0,255),a*255]).astype(np.uint8)
 W,H=400,508;OW,OH=300,381
-for name in ['comum','rara','lend']:
+for name in (sys.argv[3] if len(sys.argv)>3 else 'comum,rara,lend').split(','):
     C=cells(SRC+'/cf_%s.jpg'%name)
     a=np.asarray(Image.open(SRC+'/cf_%s.jpg'%name).convert('RGB'))
     B=np.median(np.concatenate([a[1420:1520].reshape(-1,3),a[:60].reshape(-1,3)]),0)

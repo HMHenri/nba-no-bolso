@@ -2,6 +2,22 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.22.6
+
+**Cartas: Vintage 🏆 e duas caixas novas**
+- **Cartas Vintage:** nova categoria só de **jogadores aposentados** (fora da NBA nesta temporada) com pelo menos 300 jogos, da base histórica desde 1946-47 (`data/todos-jogadores.json`): 1.528 jogadores. Mostram a média por jogo da carreira (PTS, REB, AST), o primeiro time e a posição. Moldura e peças com cadeado das imagens do usuário (`imagens/Cartas`: Vintage e exemplo com 8 de 8 bloqueado).
+  - 8 partes para completar; carta completa = 450 moedas; parte repetida = 110.
+- **Caixa Vintage:** 500 moedas, 4 partes, 100% Vintage (sem tênis e bolas).
+- **Caixa Diamante:** 1.200 moedas, 6 partes, só Épica 45%, Lendária 30%, Diamante 10% e Vintage 15% (sem Comum, Rara, tênis e bolas); garante 1 Lendária ou melhor.
+- Arte e abertura em 12 quadros das duas caixas (`imagens/Caixas`). As caixas antigas não mudaram.
+- **Cartas › Regras:** tabela de chances com as 6 caixas e a coluna 🏆 (cada linha soma 100%), partes e moedas da Vintage.
+- **Álbum:** filtro Vintage em Raridade (com "Todas" mostra as 1.528), contagem no topo e carta ampliada com os anos da carreira.
+- **Batalha:** a Vintage entra nas vagas de **Lendária** (mesmo limite; não há Vintage emprestada) e mostra 🏆 na carta.
+- **Emblema novo 🏆 Velha Guarda:** cartas Vintage completas (1, 2, 3, 5, 10 e 20), 50 moedas por nível. Primeira vez nova: ganhar uma parte Vintage. O nível máximo do Explorador e do Colecionador de emblemas continua o de antes.
+- **Modo Teste:** as duas caixas aparecem na loja (moedas infinitas) e há "🧪 Ganhar uma carta Vintage completa".
+- GUIDE, Ajuda, regras e rótulos atualizados.
+- Revisão de progressão: os níveis do jogador não mudam; entram o emblema Velha Guarda e a moeda da Vintage; as caixas antigas ficam iguais.
+
 ## 2026.12.22.5
 
 **Emblema novo: 💎 Lapidador**

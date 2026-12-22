@@ -1,5 +1,6 @@
 # Caixas: arte individual (Caixa comum/rara/lendária.jpeg, 2048x2048) recortada sem o nome, em 3 quadrados de 360 px -> img/caixas.webp
-# Uso: python3 tools/caixas_arte.py <pasta com c_comum.jpg c_rara.jpg c_lend.jpg> <pasta de saída>
+# Uso: python3 tools/caixas_arte.py <pasta com c_comum.jpg c_rara.jpg c_lend.jpg> <pasta de saída> [nomes]
+# Desde 22/12: nomes 'vintage,diamante' lê c_vintage.jpg e c_diamante.jpg e gera caixas_vintage_diamante.webp (juntado depois às 3 de img/caixas.webp).
 import sys
 SRC=sys.argv[1] if len(sys.argv)>1 else 'src'
 OUT=sys.argv[2] if len(sys.argv)>2 else 'img'
@@ -7,8 +8,9 @@ import numpy as np,cv2
 from PIL import Image
 from rembg import new_session,remove
 S=new_session('isnet-general-use')
-out=Image.new('RGBA',(360*3,360))
-for k,n in enumerate(['comum','rara','lend']):
+NM=(sys.argv[3] if len(sys.argv)>3 else 'comum,rara,lend').split(',')
+out=Image.new('RGBA',(360*len(NM),360))
+for k,n in enumerate(NM):
     im=Image.open(SRC+'/c_%s.jpg'%n).convert('RGB').crop((0,0,2048,1560))  # tira o nome embaixo
     a=np.asarray(im);B=np.median(a[:80].reshape(-1,3),0)
     m=np.asarray(remove(im,session=S,only_mask=True)).astype(np.float32)/255
@@ -24,5 +26,4 @@ for k,n in enumerate(['comum','rara','lend']):
     cx,cy=x+w//2,y+h//2;sd=int(max(w,h)*1.18)//2
     sq=Image.fromarray(rgba,'RGBA').crop((cx-sd,cy-sd,cx+sd,cy+sd)).resize((360,360),Image.LANCZOS)
     out.paste(sq,(k*360,0));print(n,x,y,w,h)
-out.save(OUT+'/caixas.webp',quality=86,method=6);out.save(OUT+'/prev_caixas.png')
-pv=Image.new('RGBA',(1080,720),(245,245,247,255));pv.alpha_composite(out,(0,0));d=Image.new('RGBA',(1080,360),(28,28,30,255));d.alpha_composite(out);pv.paste(d,(0,360));pv.convert('RGB').save(OUT+'/prev_caixas_pv.jpg')
+out.save(OUT+('/caixas.webp' if len(NM)==3 and NM[0]=='comum' else '/caixas_'+'_'.join(NM)+'.webp'),quality=86,method=6);out.save(OUT+'/prev_caixas.png')

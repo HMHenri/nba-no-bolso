@@ -431,3 +431,12 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 ### Ajustes de 2026.12.22.5
 - **Emblema `lapidador`** (`BDG`, depois de `cartas`): 💎 Lapidador, metas `[1,2,3,5,10,20]`, valor `diaDone()` = chaves `d_` completas em `CARDS.f` (só para o próprio jogador, como `cartas`). As moedas vêm sozinhas da linha "Nível de emblema" (50 por nível).
 - **Colecionador de emblemas:** a última meta (`tot`) soma os níveis de todos os emblemas **menos** o Lapidador, para o teto ficar igual ao de antes.
+
+### Ajustes de 2026.12.22.6 — Vintage e caixas novas
+- **Raridade 5 = Vintage** em `RAR` (8 partes, cor `#c8a165`); `DONEC[5]=450`, `DUPC[5]=110`. Chave `v_<id da Basketball-Reference>`.
+- **`vinPool()`**: monta do `TODOS` (`data/todos-jogadores.json`, carregado por `todLoad`/`vinLoad` ao abrir Cartas) os aposentados (`ultima < CUR_Y`), com `jogos >= VIN_MIN` (300) e fora dos elencos atuais; `p` = média por jogo (`pontos/jogos` etc.), `y0/y1` = primeira e última temporada, `k` = primeiro time de `times` que exista em `T`.
+- **Caixas** em `BOXES`: `vintage` (500, 4 partes, odds `[0,0,0,0,0,100]`, `vin`, `noCos`) e `diamante` (1.200, 6 partes, `[0,0,45,30,10,15]`, `min:3`, `floor:2`, `noCos`). `odds` = [Comum, Rara, Épica, Lendária, Diamante, Vintage]. `openBox` sorteia Vintage em `vinPool()`; sem pool carregado, a Caixa Vintage fica "Carregando…". `drawFrag` usa a preferência de 85% pelas começadas também na Vintage.
+- **Arte:** `img/carta-vintage.webp` (moldura 600×800, `.tr5 .tcb`), `img/peca-vintage.webp` (peça 300×200 esticada em `.tr5 .tcx`; posições = `PEC_D`), `img/caixas.webp?v=2` com 5 caixas (`500%`), `img/caixa-vintage.webp` e `img/caixa-diamante.webp` (12 quadros). Scripts: `tools/cartas_vintage.py`, `tools/caixas_arte.py` e `tools/caixas_frames.py` (agora aceitam os nomes, ex. `vintage,diamante`).
+- **Batalha:** `btSlot(r)` põe a Vintage (5) nas vagas de Lendária (3) em `btSnap`, montagem automática, troca de tamanho, limite ao escolher e contagem; `btPool` inclui `vinPool()`; na largada o anfitrião mantém `r:5` (`isVin`).
+- **Emblema** `velhaguarda` (`vinDone()`, `[1,2,3,5,10,20]`), fora do teto do Colecionador de emblemas. `EXPF` ganhou `a_vintage`; a última meta do Explorador é `EXPF.length-1`.
+- Modo Teste: `testVin()` (botão `data-tvin`).
