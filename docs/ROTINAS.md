@@ -11,6 +11,15 @@ Etapa 5 do "Plano de Alterações" (21/12/2026). Vale para toda mudança, sem pr
 - [ ] Moedas, quando a ação valer moedas (`COINR` + `coinsEarned`).
 - [ ] Guia de boas-vindas (texto das telas), se for tela nova.
 
+## 1b. Revisão de progressão (regra do dono, 22/12/2026 — toda alteração relevante)
+
+Depois de qualquer alteração, correção relevante ou recurso/conteúdo novo (telas, cartas, cosméticos, modos de jogo, regras):
+
+- [ ] **Níveis (`LVL`)**: o novo volume de XP ou de atividades pede mais níveis acima de Hall da Fama (7.500 XP) ou faixas recalibradas? Fontes de XP hoje: palpites (pontos + 5 por dia), sequências, jogos assistidos (3 cada), convites (25) e primeiras vezes (`EXPF`). Cartas e Batalha dão moedas, não XP.
+- [ ] **Emblemas (`BDG` / `TIERN`)**: vale um emblema novo para incentivar a novidade, ou ajustar metas e níveis dos atuais (ex.: tênis, bolas, cartas, Batalha, regras de assistir)?
+- [ ] **Reflexos**: se mudar nível ou emblema, atualizar moedas (`COIN_LV` = 50 por nível de emblema, `COINR`), `GUIDE`, Conta › Ajuda, `EXPF` e `CHANGELOG.md`, sem tirar nada já conquistado (dados salvos nunca se perdem).
+- [ ] **Comunicação**: no fim de cada entrega, dizer em uma ou duas frases se a progressão mudou (e o quê) ou se continua equilibrada.
+
 ## 2. Itens novos (tênis, bolas, cartas)
 
 - Tênis e bolas novos entram sozinhos no sorteio das caixas ao serem colocados em `TENIS`/`BOLAS`. Começam como Comuns; para outra raridade, acrescentar em `COS_R`.
