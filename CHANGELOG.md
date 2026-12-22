@@ -2,6 +2,18 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.22.4
+
+**Batalha: ordem da mão e escolha da carta**
+- **Ordem pelo atributo da rodada:** a mão continua do menor para o maior valor do atributo sorteado (PTS, REB ou AST), olhando só esse número; em valores iguais desempata pela força e depois pela ordem do baralho. Na última rodada (3 atributos), a ordem é pela força. Agora, quando o atributo muda, as cartas **deslizam** para o novo lugar, para dar para ver a reorganização.
+- **Passar o mouse ou deslizar o dedo:** a carta embaixo do cursor ou do dedo sobe um pouco e ganha contorno.
+- **1º toque ou clique:** a carta sobe e cresce (22%) para ler os números com folga.
+- **2º toque ou clique na mesma carta:** joga a carta. Tocar em outra troca a escolha (a anterior volta ao tamanho normal). O botão Jogar e o clique duplo continuam valendo.
+- **Sem jogar sem querer:** soltar o dedo depois de deslizar só escolhe a carta, nunca joga; o 2º toque só vale um instante (0,3 s) depois da escolha.
+- Com "reduzir movimento", as cartas mudam de lugar e de tamanho sem animação.
+- Regras e Ajuda da Batalha atualizadas.
+- Revisão de progressão: níveis e emblemas continuam equilibrados (mudou só a forma de escolher a carta).
+
 ## 2026.12.22.3
 
 **Batalha e cartas Diamante**
