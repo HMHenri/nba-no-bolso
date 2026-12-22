@@ -2,6 +2,17 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.21.13
+
+**Jogos assistidos: limite de 3 telas simultâneas (no lugar de "um jogo de cada vez")**
+- Dá para marcar até **3 jogos passando ao mesmo tempo**, inclusive no mesmo horário (três jogos às 21:00 pode), como o limite de 3 telas da NBA.
+- Com 3 jogos marcados ainda passando, um 4º não entra, mesmo que comece em outro horário. Ele libera quando um dos 3 acabar. O aviso que treme agora diz "Limite de 3 telas simultâneas" e mostra por volta de que horas libera.
+- **Quando um jogo acaba:** vale o fim real visto ao vivo pela ESPN (o jogo que terminou libera a tela na hora e o que foi para a prorrogação segura). Sem esse dado, a conta usa cerca de 2h15 (duração média de um jogo da NBA) mais 15 minutos por prorrogação conhecida.
+- Jogos em horários diferentes ao longo do dia continuam liberados, desde que nunca passem de 3 ao mesmo tempo.
+- O rótulo "⚠️ Mesmo horário" virou "⚠️ Mais de 3 telas" e só aparece num 4º jogo que já estava marcado.
+- **Marcações antigas:** jogos do mesmo horário que antes não contavam (até 3 juntos) passam a contar em XP, nos emblemas Maratonista, Sequência de pipoca, Coruja e Torcedor de sofá e nas moedas de jogos assistidos. Nada salvo foi apagado.
+- Ajuda e guia da tela Jogos atualizados.
+
 ## 2026.12.21.12
 
 **Batalha: correções de saída, regra de abandono e mãos com cada quantidade de cartas · Cartas: caixas novas animadas**

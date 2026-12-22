@@ -220,9 +220,12 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
   - `career()` passou a devolver `sb`/`wsb` (bônus de dias seguidos com palpite e assistindo).
   - `coinsEarned()` devolve `{items, total, bonus, lv, ex}`; saldo = `total − CARDS.spent`. Tudo é calculado a partir dos dados salvos, sem gravar moedas, por isso vale para o passado.
   - `coinWatch()` (chamado em `progUI`, espera 5 s) mostra o aviso de moedas novas.
-- Assisti, um jogo de cada vez (desde 2026.12.17):
-  - `WGAP` = 1 minuto: mesmo horário de início = conflito.
-  - `wValid(d,o)` devolve os jogos marcados que contam no dia (em ordem de início, pula o que começa no mesmo horário de um já aceito; horário desconhecido não bloqueia); `wClash(d,k)` marca o botão "⚠️ Mesmo horário".
+- Assisti, limite de 3 telas simultâneas (desde 2026.12.21.13; substitui "um jogo de cada vez" de 2026.12.17):
+  - Cada jogo ocupa do início (`tipOf`) até o fim (`wEnd`): fim real visto ao vivo (`WEND`, aparelho `nba-wend`, gravado por `wEndSeen` quando a ESPN passa de "ao vivo" para "final"; copiado para `picks/<id>.we.<data>.<VIS-MAN>` ao marcar) ou estimativa `WDUR` = 2h15 + `WOT` = 15 min por prorrogação conhecida (`TODAY[].q`).
+  - `wValid(d,o)`: em ordem de início, aceita o jogo se houver menos de `WMAX` = 3 aceitos ainda passando no início dele; horário desconhecido não bloqueia. Marcações antigas no mesmo horário (até 3) passam a contar em XP, emblemas e moedas.
+  - `wBlock(d,k)` (na hora de marcar): usa o fim real (`wEnd(...,true)`: jogo que já acabou libera a tela; jogo que passou da estimativa e ainda rola segura) e recusa se em algum momento do jogo novo já houver 3 marcados passando. Aviso "📺 Limite de 3 telas simultâneas" (treme) com o horário em que libera.
+  - Jogo que já acabou sem fim visto ao vivo: ao marcar, o fim usado na trava é guardado em `WEND`, para a contagem depois dar o mesmo resultado.
+  - `wClash(d,k)` marca o botão "⚠️ Mais de 3 telas".
   - Usado em `career()`, `myProg()` e `coinsEarned()`.
   - Horários: `horLoad()` lê `data/horarios.json` (`{v, tips:{'AAAA-MM-DD|VIS-MAN': ms}}`, data dos EUA) para o `TIPS`. A coleta (`scripts/nba-dados.mjs`, `REV` 3) guarda `tips` no `nba.json`, e `scripts/atualizar-dados.mjs` grava o `horarios.json`.
 - Dia atual (desde 2026.12.21.2): `slateDate()` vira às 5h de Brasília; `rollDay()` (na abertura, depois do `ghData` e ao voltar para o app) troca `META.dia` para hoje quando os dados estão atrasados, montando `TODAY` pela `WEEK` e `YDAY` pelos `GAMES`.
@@ -352,7 +355,7 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
 - Guia: motor `tourRun(passos,opções)` (destaque com sombra, cartão com Voltar/Próximo/Pular, Esc fecha), `tourWelcome()` no primeiro acesso (`tourMaybe()` espera a tela de entrada e as preferências), `GUIDE[tela]` com as dicas por tela e `helpScreen()` chamado em `route()` e `bfTab()` quando `HELP` está ligado. Preferências `prefs.help` e `prefs.tour` (e `nba-help`, `nba-tour` no aparelho). Seção Conta › 🧭 Ajuda (`helpUI()`).
 - Tabela: opções `☝️ Um por vez`, `📂 Abrir todos` e `📁 Recolher todos` (`stSetMode`, `stMode`, travadas por `stBusy` durante 450 ms).
 - Meu time: os blocos do time ganham uma linha laranja que corre em volta (40% do contorno, `@property --snk` + `conic-gradient` + máscara). Com "reduzir movimento" o contorno fica parado.
-- Alertas (`toast(html, cor, {shake, ms})`): o aviso "Um jogo de cada vez" treme e fica 3 s.
+- Alertas (`toast(html, cor, {shake, ms})`): o aviso "Limite de 3 telas simultâneas" treme e fica 3,6 s.
 - Logos giram como moeda ao abrir e ao rolar (`coinSpin`).
 
 ---
