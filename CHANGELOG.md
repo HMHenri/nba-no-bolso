@@ -2,6 +2,15 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.22.5
+
+**Emblema novo: 💎 Lapidador**
+- Conta as cartas Diamante completas no álbum (totais da carreira). Níveis: 1 (Bronze), 2 (Prata), 3 (Ouro), 5 (Platina), 10 (Diamante) e 20 (Rubi).
+- Cada nível vale 50 moedas, como os outros emblemas, e soma no 🎖️ Colecionador de emblemas. Conta também as Diamante que você já completou antes desta versão.
+- O nível máximo do Colecionador de emblemas continua o mesmo de antes, para ninguém perder o que já tinha.
+- Ajuda (Cartas e Emblemas) atualizada.
+- Revisão de progressão: os níveis do jogador (XP) não mudam; os emblemas ganham o Lapidador, com até 300 moedas no total.
+
 ## 2026.12.22.4
 
 **Batalha: ordem da mão e escolha da carta**

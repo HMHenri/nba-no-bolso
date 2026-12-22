@@ -427,3 +427,7 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 - **Reordenação animada (FLIP):** antes de trocar o HTML, `btRender` guarda a posição x de cada `.btFanH .btHc` por `data-i`; depois aplica `translate` com a diferença (classe `.flip` sem transição) e solta com transição de 0,42 s. Desligado com `prefers-reduced-motion`.
 - **Destaque e escolha:** `translate` (propriedade separada do `transform`, que guarda o leque) sobe a carta em `:hover` (só `hover:hover` e `pointer:fine`) e em `.hov` (dedo deslizando: `pointermove` + `elementFromPoint`, `btHov`). `.btH2 .btHc.sel{scale:1.22}` e subida de 30% de `cw`. `.btFanH{touch-action:none}` para o navegador não cancelar o deslize.
 - **Toques:** `pointerup` depois de deslizar (> 14 px) só escolhe (`BT.sel`, `BT.selT`); toque parado chama `btPick`, que só joga se a carta já estava escolhida há mais de 0,3 s. `btRender` não redesenha (sem `force`) enquanto o dedo desliza (`BT.pd.mv`).
+
+### Ajustes de 2026.12.22.5
+- **Emblema `lapidador`** (`BDG`, depois de `cartas`): 💎 Lapidador, metas `[1,2,3,5,10,20]`, valor `diaDone()` = chaves `d_` completas em `CARDS.f` (só para o próprio jogador, como `cartas`). As moedas vêm sozinhas da linha "Nível de emblema" (50 por nível).
+- **Colecionador de emblemas:** a última meta (`tot`) soma os níveis de todos os emblemas **menos** o Lapidador, para o teto ficar igual ao de antes.
