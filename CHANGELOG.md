@@ -2,6 +2,15 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.23.4
+
+**Profundidade só no jogador da carta ampliada**
+- Ao tocar numa carta para ampliar e inclinar (dedo no celular, mouse no computador), o jogador fica numa camada à frente: ele anda a favor da inclinação, com sombra, enquanto a moldura e o fundo ficam atrás. Também acompanha o balanço automático da carta parada.
+- **Lendária, Diamante e Vintage completas:** mais profundidade, jogador maior e a cabeça sai da moldura.
+- Usa as imagens que já existem (os bustos já são recortados com fundo transparente); só move uma camada, leve no celular. O álbum não muda. Com "reduzir movimento", o jogador fica parado.
+- GUIDE e Ajuda atualizados.
+- Progressão (níveis, emblemas, moedas e caixas): sem mudança. Sem recompensa de atualização (mudança visual).
+
 ## 2026.12.23.3
 
 **Bustos 32 bits dos 5.169 jogadores nas cartas**

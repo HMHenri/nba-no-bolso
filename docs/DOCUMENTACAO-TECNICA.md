@@ -480,3 +480,10 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 - **Virada de dia:** `rollDay()` marca `META.rolled=1`; `espnSync` remonta `TODAY`/`YDAY` também nesse caso (antes os resultados de ontem ficavam vazios).
 - **`scripts/nba-dados.mjs`:** `post` só com `state==='post' && completed===true`, sem adiado/cancelado, placar > 0 e diferente e início + 90 min.
 
+### Ajustes de 2026.12.23.4 — profundidade do jogador na carta ampliada
+- `cardZoom()` embrulha o `.tcp` da carta ampliada numa janela `.tcw` (mesma posição da janela da foto, `clip-path` com a base cortada na borda da janela). Só na carta ampliada; álbum sem mudança.
+- O `tilt` grava `--px`/`--py` (-1 a 1, posição do dedo/mouse) junto com `--rx`/`--ry`; `rest` zera. `@property --px/--py` (`<number>`) deixa a volta e o balanço (`tczsway` também anima `--px/--py`) suaves.
+- `.tcw .tcp`: `transform: translate(px·--d %, 2,5% + py·2%) scale(--s)`, origem embaixo, `drop-shadow`, `will-change:transform`. Padrão `--d:5; --s:1.06`; Lendária/Diamante/Vintage completas (`.tr3/.tr4/.tr5.tdone`) `--d:7; --s:1.24` e `clip-path: inset(-45% -4% 0 -4%)` (a cabeça passa da borda de cima).
+- Não dá para usar `translateZ`: a face da carta tem `overflow:hidden` (cantos arredondados), o que achata o 3D; por isso a profundidade é paralaxe em 2D.
+- "Reduzir movimento" (`.tcz.rm` e a media query): jogador parado.
+
