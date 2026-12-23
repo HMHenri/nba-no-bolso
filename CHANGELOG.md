@@ -2,6 +2,16 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.23.5
+
+**Imagens novas dos jogadores no app inteiro (regra global)**
+- Os bustos 32 bits agora aparecem em todas as telas com retrato de jogador: Comparar, Cartas (álbum e ampliada), Batalha, Líderes, Cestinhas, Recordes, Tabela › Elenco e os Destaques dos resultados de ontem (antes com iniciais).
+- **Fonte única:** um só ponto do código decide o retrato de cada jogador (imagem 32 bits → desenho antigo → iniciais). Imagem nova plugada vale em todas as telas, atuais e futuras, sem trocar tela por tela.
+- **Homônimos:** o time decide; nos Recordes, quem está em atividade ou aposentado; depois quem jogou mais (ex.: Patrick Ewing dos Knicks é o pai).
+- Enquadramento: rosto centralizado nos círculos (Líderes, Cestinhas, Recordes, Elenco, Destaques) e no cartão do Comparar. Conferido em 390 px e na Web. Iniciais só para quem ainda não tem imagem.
+- O cadastro de jogadores passa a carregar logo ao abrir o app (antes só nas Cartas e na Batalha).
+- Progressão (níveis, emblemas, moedas e caixas): sem mudança. Sem recompensa de atualização (mudança visual).
+
 ## 2026.12.23.4
 
 **Profundidade só no jogador da carta ampliada**

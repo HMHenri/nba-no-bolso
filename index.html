@@ -1280,6 +1280,10 @@ nav.tabs a[aria-current=page] svg{background:var(--org2)}
 .av.ph{background:var(--faces) var(--fp)/2300% 2200% no-repeat;color:transparent;font-size:0;box-shadow:0 0 0 2px var(--tc,#888),0 2px 5px rgba(0,0,0,.25)}
 .phi{display:inline-block;width:26px;height:26px;border-radius:50%;vertical-align:middle;margin-right:7px;background:var(--faces) var(--fp)/2300% 2200% no-repeat;box-shadow:0 0 0 2px var(--tc,#888)}
 #rhero .phi{width:64px;height:64px;display:block;margin:6px 0 8px;box-shadow:0 0 0 3px #fff}
+.av.p32,.phi.p32{background-color:#1d2026;background-size:170% auto;background-position:50% 22%;background-repeat:no-repeat}
+.pcimg .av.p32{background-size:150% auto;background-position:50% 30%}
+.phi.p0{display:inline-grid;place-items:center;background:var(--tc,#888);color:#fff;font:800 10px/1 "Barlow Condensed",sans-serif}
+#rhero .phi.p0{display:grid;font-size:22px}
 .lr{grid-template-columns:28px 40px minmax(0,1fr) auto}.lr .bar{grid-column:3/5}
 /* Logos dos times: moeda (sprite 6x5) */
 .disc.lg{background:var(--logos) var(--lp)/600% 500% no-repeat;border:0;color:transparent;font-size:0;box-shadow:0 0 0 2px var(--tc),0 2px 5px rgba(0,0,0,.28);will-change:transform}
@@ -1979,8 +1983,23 @@ const fnorm=n=>String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toL
 const FACE_IX={};FACE_ORD.forEach((n,i)=>FACE_IX[fnorm(n)]=i);
 const FACE_COLS=23,FACE_ROWS=22;
 const fpos=n=>{const i=FACE_IX[fnorm(n)];return i==null?'':`--fp:${((i%FACE_COLS)*100/(FACE_COLS-1)).toFixed(3)}% ${(Math.floor(i/FACE_COLS)*100/(FACE_ROWS-1)).toFixed(3)}%`};
-const face=(n,t)=>{const p=fpos(n),col=T[t]?T[t][1]:'#777';return p?`<span class="av ph" style="--tc:${col};${p}" title="${esc(n)}" aria-hidden="true"></span>`:`<span class="av" style="background:${col}" aria-hidden="true">${esc(ini(n))}</span>`};
-const faceI=(n,t)=>{const p=fpos(n);return p?`<span class="phi" style="--tc:${T[t]?T[t][1]:'#888'};${p}" aria-hidden="true"></span>`:''};
+// ===== Retrato do jogador: FONTE ÚNICA para o app inteiro (2026.12.23.5) =====
+// pFoto(nome,{t:time, key:chave da carta, id, pref:'a'|'r'}) → {u:url 32 bits, id} | {sp:índice no desenho antigo} | null (iniciais).
+// Ordem: imagem 32 bits do cadastro (data/jogadores.json + img/32bits/<ID>.webp) → desenho antigo (img/jogadores.webp) → iniciais.
+// Homônimos: o time decide; depois a situação pedida (pref, padrão 'a' = em atividade); depois quem tem mais jogos.
+// Comparar, Cartas (álbum e ampliada), Batalha, Líderes, Cestinhas, Recordes, Tabela/Elenco e Destaques usam face()/faceI()/tcard(), que passam todos por aqui.
+function pId(nm,o){o=o||{};if(o.key&&String(o.key).startsWith('v_'))return String(o.key).slice(2);if(o.id&&JOG&&JOG.p[o.id])return o.id;
+  if(!JOGM)return '';const L=JOGM[fnorm(nm)];if(!L||!L.length)return '';if(L.length===1)return L[0];
+  let c=L;if(o.t){const f=c.filter(id=>String(JOG.p[id][3]||'').split(/[\/,\s]+/).includes(o.t));if(f.length)c=f}
+  const pr=o.pref||'a',sp=c.filter(id=>JOG.p[id][10]===pr);if(sp.length)c=sp;
+  return c.slice().sort((a,b)=>(+JOG.p[b][6]||0)-(+JOG.p[a][6]||0))[0]}
+function pFoto(nm,o){const id=pId(nm,o),u=jogImg(id);if(u)return {u,id};const i=FACE_IX[fnorm(nm)];return i!=null?{sp:i,id}:null}
+const face=(n,t,pr)=>{const f=pFoto(n,{t,pref:pr}),col=T[t]?T[t][1]:'#777';
+  if(f&&f.u)return `<span class="av ph p32" style="--tc:${col};background-image:url(${f.u})" title="${esc(n)}" aria-hidden="true"></span>`;
+  return f?`<span class="av ph" style="--tc:${col};${fpos(n)}" title="${esc(n)}" aria-hidden="true"></span>`:`<span class="av" style="background:${col}" aria-hidden="true">${esc(ini(n))}</span>`};
+const faceI=(n,t,pr)=>{const f=pFoto(n,{t,pref:pr}),col=T[t]?T[t][1]:'#888';
+  if(f&&f.u)return `<span class="phi p32" style="--tc:${col};background-image:url(${f.u})" aria-hidden="true"></span>`;
+  return f?`<span class="phi" style="--tc:${col};${fpos(n)}" aria-hidden="true"></span>`:`<span class="phi p0" style="--tc:${col}" aria-hidden="true">${esc(ini(n))}</span>`};
 // ===== Moedas: as logos giram ao abrir a página e ao rolar para cima ou para baixo =====
 let lgAct=Date.now();
 function coinSpin(el){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;el.classList.remove('spin');void el.offsetWidth;el.classList.add('spin')}
@@ -2193,10 +2212,10 @@ function recs(){
   $('#rhero').innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="5"/><path d="M4 50h92M50 4v92M17 17c18 18 18 48 0 66M83 17c-18 18-18 48 0 66" fill="none" stroke="#fff" stroke-width="5"/></svg>
     <div class="k">${SCOPE[rsc]} · ${esc(rcat)}</div>
     <div class="num">${fmtR(top[1],dec)}<small>${esc(unit)}</small></div>
-    ${faceI(top[0])}<div class="who">${esc(top[0])}${rsc==='c'&&top[3]?' <span class="act" style="color:#fff">em atividade</span>':''}</div>
+    ${faceI(top[0],'',top[3]?'a':'r')}<div class="who">${esc(top[0])}${rsc==='c'&&top[3]?' <span class="act" style="color:#fff">em atividade</span>':''}</div>
     <div class="d">${esc(top[2])}</div>${L.f?'<p class="f">'+esc(L.f)+'</p>':''}`;
   const max=top[1];
-  $('#rrest').innerHTML=L.l.slice(1).map((r,i)=>`<div class="rr"><span class="n">${i+2}</span><div class="who">${faceI(r[0])}${esc(r[0])}${act(r)}<small>${esc(r[2])}</small></div><span class="v">${fmtR(r[1],dec)}</span><div class="bar"><b style="width:${(r[1]/max*100).toFixed(1)}%"></b></div></div>`).join('');
+  $('#rrest').innerHTML=L.l.slice(1).map((r,i)=>`<div class="rr"><span class="n">${i+2}</span><div class="who">${faceI(r[0],'',r[3]?'a':'r')}${esc(r[0])}${act(r)}<small>${esc(r[2])}</small></div><span class="v">${fmtR(r[1],dec)}</span><div class="bar"><b style="width:${(r[1]/max*100).toFixed(1)}%"></b></div></div>`).join('');
   $('#rnote').textContent=L.n||'';
   $('#rteams').innerHTML=RECS.times.map(t=>`<div class="card"><b>${esc(t[0])}</b><em>${esc(t[1])}</em><span>${esc(t[2])}</span></div>`).join('');
 }
@@ -3396,8 +3415,7 @@ async function prefsInit(){
 function pl(t){
   const m=/^(.+?) \(([A-Z]{3})(?:,[^)]*)?\):\s*(.*)$/.exec(t);
   if(!m||!T[m[2]])return '<li>'+t+'</li>';
-  const two=ini(m[1]);
-  return `<li><span class="av" style="background:${T[m[2]][1]}" aria-hidden="true">${two}</span><span><b>${m[1]}</b><small>${T[m[2]][0]} · ${m[3]}</small></span></li>`;
+  return `<li>${face(m[1],m[2])}<span><b>${m[1]}</b><small>${T[m[2]][0]} · ${m[3]}</small></span></li>`;
 }
 
 function yday(){
@@ -4173,11 +4191,13 @@ function diaPool(){const P=cardPool();if(DPOOLS===P&&DPOOL)return DPOOL;DPOOLS=P
 const VIN_MIN=1,VIN_PRI=150,/* desde 22/12: todos os aposentados viram Vintage (antes 300+ jogos) */isVin=k=>String(k||'').startsWith('v_');let VPOOL=null,VPOOLS=null,vinTry=0;
 // Cadastro dos 5.169 jogadores da história (data/jogadores.json, gerado por tools/jogadores_json.py a partir da planilha): id único (Basketball-Reference),
 // nome, país, posição, franquias, temporadas, totais da carreira, situação ('a' elenco atual / 'r' fora da liga) e imagem 32 bits (1 pronta em img/32bits/<id>.webp).
-let JOG=null,jogBusy=false,JOGN=null,jogTry=0;
+let JOG=null,jogBusy=false,JOGN=null,JOGM=null,jogTry=0;
 async function jogLoad(){if(JOG||jogBusy||jogTry>2)return;jogBusy=true;jogTry++;
-  try{const j=await fetch('data/jogadores.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});if(j&&j.p){JOG=j;const m={};Object.keys(j.p).forEach(id=>{const k=fnorm(j.p[id][0]);if(!m[k]||j.p[id][10]==='a')m[k]=id});JOGN=m}}catch(e){}
-  finally{jogBusy=false}VPOOL=null;btPM=null;if($('#v-cartas')&&$('#v-cartas').classList.contains('on'))cardsUI();if($('#v-batalha')&&$('#v-batalha').classList.contains('on'))btRender(true)}
-const jogId=(nm,key)=>{if(key&&String(key).startsWith('v_'))return String(key).slice(2);return (JOGN&&JOGN[fnorm(nm)])||''};
+  try{const j=await fetch('data/jogadores.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});if(j&&j.p){JOG=j;const m={},mm={};Object.keys(j.p).forEach(id=>{const k=fnorm(j.p[id][0]);(mm[k]=mm[k]||[]).push(id);if(!m[k]||j.p[id][10]==='a')m[k]=id});JOGN=m;JOGM=mm}}catch(e){}
+  finally{jogBusy=false}VPOOL=null;btPM=null;if(JOG)pRefresh();if($('#v-cartas')&&$('#v-cartas').classList.contains('on'))cardsUI();if($('#v-batalha')&&$('#v-batalha').classList.contains('on'))btRender(true)}
+const jogId=(nm,key,t)=>pId(nm,{key,t});
+// cadastro chegou: redesenha as telas que mostram retratos (as Cartas e a Batalha já se redesenham acima)
+function pRefresh(){[()=>leaders(),()=>cestJ(),()=>yday(),()=>recs(),()=>{if(typeof stOpen!=='undefined'&&stOpen.size)table()},()=>{if($('#v-comp')&&$('#v-comp').classList.contains('on'))cmpUI()}].forEach(f=>{try{f()}catch(e){}})}
 const jogImg=id=>{const v=JOG&&id&&JOG.p[id];return v&&v[11]?String(JOG.img||'img/32bits/{id}.webp').replace('{id}',id)+'?v='+(JOG.iv||1):''};
 const jogPais=id=>{const v=JOG&&id&&JOG.p[id];return (v&&v[1])||''};
 function vinPool(){if(JOG&&JOG.p){if(VPOOLS===JOG&&VPOOL)return VPOOL;const act=new Set(cardPool().map(x=>fnorm(x.p.n))),L=[];
@@ -4347,7 +4367,7 @@ function tcard(c,opt){
   opt=opt||{};const r=c.r,N=needOf(r),n=Math.min(c.n||0,N),nm=accName?accName(c.nm):c.nm,s=(r===4&&!c.kind&&!c.fix&&n)?diaLive(c):(c.s||{}),fv=r===4?(v=>Math.round(+v||0).toLocaleString('pt-BR')):f1c;
   if(c.kind)return tcos(c,opt,n,N);
   if(!n)return '<div class="tc tlock" role="img" aria-label="Carta bloqueada de '+esc(nm)+' ('+RAR[r][1]+', 0 de '+N+' partes)"><div class="tcb" style="background-position:83.333% 0"></div><div class="tcn"><span>'+esc(nm)+'</span></div></div>';
-  const jid=jogId(c.nm,c.key||(c.id?'v_'+c.id:'')),i32=jogImg(jid),nat=natOf(c.nm)||jogPais(jid),fc=flagCss(nat),bc=bustCss(c.nm);
+  const pf=pFoto(c.nm,{key:c.key||(c.id?'v_'+c.id:''),t:c.k,pref:r===5?'r':'a'}),jid=pf?pf.id||'':'',i32=pf&&pf.u,nat=natOf(c.nm)||jogPais(jid),fc=flagCss(nat),bc=pf&&pf.sp!=null?bustCss(c.nm):'';
   let h='<div class="tc tr'+r+(n>=N?' tdone':'')+(opt.newIdx===0?' tnew':'')+'" role="img" aria-label="'+esc(nm)+' · carta '+RAR[r][1]+' · '+n+' de '+N+' partes'+(nat?' · '+(PAISN[nat]||nat.toUpperCase()):'')+' · '+fv(s.ppg)+' pontos, '+fv(s.rpg)+' rebotes e '+fv(s.apg)+' assistências '+(r===4?'na carreira (carta Diamante)':r===5?'por jogo na carreira (carta Vintage'+(vinYrs(s)?', '+vinYrs(s):'')+')':'por jogo')+'">';
   h+='<div class="tcb" style="background-position:'+tcbX(r)+'% 0"></div>';
   h+=fc?'<i class="tcf" style="'+fc+'"></i>':'<i class="tcf tcf0">🏀</i>';
@@ -4603,7 +4623,7 @@ function labels(){[['#stamp','stamp'],['#hHoje','hoje'],['#hOntem','ontem'],['#h
 labels();
 $('#rcats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){rcat=b.dataset.c;recs()}});
 $('#rscope').addEventListener('click',e=>{const b=e.target.closest('button');if(b){rsc=b.dataset.s;recs()}});
-recs();
+recs();setTimeout(()=>{try{jogLoad()}catch(e){}},700);
 $('#wk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){wsel=b.dataset.d;week();if(wsel<=META.dia)celebrate(wsel)}});
 $('#skinBtn').addEventListener('click',()=>setTimeout(arwSync,400));
 $('#skinBtn').addEventListener('click',()=>{$('#sheet').hidden=false;swatches();saveNote();$('#pname').value=jname;bfTab(BF.tab)});
@@ -4674,7 +4694,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.23.4';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.23.5';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // Versão nova: limpa caches antigos sozinho (sem sair da conta nem apagar dados) e, ao voltar para o app, confere se há versão publicada mais nova.
 async function cacheClear(){try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
   try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}}catch(e){}}

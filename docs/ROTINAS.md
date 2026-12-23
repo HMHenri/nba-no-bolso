@@ -58,7 +58,8 @@ Definições em `.claude/agents/` (no PC, em `codigo-fonte\agentes-claude\`, por
 ## Imagens 32 bits dos jogadores (desde 22/12/2026)
 1. Coloque as imagens de um lote numa pasta (nome `busto_<ID>.png`, com o ID da coluna "ID no app" da planilha).
 2. `python3 tools/plugar_imagens.py <pasta> img/32bits data/jogadores.json` (diz quantas plugou e quais não achou).
-3. Teste uma carta no álbum (390 px e Web), suba `APP_VER`, CHANGELOG, commit de `img/32bits/` e `data/jogadores.json`, envie os mesmos arquivos ao artifact e copie para o PC.
+3. Teste uma carta no álbum e uma tela de lista (Líderes ou Elenco) em 390 px e Web, suba `APP_VER`, CHANGELOG, commit de `img/32bits/` e `data/jogadores.json`, envie os mesmos arquivos ao artifact e copie para o PC.
+5. **Regra global (23/12/2026):** o retrato do jogador vem de uma fonte só, `pFoto(nome,{t,key,id,pref})` no `index.html` (32 bits → desenho antigo → iniciais). Toda tela, atual ou nova, que mostrar jogador usa `face()`, `faceI()` ou `tcard()` (que chamam `pFoto`); nunca ler `img/32bits`, `img/jogadores.webp` ou `img/bustos.webp` direto. Assim, plugar uma imagem nova vale no app inteiro sem mexer tela por tela.
 4. Se a planilha mudar (país, nomes), gere de novo: `python3 tools/jogadores_json.py <planilha> data/nba.json img/32bits data/jogadores.json`.
 
 ## Recompensa de atualização (regra permanente, desde 22/12/2026)

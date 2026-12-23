@@ -487,3 +487,11 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 - Não dá para usar `translateZ`: a face da carta tem `overflow:hidden` (cantos arredondados), o que achata o 3D; por isso a profundidade é paralaxe em 2D.
 - "Reduzir movimento" (`.tcz.rm` e a media query): jogador parado.
 
+### Ajustes de 2026.12.23.5 — retrato do jogador com fonte única
+- `pId(nome,{t,key,id,pref})`: chave `v_<id>` ou `id` direto; senão `JOGM[fnorm(nome)]` (todos os IDs do nome, montado no `jogLoad`); homônimos: time em `franquias` (campo 3), depois situação `pref` (`'a'` padrão, `'r'` nos Recordes de aposentados e nas Vintage), depois mais jogos (campo 6). `jogId(nm,key,t)` agora chama `pId`.
+- `pFoto(nome,o)` → `{u, id}` (32 bits via `jogImg`) | `{sp, id}` (índice em `FACE_IX`, desenho antigo) | `null` (iniciais).
+- `face(n,t,pref)` e `faceI(n,t,pref)` usam `pFoto`: classe `.p32` com `background-image` (círculo: `background-size:170% auto; background-position:50% 22%`; Comparar `150%`/`30%`); `faceI` ganhou iniciais (`.phi.p0`). `tcard` usa `pFoto` (Cartas, carta ampliada e Batalha). `pl()` (Destaques de ontem) usa `face`.
+- `jogLoad()` roda 0,7 s depois de abrir; ao terminar, `pRefresh()` redesenha Líderes, Cestinhas, Destaques, Recordes, Elenco aberto e Comparar (Cartas e Batalha já eram redesenhadas).
+- Auditoria de nomes (23/12): elenco 501, líderes 24, cestinhas 61, recordes 41 e desenhos antigos 496 — todos com ID no cadastro.
+- Regra em `docs/ROTINAS.md` (imagens, item 5) e em `.claude/agents/front-end.md`.
+

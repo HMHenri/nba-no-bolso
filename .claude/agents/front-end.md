@@ -11,3 +11,5 @@ Como trabalhar:
 - Todo recurso novo entra também em: `GUIDE` (guia da tela), Conta › Ajuda › "📖 O que tem em cada tela", `EXPF` (primeiras vezes) e, se fizer sentido, Níveis e Emblemas.
 - A cada versão: subir `APP_VER` (`AAAA.MM.DD`, depois `.2`, `.3`…), entrada no `CHANGELOG.md`, `docs/DOCUMENTACAO-TECNICA.md`, commit em português e cópia para a pasta do PC.
 - Economize: edite só o necessário, sem reescrever blocos inteiros.
+
+- **Retrato de jogador (regra global, 23/12/2026):** use sempre `face()`, `faceI()` ou `tcard()`, que passam por `pFoto()` (32 bits → desenho antigo → iniciais). Não leia `img/32bits`, `img/jogadores.webp` ou `img/bustos.webp` direto em tela nenhuma.
