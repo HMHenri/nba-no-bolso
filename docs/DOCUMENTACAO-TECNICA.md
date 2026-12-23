@@ -447,6 +447,7 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 - **App:** `jogLoad()` (ao abrir Cartas/Batalha, via `vinLoad`), `JOGN` (nome → id, preferindo o ativo), `jogId(nome, key)` (`v_<id>` direto), `jogImg(id)` (URL com `?v=iv` só se imagem = 1), `jogPais(id)`. Em `tcard`, a foto usa `.tcp.tcp32` com a imagem 32 bits quando existir; senão, os bustos atuais; senão, as iniciais.
 - **`vinPool()`** usa o cadastro (situação ≠ 'a', última < `CUR_Y`, jogos ≥ `VIN_MIN`, nome fora dos elencos ao vivo); se o cadastro não carregar, volta ao `data/todos-jogadores.json`. A chave `v_<id>` não mudou (cartas já ganhas continuam).
 - **Plugar imagens:** `python3 tools/plugar_imagens.py <pasta> img/32bits data/jogadores.json` → aceita `busto_<ID>.png`, `<ID>.png` ou `<Nome>.png` (sem homônimo); fundo `#FF00FF`/`#00FF00` vira transparente; 256×256 (vizinho mais próximo quando o lado é múltiplo de 256); marca imagem = 1 e sobe `iv`. Depois: commit de `img/32bits/` + `data/jogadores.json` e enviar os mesmos arquivos ao artifact (`publish_files`).
+- **Desde 2026.12.23.3:** as 5.169 imagens estão em `img/32bits/` (35 MB) e `imagem` = 1 em todo o cadastro. Originais 2048×2048 na pasta do PC `imagens\Jogadores` (`<Nome> - <ID>.png`); para trocar uma, renomeie para `<ID>.png` e rode o script só com ela.
 - **Colecionador de cartas:** metas `[1,5,15,30,60,100,200,500]`; no teto do Colecionador de emblemas ele conta como 7 níveis.
 
 ### Ajustes de 2026.12.22.8

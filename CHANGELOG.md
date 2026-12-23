@@ -2,6 +2,15 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.23.3
+
+**Bustos 32 bits dos 5.169 jogadores nas cartas**
+- **Todas as cartas com imagem nova:** as 501 da temporada, as 501 Diamante e as 4.668 Vintage mostram o busto em pixel art do próprio jogador (antes, as da temporada usavam o desenho antigo e quase todas as Vintage só as iniciais).
+- **Homônimos** (ex.: Patrick Ewing pai e filho) têm cada um a sua imagem, ligada pelo ID do cadastro.
+- **Peso:** `img/32bits/<ID>.webp`, 256×256, cerca de 7 KB cada (35 MB no total); o aparelho só baixa as cartas que aparecem na tela.
+- Líderes, Cestinhas, elencos e Recordes continuam com os desenhos anteriores.
+- Progressão (níveis, emblemas, moedas e caixas): sem mudança. Sem recompensa de atualização (mudança visual, não de regra).
+
 ## 2026.12.23.2
 
 **Correção crítica: jogo marcado como Final sem ter acontecido**
