@@ -5,7 +5,7 @@ name: Atualizar histórico dos jogadores
 # dados da Basketball-Reference em github.com/sumitrodatta/bball-reference-datasets). Usados na tela Comparar. Não depende do Claude.
 on:
   schedule:
-    - cron: '37 9 * * *'   # uma vez por dia (09:37 UTC = 06:37 de Brasília)
+    - cron: '37 11 * * *'   # uma vez por dia (11:37 UTC = 08:37 de Brasília, depois da atualização das 08:00)
   workflow_dispatch: {}     # botão "Run workflow" na aba Actions
 
 permissions:

@@ -2,6 +2,24 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.23
+
+**Batalha, prêmios em caixas, economia, missões, emblemas e horários**
+- **Batalha:** o avatar do jogador fica do tamanho do círculo (o desenho não sai mais para fora), mais espaço entre o avatar e o texto, Regras como primeiro bloco e mais espaço entre os blocos (celular e Web). O resultado da partida passa a guardar os desempates vencidos.
+- **Caixas grátis por prêmios** (aparecem no botão da caixa diária, contam o que já foi feito, sem repetir):
+  - vitória do Meu time = 1 caixa (do time que era o seu na hora; no passado, nos dias em que você abriu o app);
+  - pódio da semana no Basketball Friends = 3/2/1 caixas, só no grupo marcado como "Considerar esse grupo para prêmios" (novo, no cartão do grupo; padrão: o primeiro grupo);
+  - pódio da semana na Batalha = 3/2/1 caixas;
+  - semana com mais de 65% de acertos, com pelo menos 15 palpites decididos = 1 caixa.
+- **Moedas novas:** 40 por semana com o app aberto em 5 dias ou mais; 100 a cada 25 cartas completas.
+- **Missões:** 5 por dia (caixa diária + 4 sorteadas); novas: jogar uma Batalha, abrir Líderes, Rodadas e Recordes, todas com "A fazer ›".
+- **20 emblemas novos:** Rank da Batalha, Batalhador, Pódio da Batalha, Líder da Batalha, Rei do desempate, Coleção Comum/Rara/Épica/Lendária, Estilo Comum/Raro/Épico/Lendário (tênis e bolas), Abridor de caixas, Caixa diária, Sempre na caixa, Missionário, Pódio da semana, Mira certeira e Festa do Meu time. Cada nível vale 50 moedas; o teto do Colecionador de emblemas não muda.
+- **Níveis do jogador:** 3 níveis novos acima do Hall da Fama: Lenda (10.000 XP), Ícone (13.000) e GOAT (17.000), com título e 100 moedas cada.
+- **Recompensa de atualização:** 250 moedas + 1 caixa diária extra (uma vez por conta).
+- **Horários das GitHub Actions:** dados às 08:00 de Brasília (releitura completa da temporada) e de hora em hora das 14:23 às 03:23; histórico às 08:37.
+- Regras, GUIDE e Ajuda atualizados.
+- Revisão de progressão: emblemas cobrem Batalha, coleção por raridade, caixas, missões e prêmios; níveis ganham 3 degraus; nada já conquistado foi tirado.
+
 ## 2026.12.22.10
 
 **Caixa diária maior + recompensa de atualização**

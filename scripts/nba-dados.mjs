@@ -49,8 +49,8 @@ export async function coletar(prev, getJson, opts = {}) {
   // 1) Jogos encerrados (temporada regular): busca a partir de 3 dias antes do último jogo guardado.
   const have = new Set(out.games.map(g => g[0] + '|' + g[1] + '|' + g[3]));
   const lastDay = out.games.length ? out.games.map(g => g[0]).sort().pop() : null;
-  // Uma vez por dia (e quando o formato muda) relê a temporada inteira, para corrigir qualquer falha anterior.
-  const full = !prev || (prev.rev || 0) < REV || new Date(now).getUTCHours() === 9 || opts.full;
+  // Uma vez por dia, na rodada das 08:00 de Brasília (11h UTC), e quando o formato muda, relê a temporada inteira, para corrigir qualquer falha anterior.
+  const full = !prev || (prev.rev || 0) < REV || new Date(now).getUTCHours() === 11 || opts.full;
   let from = (lastDay && !full) ? addD(lastDay, -3) : seasonStart;
   if (from < seasonStart) from = seasonStart;
   const days = [];

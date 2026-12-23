@@ -4,7 +4,10 @@ name: Atualizar dados da NBA
 # e grava em data/nba.json. Não depende do Claude.
 on:
   schedule:
-    - cron: '23 * * * *'   # de hora em hora (UTC); o GitHub pode atrasar alguns minutos
+    # Horários de Brasília (UTC-3): 08:00 (releitura completa da temporada) e de hora em hora das 14:23 às 03:23 (janela dos jogos).
+    # O GitHub pode atrasar alguns minutos. Fora disso o site se atualiza sozinho pela ESPN no navegador.
+    - cron: '0 11 * * *'
+    - cron: '23 17-23,0-6 * * *'
   workflow_dispatch: {}     # botão "Run workflow" na aba Actions
 
 permissions:
