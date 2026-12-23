@@ -68,7 +68,11 @@ export async function coletar(prev, getJson, opts = {}) {
       const n = Math.max((A.linescores || []).length, (H.linescores || []).length, +st.period || 0);
       return {
         id: String(ev.id), ms: Date.parse(ev.date), a, h, as: +A.score || 0, hs: +H.score || 0, n,
-        post: ty.state === 'post' || ty.completed === true,
+        // Validador de jogo finalizado (2026.12.23.2): só conta com fim confirmado pela ESPN (post + completed, sem adiado/cancelado),
+        // placar válido (os dois acima de 0 e diferentes) e pelo menos 90 min depois do início.
+        post: ty.state === 'post' && ty.completed === true && !/POSTPON|CANCEL|SUSPEND|DELAY|FORFEIT/i.test(ty.name || '')
+          && (+A.score || 0) > 0 && (+H.score || 0) > 0 && (+A.score || 0) !== (+H.score || 0)
+          && Date.parse(ev.date) + 90 * 60000 <= Date.now(),
         reg: !ev.season || ev.season.type === 2,
         cup: (c.notes || []).some(x => /cup/i.test(x.headline || '') && /championship|(^|\W)final(\W|$)/i.test(x.headline || '')), // só a final da Copa NBA não conta (quartas e semis contam)
       };

@@ -2,6 +2,16 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.23.2
+
+**Correção crítica: jogo marcado como Final sem ter acontecido**
+- **O bug:** Bulls × Heat de hoje (23/12, 21:30) aparecia como Final 122 × 128 — o placar do Bulls × Heat de 21/12. Ao abrir o site, o placar ao vivo (`livePoll`) pedia à ESPN a rodada da data embutida no app (21/12); enquanto a resposta chegava, o app virava para a rodada de hoje e o placar de 21/12 era aplicado ao jogo de hoje com os mesmos times (a busca era só por visitante + mandante).
+- **Validador único de jogo finalizado:** um jogo só vira Final (placar, pontos do Palpite do Dia, moedas, caixas e comemoração) se valerem as 4 condições: a data do jogo é exatamente a da rodada exibida; já passou o início (+90 min); a ESPN confirma o fim (encerrado e `completed`, nunca adiado ou cancelado); o placar é válido (os dois acima de 0 e diferentes). Senão o jogo continua agendado e fica um alerta no console. Vale para o placar ao vivo, a sincronização da ESPN, o `data/nba.json`, a virada de dia e a coleta automática (`scripts/nba-dados.mjs`).
+- **Placar ao vivo** descarta respostas de outra data e de jogo com horário diferente (mais de 6 h); jogo adiado ou cancelado aparece como "Adiado".
+- **Limpeza:** ao mostrar os jogos, qualquer Final não confirmado é desfeito; fins de jogo guardados para o limite de 3 telas que sejam impossíveis (antes de 90 min do início) são descartados. Pontos, moedas e caixas são recalculados a partir dos jogos, então nada indevido fica.
+- **Resultados de ontem:** depois da virada de dia feita pelo histórico guardado, a ESPN volta a montar os jogos de hoje e os resultados de ontem (antes ficava "0 jogos").
+- Progressão (níveis, emblemas, moedas e caixas): sem mudança de regra. Sem recompensa de atualização (é correção, não mudança de regra).
+
 ## 2026.12.23
 
 **Batalha, prêmios em caixas, economia, missões, emblemas e horários**

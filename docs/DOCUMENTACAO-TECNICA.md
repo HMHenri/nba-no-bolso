@@ -123,6 +123,7 @@ Siglas dos times (sempre estas): `ATL BOS BKN CHA CHI CLE DAL DEN DET GSW HOU IN
 2. `ghData()` lê `data/nba.json` e junta: jogos que faltam em `GAMES`, cestinhas completas em `CEST`, e (se a ESPN ainda não respondeu) classificação, líderes, agenda e elencos.
 3. `espnSync(true)` busca na ESPN placares da semana, classificação e líderes; repete a cada 5 min (parcial) e 20 min (completa). Na virada do dia monta `TODAY` e `YDAY` sozinho (antes das 10h de Brasília vale a rodada da noite anterior).
 4. `livePoll()` atualiza o placar ao vivo a cada 30 s durante os jogos.
+   Desde 2026.12.23.2 todo Final passa pelo validador único `finOk()` (ver seção "Ajustes de 2026.12.23.2").
 5. `rostLoad()` busca o elenco com números ao abrir um time na Tabela (no máximo a cada 20 min).
 
 ### 4.4 `data/nba.json` (gravado pela Action)
@@ -468,3 +469,13 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 - **Moedas:** `semcheia` (semanas fechadas com 5+ dias em `visitSet()`, 40) e `marco` (`cardsDone()/25`, 100).
 - **Emblemas** `NEWB` (20) em `badgesNew(uid)`; ficam fora do teto do Colecionador de emblemas. `LVL` ganhou Lenda/Ícone/GOAT.
 - **Actions:** `atualizar-dados.yml` com `0 11 * * *` e `23 17-23,0-6 * * *`; `historico.yml` `37 11 * * *`; `nba-dados.mjs` relê a temporada inteira às 11h UTC.
+
+### Ajustes de 2026.12.23.2 — validador de jogo finalizado
+- **Causa do bug Bulls × Heat:** `livePoll()` buscava `scoreboard?dates=META.dia` com a data embutida (21/12); `ghData()` → `rollDay()` virava a rodada para 23/12 antes da resposta, e o placar de 21/12 entrava no jogo de hoje (`TODAY.find` só por `a`/`h`).
+- **`finOk({d,dia,ms,st,done,nm,as,hs})`** (perto de `fmtD`): `d === dia` (dia do jogo nos EUA, `evDay(ms)=fmtD(ms-4h,ETZ)`, contra a rodada exibida); `Date.now() >= ms + FIN_MIN` (90 min); se `st` vier, `st==='post'`, `done!==false` e nome sem POSTPON/CANCEL/SUSPEND/DELAY/FORFEIT; `as>0`, `hs>0`, `as!==hs`. Alerta: `finAlert()` → `console.warn('[placar] …')`.
+- Auxiliares: `finTip(d,g)` (TIPS ou horário do card), `finG(g)` (Final de um card de `TODAY`), `gameOk(x,s)` (linha de `GAMES`: placar válido, data ≤ rodada; na data da rodada exige início + 90 min), `finFix()` (chamado no início de `today()`: desfaz Final inválido em `TODAY`, tira de `GAMES`/`GRES` resultados inválidos de ontem/hoje e apaga `WEND` impossíveis).
+- **Onde vale:** `espnDay` expõe `done` (`completed`); `espnSync` (push em `GAMES`, montagem de `TODAY` e `YDAY`); `livePoll` (guarda `qd`, descarta se `META.dia` mudou, se `evDay` ≠ rodada ou se o horário difere do card em mais de 6 h); `ghData` e `rollDay` usam `gameOk`; `status()`, `favResult()`, `roundGames` e o fim de jogo do "Assisti?" usam `finG`; `wEnd()` só aceita fim guardado > início + 90 min.
+- **Adiado:** `g.pp=1` quando a ESPN diz adiado/cancelado/suspenso; `status()` mostra "Adiado" e `started()` fica falso.
+- **Virada de dia:** `rollDay()` marca `META.rolled=1`; `espnSync` remonta `TODAY`/`YDAY` também nesse caso (antes os resultados de ontem ficavam vazios).
+- **`scripts/nba-dados.mjs`:** `post` só com `state==='post' && completed===true`, sem adiado/cancelado, placar > 0 e diferente e início + 90 min.
+

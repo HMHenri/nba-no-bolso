@@ -1988,7 +1988,8 @@ const short=k=>T[k][0].split(' ').slice(-1)[0]==='Blazers'?'Trail Blazers':T[k][
 const REC={};[...EAST,...WEST].forEach(r=>REC[r[0]]=r[1]+'-'+r[2]);
 
 function status(g){
-  if(g.fin)return '<span class="chip fin">Final</span>';
+  if(finG(g))return '<span class="chip fin">Final</span>';
+  if(g.pp)return '<span class="chip">Adiado</span>';
   const tip=new Date((g.d||META.dia)+'T'+g.t+':00-03:00').getTime(),now=Date.now(),h=(now-tip)/36e5;
   if(g.snap&&h<3.5)return '<span class="chip live">Ao vivo</span>';
   if(h<0)return '<span class="chip">Hoje · '+g.t+'</span>';
@@ -1997,7 +1998,7 @@ function status(g){
 }
 
 function today(){
-  probMemo=null;setTimeout(()=>{try{subbarUI()}catch(e){}},0);
+  finFix();probMemo=null;setTimeout(()=>{try{subbarUI()}catch(e){}},0);
   if(!TODAY.length){$('#today').innerHTML='<div class="card" style="padding:16px">Sem jogos hoje.</div>';return}
   $('#today').innerHTML=TODAY.map((g,i)=>{
     const me=fav&&(g.a===fav||g.h===fav)?' me':'';
@@ -2027,7 +2028,7 @@ function tipOf(d,k){
 const WMAX=3,WDUR=135*60000,WOT=15*60000;
 let WEND={};try{WEND=JSON.parse(localStorage.getItem('nba-wend')||'{}')||{}}catch(e){}
 function wEndSeen(g){try{const k=g.a+'-'+g.h,key=META.dia+'|'+k;if(WEND[key])return;WEND[key]=Date.now();localStorage.setItem('nba-wend',JSON.stringify(WEND))}catch(e){}}
-function wEnd(d,k,live){const t=tipOf(d,k);if(!t)return 0;const we=wCloud()?((((BF.picks[BF.uid]||{}).we)||{})[d]||{})[k]:0,se=we||WEND[d+'|'+k];if(se&&se>t)return se;
+function wEnd(d,k,live){const t=tipOf(d,k);if(!t)return 0;const we=wCloud()?((((BF.picks[BF.uid]||{}).we)||{})[d]||{})[k]:0,se=we||WEND[d+'|'+k];if(se&&se>t+FIN_MIN)return se;
   let e=t+WDUR;if(d===META.dia){const g=TODAY.find(x=>x.a+'-'+x.h===k);if(g){const ot=Math.max(0,((g.q||[])[0]||[]).length-4);e+=ot*WOT;if(live&&g.snap&&!g.fin)e=Math.max(e,Date.now()+10*60000);if(live&&g.fin)e=Math.min(e,Math.max(t+60*60000,Date.now()))}}return e}
 function wValid(d,o){const ks=Object.keys(o||{}).filter(k=>o[k]);if(ks.length<=WMAX)return ks;const t=ks.map(k=>[k,tipOf(d,k)]),keep=[];
   t.filter(x=>x[1]).sort((a,b)=>a[1]-b[1]||(a[0]<b[0]?-1:1)).forEach(([k,ms])=>{if(keep.filter(x=>x[1]>ms).length<WMAX)keep.push([k,wEnd(d,k)])});return keep.map(x=>x[0]).concat(t.filter(x=>!x[1]).map(x=>x[0]))}
@@ -2051,7 +2052,7 @@ function watchToggle(btn){
     if(bl){const nm=bl.on.map(x=>{const ab=x[0].split('-');return esc(short(ab[0]))+' × '+esc(short(ab[1]))}).join(', '),hr=new Date(bl.free).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
       toast('📺 Limite de 3 telas simultâneas<small>Você já marcou '+nm+' passando ao mesmo tempo. Libera quando um deles acabar (por volta de '+hr+').</small>','#3a3a3c',{shake:true,ms:3600});btn.classList.add('shake');setTimeout(()=>btn.classList.remove('shake'),500);return}
     // guarda o fim real dos jogos do dia que já acabaram (vale igual em todos os aparelhos); sem o fim visto ao vivo, usa o que valeu agora na trava
-    if(d===META.dia){let ch=0;watchedOn(d).concat([k]).forEach(x=>{const g=TODAY.find(y=>y.a+'-'+y.h===x);if(g&&g.fin&&!WEND[d+'|'+x]&&tipOf(d,x)){WEND[d+'|'+x]=wEnd(d,x,true);ch=1}});if(ch)try{localStorage.setItem('nba-wend',JSON.stringify(WEND))}catch(e){}}
+    if(d===META.dia){let ch=0;watchedOn(d).concat([k]).forEach(x=>{const g=TODAY.find(y=>y.a+'-'+y.h===x);if(g&&finG(g)&&!WEND[d+'|'+x]&&tipOf(d,x)){WEND[d+'|'+x]=wEnd(d,x,true);ch=1}});if(ch)try{localStorage.setItem('nba-wend',JSON.stringify(WEND))}catch(e){}}
     if(wCloud()&&!BF.ro){const we={};watchedOn(d).concat([k]).forEach(x=>{const e=WEND[d+'|'+x];if(e&&!((((BF.picks[BF.uid]||{}).we)||{})[d]||{})[x])we[x]=e});if(Object.keys(we).length){const P=BF.picks[BF.uid]||{};BF.picks[BF.uid]=Object.assign({},P,{we:Object.assign({},P.we,{[d]:Object.assign({},(P.we||{})[d],we)})});try{writePick(d,{we:{[d]:we}})}catch(e){}}}}
   const on=!was,v=on?(nightGame(d,k)?2:1):null,cloud=wCloud()&&!BF.ro;
   WLOC[d]=WLOC[d]||{};if(on)WLOC[d][k]=v;else delete WLOC[d][k];try{localStorage.setItem('nba-watch',JSON.stringify(WLOC))}catch(e){}
@@ -2076,7 +2077,7 @@ const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','de
 const WD=['dom','seg','ter','qua','qui','sex','sáb'];
 const fd=d=>d.slice(8)+'/'+d.slice(5,7);
 const ini=n=>{const w=String(n).replace(/\b(Jr|Sr|II|III|IV)\.?$/,'').trim().split(/\s+/).map(x=>x[0]).filter(Boolean);return (w[0]||'')+(w.length>1?w[w.length-1]:'')};
-const started=g=>Date.now()>=new Date((g.d||META.dia)+'T'+g.t+':00-03:00').getTime();
+const started=g=>!g.pp&&Date.now()>=new Date((g.d||META.dia)+'T'+g.t+':00-03:00').getTime();
 
 function qtab(q,a,h,ta,th){
   if(!q||!q[0]||!q[1]||!(q[0].length||q[1].length))return '';
@@ -2223,7 +2224,7 @@ let fxOn=false;
 function favResult(d){
   if(!fav||!T[fav])return null;
   const mk=(mine,opp,o)=>({w:mine>opp,mine,opp,o});
-  if(d===META.dia){const g=TODAY.find(x=>x.fin&&(x.a===fav||x.h===fav));return g?(g.a===fav?mk(g.fin.a,g.fin.h,g.h):mk(g.fin.h,g.fin.a,g.a)):null}
+  if(d===META.dia){const g=TODAY.find(x=>finG(x)&&(x.a===fav||x.h===fav));return g?(g.a===fav?mk(g.fin.a,g.fin.h,g.h):mk(g.fin.h,g.fin.a,g.a)):null}
   const g=GAMES.find(x=>x[0]===d&&(x[1]===fav||x[3]===fav));
   if(g)return g[3]===fav?mk(g[4],g[2],g[1]):mk(g[2],g[4],g[3]);
   if(d===META.ontemDia){const y=YDAY.find(x=>x.a===fav||x.h===fav);if(y)return y.h===fav?mk(y.hs,y.as,y.a):mk(y.as,y.hs,y.h)}
@@ -3012,6 +3013,28 @@ async function horLoad(){try{const j=await fetch('data/horarios.json',{cache:'no
   Object.entries(j.tips).forEach(([k,v])=>{if(!TIPS[k]&&v){TIPS[k]=+v;n++}});if(n){bfMemo={};tvSync();try{progUI()}catch(e){}}}catch(e){}}
 let syncAt=0,syncBusy=false;
 const fmtD=(ms,tz)=>new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms));
+// ===== Validador único de jogo finalizado (2026.12.23.2) =====
+// Um jogo só vira "Final" (placar, pontos do Palpite do Dia, moedas, caixas, comemoração) se TODAS valerem:
+// 1) a data do jogo (dia nos EUA) é exatamente a da rodada exibida; 2) já passou o início (+90 min, um jogo da NBA nunca acaba antes);
+// 3) a ESPN confirma o fim (state post + completed, nunca adiado/cancelado/suspenso); 4) placar válido (os dois acima de 0 e diferentes).
+// Senão o jogo continua agendado e fica um alerta no console ('[placar] ...').
+const FIN_MIN=90*60000;
+function evDay(ms){return fmtD(ms-4*36e5,ETZ)}
+function finOk(o){try{if(!o||!o.d||o.d!==o.dia)return false;if(!(o.ms>0)||Date.now()<o.ms+FIN_MIN)return false;
+  if(o.st!==undefined&&(o.st!=='post'||o.done===false||/POSTPON|CANCEL|SUSPEND|DELAY|FORFEIT/i.test(o.nm||'')))return false;
+  const a=+o.as,h=+o.hs;return a>0&&h>0&&a!==h}catch(e){return false}}
+function finAlert(m){try{console.warn('[placar] '+m)}catch(e){}}
+function finTip(d,g){const k=g.a+'-'+g.h;return TIPS[d+'|'+k]||(g.t?new Date((g.d||d)+'T'+g.t+':00-03:00').getTime():0)}
+function finG(g){return !!(g&&g.fin)&&finOk({d:META.dia,dia:META.dia,ms:finTip(META.dia,g),as:g.fin.a,hs:g.fin.h})}
+function gameOk(x,s){if(!Array.isArray(x)||!(+x[2]>0&&+x[4]>0)||+x[2]===+x[4]||x[0]>s)return false;
+  if(x[0]===s){const t=tipOf(x[0],x[1]+'-'+x[3]);return finOk({d:s,dia:s,ms:t,as:x[2],hs:x[4]})}return true}
+function finFix(){let n=0;try{
+  TODAY.forEach(g=>{if(g.fin&&!finG(g)){finAlert('final ignorado (não confirmado): '+META.dia+' '+g.a+'-'+g.h+' '+g.fin.a+'x'+g.fin.h);delete g.fin;if(!g.snap)delete g.q;n++}});
+  const s=slateDate();let gd=0;for(let i=GAMES.length-1;i>=0;i--){const x=GAMES[i];if(x[0]>=addD(s,-1)&&!gameOk(x,s)){finAlert('resultado removido (não confirmado): '+x.join(' '));try{delete GRES[x[0]+':'+x[1]+'-'+x[3]]}catch(e){}GAMES.splice(i,1);gd=1;n++}}
+  if(gd){const nd=[...new Set(GAMES.map(g=>g[0]))].sort().reverse();DAYS.splice(0,DAYS.length,...nd)}
+  let wc=0;Object.keys(WEND).forEach(key=>{const p=key.split('|'),t=tipOf(p[0],p[1]);if(t&&WEND[key]<=t+FIN_MIN){delete WEND[key];wc=1}});if(wc){n++;try{localStorage.setItem('nba-wend',JSON.stringify(WEND))}catch(e){}}
+  if(n&&typeof bfMemo!=='undefined')bfMemo={};
+}catch(e){}return n}
 const fmtT=ms=>new Intl.DateTimeFormat('pt-BR',{timeZone:BTZ,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(ms));
 const ab2=x=>(typeof ESPN_AB!=='undefined'&&ESPN_AB[x])||x;
 
@@ -3020,14 +3043,14 @@ const ab2=x=>(typeof ESPN_AB!=='undefined'&&ESPN_AB[x])||x;
 function rollDay(){
   try{const s=slateDate();if(!META.dia||META.dia>=s)return false;
     const y=addD(s,-1),W=(typeof WEEK!=='undefined'?WEEK:[]),fin=(d,a,h)=>GAMES.find(x=>x[0]===d&&x[1]===a&&x[3]===h);
-    let td=W.filter(w=>w[0]===s).map(w=>{const g={t:w[1],a:w[2],h:w[3],arena:'—',tv:'—',info:''};if(w[4])g.d=addD(s,1);const f=fin(s,w[2],w[3]);if(f)g.fin={a:f[2],h:f[4]};return g});
-    if(!td.length)td=GAMES.filter(x=>x[0]===s).map(x=>({t:'',a:x[1],h:x[3],arena:'—',tv:'—',info:'',fin:{a:x[2],h:x[4]}}));
+    let td=W.filter(w=>w[0]===s).map(w=>{const g={t:w[1],a:w[2],h:w[3],arena:'—',tv:'—',info:''};if(w[4])g.d=addD(s,1);const f=fin(s,w[2],w[3]);if(f&&gameOk(f,s))g.fin={a:f[2],h:f[4]};return g});
+    if(!td.length)td=GAMES.filter(x=>x[0]===s&&gameOk(x,s)).map(x=>({t:'',a:x[1],h:x[3],arena:'—',tv:'—',info:'',fin:{a:x[2],h:x[4]}}));
     TODAY.splice(0,TODAY.length,...td);
     YDAY.splice(0,YDAY.length,...GAMES.filter(x=>x[0]===y).map(x=>({a:x[1],h:x[3],as:x[2],hs:x[4],q:null,top:['Destaques indisponíveis'],info:''})));
     Object.keys(G12).forEach(k=>delete G12[k]);
     const lab=d=>WD[new Date(d+'T12:00:00').getDay()]+', '+fd(d);
     META.dia=s;META.ontemDia=y;META.hoje=lab(s);META.ontem=lab(y);
-    META.nota='Agenda de hoje e resultados de ontem do histórico guardado. Toque num jogo para ver detalhes.';
+    META.nota='Agenda de hoje e resultados de ontem do histórico guardado. Toque num jogo para ver detalhes.';META.rolled=1;
     wsel=null;if(typeof bfMemo!=='undefined')bfMemo={};return true}catch(e){return false}
 }
 function slateDate(){const now=Date.now(),bd=fmtD(now,BTZ),h=+new Intl.DateTimeFormat('en-GB',{timeZone:BTZ,hour:'2-digit',hour12:false}).format(new Date(now));return h<5?addD(bd,-1):bd}
@@ -3048,7 +3071,7 @@ async function espnDay(d){
       const H=c.competitors.find(x=>x.homeAway==='home'),A=c.competitors.find(x=>x.homeAway==='away');if(!H||!A)return null;
       const a=ab2(A.team.abbreviation),h=ab2(H.team.abbreviation);if(!T[a]||!T[h])return null;
       const st=ev.status||c.status||{},ty=st.type||{},lead=x=>{const L={};(x.leaders||[]).forEach(l=>{const p=l.leaders&&l.leaders[0];if(p)L[l.name]=p});return L};
-      return {ms:Date.parse(ev.date),a,h,k:a+'-'+h,state:ty.state,name:ty.name||'',period:+st.period||0,clock:st.displayClock||'',as:+A.score||0,hs:+H.score||0,
+      return {ms:Date.parse(ev.date),a,h,k:a+'-'+h,state:ty.state,done:ty.completed===true,name:ty.name||'',period:+st.period||0,clock:st.displayClock||'',as:+A.score||0,hs:+H.score||0,
         q:[(A.linescores||[]).map(l=>+l.value||0),(H.linescores||[]).map(l=>+l.value||0)],
         venue:c.venue?(c.venue.fullName+(c.venue.address&&c.venue.address.city?', '+c.venue.address.city:'')):'',tv:(c.broadcasts||[]).flatMap(b=>b.names||[]).join(' / '),
         LA:lead(A),LH:lead(H),url:/^\d+$/.test(String(ev.id))?'https://www.espn.com/nba/game/_/gameId/'+ev.id:'',
@@ -3088,7 +3111,7 @@ async function espnLeaders(){
 async function espnSync(full){
   if(!WEB||syncBusy)return;syncBusy=true;
   try{
-    const slate=slateDate(),y=addD(slate,-1);if(slate!==META.dia)full=true;
+    const slate=slateDate(),y=addD(slate,-1);if(slate!==META.dia||META.rolled)full=true;
     const days=new Set([y,slate]);
     if(full){const t=new Date(slate+'T12:00:00'),mon=addD(slate,-((t.getDay()+6)%7));for(let d=mon;d<y;d=addD(d,1))days.add(d);for(let i=1;i<=7;i++)days.add(addD(slate,i))}
     const res={};await Promise.all([...days].map(async d=>{res[d]=await espnDay(d)}));
@@ -3096,7 +3119,8 @@ async function espnSync(full){
     Object.keys(res).forEach(d=>(res[d]||[]).forEach(ev=>{TIPS[d+'|'+ev.k]=ev.ms}));
     let gch=false;
     Object.keys(res).forEach(d=>(res[d]||[]).forEach(ev=>{
-      if(ev.state!=='post'||!ev.reg||ev.cup||GAMES.some(g=>g[0]===d&&g[1]===ev.a&&g[3]===ev.h))return;
+      if(!ev.reg||ev.cup||GAMES.some(g=>g[0]===d&&g[1]===ev.a&&g[3]===ev.h))return;
+      if(!finOk({d:evDay(ev.ms),dia:d,ms:ev.ms,st:ev.state,done:ev.done,nm:ev.name,as:ev.as,hs:ev.hs})){if(ev.state==='post')finAlert('ESPN sem fim confirmado: '+d+' '+ev.k+' '+ev.name+' '+ev.as+'x'+ev.hs);return}
       const n=Math.max(ev.q[0].length,ev.q[1].length);GAMES.push([d,ev.a,ev.as,ev.h,ev.hs].concat(n>4?[n===5?'OT':(n-4)+'OT']:[]));
       if(typeof GRES!=='undefined')GRES[d+':'+ev.k]={a:ev.as,h:ev.hs,ot:n>4};gch=true;
     }));
@@ -3106,14 +3130,16 @@ async function espnSync(full){
       fut.sort((a,b)=>a.w[0]<b.w[0]?-1:a.w[0]>b.w[0]?1:a.ms-b.ms);if(fut.length)WEEK.splice(0,WEEK.length,...fut.map(x=>x.w));
     }
     let newDay=false;
-    if(slate!==META.dia&&ok(slate)&&ok(y)){
-      newDay=true;
+    if((slate!==META.dia||META.rolled)&&ok(slate)&&ok(y)){
+      newDay=true;META.rolled=0;
       TODAY.splice(0,TODAY.length,...res[slate].slice().sort((a,b)=>a.ms-b.ms).map(ev=>{
         const bd=fmtD(ev.ms,BTZ),g={t:fmtT(ev.ms),a:ev.a,h:ev.h,arena:ev.venue||'—',tv:ev.tv?ev.tv+' (EUA)':'—',info:''};if(bd!==slate)g.d=bd;
-        if(ev.state==='post'){g.fin={a:ev.as,h:ev.hs};g.q=ev.q}else if(ev.state==='in'){g.snap={a:ev.as,h:ev.hs,txt:liveTxt(ev.period||1,ev.clock,ev.name)};g.q=ev.q}
+        const fo=finOk({d:evDay(ev.ms),dia:slate,ms:ev.ms,st:ev.state,done:ev.done,nm:ev.name,as:ev.as,hs:ev.hs});
+        if(/POSTPON|CANCEL|SUSPEND/i.test(ev.name||''))g.pp=1;
+        if(fo){g.fin={a:ev.as,h:ev.hs};g.q=ev.q}else if(ev.state==='in'&&Date.now()>=ev.ms-10*60000){g.snap={a:ev.as,h:ev.hs,txt:liveTxt(ev.period||1,ev.clock,ev.name)};g.q=ev.q}
         return g;
       }));
-      const yd=res[y].filter(ev=>ev.state==='post').sort((a,b)=>a.ms-b.ms);
+      const yd=res[y].filter(ev=>finOk({d:evDay(ev.ms),dia:y,ms:ev.ms,st:ev.state,done:ev.done,nm:ev.name,as:ev.as,hs:ev.hs})).sort((a,b)=>a.ms-b.ms);
       Object.keys(G12).forEach(k=>delete G12[k]);
       YDAY.splice(0,YDAY.length,...yd.map(ev=>{
         const tops=[[ev.LA,ev.a],[ev.LH,ev.h]].map(([L,t])=>topOf(L,t)).filter(Boolean).sort((a,b)=>b.p-a.p);if(ev.url)G12[ev.a]=ev.url;
@@ -3145,19 +3171,22 @@ function liveTxt(p,clock,name){
 }
 async function livePoll(){
   clearTimeout(liveT);if(!WEB||!TODAY.length)return;
-  let next=300000;
+  let next=300000;const qd=META.dia;
   try{
-    const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates='+META.dia.replace(/-/g,''),{cache:'no-store'});
+    const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates='+qd.replace(/-/g,''),{cache:'no-store'});
+    if(qd!==META.dia){liveT=setTimeout(livePoll,1500);return}
     if(r.ok){
       const j=await r.json(),fin=[];let ch=false;
       (j.events||[]).forEach(ev=>{
         const c=ev.competitions&&ev.competitions[0];if(!c||!c.competitors)return;
         const H=c.competitors.find(x=>x.homeAway==='home'),A=c.competitors.find(x=>x.homeAway==='away');if(!H||!A)return;
-        const ab=x=>ESPN_AB[x]||x,g=TODAY.find(x=>x.a===ab(A.team.abbreviation)&&x.h===ab(H.team.abbreviation));if(!g)return;
-        const st=ev.status||c.status||{},ty=st.type||{};if(ty.state==='pre'||!ty.state)return;
+        const ab=x=>ESPN_AB[x]||x,g=TODAY.find(x=>x.a===ab(A.team.abbreviation)&&x.h===ab(H.team.abbreviation));if(!g||qd!==META.dia)return;
+        const ems=Date.parse(ev.date),gt=finTip(qd,g);if(evDay(ems)!==qd||(gt&&Math.abs(gt-ems)>6*36e5)){finAlert('ESPN: jogo de outra data ignorado '+(ev.date||'')+' '+g.a+'-'+g.h);return}
+        const st=ev.status||c.status||{},ty=st.type||{};if(ty.state==='pre'||!ty.state||Date.now()<ems-10*60000)return;
         const as=+A.score||0,hs=+H.score||0,q=[(A.linescores||[]).map(l=>+l.value||0),(H.linescores||[]).map(l=>+l.value||0)];
         const before=JSON.stringify([g.fin,g.snap,g.q]);
-        if(ty.state==='post'){if(!g.fin){fin.push(g);if(g.snap)wEndSeen(g)}g.fin={a:as,h:hs};delete g.snap;g.q=q}
+        if(ty.state==='post'){if(!finOk({d:evDay(ems),dia:META.dia,ms:ems,st:ty.state,done:ty.completed===true,nm:ty.name,as,hs})){finAlert('ESPN sem fim confirmado: '+qd+' '+g.a+'-'+g.h+' '+(ty.name||'')+' '+as+'x'+hs);if(/POSTPON|CANCEL|SUSPEND/i.test(ty.name||'')&&!g.pp){g.pp=1;delete g.snap;ch=true}return}
+          if(!g.fin){fin.push(g);if(g.snap)wEndSeen(g)}g.fin={a:as,h:hs};delete g.snap;g.q=q}
         else{g.snap={a:as,h:hs,txt:liveTxt(+st.period||1,st.displayClock,ty.name||'')};g.q=q;next=30000}
         if(JSON.stringify([g.fin,g.snap,g.q])!==before)ch=true;
       });
@@ -4635,7 +4664,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.23';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.23.2';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // Versão nova: limpa caches antigos sozinho (sem sair da conta nem apagar dados) e, ao voltar para o app, confere se há versão publicada mais nova.
 async function cacheClear(){try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
   try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}}catch(e){}}
@@ -4657,7 +4686,7 @@ async function ghData(){
   try{
     const j=await fetch('data/nba.json?t='+Math.floor(Date.now()/300000),{cache:'no-store'}).then(r=>r.ok?r.json():null);
     if(!j||j.v!==1)return;GH=j;let ch=false;
-    (j.games||[]).forEach(g=>{if(!Array.isArray(g)||!T[g[1]]||!T[g[3]])return;if(!GAMES.some(x=>x[0]===g[0]&&x[1]===g[1]&&x[3]===g[3])){GAMES.push(g);GRES[g[0]+':'+g[1]+'-'+g[3]]={a:g[2],h:g[4],ot:!!g[5]};ch=true}});
+    (j.games||[]).forEach(g=>{if(!Array.isArray(g)||!T[g[1]]||!T[g[3]])return;if(!gameOk(g,slateDate())){finAlert('nba.json: resultado ignorado '+g.join(' '));return}if(!GAMES.some(x=>x[0]===g[0]&&x[1]===g[1]&&x[3]===g[3])){GAMES.push(g);GRES[g[0]+':'+g[1]+'-'+g[3]]={a:g[2],h:g[4],ot:!!g[5]};ch=true}});
     if(ch){GAMES.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);const nd=[...new Set(GAMES.map(g=>g[0]))].sort().reverse();DAYS.splice(0,DAYS.length,...nd)}
     Object.entries(j.cest||{}).forEach(([d,v])=>{if(v&&v.l&&v.l.length&&(!CEST[d]||(CEST[d].p&&!v.p)))CEST[d]=v});
     if(!syncAt){
@@ -4687,7 +4716,7 @@ const dLab=d=>d===META.dia?'Hoje':WD[new Date(d+'T12:00:00').getDay()];
 
 function roundGames(d){
   const k='g'+d;if(bfMemo[k])return bfMemo[k];let r;
-  if(d===META.dia)r=TODAY.map(g=>({k:g.a+'-'+g.h,a:g.a,h:g.h,t:g.t,lock:tipMs(g.d||META.dia,g.t),res:g.fin?{a:g.fin.a,h:g.fin.h,ot:!!(g.q&&g.q[0]&&g.q[0].length>4)}:(GRES[d+':'+g.a+'-'+g.h]||null),snap:g.fin?null:(g.snap||null)}));
+  if(d===META.dia)r=TODAY.map(g=>({k:g.a+'-'+g.h,a:g.a,h:g.h,t:g.t,lock:tipMs(g.d||META.dia,g.t),res:finG(g)?{a:g.fin.a,h:g.fin.h,ot:!!(g.q&&g.q[0]&&g.q[0].length>4)}:(GRES[d+':'+g.a+'-'+g.h]||null),snap:g.fin?null:(g.snap||null)}));
   else if(GAMES.some(x=>x[0]===d))r=GAMES.filter(x=>x[0]===d).map(x=>({k:x[1]+'-'+x[3],a:x[1],h:x[3],t:'',lock:0,res:{a:x[2],h:x[4],ot:!!x[5]}}));
   else r=(typeof WEEK!=='undefined'?WEEK:[]).filter(x=>x[0]===d).map(x=>({k:x[2]+'-'+x[3],a:x[2],h:x[3],t:x[1],lock:tipMs(x[0],x[1],x[4]),res:null}));
   return bfMemo[k]=r;
