@@ -2,6 +2,19 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.27
+
+**4 caixas diárias por dia + abrir e comprar caixas em lote**
+- **4 caixas diárias grátis por dia** (antes 1), cada uma com 6 partes e pelo menos 1 Rara ou melhor. **Não acumulam:** renovam à meia-noite de Brasília. O cartão mostra quantas restam hoje (ex.: 4/4). As caixas extras de prêmios e recompensas continuam guardadas.
+- **Abrir todas:** abre de uma vez as diárias que restam e as extras, sem repetir a animação, com um resumo: partes, cartas novas, completas (com as cartas), tênis e bolas, repetidas e moedas.
+- **Loja › Várias…:** compra e abre várias caixas do mesmo tipo. Quantidade com − / + ou digitada, botão **Máx.** (o que o saldo paga) e custo total + saldo depois antes de confirmar. No máximo 50 por vez.
+- Funciona em 390 px e na Web; com "reduzir movimento", o resumo aparece sem animação.
+- **Missão** "Abra uma caixa diária": vale com a primeira do dia. **Emblemas:** 🎁 Caixa diária passa a dizer o que sempre contou (dias com caixa diária aberta, metas iguais); 📦 Abridor de caixas conta cada caixa do lote e ganhou o nível 1.000.
+- **Recompensa de atualização** para quem já jogava: 250 moedas + 3 caixas extras (o que a regra nova dá a mais num dia). Uma vez por conta.
+- Versões antigas abertas em outro aparelho continuam compatíveis (a diária aberta lá conta como 1 das 4).
+- Cartas › Regras, dicas da tela e Ajuda atualizadas.
+- Progressão: níveis iguais; Abridor de caixas com 8º nível (1.000), sem tirar nada já ganho. Economia: até 24 partes grátis por dia (antes 6).
+
 ## 2026.12.23.5
 
 **Imagens novas dos jogadores no app inteiro (regra global)**

@@ -495,3 +495,9 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 - Auditoria de nomes (23/12): elenco 501, líderes 24, cestinhas 61, recordes 41 e desenhos antigos 496 — todos com ID no cadastro.
 - Regra em `docs/ROTINAS.md` (imagens, item 5) e em `.claude/agents/front-end.md`.
 
+### Ajustes de 2026.12.27 — 4 caixas diárias e caixas em lote
+- `DAILY_N=4`; `CARDS.dn={d,n}` guarda quantas diárias foram abertas no dia (`todayBR`, meia-noite de Brasília). `dUsed()` (compatível: `CARDS.daily===hoje` sem `dn` conta 1) e `dLeft()`. `CARDS.daily` e `CARDS.dd` (dias com diária) continuam. Sincronização: `dn` do mesmo dia fica com o maior `n`; dia mais novo vence.
+- `boxOk('diaria')` = `dLeft()>0 || xdLeft()>0`. `boxRoll(t)` sorteia e cobra UMA caixa (diária do dia → extra `xu` → moedas); `openBox(t)` = uma com animação; `openMany(t,n)` abre `n` (até `BOX_LOT=50`) e mostra `boxSummary()` (agrupado por carta: completas com `cardHTML`, partes por raridade, repetidas, moedas). `boxMax(t)`: diária = restantes + extras; loja = `floor(coins()/preço)`.
+- `boxBuy(t)`: janela `.bxbuy` com −/+, campo numérico (1 a Máx.), botão Máx., custo total e saldo depois; Enter confirma, Esc fecha. Na interface: `[data-boxall]` (Abrir todas) e `[data-buyn]` (Várias…).
+- Missão `m_caixa`: `dUsed()>0`. Emblemas: `diarias` = dias (rótulo novo), `caixas` + nível 1000. `UPREW` 2026.12.27: 250 moedas + 3 caixas.
+
