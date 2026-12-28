@@ -27,7 +27,7 @@ CACHE = os.path.join(tempfile.gettempdir(), 'vozes-modelos')
 # 'pre' = expressão típica falada antes da frase (jeito regional). 'tempo' = ritmo final (ffmpeg atempo).
 VOZES = [
     {'id': 'francisca', 'nm': 'Francisca', 'sx': 'f', 'lbl': 'Feminina, animada', 'eng': 'edge', 'voice': 'pt-BR-FranciscaNeural', 'rate': '+4%', 'pitch': '+0Hz'},
-    {'id': 'antonio', 'nm': 'Antônio', 'sx': 'm', 'lbl': 'Masculino, empolgado', 'eng': 'edge', 'voice': 'pt-BR-AntonioNeural', 'rate': '+2%', 'pitch': '-14Hz'}  # um pouco mais grave: o tom empolgado original chegava a ~210 Hz,
+    {'id': 'antonio', 'nm': 'Antônio', 'sx': 'm', 'lbl': 'Masculino, empolgado', 'eng': 'edge', 'voice': 'pt-BR-AntonioNeural', 'rate': '+2%', 'pitch': '-14Hz'},  # um pouco mais grave: o tom empolgado original chegava a ~210 Hz
     {'id': 'thalita', 'nm': 'Bia', 'sx': 'f', 'lbl': 'Feminina, jovem e rápida', 'eng': 'kokoro', 'mix': [['pf_dora', 1]], 'speed': 1.08},
     {'id': 'grave', 'nm': 'Tião', 'sx': 'm', 'lbl': 'Masculino, grave e calmo', 'eng': 'piper', 'model': ['pt_BR-edresson-low', 'pt_BR-cadu-medium', 'pt_BR-jeff-medium', 'pt_BR-faber-medium'], 'tempo': 0.95},
     {'id': 'cida', 'nm': 'Cida', 'sx': 'f', 'lbl': 'Feminina, mineira tranquila', 'eng': 'gtts', 'tempo': 0.96, 'pre': 'Uai!'},
