@@ -2,6 +2,19 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.28.6
+
+**Correções nas Cartas, páginas de 14, Batalha em sub-telas, Amigos, 10 vozes e mesa animada**
+- **Contagem de cartas certa (fonte única):** o contador comparava cartas guardadas com a raridade da época em que foram ganhas contra o catálogo de hoje (a raridade muda com a média de pontos). Por isso apareciam Comuns 354/353 e Épicas 41/40, e as Raras travavam em 99/101 mesmo com tudo completo. Agora o numerador e o denominador saem da mesma lista (o catálogo de hoje): a carta guardada acompanha a raridade atual do jogador; quem já estava completa continua completa (nada se perde); quem baixou de raridade e já tem as partes completa na hora, com as moedas de carta completa. Jogador que saiu da liga não conta no total, e o catálogo não tem mais chave duplicada.
+- **Cartas não passam mais por cima do topo e da barra de abas** ao rolar (inclusive a Diamante com brilho). Só a carta ampliada fica acima de tudo.
+- **Tênis e bolas nunca usam retrato de jogador:** o desenho de cada carta é separado pelo tipo do item (jogador, tênis, bola) pela chave da carta, mesmo que um registro antigo esteja incompleto. Fotos: 503 dos 505 jogadores do catálogo têm imagem; Quadir Copeland (HOU) e Tyreke Key (TOR) chegaram depois do cadastro e ainda aparecem com as iniciais até a imagem deles ser feita.
+- **Páginas de 14 cartas** no Álbum (Cartas) e no baralho (Batalha), com **Ordem** (mais fortes primeiro por padrão, mais fracas, raridade, nome, time), setas ‹ › e deslizar para o lado no celular. A ordem fica guardada no aparelho.
+- **Batalha em sub-telas:** 📜 Guia, 🏟️ Salas, 🃏 Cartas, 🕘 Últimas (3 últimas + revanche) e 🏆 Tabela (sua semana e Top 10).
+- **Conta › 👥 Amigos:** quem está nos seus grupos, com 🟢 online agora (sinal leve a cada minuto com o app aberto) ou quando foi visto. Tocar num amigo: **Ver perfil** (nível, Meu time, sequência, jogos assistidos, rank da Batalha, voz) ou **Chamar para jogar** (cria a sala privada e o convite chega no app dele, com Aceitar/Recusar).
+- **10 vozes na Batalha (5 femininas e 5 masculinas, pt-BR):** além de Francisca, Antônio, Bia e Tião, chegaram **Cida** (mineira tranquila, "Uai!"), **Bento** (gaúcho, "Bah, tchê!"), **Iara** (nordestina, "Oxe!"), **Zé** (baiano, "Ô, meu rei!"), **Luana** (carioca, "Caraca!") e **Rafa** (paulista narrador, "Mano!"). O serviço gratuito só tem 2 vozes neurais pt-BR, então o jeito regional vem do ritmo, do tom e da expressão típica antes de cada fala (aparece no balão também). Prévia em Conta › Som. A sincronia continua pela fala calculada da sala (mesma fala e voz para todos).
+- **Mesa mais real:** na sua vez a mão e as cartas sobem e crescem 100% (como trazer a mão para perto dos olhos) e abaixam depois de jogar; na revelação as cartas do centro ganham zoom; as fichas pulam quando você aposta e quando as apostas aparecem. Com "reduzir movimento", nada disso se mexe.
+- Guia, dicas da tela e Ajuda atualizados. Novas primeiras vezes: Conta › Amigos, Chamar um amigo para jogar e sub-telas da Batalha (+5 XP cada).
+
 ## 2026.12.28.5
 
 **Correções de voz e revanche, nova aba Conta › 🔊 Som e efeitos de datas comemorativas**
