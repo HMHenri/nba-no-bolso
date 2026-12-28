@@ -27,12 +27,12 @@ CACHE = os.path.join(tempfile.gettempdir(), 'vozes-modelos')
 # 'pre' = expressão típica falada antes da frase (jeito regional). 'tempo' = ritmo final (ffmpeg atempo).
 VOZES = [
     {'id': 'francisca', 'nm': 'Francisca', 'sx': 'f', 'lbl': 'Feminina, animada', 'eng': 'edge', 'voice': 'pt-BR-FranciscaNeural', 'rate': '+4%', 'pitch': '+0Hz'},
-    {'id': 'antonio', 'nm': 'Antônio', 'sx': 'm', 'lbl': 'Masculino, empolgado', 'eng': 'edge', 'voice': 'pt-BR-AntonioNeural', 'rate': '+4%', 'pitch': '+0Hz'},
+    {'id': 'antonio', 'nm': 'Antônio', 'sx': 'm', 'lbl': 'Masculino, empolgado', 'eng': 'edge', 'voice': 'pt-BR-AntonioNeural', 'rate': '+2%', 'pitch': '-14Hz'}  # um pouco mais grave: o tom empolgado original chegava a ~210 Hz,
     {'id': 'thalita', 'nm': 'Bia', 'sx': 'f', 'lbl': 'Feminina, jovem e rápida', 'eng': 'kokoro', 'mix': [['pf_dora', 1]], 'speed': 1.08},
     {'id': 'grave', 'nm': 'Tião', 'sx': 'm', 'lbl': 'Masculino, grave e calmo', 'eng': 'piper', 'model': ['pt_BR-edresson-low', 'pt_BR-cadu-medium', 'pt_BR-jeff-medium', 'pt_BR-faber-medium'], 'tempo': 0.95},
     {'id': 'cida', 'nm': 'Cida', 'sx': 'f', 'lbl': 'Feminina, mineira tranquila', 'eng': 'gtts', 'tempo': 0.96, 'pre': 'Uai!'},
     {'id': 'bento', 'nm': 'Bento', 'sx': 'm', 'lbl': 'Masculino, gaúcho firme', 'eng': 'piper', 'model': ['pt_BR-faber-medium', 'pt_BR-jeff-medium', 'pt_BR-cadu-medium', 'pt_BR-edresson-low'], 'tempo': 1.0, 'pre': 'Bah, tchê!'},
-    {'id': 'iara', 'nm': 'Iara', 'sx': 'f', 'lbl': 'Feminina, nordestina arretada', 'eng': 'kokoro', 'mix': [['pf_dora', 0.4], ['af_heart', 0.6]], 'speed': 1.06, 'pre': 'Oxe!'},
+    {'id': 'iara', 'nm': 'Iara', 'sx': 'f', 'lbl': 'Feminina, nordestina arretada', 'eng': 'kokoro', 'mix': [['pf_dora', 0.3], ['if_sara', 0.7]], 'speed': 1.06, 'pre': 'Oxe!'},
     {'id': 'ze', 'nm': 'Zé', 'sx': 'm', 'lbl': 'Masculino, baiano sem pressa', 'eng': 'kokoro', 'mix': [['pm_santa', 1]], 'speed': 0.9, 'pre': 'Ô, meu rei!'},
     {'id': 'luana', 'nm': 'Luana', 'sx': 'f', 'lbl': 'Feminina, carioca debochada', 'eng': 'kokoro', 'mix': [['pf_dora', 0.35], ['af_bella', 0.65]], 'speed': 1.1, 'pre': 'Caraca!'},
     {'id': 'rafa', 'nm': 'Rafa', 'sx': 'm', 'lbl': 'Masculino, paulista narrador', 'eng': 'kokoro', 'mix': [['pm_alex', 1]], 'speed': 1.1, 'pre': 'Mano!'},
