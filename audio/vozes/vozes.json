@@ -21,21 +21,21 @@
   },
   {
    "id": "thalita",
-   "nm": "Thalita",
+   "nm": "Ava",
    "sx": "f",
-   "lbl": "Feminina, aguda",
-   "voice": "pt-BR-FranciscaNeural",
-   "rate": "+10%",
-   "pitch": "+14Hz"
+   "lbl": "Feminina, suave",
+   "voice": "en-US-AvaMultilingualNeural",
+   "rate": "+4%",
+   "pitch": "+0Hz"
   },
   {
    "id": "grave",
-   "nm": "Antônio grave",
+   "nm": "Andrew",
    "sx": "m",
    "lbl": "Masculina, grave",
-   "voice": "pt-BR-AntonioNeural",
-   "rate": "-6%",
-   "pitch": "-16Hz"
+   "voice": "en-US-AndrewMultilingualNeural",
+   "rate": "+2%",
+   "pitch": "+0Hz"
   }
  ],
  "falas": {
@@ -175,5 +175,6 @@
    "Revanche, já!",
    "Que surra, hein!"
   ]
- }
+ },
+ "falta": []
 }
