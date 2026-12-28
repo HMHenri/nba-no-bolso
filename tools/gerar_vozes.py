@@ -65,7 +65,7 @@ TTS_LETRA = {'Ô': 'Ôh', 'ô': 'ôh', 'Ê': 'Êh', 'ê': 'êh', 'Ã': 'Ãh', '�
 # "rá rá rá" tem o r forte do português (som de h aspirado), que soa como risada nos 4 motores
 TTS_RISO = re.compile(r'(?<![\wÀ-ÿ])(?:k{3,}|(?:h[aá]){2,}h?|(?:h[eé]){2,}h?|(?:rs){2,}|(?:r[aá] ?){3,})(?![\wÀ-ÿ])', re.I)
 # ênfase nas falas +18: a vogal forte do palavrão é esticada (o motor alonga a sílaba e cai a entonação de grito)
-TTS_ENF = [(r'\bcu\b', 'cúu'), (r'\bcuzão\b', 'cuzããão'), (r'\bcuzões\b', 'cuzõõões'), (r'\bcaralho\b', 'caraaalho'),
+TTS_ENF = [(r'\bcu\b', 'cúu'), (r'\bcuzão\b', 'cuzããão'), (r'\bcuzões\b', 'cuzõõões'), (r'\bcuzona\b', 'cuzooona'), (r'\bcaralho\b', 'caraaalho'),
            (r'\bporra\b', 'pôôrra'), (r'\bputa\b', 'púuta'), (r'\bmerda\b', 'mêeerda'), (r'\bbosta\b', 'bóosta'),
            (r'\botário\b', 'otáario'), (r'\bfoder\b', 'fodêer'), (r'\bfoda\b', 'fóoda'), (r'\bdesgraça\b', 'desgraaaça')]  # grafias conferidas no espeak-ng: vogal acentuada + cópia = vogal longa
 
@@ -86,7 +86,8 @@ def norm_tts(t, eng='', enf=False):
         t = re.sub(a, b, t, flags=re.I if a.islower() else 0)
     t = re.sub(r'(?<![\wÀ-ÿ])([ÔôÊêÃãÂâÀàÉÁÍÓÚ])(?![\wÀ-ÿ])', lambda m: TTS_LETRA[m.group(1)], t)
     t = re.sub(r'[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D]', '', t)  # emojis
-    t = t.replace('…', '...').replace('&', ' e ').replace('%', ' por cento').replace('+', ' mais ').replace('#', '')
+    t = re.sub(r'\s*(…|\.\.\.)\s*(?=\S)', ', ', t)
+    t = t.replace('…', '.').replace('...', '.').replace('&', ' e ').replace('%', ' por cento').replace('+', ' mais ').replace('#', '')
     return re.sub(r'\s+', ' ', t).strip()
 
 
@@ -148,6 +149,14 @@ def apelidos():
     return {slug(n): nome_falado(n) for n in L if slug(n)}
 
 
+GV = re.compile(r'\{([^{}|]*)\|([^{}|]*)\}')
+
+
+def genero(txt, g):
+    """{masculino|feminino}: escolhe pelo sexo de quem a fala cita (o app toca <tipo>-NN-f.mp3 quando é mulher)."""
+    return GV.sub(lambda m: m.group(2) if g == 'f' else m.group(1), txt)
+
+
 def falado(v, txt, enf=False):
     """Texto que o motor fala. Falas com {n} (apelido) gravam só a frase, sem o apelido e sem a expressão regional."""
     if '{n}' in txt:
@@ -163,8 +172,25 @@ def to_mp3(src, dst, tempo=1.0, color=''):
         af.append(color)
     if tempo and abs(tempo - 1) > 0.001:
         af.append(f'atempo={tempo}')
+    af.append(TRIM_AF)
     af.append('loudnorm=I=-16:TP=-1.5:LRA=11')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-af', ','.join(af), '-ac', '1', '-ar', str(SR), '-c:a', 'libmp3lame', '-b:a', '48k', dst], check=True)
+
+
+# sem pausas longas (2026.12.28.15): corta o silêncio do começo e do fim e encurta pausas internas maiores que 0,22 s para 0,12 s
+# (ex.: depois de "Uai!" ou de uma vírgula). TRIM_REV muda quando o corte muda, e os arquivos antigos são cortados sem gravar de novo.
+TRIM_AF = ('silenceremove=start_periods=1:start_duration=0:start_threshold=-45dB:'
+           'stop_periods=-1:stop_duration=0.22:stop_threshold=-45dB:stop_silence=0.12')
+TRIM_REV = 1
+
+
+def trim_file(fn):
+    tmp = fn + '.tmp.mp3'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', fn, '-af', TRIM_AF, '-ac', '1', '-ar', str(SR), '-c:a', 'libmp3lame', '-b:a', '48k', tmp], check=True)
+    if os.path.getsize(tmp) > 500:
+        os.replace(tmp, fn)
+    else:
+        os.remove(tmp)
 
 
 def write_wav(path, pcm16, sr):
@@ -284,6 +310,7 @@ async def main(SET):
         pass
     print(f"== conjunto {SET['nm']} ==", flush=True)
     NOMES = apelidos()
+    GRAV = set()  # falas gravadas nesta rodada (já saem cortadas)
     H = {}  # hash do texto falado de cada fala gravada (decide o que regravar quando a normalização muda)
 
     def motor(eng):
@@ -309,16 +336,19 @@ async def main(SET):
         os.makedirs(d, exist_ok=True)
         todo = []
         for kind, L in F.items():
-            for i, txt in enumerate(L):
-                key = f"{v['id']}/{PX}{kind}-{i + 1:02d}"
+          for i, txt0 in enumerate(L):
+            for g in (('m', 'f') if GV.search(txt0) else ('m',)):
+                txt = genero(txt0, g)
+                key = f"{v['id']}/{PX}{kind}-{i + 1:02d}" + ('-f' if g == 'f' else '')
                 fn = os.path.join(OUT, key + '.mp3')
                 spoken = falado(v, txt, SET.get('enf'))
                 H[key] = h10(spoken)
                 oh = (old.get('h') or {}).get(key)
-                if oh is None:  # manifesto antigo (sem hash): o texto falado era o texto cru
+                if oh is None and g == 'm' and not GV.search(txt0):  # manifesto antigo (sem hash): o texto falado era o texto cru
                     otxt = (old.get('falas', {}).get(kind) or [None] * 999)[i:i + 1]
                     opre = (ov or {}).get('pre') or ''
                     oh = h10((opre + ' ' + otxt[0]) if opre else otxt[0]) if otxt and otxt[0] is not None else ''
+                oh = oh or ''
                 if same_cfg and oh == H[key] and os.path.exists(fn) and os.path.getsize(fn) > 500:
                     continue
                 todo.append((key, fn, spoken))
@@ -368,6 +398,7 @@ async def main(SET):
                         to_mp3(raw, fn, v.get('tempo', 1.0), v.get('color', ''))
                     if os.path.getsize(fn) > 500:
                         ok_v += 1
+                        GRAV.add(key)
                         return
                 except Exception as e:
                     print('    tentativa', t + 1, key, repr(e)[:200])
@@ -388,7 +419,18 @@ async def main(SET):
         feitos += ok_v
         falta += fail_v
         vozes.append(ent)
-    man = {'v': 2, 'vozes': vozes, 'falas': F, 'falta': sorted(falta), 'h': H}
+    if old.get('trim') != TRIM_REV:  # corta o silêncio dos arquivos que não foram gravados de novo nesta rodada
+        n = 0
+        for key in H:
+            fn = os.path.join(OUT, key + '.mp3')
+            if key not in GRAV and os.path.exists(fn):
+                try:
+                    trim_file(fn); n += 1
+                except Exception as e:
+                    print('    corte falhou', key, repr(e)[:120])
+        print(f"[{SET['nm']}] silêncio cortado em {n} arquivos", flush=True)
+        feitos += n
+    man = {'v': 2, 'vozes': vozes, 'falas': F, 'falta': sorted(falta), 'h': H, 'trim': TRIM_REV}
     if SET.get('nomes'):
         man['nomes'] = NOMES
     if old.get('spr') and not feitos:
@@ -411,8 +453,9 @@ def sprites(SET):
     for v in man['vozes']:
         pcm, pos, mp = b'', 0.0, {}
         for kind, L in man['falas'].items():
-            for i in range(len(L)):
-                f = f"{kind}-{i + 1:02d}"
+          for i in range(len(L)):
+            for suf in (('', '-f') if GV.search(L[i]) else ('',)):
+                f = f"{kind}-{i + 1:02d}{suf}"
                 fn = os.path.join(OUT, v['id'], SET['px'] + f + '.mp3')
                 if not os.path.exists(fn):
                     continue

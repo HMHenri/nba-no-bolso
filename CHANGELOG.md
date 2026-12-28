@@ -2,6 +2,20 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.28.15
+
+**Busto reativo na mesa da Batalha, fim de jogo com 3,5 s e vozes com seu/sua e sem pausas longas**
+- **Busto de Você:** no canto de baixo à esquerda da mesa, seu jogador personalizado aparece numa moldura redonda (cabeça e tronco, nas cores do Meu time) e reage a cada rodada com as reações do Meu jogador:
+  - venceu a rodada: animado (confiante se a aposta deu certo; surpreso se levou Bloqueio do dado e mesmo assim venceu);
+  - perdeu: triste (cansado se jogou a carta mais fraca; bravo se levou Bloqueio);
+  - sua vez de jogar: determinado.
+  - Depois da animação, o rosto fica até o próximo lance. Embaixo do círculo ficam os pontos e as fichas, e o 🔥 quando você está em chamas.
+- **Mão:** a mão e as cartas foram mais para a direita, e a mão ampliada não passa dos 15% da esquerda. Conferido com 6 e 14 cartas no computador e no celular deitado, sem cobrir o busto, os pontos nem as fichas.
+- **Fim de jogo:** a vitória e a derrota agora têm 3,5 s. A jogada ficou um pouco mais lenta; a comemoração e as mãos na cintura duram mais, com respiração e a cabeça balançando na derrota. Toque e "reduzir movimento" continuam valendo.
+- **Seu/sua nas vozes:** falas que citam outro jogador usam o sexo dele (Meu jogador de cada um; robôs incluídos): {parceiro|parceira}, {Vacilão|Vacilona}, "o cara/a craque" e, nas +18, cuzão/cuzona, otário/otária, filho/filha, seu/sua, esse/essa, sortudo/sortuda. Cada uma tem uma gravação feminina própria (`-f`). Vale quando a fala é para um só adversário (vencedor ou perdedor único, vice ou campeão no fim); quando são vários, fica no masculino.
+- **Sem pausas longas:** o gerador corta o silêncio do começo e do fim das falas e encurta pausas internas maiores que 0,22 s (depois de "Uai!", de vírgula ou de reticências) para 0,12 s. As falas que já existiam foram cortadas sem gravar de novo. A emenda do apelido com a frase caiu de 50 para 15 ms. Reticências no meio da frase viram vírgula.
+- Guia e Ajuda sem mudança de tela; progressão sem mudança e sem recompensa de atualização.
+
 ## 2026.12.28.14
 
 **Fim de jogo do Meu time em tela cheia, no estilo das referências (Acertando.gif e Errando.gif)**
