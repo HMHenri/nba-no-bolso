@@ -58,8 +58,9 @@ async def main():
         vozes.append({'id': V['id'], 'nm': o['nm'], 'sx': o['sx'], 'lbl': o['lbl'], 'voice': o['voice'], 'rate': o['rate'], 'pitch': o['pitch']})
     print('vozes:', [(v['id'], v['voice'], v['rate'], v['pitch']) for v in vozes])
 
-    sem = asyncio.Semaphore(4)
+    sem = asyncio.Semaphore(2)
     feitos = falhas = 0
+    falta = []
 
     async def uma(v, kind, i, txt):
         nonlocal feitos, falhas
@@ -72,7 +73,7 @@ async def main():
         if same and os.path.exists(fn) and os.path.getsize(fn) > 500:
             return
         async with sem:
-            for t in range(4):
+            for t in range(8):
                 try:
                     c = edge_tts.Communicate(txt, v['voice'], rate=v['rate'], pitch=v['pitch'])
                     await c.save(fn)
@@ -81,15 +82,19 @@ async def main():
                         return
                 except Exception as e:
                     print('  tentativa', t + 1, v['id'], kind, i + 1, e)
-                await asyncio.sleep(1.5 * (t + 1))
+                await asyncio.sleep(2 * (t + 1))
             falhas += 1
+            falta.append(f"{v['id']}/{kind}-{i + 1:02d}")
+            try:
+                os.remove(fn)
+            except OSError:
+                pass
 
     await asyncio.gather(*[uma(v, k, i, t) for v in vozes for k, L in F.items() for i, t in enumerate(L)])
-    man = {'v': 1, 'vozes': vozes, 'falas': F}
+    man = {'v': 1, 'vozes': vozes, 'falas': F, 'falta': sorted(falta)}
     json.dump(man, open(os.path.join(OUT, 'vozes.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print(f'gerados: {feitos} · falhas: {falhas}')
-    if falhas:
-        sys.exit(1)
+    print(f'gerados: {feitos} · falhas: {falhas}', ('(rode de novo para completar: ' + ', '.join(falta) + ')') if falta else '')
+    # falhas não travam: o app usa a voz do sistema só nas falas que faltarem (lista 'falta' no manifesto)
 
 
 if __name__ == '__main__':
