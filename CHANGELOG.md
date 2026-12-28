@@ -2,6 +2,18 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.28.7
+
+**Mão ampliada sem cortes, tela cheia preenchida, foco no centro, toque sem "Pesquisar no Google", vozes de timbres diferentes e visual padronizado**
+- **Mão ampliada cabe inteira:** a escala da mão na sua vez agora é medida no próprio leque (até 14 cartas) e fica entre 1x e 2x, o maior possível sem nenhuma carta sair da mesa pelos lados, por cima ou por baixo (a mão também sobe um pouco quando precisa). A aposta e o botão Jogar foram para o alto da mesa, para não cobrir as cartas.
+- **Tela cheia:** a mesa continua em 16:9, para a quadra e os 4 lugares não distorcerem, e as sobras da tela são preenchidas com a própria mesa desfocada (sem faixas pretas). Ao entrar ou sair da tela cheia a mesa é redesenhada no tamanho novo.
+- **Foco no centro:** quando todos jogam, a mão desce e fica transparente e as cartas reveladas ganham zoom de 1,42x, sem cortes.
+- **Toque em texto:** a interface não seleciona mais palavras ao tocar (o que abria "Pesquisar no Google" no celular). Continuam selecionáveis os campos de texto, o código da sala, o código de convite e a lista de e-mails do #admin.
+- **10 vozes com timbres diferentes de verdade:** cada voz vem agora de um motor gratuito diferente, pré-gravado no GitHub Actions: Francisca e Antônio (Microsoft/edge-tts; o Antônio ficou um pouco mais grave), Cida (voz do Google em português do Brasil), Bia, Iara e Luana (Kokoro, modelo aberto: a voz pt-BR Dora e misturas dela com outros timbres femininos), Zé e Rafa (Kokoro, vozes masculinas pt-BR) e Tião e Bento (Piper, modelos abertos pt-BR Cadu e Faber). Volume igualado entre todas. Conferido por análise do áudio: as 5 femininas têm tom médio de 184 a 250 Hz e as masculinas Tião, Bento, Zé e Rafa de 139 a 145 Hz; o Antônio é a voz masculina da Microsoft com entonação animada. Os endereços dos arquivos levam a assinatura de cada voz, então o celular não usa uma gravação antiga guardada. A sua escolha de voz continua a mesma (mesmos ids).
+- **Prévia sem atraso e sem gênero trocado:** a prévia para o que estiver tocando, usa uma frase fixa de cada voz (pré-carregada ao abrir Conta › Som) e espera a gravação certa. A voz reserva do aparelho só é usada se for do mesmo gênero; sem ela, aparece só o texto (antes, um aparelho com só uma voz feminina fazia as vozes masculinas saírem femininas).
+- **Visual padronizado (revisão do agente de design):** segmentos e abas com o mesmo respiro, altura de 40 px, raio e fonte; opção escolhida sempre na cor do app (no Escuro algumas ficavam brancas ou quase invisíveis); Leste/Oeste com texto preto no Escuro (contraste); anel de foco sem cortes nas faixas que rolam; sombras leves nos cartões; botões com hover e estado desabilitado; alvos de toque de pelo menos 40 px; filtros do Álbum alinhados; menu lateral com a aba atual destacada.
+- Guia e Ajuda atualizados. Progressão e economia sem mudança.
+
 ## 2026.12.28.6
 
 **Correções nas Cartas, páginas de 14, Batalha em sub-telas, Amigos, 10 vozes e mesa animada**

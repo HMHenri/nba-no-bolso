@@ -163,6 +163,8 @@ body.btPlay .fxSeason{display:none!important}
 #ctSnd .adSl{margin:10px 0}#ctSnd .adSl label{display:block;font-weight:700;margin-bottom:4px}#ctSnd .adSl label b{color:var(--org)}#ctSnd .adSl label small{color:var(--mut);font-weight:600}
 #ctSnd .adSl>div{display:flex;gap:8px;align-items:center}#ctSnd input[type=range]{flex:1;accent-color:var(--org);min-height:32px}
 .sndLink{margin-top:12px;width:100%;justify-content:center}
+html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea,[contenteditable],[contenteditable] *,.btCode,.bfcode,.selOk,.selOk *,#v-admin #adList,#v-admin #adList *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 /* 1.2: cartas nunca passam por cima do topo e da barra de abas (só a carta ampliada fica acima) */
 .top{z-index:40!important}nav.tabs{z-index:41!important}
 .cdAlb,.btGrid,.bsBody,.cdHead,.cdShop,.cdDaily,.btDeck{isolation:isolate}
@@ -189,13 +191,18 @@ body.btPlay .fxSeason{display:none!important}
 .frG{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}.frG span{display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:12px;background:var(--bg2,rgba(127,127,127,.1))}.frG small{color:var(--mut);font-weight:600}
 /* 4. mesa: mão se aproxima na sua vez, cartas jogadas em destaque na revelação, fichas em uso */
 .btH2{transform-origin:50% 100%}
-@keyframes btZIn{from{scale:1}to{scale:2}}@keyframes btZOut{from{scale:2}to{scale:1}}
+@keyframes btZIn{from{scale:1;translate:0 0}to{scale:var(--zs,2);translate:0 var(--zy,0px)}}@keyframes btZOut{from{scale:var(--zs,2);translate:0 var(--zy,0px)}to{scale:1;translate:0 0}}
+@keyframes btHDown{from{translate:0 0;opacity:1}to{translate:0 42%;opacity:.55}}
 .btH2.zIn{animation:btZIn .6s cubic-bezier(.2,.8,.25,1) both}.btH2.zOut{animation:btZOut .55s cubic-bezier(.4,0,.2,1) both}
-@keyframes btZm{0%{scale:1}12%{scale:1.35}86%{scale:1.35}100%{scale:1}}
+@keyframes btZm{0%{scale:1}12%{scale:1.42}86%{scale:1.42}100%{scale:1}}
 .btSl2.zm{animation:btZm var(--zd,3.8s) ease-in-out both;z-index:6}
+.btH2.rv{animation:btHDown .5s cubic-bezier(.4,0,.2,1) both;pointer-events:none}
+/* aposta e Jogar no alto, para a mão ampliada ficar livre embaixo */#btArena .btBetBar{bottom:auto;top:6cqw;left:1.4cqw}#btArena .btGo{bottom:auto;top:6cqw;right:1.4cqw}#btArena .btBotOut{top:12.4cqw}
+/* 1.2 tela cheia: a mesa continua em 16:9 (quadra sem distorcer) e as sobras da tela são preenchidas com a própria mesa desfocada */#btArena{height:100dvh}#btArena::before{content:"";position:absolute;inset:-40px;background:url("img/mesa.webp?v=2") center/cover no-repeat;filter:blur(20px) brightness(.72) saturate(1.1);z-index:0}#btArena .btStage{z-index:1;box-shadow:0 0 40px rgba(0,0,0,.55)}#btArena .btRot{z-index:30}
+/* cartões dentro das sub-telas da Batalha com o mesmo respiro de antes */.btTabP>.card,.btTabP>details.card{margin:0 0 22px;padding:16px 16px 14px;border-radius:18px}
 @keyframes btChipUse{0%{translate:-50% -100%;rotate:0deg}20%{translate:-50% -128%;rotate:-7deg}45%{translate:-50% -100%;rotate:5deg}65%{translate:-50% -112%;rotate:-3deg}100%{translate:-50% -100%;rotate:0deg}}
 .btChips.use{transform:none;translate:-50% -100%;animation:btChipUse .75s ease-out both}
-@media (prefers-reduced-motion:reduce){.btH2.zIn,.btH2.zOut,.btSl2.zm,.btChips.use,.pgSl,.pgSr{animation:none!important}.btChips.use{translate:-50% -100%}}
+@media (prefers-reduced-motion:reduce){.btH2.zIn,.btH2.zOut,.btH2.rv,.btSl2.zm,.btChips.use,.pgSl,.pgSr{animation:none!important}.btChips.use{translate:-50% -100%}}
 .adSnd .adSl{margin:10px 0}.adSnd .adSl label{display:block;font-weight:700;margin-bottom:4px}.adSnd .adSl label b{color:var(--org)}
 .adSnd .adSl>div{display:flex;gap:8px;align-items:center}.adSnd input[type=range]{flex:1;accent-color:var(--org);min-height:32px}
 .btMid{position:absolute;left:50%;top:59.6%;transform:translateX(-50%);z-index:5;min-width:13.5cqw;text-align:center;padding:.45cqw 1.2cqw;background:#141c2b;border:.18cqw solid #e8740c;border-radius:.9cqw;font:800 1.25cqw/1.2 system-ui;white-space:nowrap;box-shadow:0 .3cqw .7cqw rgba(0,0,0,.45)}
@@ -1456,6 +1463,67 @@ nav.tabs a{min-height:74px;font-size:12px;padding:10px 0;justify-content:center;
 nav.tabs a:hover{color:var(--ink)}
 .days button:hover,.cats button:hover{border-color:var(--org)}
 }
+/* ===== Design 2026.12.28: respiro, abas e cantos padronizados (só aparência; mesa #btArena e cartas .tc/.rc não mudam) ===== */
+:root{
+  --txt:var(--ink); /* já usado por .btTabs, .pgB e .frR, mas nunca tinha sido definido */
+  --ctlR:12px; /* raio dos controles: botões, selects e abas internas */
+  --elev:0 1px 2px light-dark(rgb(20 16 12/.06),rgb(0 0 0/.5)),0 6px 18px -8px light-dark(rgb(20 16 12/.12),rgb(0 0 0/.6));
+}
+/* cards: sombra leve e mesmo raio na Batalha */
+.card:not(:where(#btArena *)){box-shadow:var(--elev)}
+#v-batalha>.card,#v-batalha>details.card,.btTabP>.card,.btTabP>details.card{border-radius:18px}
+/* títulos de seção: o subtítulo desce para a linha de baixo em vez de espremer o título */
+.h2{flex-wrap:wrap;row-gap:2px}.h2 h2{flex:1 1 auto}.h2>span{text-align:end}
+/* segmentos (trilho + opções): mesmo padding, espaço, raio concêntrico, altura e fonte */
+.seg,.seg2,.seg3,.scope,.mtabs,.vsel,.cmpMode{gap:4px;padding:4px;border:1px solid var(--line);border-radius:calc(var(--ctlR) + 4px)}
+main .seg3{background:var(--card)}
+.seg button,#v-tabela .seg button,.seg2 .gbtn,.seg3 button,.seg3 .gbtn,.seg3 .rnd,.stmode button,.scope button,.mtabs button,.shHead .mtabs button,.vsel button,.cmpMode button{min-height:40px;padding:6px 4px;border-radius:var(--ctlR);font:700 16px/1.1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.01em;text-wrap:balance;transition:background-color .15s,color .15s,box-shadow .15s}
+#thSeg button,.stmode button{font-size:15px}
+/* opção escolhida: sempre a cor do app (antes: preto, branco invertido no escuro ou #111 invisível no escuro) */
+.seg3 button[aria-pressed=true],.vsel button[aria-pressed=true],.cmpMode button[aria-pressed=true],.cmpAll button[aria-pressed=true],.bfm button[aria-pressed=true]{background:var(--org);border-color:var(--org);color:#fff}
+.seg button[aria-pressed=true],.seg2 .gbtn[aria-pressed=true],.seg3 button[aria-pressed=true],.scope button[aria-pressed=true],.mtabs button[aria-selected=true],.vsel button[aria-pressed=true],.cmpMode button[aria-pressed=true]{box-shadow:0 1px 2px light-dark(rgb(0 0 0/.18),rgb(0 0 0/.55))}
+/* fgOn no escuro: azul e vermelho das conferências ficam claros, então o texto vira preto */
+.seg button#bE[aria-pressed=true],.seg button#bW[aria-pressed=true],.seg button#bA[aria-pressed=true]{color:light-dark(#fff,#111)}
+/* abas em pílula (Líderes, Recordes, Lances, Conta, Penteado, Batalha) */
+.cats,.btTabs,.gidx,.bfm,.cdFil,.bfbtns{gap:8px}
+.cats button,.btTabs button{min-height:40px;padding:0 14px;border-radius:999px;font:600 15px/1.1 Barlow,sans-serif;transition:background-color .15s,border-color .15s,color .15s}
+.btTabs button[aria-selected=true]{background:var(--org);border-color:var(--org);color:#fff}
+.gidx button,.bfm button,.cmpAll button{min-height:40px}
+/* faixas que rolam de lado: espaço para o anel de foco não ser cortado, sem mudar o alinhamento */
+.cats,.btTabs,.days{padding:6px;margin-inline:-6px;scroll-padding-inline:6px}
+.btTabs{margin-block:2px 8px}
+nav.tabs a:focus-visible{outline-offset:-4px;border-radius:14px}
+/* botões */
+.bfbtn:not(:where(#btArena *)){gap:6px;border-radius:var(--ctlR);transition:background-color .15s,border-color .15s,color .15s,transform .1s}
+.bfbtn:not(:where(#btArena *)):disabled{opacity:.5;cursor:not-allowed}
+.bfbtn:not(:where(#btArena *)):not(:disabled):active,.cats button:active,.btTabs button:active,.pgB:not(:disabled):active{transform:scale(.97)}
+/* alvos de toque >= 40 px */
+.acct,.tvb,.msr .bfbtn,.cdBox .cdMany,.adrole button,header.top.v2 .fav select{min-height:40px}
+.tour .tx{min-height:40px;min-width:40px}.gup{display:inline-flex;align-items:center;min-height:40px}
+header.top.v2 .tcurt{position:relative}header.top.v2 .tcurt::before{content:"";position:absolute;inset:-6px -12px -14px}
+/* filtros do Álbum e do baralho: selects alinhados, 2 por linha no celular */
+.cdFil select,.pgO select{flex:1 1 140px;max-width:none;min-height:40px;padding:0 10px;border-radius:var(--ctlR);border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Barlow,sans-serif}
+.pgO select{flex:none}
+.cdAlbH .cdFil{width:100%}
+@media(min-width:640px){.cdAlbH .cdFil{width:auto}.cdFil select{flex:0 1 auto;max-width:260px}}
+/* paginação */
+.pgBar{gap:8px 12px}.pgB{border-radius:var(--ctlR)}.pgN b{font-variant-numeric:tabular-nums}
+/* links dentro de notas (ex.: "o que mudou"): sem o azul padrão do navegador */
+.note a{color:var(--ink);font-weight:700;text-decoration-color:var(--org);text-decoration-thickness:2px;text-underline-offset:3px}
+/* hover só em quem tem mouse */
+@media(hover:hover){
+.seg button:not([aria-pressed=true]):hover,.seg2 .gbtn:not([aria-pressed=true]):hover,.seg3 button:not([aria-pressed=true]):not(.rnd):hover,.scope button:not([aria-pressed=true]):hover,.mtabs button:not([aria-selected=true]):hover,.vsel button:not([aria-pressed=true]):hover,.cmpMode button:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.btTabs button:not([aria-selected=true]):hover,.bfm button:hover,.cdFil select:hover,.pgO select:hover{border-color:var(--org)}
+.bfbtn:not(:where(#btArena *)):not(:disabled):not(.pri):not(.dang):hover{border-color:var(--org)}
+.bfbtn.pri:not(:where(#btArena *)):not(:disabled):hover{background:color-mix(in srgb,var(--org) 86%,#000);border-color:color-mix(in srgb,var(--org) 86%,#000)}
+}
+/* menu lateral (>= 1000 px): a aba atual vira um bloco inteiro, com hover */
+@media(min-width:1000px){
+nav.tabs a{transition:background-color .15s,color .15s}
+.scope{max-width:640px}
+nav.tabs a[aria-current=page]{background:var(--org2)}nav.tabs a[aria-current=page] svg{background:none}
+}
+@media(min-width:1000px) and (hover:hover){nav.tabs a:not([aria-current=page]):hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}}
 </style>
 
 <script>
@@ -2841,7 +2909,13 @@ function sfx(kind){const v=sndV('sfx');if(!v)return;const a=actx();if(!a||a.stat
     const t2=t+.13,s2=a.createBufferSource();s2.buffer=nb;const h=a.createBiquadFilter();h.type='highpass';h.frequency.value=1500;const l=a.createBiquadFilter();l.type='lowpass';l.frequency.value=7000;const g2=a.createGain();g2.gain.setValueAtTime(.0001,t2);g2.gain.exponentialRampToValueAtTime(.85*v,t2+.003);g2.gain.exponentialRampToValueAtTime(.0001,t2+.07);s2.connect(h);h.connect(l);l.connect(g2);g2.connect(a.destination);s2.start(t2,Math.random()*.6,.1);
     const o=a.createOscillator(),g3=a.createGain();o.frequency.setValueAtTime(160,t2);o.frequency.exponentialRampToValueAtTime(70,t2+.06);g3.gain.setValueAtTime(.0001,t2);g3.gain.exponentialRampToValueAtTime(.35*v,t2+.004);g3.gain.exponentialRampToValueAtTime(.0001,t2+.08);o.connect(g3);g3.connect(a.destination);o.start(t2);o.stop(t2+.1)}}
 // Meu jogador › voz: 4 opções com ▶️ para ouvir; salva no aparelho, na conta (prefs.voz) e em players/<id>.voz (os outros ouvem a sua voz)
-function vozPrev(i){actx();vozMan().then(()=>btSay(BF.uid||'eu','win',{v:i,prev:1}))}
+// prévia (2026.12.28.7): para o que estiver tocando, toca uma frase fixa de cada voz (já pré-carregada) e nunca cai numa voz do outro gênero
+const vozPL=i=>{const L=BT_FALAS.win;return L[(i*5+2)%L.length]};
+function vozPrev(i){actx();sayStop();const n=$('#vozNow');if(n)n.textContent='⏳ '+vozInfo(i).nm+'…';vozMan().then(()=>btSay(BF.uid||'eu','win',{v:i,prev:1,txt:vozPL(i)}))}
+let vozWarmK='';function vozWarm(){vozMan().then(m=>{if(!m||!m.vozes)return;const k=(m.v||'')+':'+pvoz;if(vozWarmK===k)return;vozWarmK=k;
+  const spr=()=>{const vo=m.vozes[pvoz>=0?pvoz:0],sp=vo&&m.spr&&m.spr[vo.id];if(sp)vozBuf(sp.f+'?v='+encodeURIComponent(vo.sig||m.v||APP_VER)).catch(()=>{})};
+  if(VOZ.noLine){spr();return}const u0=vozFile(0,'win',vozPL(0));if(!u0){spr();return}
+  vozBuf(u0).then(()=>{m.vozes.forEach((_,i)=>{const u=vozFile(i,'win',vozPL(i));if(u)vozBuf(u).catch(()=>{})})}).catch(()=>{VOZ.noLine=true;spr()})})}
 function vozUI(){const el=$('#vozL');if(!el)return;el.innerHTML=VOZ_DEF.map((_,i)=>i).map(i=>{const x=vozInfo(i);return '<div class="vozI'+(i===pvoz?' on':'')+'"><button type="button" class="vozB" role="radio" aria-checked="'+(i===pvoz)+'" data-voz="'+i+'">'+(x.sx==='f'?'👩':'👨')+' <b>'+esc(x.nm)+'</b><small>'+esc(x.lbl||'')+'</small></button><button type="button" class="vozP" data-vozp="'+i+'" aria-label="Ouvir a voz '+esc(x.nm)+'">▶️</button></div>'}).join('');
   const n=$('#vozNow');if(n&&!n.textContent)n.textContent=pvoz<0?'Você ainda não escolheu: na mesa você fica com uma voz que ninguém está usando. Toque em ▶️ para ouvir.':'';const ck=$('#btMuteCk');if(ck)ck.checked=btMute}
 // falas: fila única (nunca uma corta a outra), balão perto da placa de quem fala e voz do sistema em pt-BR com tom/velocidade por jogador
@@ -2849,36 +2923,38 @@ const BT_FALAS={"win": ["Toma essa!", "Tô chegando!", "Essa foi de três!", "Ni
 let SAYQ=[],sayBusy=false,sayCur=null;
 // 4 vozes (2026.12.28.4): MP3 leves gerados uma vez com vozes neurais gratuitas em pt-BR (edge-tts, tools/gerar_vozes.py, workflow "Gerar vozes da Batalha") em audio/vozes/<voz>/<tipo>-NN.mp3;
 // o manifesto audio/vozes/vozes.json diz o nome de cada voz e qual frase é cada arquivo. Sem o arquivo (ou sem rede), fala a voz do sistema com tom parecido (reserva).
-const VOZ_DEF=[{nm:'Francisca',sx:'f',lbl:'Feminina, animada'},{nm:'Antônio',sx:'m',lbl:'Masculina, empolgado'},{nm:'Bia',sx:'f',lbl:'Feminina, aguda e rápida'},{nm:'Tião',sx:'m',lbl:'Masculina, grave e calma'},
+const VOZ_DEF=[{nm:'Francisca',sx:'f',lbl:'Feminina, animada'},{nm:'Antônio',sx:'m',lbl:'Masculino, empolgado'},{nm:'Bia',sx:'f',lbl:'Feminina, jovem e rápida'},{nm:'Tião',sx:'m',lbl:'Masculino, grave e calmo'},
   {nm:'Cida',sx:'f',lbl:'Feminina, mineira tranquila',pre:'Uai!'},{nm:'Bento',sx:'m',lbl:'Masculino, gaúcho firme',pre:'Bah, tchê!'},{nm:'Iara',sx:'f',lbl:'Feminina, nordestina arretada',pre:'Oxe!'},{nm:'Zé',sx:'m',lbl:'Masculino, baiano sem pressa',pre:'Ô, meu rei!'},{nm:'Luana',sx:'f',lbl:'Feminina, carioca debochada',pre:'Caraca!'},{nm:'Rafa',sx:'m',lbl:'Masculino, paulista narrador',pre:'Mano!'}];
 const vozPre=v=>{const m=VOZ.man&&VOZ.man.vozes&&VOZ.man.vozes[v];return (m&&m.pre)||(VOZ_DEF[v]&&VOZ_DEF[v].pre)||''},vozTxt=it=>{const p=vozPre(it.v);return (p?p+' ':'')+it.txt};
 const BT_VZ=[{p:1.22,r:1.05},{p:.85,r:1.03},{p:1.42,r:1.12},{p:.62,r:.95},{p:1.1,r:.9},{p:.75,r:1},{p:1.3,r:1.06},{p:.8,r:.86},{p:1.18,r:1.15},{p:.95,r:1.14}];/* reserva (voz do sistema): tom por voz */
 const VOZ={man:null,p:null,cache:new Map()};
 function vozMan(){if(VOZ.p)return VOZ.p;VOZ.p=fetch('audio/vozes/vozes.json?v='+APP_VER,{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{VOZ.man=j&&j.vozes?j:{};try{vozUI()}catch(e){}return VOZ.man});return VOZ.p}
 const vozInfo=i=>{const m=VOZ.man&&VOZ.man.vozes&&VOZ.man.vozes[i];return Object.assign({},VOZ_DEF[i],m?{nm:m.nm,sx:m.sx,lbl:m.lbl}:{})};
-function vozFile(v,kind,txt){const m=VOZ.man;if(!m||!m.vozes||!m.vozes[v]||!m.falas||!m.falas[kind])return null;if(m.vozes[v].voice&&!/^pt-BR-/.test(m.vozes[v].voice))return null;/* só arquivo gravado com voz pt-BR */const i=m.falas[kind].indexOf(txt);if(i<0)return null;const f=m.vozes[v].id+'/'+kind+'-'+String(i+1).padStart(2,'0');return (m.falta||[]).includes(f)?null:'audio/vozes/'+f+'.mp3?v='+encodeURIComponent(m.v||APP_VER)}
+function vozFile(v,kind,txt){const m=VOZ.man;if(!m||!m.vozes||!m.vozes[v]||!m.falas||!m.falas[kind])return null;if(m.vozes[v].voice&&!/^pt-BR-/.test(m.vozes[v].voice))return null;/* só arquivo gravado com voz pt-BR */const i=m.falas[kind].indexOf(txt);if(i<0)return null;const f=m.vozes[v].id+'/'+kind+'-'+String(i+1).padStart(2,'0');return (m.falta||[]).includes(f)?null:'audio/vozes/'+f+'.mp3?v='+encodeURIComponent(m.vozes[v].sig||m.v||APP_VER)}
 function vozBuf(url){if(VOZ.cache.has(url))return VOZ.cache.get(url);const a=actx();const p=fetch(url).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((res,rej)=>a.decodeAudioData(b,res,rej)));VOZ.cache.set(url,p);p.catch(()=>VOZ.cache.delete(url));return p}
 // voz de cada um na mesa: quem escolheu fica com a sua; quem não escolheu (e os robôs) recebe uma voz que ninguém está usando
 function btVozMap(seats){const NV=VOZ_DEF.length,want=u=>{const v=u===BF.uid?pvoz:(((BF.players||{})[u]||{}).voz);return v!=null&&/^[0-9]$/.test(String(v))&&+v<NV?+v:-1};const M={},used=new Set();
   seats.forEach(u=>{const v=want(u);if(v>=0){M[u]=v;used.add(v)}});seats.forEach(u=>{if(M[u]!=null)return;const s0=Math.floor(btHash('v'+u)*NV);for(let k=0;k<NV;k++){const c=(s0+k)%NV;if(!used.has(c)){M[u]=c;used.add(c);return}}M[u]=s0});return M}
 function btVozU(u){if(BT.vmap&&BT.vmap[u]!=null)return BT.vmap[u];if(u===BF.uid&&pvoz>=0)return pvoz;const v=((BF.players||{})[u]||{}).voz;return v!=null&&/^[0-9]$/.test(String(v))&&+v<VOZ_DEF.length?+v:Math.floor(btHash('v'+u)*VOZ_DEF.length)}
-function btVoice(u,vi){let V=[];try{V=speechSynthesis.getVoices()||[]}catch(e){}const br=V.filter(v=>/^pt[-_]?BR/i.test(v.lang||'')),pt=br.length?br:V.filter(v=>/^pt/i.test(v.lang||'')),/* nunca uma voz de outro idioma */i=vi!=null?vi:btVozU(u),P=BT_VZ[i%BT_VZ.length];return {voice:pt.length?pt[i%pt.length]:null,p:P.p,r:P.r}}
+const VZ_F=/female|mulher|feminin|luciana|francisca|maria|raquel|joana|fernanda|helena|thalita|vit[oó]ria|camila|leila|yara|elza|giovanna|manuela|brenda|let[ií]cia|clara|sara|catarina|google portugu/i,VZ_M=/\bmale\b|homem|masculin|daniel|felipe|ant[oô]nio|duarte|f[aá]bio|j[uú]lio|nicolau|val[eé]rio|humberto|donato|mac[eé]rio|ricardo|joaquim|cristiano|thiago|pedro|jo[aã]o/i;
+const vzSex=v=>{const n=(v&&(v.name||''))+' '+(v&&v.voiceURI||'');return VZ_F.test(n)?'f':VZ_M.test(n)?'m':''};
+function btVoice(u,vi){let V=[];try{V=speechSynthesis.getVoices()||[]}catch(e){}const sx=(VOZ_DEF[vi!=null?vi:btVozU(u)]||{}).sx,br0=V.filter(v=>/^pt[-_]?BR/i.test(v.lang||'')),pt0=br0.length?br0:V.filter(v=>/^pt/i.test(v.lang||'')),pt=pt0.filter(v=>vzSex(v)===sx),br=pt,/* só voz pt e do mesmo gênero; sem ela, só o balão *//* nunca uma voz de outro idioma */i=vi!=null?vi:btVozU(u),P=BT_VZ[i%BT_VZ.length];return {voice:pt.length?pt[i%pt.length]:null,p:P.p,r:P.r}}
 function btSay(u,kind,o){const L=BT_FALAS[kind];if(!L||!u)return;o=o||{};if(SAYQ.length>=3&&!o.prev)return;vozMan();SAYQ.push({u,kind,txt:o.txt||(o.h!=null?L[Math.floor(o.h*L.length)%L.length]:L[Math.floor(Math.random()*L.length)]),v:o.v!=null?o.v:btVozU(u),prev:!!o.prev});sayNext()}
 function sayShow(it){document.querySelectorAll('.btSay').forEach(x=>x.remove());const d=document.createElement('div');d.className='btSay';d.setAttribute('role','status');d.innerHTML='<b>'+esc(it.u===BF.uid?'Você':btNick(it.u))+'</b>'+esc(vozTxt(it));document.body.appendChild(d);
   let pl=null;try{pl=document.querySelector('.btPlate[data-u="'+CSS.escape(it.u)+'"]')}catch(e){}
   if(pl){const r=pl.getBoundingClientRect(),up=r.top>innerHeight*.35;d.style.left=Math.round(Math.min(innerWidth-d.offsetWidth-8,Math.max(8,r.left+r.width/2-d.offsetWidth/2)))+'px';d.style.top=Math.round(up?r.top-d.offsetHeight-10:r.bottom+10)+'px';d.classList.add(up?'up':'dn')}else d.classList.add('mid');return d}
 function sayNext(){if(sayBusy||!SAYQ.length)return;const it=SAYQ.shift();sayBusy=true;const v=sndV('voz')||(it.prev&&som?1:0);let fin=false,el=null;
-  const show=()=>{if(it.prev){const n=$('#vozNow');if(n)n.textContent='▶️ '+vozInfo(it.v).nm+': “'+vozTxt(it)+'”'}else el=sayShow(it)};
+  const show=()=>{if(it.prev){const n=$('#vozNow');if(n)n.textContent='▶️ '+vozInfo(it.v).nm+' ('+(vozInfo(it.v).sx==='f'?'feminina':'masculina')+'): “'+vozTxt(it)+'”'}else el=sayShow(it)};
   const end=()=>{if(fin)return;fin=true;sayCur=null;setTimeout(()=>{if(el){const e2=el;e2.classList.add('out');setTimeout(()=>e2.remove(),260)}sayBusy=false;setTimeout(sayNext,320)},v?150:900)};
-  const speak=()=>{show();const vc=v&&window.speechSynthesis&&window.SpeechSynthesisUtterance?btVoice(it.u,it.v):null;/* sem voz pt no aparelho: só o balão (nunca cai em inglês) */
+  const speak=()=>{show();const vc=v&&window.speechSynthesis&&window.SpeechSynthesisUtterance?btVoice(it.u,it.v):null;if(it.prev&&!(vc&&vc.voice)){const n=$('#vozNow');if(n)n.textContent='⚠️ Não deu para carregar a gravação de '+vozInfo(it.v).nm+' agora (sem internet?). Tente de novo.'}/* sem voz pt no aparelho: só o balão (nunca cai em inglês) */
     if(vc&&vc.voice&&/^pt/i.test(vc.voice.lang||'')){try{const ut=new SpeechSynthesisUtterance(vozTxt(it));ut.lang=vc.voice.lang||'pt-BR';ut.voice=vc.voice;ut.pitch=vc.p;ut.rate=vc.r;ut.volume=Math.min(1,v);ut.onend=end;ut.onerror=end;sayCur=ut;speechSynthesis.speak(ut);setTimeout(end,6000)}catch(e){setTimeout(end,1200)}}else setTimeout(end,1200)};
   if(!v){speak();return}
   const go=()=>{const a=actx();if(!a||a.state!=='running'){speak();return}const m=VOZ.man||{},vo=m.vozes&&m.vozes[it.v],ix=m.falas&&m.falas[it.kind]?m.falas[it.kind].indexOf(it.txt):-1,key=ix<0?null:it.kind+'-'+String(ix+1).padStart(2,'0'),
       url=VOZ.noLine?null:vozFile(it.v,it.kind,it.txt),sp=vo&&m.spr&&m.spr[vo.id],seg=sp&&key&&sp.m[key];
-    if(!url&&!seg){speak();return}let ok=false;const fail=()=>{if(!ok){ok=true;clearTimeout(to);speak()}},to=setTimeout(fail,3500);
+    if(!url&&!seg){speak();return}let ok=false;const fail=()=>{if(!ok){ok=true;clearTimeout(to);speak()}},to=setTimeout(fail,it.prev?9000:3500);/* prévia espera a gravação certa (não troca pela voz do aparelho) */
     const play=(buf,off,dur)=>{if(ok)return;ok=true;clearTimeout(to);show();const s=a.createBufferSource(),g=a.createGain();s.buffer=buf;g.gain.value=Math.min(1.5,v*1.15);s.connect(g);g.connect(a.destination);s.onended=end;sayCur=s;if(dur)s.start(0,off,dur);else s.start();setTimeout(end,((dur||buf.duration)+1.5)*1000)};
     /* arquivo da fala; se não existir (ex.: link do Claude), o arquivo único da voz (spr-<voz>.mp3) com o trecho da fala */
-    const viaSpr=()=>{if(!seg||(vo.voice&&!/^pt-BR-/.test(vo.voice))){fail();return}vozBuf(sp.f+'?v='+encodeURIComponent(m.v||APP_VER)).then(b=>play(b,seg[0],seg[1])).catch(fail)};
+    const viaSpr=()=>{if(!seg||(vo.voice&&!/^pt-BR-/.test(vo.voice))){fail();return}vozBuf(sp.f+'?v='+encodeURIComponent(vo.sig||m.v||APP_VER)).then(b=>play(b,seg[0],seg[1])).catch(fail)};
     if(url)vozBuf(url).then(b=>play(b)).catch(()=>{VOZ.noLine=true;viaSpr()});else viaSpr()};
   if(VOZ.man)go();else{let w=false;const t=setTimeout(()=>{if(!w){w=true;go()}},1500);vozMan().then(()=>{if(!w){w=true;clearTimeout(t);go()}})}}
 function sayStop(){SAYQ=[];sayBusy=false;try{if(sayCur&&sayCur.stop)sayCur.stop()}catch(e){}sayCur=null;try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.btSay').forEach(x=>x.remove())}
@@ -5032,7 +5108,7 @@ function btCall(u){if(btOk()){toast('Para jogar você precisa do Basketball Frie
 $('#ctFr').addEventListener('click',e=>{const b=e.target.closest('[data-fr]');if(b)frSheet(b.dataset.fr)});
 setInterval(()=>{presBeat();try{frBadge();if(ctSec==='amigos'&&$('#ctFr')&&$('#ctFr').offsetParent)frUI()}catch(e){}},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)presBeat(true)});setTimeout(()=>presBeat(true),4000);
-function sndUI(){const r=$('#ctSnd');if(!r)return;const c=sndCfg(),U=USND,row=(k,l)=>'<div class="adSl"><label for="cS_'+k+'">'+l+' <b id="cSv_'+k+'">'+Math.round(c[k]*100)+'%</b>'+(U[k]!=null?'':' <small>(padrão)</small>')+'</label><div><input id="cS_'+k+'" type="range" min="0" max="100" step="5" value="'+Math.round(c[k]*100)+'" data-usnd="'+k+'"><button type="button" class="bfbtn" data-usndt="'+k+'" aria-label="Testar">▶️</button></div></div>';
+function sndUI(){const r=$('#ctSnd');if(!r)return;try{vozWarm()}catch(e){}const c=sndCfg(),U=USND,row=(k,l)=>'<div class="adSl"><label for="cS_'+k+'">'+l+' <b id="cSv_'+k+'">'+Math.round(c[k]*100)+'%</b>'+(U[k]!=null?'':' <small>(padrão)</small>')+'</label><div><input id="cS_'+k+'" type="range" min="0" max="100" step="5" value="'+Math.round(c[k]*100)+'" data-usnd="'+k+'"><button type="button" class="bfbtn" data-usndt="'+k+'" aria-label="Testar">▶️</button></div></div>';
   r.innerHTML='<div class="sndG"><button type="button" class="bfbtn'+(U.m?' pri':'')+'" data-usm="1" aria-pressed="'+!!U.m+'">'+(U.m?'🔇 Som desligado':'🔊 Som ligado')+'</button><button type="button" class="bfbtn" data-usd="-1" aria-label="Diminuir o volume geral">−</button><b id="cSg">'+Math.round((U.m?0:c.g)*100)+'%</b><button type="button" class="bfbtn" data-usd="1" aria-label="Aumentar o volume geral">+</button></div>'+
     row('g','🔈 Volume geral')+row('beat','🎵 Beat hip-hop (fundo da Batalha)')+row('sfx','🃏 Efeitos de carta (jogar e deslizar)')+row('voz','🗣️ Falas e diálogos')+row('torc','📣 Som da torcida')+
     '<label class="vozMute"><input type="checkbox" id="btMuteCk"'+(btMute?' checked':'')+'> Silenciar só a Batalha neste aparelho</label>'+
@@ -5081,7 +5157,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.28.6';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.28.7';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // Versão nova: limpa caches antigos sozinho (sem sair da conta nem apagar dados) e, ao voltar para o app, confere se há versão publicada mais nova.
 async function cacheClear(){try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
   try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}}catch(e){}}
@@ -5669,7 +5745,7 @@ const GUIDE={
  v_recordes:[['#rcats','📜 Tipo de recorde','Escolha o tipo de pontuação.'],['#rscope','🔎 Onde vale','Troque entre os recordes disponíveis.']],
  v_guia:[['.gidx','📑 Tópicos','Toque num tópico para ir direto à explicação: regras, pontos, faltas, posições, temporada, tabela, estatísticas, termos e mais, sempre com exemplos.'],['.gtour','▶️ Tutorial do app','Já sabe o básico? Veja onde fica cada coisa no app.']],
  v_cartas:[['.cdAlbH','👟 Filtro de tênis e bolas','Em Mostrar › 👟 Tênis e bolas aparecem filtros só para eles: tênis ou bolas, raridade (com quantos de cada já estão liberados) e liberados ou faltando.'],['#cdAlb','🃏 Álbum','Cada carta segue o modelo da raridade: bandeira do país do jogador no topo, foto, nome e pontos, rebotes e assistências por jogo. A carta 💎 Diamante (a mais forte) mostra os totais da carreira; a 🏆 Vintage, de jogadores aposentados, a média por jogo da carreira (filtre por Vintage em Raridade). As partes que faltam ficam cobertas por peças com cadeado. No topo: escudo do time, bandeira do país e posição. Toque numa carta para ampliar e arraste o dedo (ou o mouse) sobre ela para ver o relevo, o reflexo e o jogador mexendo à frente da moldura (nas Lendárias, Diamante e Vintage completas, ele sai da moldura); ao soltar, ela volta ao lugar.'],['.cdHead','🪙 Moedas e coleção','Suas moedas e quantas cartas você já completou em cada raridade. Moedas vêm de tudo: palpites certos, ranking do dia e da semana nos grupos, jogos assistidos, níveis, emblemas, primeiras vezes e missões. Em Regras você vê o extrato.'],['.cdDaily','🎁 Caixas diárias','Grátis, 4 por dia (o número mostra quantas restam hoje): 6 partes de cartas cada, com pelo menos 1 Rara ou melhor. Não acumulam: renovam à meia-noite. As caixas extras de prêmios aparecem aqui também. "Abrir todas" abre tudo de uma vez, com um resumo.'],['.cdShop','🛒 Loja','Troque moedas por caixas comum, rara, lendária, 🏆 Vintage (só jogadores aposentados) ou 💠 Diamante (só Épica, Lendária, Diamante e Vintage). Cada caixa garante partes do próprio tipo (2 Comuns, 2 Raras, 1 Lendária, todas Vintage, 1 Diamante). As chances e a garantia de cada uma estão em Regras. "Várias…" compra e abre várias de uma vez: escolha a quantidade ou toque em Máx. (o que o saldo paga) e veja o custo total antes.'],['.cdMis','🎯 Missões','5 por dia. Toque em "A fazer" para ir direto à tela da missão; quando cumprir, volte e toque em Resgatar.'],['.cdAlbH','🃏 Álbum','Todas as suas cartas. As partes que faltam ficam cobertas; filtre por raridade, time ou situação.']],
- v_batalha:[['.btTabs','🧭 Partes da Batalha','📜 Guia (regras), 🏟️ Salas (criar, entrar com código e salas públicas), 🃏 Cartas (seu baralho, 14 por página, na ordem que quiser), 🕘 Últimas (3 últimas partidas e revanche) e 🏆 Tabela (sua semana e o Top 10).'],['.pgBar','📄 Páginas de cartas','14 cartas por página. Use ‹ › ou deslize para o lado no celular; em Ordem escolha mais fortes, mais fracas, raridade, nome ou time.'],['#btTop','⭐ Sua semana e seu rank','Pontos de batalha da semana (domingo a sábado): 10 por adversário que ficou atrás de você + 5 por partida. O rank (Calouro a Hall da Fama) soma todas as semanas.'],['#btRooms','🏟️ Salas','Crie uma sala pública (aparece para os amigos) ou privada (só com o link ou o código). De 2 a 4 jogadores; todos marcam Pronto e o anfitrião toca em Jogar.'],['#btDeck','🃏 Meu baralho','De 5 a 14 cartas completas, com 2 Lendárias, 3 Épicas, 4 Raras e 5 Comuns em 14 (proporcional com menos). Filtre por raridade, time e força (PTS + REB + AST).'],['#btRank','🏆 Top 10 da semana','Vitórias, derrotas e pontos só desta semana (domingo a sábado). Quando a semana fecha, o top 3 ganha moedas.'],['.btRules','🚪 Sair da partida','Sair no meio pede confirmação. O anfitrião que sai encerra a partida para todos; um jogador que sai deixa os outros seguirem. Quem sai leva derrota com 0 pontos, sem XP, emblemas e prêmios, e espera 3 minutos.'],['#btLast','🕘 Últimas batalhas','Suas 3 últimas partidas, com quem jogou, colocação, pontos e data. 🔁 Revanche cria uma sala nova e chama as mesmas pessoas: elas recebem um aviso no app para Aceitar ou Recusar.'],['.btRules','🔊 Som da partida','Na mesa toca um beat de hip-hop, as cartas fazem barulho e os jogadores falam frases de resenha com balão e voz (escolha a sua entre 10 vozes, 5 femininas e 5 masculinas, em Conta › Som). Toque em 🔊 no canto de cima para silenciar a Batalha.'],['.btRules','🪙 Apostas','Cada um tem 5 fichas por partida. Em cada rodada aposte de 0 a 3 junto com a carta: se vencer a rodada, soma as fichas aos pontos; se perder, perde as fichas.'],['.btRn','🃏 Cartas da partida','Na sala, o anfitrião escolhe com quantas cartas cada um joga (5 a 14). Todos usam a mesma distribuição de raridades e os baralhos de quem já está pronto se ajustam sozinhos.']],
+ v_batalha:[['.btTabs','🧭 Partes da Batalha','📜 Guia (regras), 🏟️ Salas (criar, entrar com código e salas públicas), 🃏 Cartas (seu baralho, 14 por página, na ordem que quiser), 🕘 Últimas (3 últimas partidas e revanche) e 🏆 Tabela (sua semana e o Top 10).'],['.pgBar','📄 Páginas de cartas','14 cartas por página. Use ‹ › ou deslize para o lado no celular; em Ordem escolha mais fortes, mais fracas, raridade, nome ou time.'],['#btTop','⭐ Sua semana e seu rank','Pontos de batalha da semana (domingo a sábado): 10 por adversário que ficou atrás de você + 5 por partida. O rank (Calouro a Hall da Fama) soma todas as semanas.'],['#btRooms','🏟️ Salas','Crie uma sala pública (aparece para os amigos) ou privada (só com o link ou o código). De 2 a 4 jogadores; todos marcam Pronto e o anfitrião toca em Jogar.'],['#btDeck','🃏 Meu baralho','De 5 a 14 cartas completas, com 2 Lendárias, 3 Épicas, 4 Raras e 5 Comuns em 14 (proporcional com menos). Filtre por raridade, time e força (PTS + REB + AST).'],['#btRank','🏆 Top 10 da semana','Vitórias, derrotas e pontos só desta semana (domingo a sábado). Quando a semana fecha, o top 3 ganha moedas.'],['.btRules','🚪 Sair da partida','Sair no meio pede confirmação. O anfitrião que sai encerra a partida para todos; um jogador que sai deixa os outros seguirem. Quem sai leva derrota com 0 pontos, sem XP, emblemas e prêmios, e espera 3 minutos.'],['#btLast','🕘 Últimas batalhas','Suas 3 últimas partidas, com quem jogou, colocação, pontos e data. 🔁 Revanche cria uma sala nova e chama as mesmas pessoas: elas recebem um aviso no app para Aceitar ou Recusar.'],['.btRules','🔊 Som da partida','Na mesa toca um beat de hip-hop, as cartas fazem barulho e os jogadores falam frases de resenha com balão e voz (escolha a sua entre 10 vozes de timbres diferentes, 5 femininas e 5 masculinas, em Conta › Som). Toque em 🔊 no canto de cima para silenciar a Batalha.'],['.btRules','🪙 Apostas','Cada um tem 5 fichas por partida. Em cada rodada aposte de 0 a 3 junto com a carta: se vencer a rodada, soma as fichas aos pontos; se perder, perde as fichas.'],['.btRn','🃏 Cartas da partida','Na sala, o anfitrião escolhe com quantas cartas cada um joga (5 a 14). Todos usam a mesma distribuição de raridades e os baralhos de quem já está pronto se ajustam sozinhos.']],
  v_comp:[['.cmpMode','📅 Tipo de comparação','Comparação da temporada (médias por jogo de uma temporada) ou Σ Pontos totais (tudo o que cada um fez na carreira).'],['.cmpAll','🏛️ Todos os jogadores existentes?','Só em Pontos totais. Sim: a lista do time traz todos que já jogaram pela franquia desde 1946-47, com uma busca pelo nome no topo da lista. Não: só o elenco atual. Cada lenda comparada conta para o emblema 🏛️ Arqueólogo.'],['.cmpF','⚖️ Escolha os jogadores','Para cada lado, o time, o jogador e a temporada: Temporada X para o jogador 1 e Temporada Y para o jogador 2. Dá para comparar anos diferentes, como um novato hoje contra um astro no ano de estreia. Cada temporada passada vista conta para o emblema 📜 Historiador.'],['#cmpCards','🃏 Cartas','Cada jogador vira uma carta colecionável nas cores do time dele.'],['#cmpTab','📊 Comparativo','Números de cada um e barras com a fatia de cada jogador. Quem vence mais estatísticas ganha a 👑 coroa na carta. Cada jogador novo comparado conta para o emblema 🔎 Olheiro.']],
  m_ct:[['#ctNav','⚙️ Sua conta','Visual (claro, escuro ou automático e os efeitos de datas comemorativas), 🔊 Som (volume geral, de cada som e a voz do seu jogador, entre 10), 👥 Amigos (quem está online, perfil e Chamar para jogar), Avisos, Emblemas (cada um com até 8 níveis, mais o Colecionador de emblemas), Níveis e itens e Ajuda, onde você liga ou desliga estas dicas.']],
  m_me:[['#pname','✍️ Nome na camisa','Até 12 letras.'],['#wheel','🔢 Número','A roleta mostra só os números disponíveis no seu time. Trocou? Ele faz joinha.'],['#faces','😊 Rosto','10 expressões, cada uma com a sua reação: feliz pula, triste abaixa a cabeça, bravo cruza os braços, determinado bate bola…'],['#sw','🎨 Tom de pele','Escolha um dos 6 tons.'],['#shoeW','👟 Tênis','Arraste para escolher. No 🎲 Aleatório diário ele troca de tênis todo dia, sem repetir o do dia anterior.'],['#ballW','🏀 Bola','Com uma bola escolhida, o jogador segura e usa a bola nas reações e na comemoração.'],['#rndBtn','🎲 Aleatório','Sorteia tudo de uma vez.'],['#hcats','💇 Penteado','Escolha o cabelo. A cor fica na roleta ao lado do número.'],['#sndLink','🔊 Som e voz','Abre Conta › Som: volumes e a voz (entre 10) que fala as frases do seu jogador na Batalha de Cartas, com ▶️ para ouvir antes. Os outros jogadores ouvem a sua voz.']],
@@ -5916,6 +5992,10 @@ function btRankChip(u){const s=btStats(u);return '<span class="btrk">⭐ '+esc(s
 // escolher carta: 1º toque/clique levanta, 2º joga. O pointerup resolve mesmo se a mesa for redesenhada entre apertar e soltar o botão do mouse.
 function btPick(j){if(BT.sel===j){if(Date.now()-(BT.selT||0)>300)btPlay(j);return}BT.sel=j;BT.selT=Date.now();btRender(true)}
 $('#v-batalha').addEventListener('click',e=>{const b=e.target.closest('[data-btt]');if(!b)return;BT.tab=b.dataset.btt;btRender(true);expHit('a_bttab');const n=document.querySelector('.btTabs');if(n&&n.getBoundingClientRect().top<0)n.scrollIntoView({block:'start'})});
+// mede o leque de verdade e ajusta a escala da mão ampliada para nenhuma carta sair da mesa (nem pelos lados, nem por cima)
+function btZfit(){try{const h=document.querySelector('#btArena .btH2.zIn');if(!h)return;const st=document.querySelector('#btArena .btStage').getBoundingClientRect(),sc=parseFloat(getComputedStyle(h).scale)||1,hr=h.getBoundingClientRect(),ox=hr.left+hr.width/2,oy=hr.bottom;let L=1e9,R=-1e9,T=1e9,Bm=-1e9;
+  h.querySelectorAll('.btHc').forEach(b=>{const r=b.getBoundingClientRect();L=Math.min(L,r.left);R=Math.max(R,r.right);T=Math.min(T,r.top);Bm=Math.max(Bm,r.bottom)});if(R<=L)return;const zy0=parseFloat(getComputedStyle(h).translate.split(' ')[1])||0,l0=ox+(L-ox)/sc,r0=ox+(R-ox)/sc,t0=oy+(T-zy0-oy)/sc,b0=oy+(Bm-zy0-oy)/sc,top=st.top+st.height*.1,bot=st.bottom-4;
+  const zs=Math.max(1,Math.min(2,(ox-st.left-6)/Math.max(1,ox-l0),(st.right-6-ox)/Math.max(1,r0-ox),(bot-top)/Math.max(1,b0-t0))),zy=Math.max(0,Math.min(oy+(b0-oy)*zs-bot,(oy+(t0-oy)*zs)-top));h.style.setProperty('--zs',zs.toFixed(3));h.style.setProperty('--zy',(-zy).toFixed(1)+'px');BT.zsF=+zs.toFixed(3);BT.zyF=-zy;BT.zsK=BT.zk}catch(e){}}
 function btRender(force){
   const root=$('#v-batalha');if(!root||!root.classList.contains('on'))return;
   if(!force&&BT.pd&&(BT.pd.mv||Date.now()-BT.pd.t<900))return;
@@ -5930,6 +6010,7 @@ function btRender(force){
     else{sig='h'+JSON.stringify([ok,btPublic().map(r=>r.rid+r.n),BT.deckOpen,BT.f,btDeck(),Object.values(btHist()).map(x=>Object.keys(x).length),(btMe()||{}).gone,BT.pend,btBusy(),btCdLeft()>0]);if(!force&&sig===BT.sig)return;h=btHomeHTML(ok)}
   }catch(e){h='<div class="card btMsg"><b>Algo deu errado na Batalha.</b><p class="note">'+esc(String(e&&e.message||e))+'</p><button type="button" class="bfbtn" data-bt="leave">Voltar</button></div>';sig='err'}
   BT.sig=sig;const sy=window.scrollY,inG=sig[0]==='g'&&h.indexOf('id="btArena"')>=0,fr={};if(inG)root.querySelectorAll('.btFanH .btHc').forEach(b=>fr[b.dataset.i]=b.getBoundingClientRect().left);root.innerHTML=inG?h:'<div class="h2"><h2>⚔️ Batalha de Cartas</h2><span>online · 2 a 4 jogadores</span></div>'+h;
+  if(inG)btZfit();
   if(inG&&Object.keys(fr).length&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const L=[];root.querySelectorAll('.btFanH .btHc').forEach(b=>{const o=fr[b.dataset.i];if(o==null)return;const dx=o-b.getBoundingClientRect().left;if(Math.abs(dx)>2){b.classList.add('flip');b.style.translate=dx.toFixed(1)+'px 0';L.push(b)}});if(L.length){root.offsetWidth;L.forEach(b=>{b.classList.remove('flip');b.style.transition='translate .42s cubic-bezier(.2,.8,.2,1),transform .18s,scale .18s';b.style.translate='';setTimeout(()=>{b.style.transition=''},460)})}}
   try{btAudio(inG)}catch(e){}
   if(inG)document.body.classList.add('btPlay');else if(document.body.classList.contains('btPlay')){document.body.classList.remove('btPlay');btFullExit();setTimeout(()=>{try{root.scrollIntoView({block:'start'})}catch(e){}},60)}
@@ -6064,9 +6145,10 @@ function btTableHTML(c,g){
   if((m>0)!==(BT.hm>0)){BT.hT=Date.now();BT.hDir=m>0?'in':'out'}BT.hm=m;
   const hel=(Date.now()-(BT.hT||0))/1000,han=BT.hT&&hel<.55?BT.hDir:'',hdl=';animation-delay:-'+hel.toFixed(2)+'s';
   if(!m&&han==='out'&&BT.hLast)h+='<div class="btH2 hOut" aria-hidden="true" style="--cw:'+BT.hLast.cw+'px;bottom:'+hb2+'px'+hdl+'">'+BT.hLast.hds+'</div>';
-  let zc='',zd='';{const zk=c.rid+':'+s.i,now=Date.now();if(myTurn&&inHand&&m){if(BT.zk!==zk){BT.zk=zk;BT.zT=now;BT.zO=0}zc=' zIn';zd=';animation-delay:-'+((now-BT.zT)/1000).toFixed(2)+'s'}
+  /* escala da mão na sua vez: até 2x, mas sem cortar nenhuma carta (largura do leque + giro das pontas e altura da mesa) */const zs=BT.zsK===c.rid+':'+s.i&&BT.zsF?BT.zsF:Math.max(1,Math.min(2,(SW*.94)/(fw+cw*.55),(SW*9/16*.86-hb2-cw*.3)/(cw*1.38)));
+  let zc='',zd='';{const zk=c.rid+':'+s.i,now=Date.now();if(D.rev&&m){zc=' rv';zd=';animation-delay:-'+el.toFixed(2)+'s'}else if(myTurn&&inHand&&m){if(BT.zk!==zk){BT.zk=zk;BT.zT=now;BT.zO=0}zc=' zIn';zd=';animation-delay:-'+((now-BT.zT)/1000).toFixed(2)+'s'}
     else if(BT.zk===zk&&m){if(!BT.zO)BT.zO=now;if(now-BT.zO<650){zc=' zOut';zd=';animation-delay:-'+((now-BT.zO)/1000).toFixed(2)+'s'}}}
-  h+='<div class="btH2'+(myTurn?' turn':'')+(m&&han==='in'?' hIn':'')+zc+'" style="--cw:'+cw+'px;bottom:'+hb2+'px'+(m&&han==='in'?hdl:zd)+'">';
+  h+='<div class="btH2'+(myTurn?' turn':'')+(m&&han==='in'?' hIn':'')+zc+'" style="--cw:'+cw+'px;--zs:'+zs.toFixed(3)+';bottom:'+hb2+'px'+(m&&han==='in'?hdl:zd)+'">';
   if(m){const hds='<div class="btHands2">'+['L','R'].map(x=>{const st='width:'+hw+'px;bottom:'+hb+'px;'+(x==='L'?'left:'+hx:'right:'+hxr)+'px';return '<i class="bhd bhd'+x+'" style="'+st+'" aria-hidden="true"></i><i class="bhd bhd'+x+'f" style="'+st+'" aria-hidden="true"></i>'}).join('')+'</div>';BT.hLast={cw,hds};h+=hds}
   h+='<div class="btFanH">'+H.map((j,k)=>{const a=(k-(m-1)/2)*(m>8?4:6),y=Math.abs(k-(m-1)/2)*(m>8?2:3);
     return '<button type="button" class="btHc'+(BT.sel===j?' sel':'')+'" data-bt="pick" data-i="'+j+'"'+(myTurn&&inHand?'':' disabled')+' style="margin-left:'+(k?ov:0)+'px;transform:translateY('+(BT.sel===j?-Math.round(cw*.3):y)+'px) rotate('+(BT.sel===j?a*.4:a)+'deg);z-index:'+(BT.sel===j?40:k+1)+'" aria-label="'+esc(dk[BF.uid][j].nm)+'">'+btMini(dk[BF.uid][j])+'</button>'}).join('')+'</div></div>';
@@ -6086,6 +6168,7 @@ function btSayRound(c,D,s,ord,el){BT.vix=c.seats;BT.vmap=btVozMap(c.seats);const
 function btSayEnd(c,g){BT.vix=c.seats;BT.vmap=btVozMap(c.seats);const k='e:'+c.rid;if(BT.said[k]||!g||!g.order||g.order.length<2)return;BT.said[k]=1;if(!(BT.last&&BT.last.c.rid===c.rid&&Date.now()-BT.last.at<20000))return;const O=g.order.filter(u=>!((c.room.out||{})[u]!=null));if(!O.length)return;
   const H=x=>btHash(c.room.seed+':fim:'+x);btSay(O[0],'gwin',{h:H('g')});if(O.length>1&&H('p')<.8)btSay(O.slice(1)[Math.floor(H('s')*(O.length-1))%(O.length-1)],'glose',{h:H('l')})}
 // tela cheia + paisagem (quando o aparelho deixa); no iPhone fica o aviso para virar
+document.addEventListener('fullscreenchange',()=>{[80,320,700].forEach(t=>setTimeout(()=>{try{BT.wh='';btRender(true)}catch(e){}},t))});
 function btFull(){try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen){const p=d.requestFullscreen({navigationUI:'hide'});if(p&&p.then)p.then(()=>{try{const q=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');if(q&&q.catch)q.catch(()=>{})}catch(e){}btRender(true)}).catch(()=>{})}else{const q=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');if(q&&q.catch)q.catch(()=>{})}}catch(e){}}
 function btFullExit(){try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}catch(e){}}
 function btResHTML(c,g){try{btSayEnd(c,g)}catch(e){}const n=c.seats.length,O=g.order||[],rs=c.room&&c.room.res||{},ab=u=>(c.room&&c.room.out&&c.room.out[u]!=null)||(rs.end==='host'&&u===c.host);
