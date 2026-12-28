@@ -2,6 +2,16 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.28.11
+
+**🎲 Dado de Poderes e desempate na rodada final da Batalha**
+- **Dado de Poderes:** na última rodada e em cada morte súbita, cada jogador rola um dado de 6 faces antes de escolher a carta (com as imagens enviadas): 🔄 Troca de Garrafão (troca o atributo disputado pelo melhor da carta; na última rodada, o mais fraco vira o mais forte), 🛡️ Bloqueio (corta pela metade o atributo do adversário com mais pontos; no empate, o próximo da mesa), ➕ +2 Pontos, 🏀 Enterrada (+4 e imune a Bloqueio), 🪙 Dobra de Fichas (fichas valem 2× no desempate e no prêmio: vencer a última rodada dá 2 + o dobro das fichas apostadas) e 🔥 Bola de 3 (×1,5, arredondado para cima). Ordem: Troca → Bloqueio → bônus → comparação. A face sai da semente da sala, igual em todos os aparelhos e para os robôs.
+- **Como rolar:** no celular, chacoalhe (com vibração; no iPhone toque antes em 📳 Ativar chacoalhar); no computador, arraste o dado com o mouse — ele gira com o movimento — e solte; ou toque em Rolar dado. Se não rolar, ele rola sozinho. Som de dado chacoalhando acompanhando o movimento e som de queda com quiques (segue Conta › Som). Essas rodadas têm 9 s a mais e a carta só sai depois de rolar.
+- **Na mesa:** o poder aparece na placa de cada jogador (o seu logo depois de rolar; o dos outros, inclusive robôs, na revelação, com o dado girando) e um quadro mostra o poder, o alvo do Bloqueio e os valores finais de cada um. O resultado da partida resume os dados e o motivo de cada desempate.
+- **Desempate:** na última rodada e na morte súbita vale 1º o valor final com o poder, 2º as fichas apostadas (Dobra 2×), 3º as fichas que sobraram, 4º a soma dos outros atributos da carta e 5º morte súbita com o dado rolado de novo sozinho. No placar final, empate em pontos desempata por fichas apostadas na partida, fichas que sobraram e força do baralho; só depois vêm as rodadas de morte súbita.
+- Guia, Regras, Conta › Ajuda e Explorador (nova conquista "Rolar o Dado de Poderes") atualizados.
+- **Progressão:** nada do que já foi ganho muda. Recompensa de atualização de 100 moedas (mudança pequena de regra) e uma conquista nova no Explorador (o topo do emblema continua em 68).
+
 ## 2026.12.28.10
 
 **Batalha não trava mais em "Esperando os baralhos se ajustarem"**
