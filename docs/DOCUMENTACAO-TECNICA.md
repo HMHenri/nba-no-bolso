@@ -572,3 +572,7 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 - Robôs: `tbDeck(n,rr)`; `tbAdd` grava `rr`; reajuste no `btTick` quando muda tamanho ou raridade. `btStart` exige `rr` igual para todos (sem exceção para robôs) e filtra `x.r===RR` no `room.dk`.
 - Placa `.btPlate`: `.bav` com 2,6cqw (mín. 20 px) e `svg` 100%; nível `.bav i` no canto inferior esquerdo, fora do rosto; `gap` .9cqw.
 
+### Ajustes de 2026.12.28.10 — começo da Batalha sem trava
+- `btRoomN(c)` limita o tamanho ao que existe na raridade da sala (`btRarAvail(rr)`: Lendária = Lendárias do catálogo, Diamante = `diaPool`, Vintage = `vinPool`); o seletor `[data-btf=rn]` só mostra até esse limite, com nota.
+- `btStart`: não exige mais `dk.length===RN` nem `rr` igual. Prepara cada baralho (raridade da sala, 1 Diamante fora das salas de Diamante), recusa com o nome de quem tiver < 5 e começa com `N = min(RN, menores baralhos)`; grava `room.n = N`.
+

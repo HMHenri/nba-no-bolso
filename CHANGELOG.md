@@ -2,6 +2,13 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.28.10
+
+**Batalha não trava mais em "Esperando os baralhos se ajustarem"**
+- **Causa:** o anfitrião só conseguia começar quando todos os baralhos tinham exatamente o tamanho escolhido. Numa sala só de Lendárias com 14 cartas isso nunca acontecia (só existem 11 Lendárias na liga), e um baralho com uma carta a menos (por exemplo, de um aparelho ainda com o app antigo) também prendia a sala para sempre.
+- **Agora:** numa sala de uma raridade só, o número de cartas por jogador vai no máximo até quantas cartas dessa raridade existem (Lendária: até 11), e a sala avisa isso. Ao tocar em Jogar, cada baralho é conferido pela raridade da sala e a partida começa com o tamanho que todos conseguiram montar (mínimo 5), com um aviso se for menor que o escolhido. Se alguém ainda não tiver um baralho válido, o aviso diz quem é e pede para tocar em Pronto de novo ou atualizar o app.
+- Progressão e economia sem mudança.
+
 ## 2026.12.28.9
 
 **Raridade da sala travada de verdade e placa do jogador na mesa sem sobreposição**

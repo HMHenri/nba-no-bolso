@@ -5226,7 +5226,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.28.9';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.28.10';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // Versão nova: limpa caches antigos sozinho (sem sair da conta nem apagar dados) e, ao voltar para o app, confere se há versão publicada mais nova.
 async function cacheClear(){try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
   try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}}catch(e){}}
@@ -5981,7 +5981,9 @@ function btNew(pub){if(btOk()||btCdChk())return;if(btBusy()){toast('⚔️ Sua p
   const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let rid='';for(let i=0;i<6;i++)rid+=A[Math.floor(Math.random()*A.length)];
   btSave({rid,j:Date.now(),room:{pub:pub?1:0,st:'lobby',seats:[],seed:0,t:0,dk:[],n:btDeck().n,rar:btRarSel()}});BT.sel=-1;if(btRarSel()>=0)expHit('a_btrar')}
 // cartas por jogador na sala (o anfitrião escolhe, de 5 a 14; salas antigas: 14)
-const btRoomN=c=>Math.max(5,Math.min(14,+((c&&c.room)||{}).n||14));
+const btRoomN=c=>{let n=Math.max(5,Math.min(14,+((c&&c.room)||{}).n||14));const rr=btRoomR(c);if(rr!=null)n=Math.max(5,Math.min(n,btRarAvail(rr)));return n};
+// quantas cartas dessa raridade existem para montar o baralho (as suas + as emprestadas saem daqui); a sala nunca pede mais que isso
+let BTAV={k:null,v:{}};function btRarAvail(rr){let P;try{P=cardPool()}catch(e){return 14}if(BTAV.k!==P){BTAV={k:P,v:{}}}if(BTAV.v[rr]!=null)return BTAV.v[rr];let n=14;try{n=rr===4?diaPool().length:rr===5?(vinPool().length||14):P.filter(x=>x.r===rr).length}catch(e){}if(rr!==5||vinPool().length)BTAV.v[rr]=n;return n}
 // raridade da sala (2026.12.28.8): -1/sem valor = todas; 0 Comum, 1 Rara, 2 Épica, 3 Lendária, 4 Diamante, 5 Vintage
 const btRoomR=c=>{const v=((c&&c.room)||{}).rar;return v==null||v===''||+v<0||+v>5?null:+v};
 const BT_RARN=['Comum','Rara','Épica','Lendária','💎 Diamante','🏆 Vintage'];
@@ -6022,8 +6024,14 @@ function btReady(){const me=btMe()||{};if(me.rd){btUp({rd:0,dk:[]});return}if(bt
   const c=btCtx(),rr=c&&c.room?btRoomR(c):null,dk=btSnap(c&&c.room?btRoomN(c):0,rr);if(dk.length<5){toast('Não deu para montar o baralho.','#c92a2a');return}BT.rsn=c?c.rid+':'+btRoomN(c)+':'+rr:'';btUp({rd:1,dk,rr:rr==null?-1:rr});expHit('a_btdeck')}
 function btStart(){const c=btCtx();if(!c||!c.isHost||c.room.st!=='lobby')return;btFull();const S=c.seats.slice(0,BT_MAX);
   if(S.length<2||!S.every(u=>btB(u).rd&&(btB(u).dk||[]).length>=5)){toast('Precisa de 2 a 4 jogadores, todos prontos.','#e8590c');return}
-  const RN=btRoomN(c),RR=btRoomR(c),RRv=RR==null?-1:RR;if(!S.every(u=>(btB(u).dk||[]).length===RN&&(btB(u).rr==null?-1:btB(u).rr)===RRv)){toast('Esperando os baralhos se ajustarem a '+RN+' cartas…','#e8590c');return}
-  btUp({mv:[],be:[],au:[],room:Object.assign({},c.room,{st:'play',seats:S,seed:Math.floor(Math.random()*2147483647)+1,t:Date.now(),dk:S.map(u=>{let nd=0;return {u,c:(btB(u).dk||[]).slice(0,RN).map(x=>{const pe=btPool()[x.key],D=isDia(x.key),v=pe?(D?diaS(pe.p.n,pe.p):pe.p):null;return Object.assign({},x,{r:D?4:isVin(x.key)?5:Math.min(3,+x.r||0)},v?{p:+v.ppg||0,b:+v.rpg||0,a:+v.apg||0}:{})}).filter(x=>(RR==null||x.r===RR)&&(x.r!==4||RR===4||!nd++))}})})})}
+  const RN=btRoomN(c),RR=btRoomR(c);
+  // 2026.12.28.10: antes, se um baralho não chegava ao tamanho pedido (ex.: sala só de Lendárias com 14 cartas, mas só existem 11), o anfitrião ficava preso em "Esperando os baralhos se ajustarem"
+  const prep=u=>{let nd=0;return (btB(u).dk||[]).map(x=>{const pe=btPool()[x.key],D=isDia(x.key),v=pe?(D?diaS(pe.p.n,pe.p):pe.p):null;return Object.assign({},x,{r:D?4:isVin(x.key)?5:Math.min(3,+x.r||0)},v?{p:+v.ppg||0,b:+v.rpg||0,a:+v.apg||0}:{})}).filter(x=>(RR==null||x.r===RR)&&(x.r!==4||RR===4||!nd++))};
+  const DK=S.map(u=>({u,c:prep(u)})),bad=DK.filter(x=>x.c.length<5);
+  if(bad.length){toast(esc(bad.map(x=>btNick(x.u)).join(', '))+(bad.length>1?' ainda não têm':' ainda não tem')+' um baralho '+(RR==null?'pronto':'só de '+BT_RARN[RR])+'. Peça para tocar em Pronto de novo (se não resolver, atualizar o app em Conta › 🔄 Atualizar app).','#e8590c',{ms:5000});return}
+  const N=Math.min(RN,...DK.map(x=>x.c.length));DK.forEach(x=>{x.c=x.c.slice(0,N)});
+  if(N<RN)toast('⚔️ Partida com '+N+' cartas por jogador (o máximo que todos conseguiram montar).','#1971c2',{ms:3500});
+  btUp({mv:[],be:[],au:[],room:Object.assign({},c.room,{st:'play',seats:S,seed:Math.floor(Math.random()*2147483647)+1,t:Date.now(),n:N,dk:DK})})}
 function btPlay(idx){const c=btCtx();if(!c||c.gone||(btMe()||{}).gone)return;const g=btGame(c),s=g.cur;if(!s||!s.miss.includes(BF.uid))return;
   try{sfx('throw')}catch(e){}const me=btMe(),mv=(me.mv||[]).slice(),be=(me.be||[]).slice();while(mv.length<s.i)mv.push(-1);while(be.length<s.i)be.push(0);mv[s.i]=idx;
   be[s.i]=s.kind==='tie'?0:Math.max(0,Math.min(BT_BMAX,(g.stock||{})[BF.uid]==null?BT_CH:g.stock[BF.uid],BT.betK===c.rid+':'+s.i?+BT.bet||0:0));BT.sel=-1;btUp({mv,be});try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}}
@@ -6157,7 +6165,7 @@ function btRoomHTML(c){
     return '<div class="btSeat'+(b.rd?' rd':'')+(u===BF.uid?' me':'')+'">'+btAv(u,40)+'<span><b>'+(u===c.host?'👑 ':'')+esc(btNick(u))+'</b><small>⭐ '+esc(btStats(u).nm)+'</small><small class="btRd">'+(b.rd?'✅ Pronto':'⏳ Montando o baralho')+'</small></span></div>'}).join('')+'</div>';
   if(Array.isArray(c.room.inv)&&c.room.inv.length)h+='<p class="btInvL">'+(c.room.rv?'🔁 Revanche · chamados: ':'⚔️ Chamados: ')+c.room.inv.map(u=>{const b=btB(u),inR=S.includes(u);return '<span>'+esc(btNick(u))+' '+(inR?(b.rd?'✅ pronto':'⏳ entrou'):b.dec===c.rid?'❌ recusou':'📨 aguardando')+'</span>'}).join('')+'</p>';
   {const rr=btRoomR(c);h+='<div class="btRn">'+(c.isHost?'<label>🎴 Raridade da partida <select data-btf="rr" aria-label="Raridade das cartas desta partida"><option value="">Todas as raridades</option>'+BT_RARN.map((x,i)=>'<option value="'+i+'"'+(rr===i?' selected':'')+'>Só '+x+'</option>').join('')+'</select></label>':'<p>🎴 '+(rr==null?'Todas as raridades':'Só cartas <b>'+BT_RARN[rr]+'</b>')+'</p>')+(rr!=null?'<p class="note">Cada um joga só com cartas '+BT_RARN[rr]+': primeiro as suas completas dessa raridade (as mais fortes) e, se faltar, emprestadas 🔁 da mesma raridade. Para entrar continua valendo ter pelo menos 5 cartas completas.</p>':'')+'</div>'}
-  {const n=btRoomN(c);h+='<div class="btRn">'+(c.isHost?'<label>🃏 Cartas por jogador <select data-btf="rn" aria-label="Cartas por jogador nesta partida">'+[5,6,7,8,9,10,11,12,13,14].map(v=>'<option value="'+v+'"'+(v===n?' selected':'')+'>'+v+'</option>').join('')+'</select></label>':'<p>🃏 Partida com <b>'+n+'</b> cartas por jogador</p>')+'<p class="note">Todos com a mesma distribuição: '+btQtxt(n)+'.'+(c.isHost?' Os baralhos de quem já está pronto se ajustam sozinhos.':'')+'</p></div>'}
+  {const n=btRoomN(c),rrN=btRoomR(c),capN=rrN==null?14:Math.max(5,Math.min(14,btRarAvail(rrN)));h+='<div class="btRn">'+(rrN!=null&&capN<14?'<p class="note">Só existem '+capN+' cartas '+BT_RARN[rrN]+' na liga, então esta partida vai até '+capN+' cartas por jogador.</p>':'')+(c.isHost?'<label>🃏 Cartas por jogador <select data-btf="rn" aria-label="Cartas por jogador nesta partida">'+[5,6,7,8,9,10,11,12,13,14].filter(v=>v<=capN).map(v=>'<option value="'+v+'"'+(v===n?' selected':'')+'>'+v+'</option>').join('')+'</select></label>':'<p>🃏 Partida com <b>'+n+'</b> cartas por jogador</p>')+'<p class="note">Todos com a mesma distribuição: '+btQtxt(n)+'.'+(c.isHost?' Os baralhos de quem já está pronto se ajustam sozinhos.':'')+'</p></div>'}
   const dk=me.rd?(me.dk||[]):null;
   h+='<div class="btMe">'+(dk?'<p><b>Seu baralho ('+dk.length+'):</b> '+[4,5,3,2,1,0].map(r=>{const n=dk.filter(x=>x.r===r).length;return n?'<span class="btq" style="--rc:'+RAR[r][3]+'">'+RAR[r][1]+' '+n+'</span>':''}).join('')+(dk.some(x=>x.bor)?' <span class="btq">🔁 '+dk.filter(x=>x.bor).length+' emprestada(s)</span>':'')+'</p>':'<p class="note">Confira o seu baralho abaixo e toque em "Estou pronto".</p>')+
    '<div class="bfbtns"><button type="button" class="bfbtn'+(me.rd?'':' pri')+'" data-bt="ready">'+(me.rd?'↩️ Não estou pronto':'✅ Estou pronto')+'</button>'+(c.isHost?'<button type="button" class="bfbtn pri" data-bt="start"'+(all?'':' disabled')+'>▶️ Jogar</button>':'')+(window.TESTMODE&&c.isHost?'<button type="button" class="bfbtn" data-bt="bot"'+(S.length>=BT_MAX?' disabled':'')+'>🤖 Adicionar bot</button>'+(S.some(u=>tbIds().includes(u))?'<button type="button" class="bfbtn" data-bt="nobot">Tirar os bots</button>':''):'')+'<button type="button" class="bfbtn" data-bt="leave">'+(c.isHost?'Fechar a sala':'Sair da sala')+'</button></div>'+
