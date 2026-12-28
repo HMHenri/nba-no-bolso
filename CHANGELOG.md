@@ -2,6 +2,22 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.28.8
+
+**Som no computador, avatares, mesa na Web, falas sem repetição, raridade da sala, em chamas, alerta dos 7 s, mesa por rank, topo, Cartas em 3 partes, menus e deslizar entre telas**
+- **Som no PC:** "Som da torcida: Desligado" (Meu jogador) calava o app inteiro, inclusive beat, cartas e falas da Batalha — era a causa de não sair som no computador. Agora ele cala só a torcida (o resto segue Conta › Som). O áudio também é desbloqueado no 1º clique ou tecla e, se o navegador ainda estiver suspenso, os sons esperam ele voltar em vez de sumir.
+- **Avatar em Conta › Amigos:** um estilo da lista esticava o avatar e jogava o nome para o lado; corrigido. Auditoria dos avatares (topo, Amigos, perfil, Basketball Friends, sala e tabela da Batalha): tamanho e recorte certos em 390 px e 1280 px.
+- **Batalha no computador:** o botão de tela cheia ⛶ ficava em cima do 🔊; foi para o lado. A mão ampliada vai até 1,45x em telas largas (2x no celular) e não cobre mais as placas dos adversários; o aviso "Revelando as cartas…" fica acima das cartas em destaque.
+- **Falas:** +72 frases novas (34 de vitória, 34 de derrota e 32 de empate, última rodada, campeão e vice) e cada partida embaralha a ordem pela semente da sala: a mesma frase não se repete na partida e todos ouvem a mesma. Vozes com timbres mais distantes: além de motores diferentes, cada voz agora tem formantes e equalização próprios (Bia mais jovem, Iara e Zé mais graves, Luana mais brilhante, Rafa de narrador, Tião bem grave, Bento encorpado, Cida mais quente).
+- **Raridade da sala:** ao criar a sala, escolha Todas as raridades ou só uma (Comum, Rara, Épica, Lendária, 💎 Diamante ou 🏆 Vintage); o anfitrião pode trocar na sala. Cada um joga com as suas completas dessa raridade e, se faltar, emprestadas da mesma raridade. Continua valendo ter pelo menos 5 cartas completas.
+- **🔥 Em chamas:** 2 rodadas vencidas seguidas acendem fogo nas cartas da sua mão e na carta jogada, e a placa mostra 🔥 com a sequência.
+- **Alerta dos 7 segundos:** na sua vez, aos 7 s toca um alerta e depois um tique por segundo (mais agudo nos 3 finais), no volume de efeitos de Conta › Som.
+- **Mesa por rank:** Calouro tem a mesa de sempre; Reserva madeira escura; Rotação azul; Sexto Homem verde; Titular prata; Capitão vermelha; All-Star roxa com estrelas; All-NBA dourada com luzes; MVP dourada com holofote; Hall da Fama preta e ouro com brilhos.
+- **Topo:** entraram 🔥 dias seguidos (palpites ou jogos assistidos) e ⚔️ batalhas ganhas.
+- **Cartas em 3 partes:** 📜 Regras, 🛒 Loja e Missões e 🃏 Cartas, com a barra presa no alto ao rolar.
+- **Menus:** topo e barra de baixo com cantos arredondados; a barra de baixo pode ser ocultada e mostrada pela alça ⌄/⌃ (fica guardado no aparelho). No celular, deslizar o dedo para o lado troca de tela (não vale sobre as páginas de cartas, listas que rolam de lado, campos e a mesa).
+- Guia, dicas e Ajuda atualizados. Primeiras vezes novas: raridade da sala, partes de Cartas, ocultar o menu e deslizar entre telas (+5 XP cada).
+
 ## 2026.12.28.7
 
 **Mão ampliada sem cortes, tela cheia preenchida, foco no centro, toque sem "Pesquisar no Google", vozes de timbres diferentes e visual padronizado**

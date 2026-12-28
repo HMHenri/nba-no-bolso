@@ -554,3 +554,16 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 - **App:** `vozPrev(i)` chama `sayStop()` e usa `vozPL(i)` (frase fixa); `vozWarm()` pré-carrega as 10 prévias (site) ou o arquivo único da voz escolhida (link do Claude) ao abrir Conta › Som; prévia espera 9 s pela gravação; URLs com `?v=<sig da voz>`; `btVoice` filtra a voz do aparelho por gênero (`vzSex` pelo nome) e devolve nada se não houver do mesmo gênero.
 - **Design:** bloco CSS do agente design-ux no fim do último `<style>` (`--txt` como apelido de `--ink`, `--ctlR`, `--elev`, `light-dark()`); exclui `#btArena` e as cartas.
 
+### Ajustes de 2026.12.28.8 — som no PC, avatares, mesa na Web, falas, raridade da sala, chamas, alerta, mesa por rank, topo, Cartas em partes, menus e deslizar
+- **Som:** `sndV(k)` só zera quando `!som` para `torc`. `acUnlock()` em pointerdown/touchstart/keydown/click (silêncio curto + `resume`); `visibilitychange` retoma. `sfx`/`beatOn`/`sayNext.go` esperam `resume()` se o contexto estiver suspenso.
+- **Avatar:** `.frR>span:not(.bav)` (antes `.frR span` esticava `.bav`); `.bav{flex:0 0 auto!important}`.
+- **Mesa no computador:** `.btFs` em `left:max(8.6cqw,70px)`; zoom da mão `min(SW>=900?1.45:2,…)` e `btZfit` com topo a 34% e margem lateral de 12% em telas ≥ 900 px; `.btMid.rv` (z 8, 67%).
+- **Falas:** `BT_FALAS` com 34/34/32/32/32/32; `btPerm(seed+tipo)` + `btLine(c,tipo,pos)` (posição = número da rodada; `last`/`gwin`/`glose` = 0); `btSay(...,{ix})`. Gerador: campo `color` (filtros ffmpeg depois de `aresample=24000`) entra na assinatura da voz.
+- **Raridade da sala:** `room.rar` (-1 = todas, 0–5), `btRoomR`, `BT_RARN`, `#btRar` (`nba-btrar`), `[data-btf=rr]` do anfitrião; `btSnap(n,rr)`; `bt.rr` gravado no Pronto e no reajuste (`BT.rsn` inclui a raridade); `btStart` exige `rr` igual e libera mais de 1 Diamante em sala só de Diamante.
+- **Chamas:** `fireN(u)` (sequência de rodadas vencidas já reveladas) → `.btH2.fire`, `.btSl2.fire`, `.btFireN` na placa.
+- **Alerta:** `btTick` chama `sfx('alert'|'tick'|'tickh')` aos 7…1 s da sua vez (`BT.alK`); `.btTimer.hot` a partir de 7 s.
+- **Mesa por rank:** `.btStage.rk0…rk9` (rank de `btStats(BF.uid).lv`): `::before` com `--rkc` nas bordas (`mix-blend-mode:color`/`multiply`), aros por `box-shadow inset`, estrelas/brilhos/holofote como camadas extras do `background`.
+- **Topo:** `progUI` com 🔥 `p.streak` e ⚔️ `btStats(BF.uid).w`.
+- **Cartas:** `CDT` ('regras', 'loja', 'album'; `nba-cdtab`), `cdTab()`, `.cdTabs` sticky em `top:var(--hdH)` (altura do `#topHd` por ResizeObserver), painéis `.cdTabP` com `hidden`; `misGo` abre a parte certa.
+- **Menus:** `header.top` e `nav.tabs` arredondados; `#navTog` (criado no JS) alterna `body.navHid` (`nba-navhid`) só abaixo de 1000 px. **Deslizar:** touchstart/touchend no documento, só com ponteiro grosso e < 1000 px, |dx| ≥ 80 px, < 700 ms, ignorando bordas de 22 px, campos, `[data-pgw]`, listas com rolagem lateral, `#btArena`, janelas abertas; segue a ordem de `nav.tabs a[data-v]`. EXPF `a_btrar`, `a_cdtab`, `a_navhid`, `a_swipe`.
+

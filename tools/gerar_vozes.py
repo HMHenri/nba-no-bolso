@@ -28,21 +28,21 @@ CACHE = os.path.join(tempfile.gettempdir(), 'vozes-modelos')
 VOZES = [
     {'id': 'francisca', 'nm': 'Francisca', 'sx': 'f', 'lbl': 'Feminina, animada', 'eng': 'edge', 'voice': 'pt-BR-FranciscaNeural', 'rate': '+4%', 'pitch': '+0Hz'},
     {'id': 'antonio', 'nm': 'Antônio', 'sx': 'm', 'lbl': 'Masculino, empolgado', 'eng': 'edge', 'voice': 'pt-BR-AntonioNeural', 'rate': '+2%', 'pitch': '-14Hz'},  # um pouco mais grave: o tom empolgado original chegava a ~210 Hz
-    {'id': 'thalita', 'nm': 'Bia', 'sx': 'f', 'lbl': 'Feminina, jovem e rápida', 'eng': 'kokoro', 'mix': [['pf_dora', 1]], 'speed': 1.08},
-    {'id': 'grave', 'nm': 'Tião', 'sx': 'm', 'lbl': 'Masculino, grave e calmo', 'eng': 'piper', 'model': ['pt_BR-edresson-low', 'pt_BR-cadu-medium', 'pt_BR-jeff-medium', 'pt_BR-faber-medium'], 'tempo': 0.95},
-    {'id': 'cida', 'nm': 'Cida', 'sx': 'f', 'lbl': 'Feminina, mineira tranquila', 'eng': 'gtts', 'tempo': 0.96, 'pre': 'Uai!'},
-    {'id': 'bento', 'nm': 'Bento', 'sx': 'm', 'lbl': 'Masculino, gaúcho firme', 'eng': 'piper', 'model': ['pt_BR-faber-medium', 'pt_BR-jeff-medium', 'pt_BR-cadu-medium', 'pt_BR-edresson-low'], 'tempo': 1.0, 'pre': 'Bah, tchê!'},
-    {'id': 'iara', 'nm': 'Iara', 'sx': 'f', 'lbl': 'Feminina, nordestina arretada', 'eng': 'kokoro', 'mix': [['pf_dora', 0.3], ['if_sara', 0.7]], 'speed': 1.06, 'pre': 'Oxe!'},
-    {'id': 'ze', 'nm': 'Zé', 'sx': 'm', 'lbl': 'Masculino, baiano sem pressa', 'eng': 'kokoro', 'mix': [['pm_santa', 1]], 'speed': 0.9, 'pre': 'Ô, meu rei!'},
-    {'id': 'luana', 'nm': 'Luana', 'sx': 'f', 'lbl': 'Feminina, carioca debochada', 'eng': 'kokoro', 'mix': [['pf_dora', 0.35], ['af_bella', 0.65]], 'speed': 1.1, 'pre': 'Caraca!'},
-    {'id': 'rafa', 'nm': 'Rafa', 'sx': 'm', 'lbl': 'Masculino, paulista narrador', 'eng': 'kokoro', 'mix': [['pm_alex', 1]], 'speed': 1.1, 'pre': 'Mano!'},
+    {'id': 'thalita', 'nm': 'Bia', 'sx': 'f', 'lbl': 'Feminina, jovem e rápida', 'eng': 'kokoro', 'mix': [['pf_dora', 1]], 'speed': 1.08, 'color': 'asetrate=24000*1.07,aresample=24000,atempo=0.9346,treble=g=3'},
+    {'id': 'grave', 'nm': 'Tião', 'sx': 'm', 'lbl': 'Masculino, grave e calmo', 'eng': 'piper', 'model': ['pt_BR-edresson-low', 'pt_BR-cadu-medium', 'pt_BR-jeff-medium', 'pt_BR-faber-medium'], 'tempo': 0.95, 'color': 'asetrate=24000*0.92,aresample=24000,atempo=1.087,bass=g=5:f=120'},
+    {'id': 'cida', 'nm': 'Cida', 'sx': 'f', 'lbl': 'Feminina, mineira tranquila', 'eng': 'gtts', 'tempo': 0.96, 'pre': 'Uai!', 'color': 'asetrate=24000*0.97,aresample=24000,atempo=1.031,lowpass=f=7000,bass=g=3'},
+    {'id': 'bento', 'nm': 'Bento', 'sx': 'm', 'lbl': 'Masculino, gaúcho firme', 'eng': 'piper', 'model': ['pt_BR-faber-medium', 'pt_BR-jeff-medium', 'pt_BR-cadu-medium', 'pt_BR-edresson-low'], 'tempo': 1.0, 'pre': 'Bah, tchê!', 'color': 'equalizer=f=220:t=q:w=1:g=4,treble=g=-2'},
+    {'id': 'iara', 'nm': 'Iara', 'sx': 'f', 'lbl': 'Feminina, nordestina arretada', 'eng': 'kokoro', 'mix': [['pf_dora', 0.3], ['if_sara', 0.7]], 'speed': 1.06, 'pre': 'Oxe!', 'color': 'asetrate=24000*0.95,aresample=24000,atempo=1.0526,bass=g=4:f=180'},
+    {'id': 'ze', 'nm': 'Zé', 'sx': 'm', 'lbl': 'Masculino, baiano sem pressa', 'eng': 'kokoro', 'mix': [['pm_santa', 1]], 'speed': 0.9, 'pre': 'Ô, meu rei!', 'color': 'asetrate=24000*0.95,aresample=24000,atempo=1.0526,bass=g=3'},
+    {'id': 'luana', 'nm': 'Luana', 'sx': 'f', 'lbl': 'Feminina, carioca debochada', 'eng': 'kokoro', 'mix': [['pf_dora', 0.35], ['af_bella', 0.65]], 'speed': 1.1, 'pre': 'Caraca!', 'color': 'treble=g=5,equalizer=f=2500:t=q:w=1.2:g=3'},
+    {'id': 'rafa', 'nm': 'Rafa', 'sx': 'm', 'lbl': 'Masculino, paulista narrador', 'eng': 'kokoro', 'mix': [['pm_alex', 1]], 'speed': 1.1, 'pre': 'Mano!', 'color': 'asetrate=24000*1.04,aresample=24000,atempo=0.9615,equalizer=f=3200:t=q:w=1:g=4'},
 ]
 SR = 24000
 
 
 def sig(v):
     """Assinatura da configuração: se mudar, a voz é gerada de novo."""
-    k = {x: v.get(x) for x in ('eng', 'voice', 'rate', 'pitch', 'mix', 'speed', 'model', 'tempo', 'pre') if v.get(x) is not None}
+    k = {x: v.get(x) for x in ('eng', 'voice', 'rate', 'pitch', 'mix', 'speed', 'model', 'tempo', 'pre', 'color') if v.get(x) is not None}
     k['rev'] = 2
     return hashlib.sha1(json.dumps(k, sort_keys=True).encode()).hexdigest()[:12]
 
@@ -55,9 +55,12 @@ def falas():
     return json.loads(m.group(1))
 
 
-def to_mp3(src, dst, tempo=1.0):
-    """Converte para MP3 24 kHz mono com volume igualado entre os motores (loudnorm) e o ritmo final."""
-    af = []
+def to_mp3(src, dst, tempo=1.0, color=''):
+    """Converte para MP3 24 kHz mono com volume igualado entre os motores (loudnorm), o ritmo final e a 'cor' do timbre de cada voz
+    (2026.12.28.8: formantes deslocados com asetrate sem mudar a duração + equalização, para as vozes do mesmo motor ficarem bem diferentes)."""
+    af = ['aresample=24000']
+    if color:
+        af.append(color)
     if tempo and abs(tempo - 1) > 0.001:
         af.append(f'atempo={tempo}')
     af.append('loudnorm=I=-16:TP=-1.5:LRA=11')
@@ -239,7 +242,7 @@ async def main():
                                 await asyncio.to_thread(gtts_say, text, v, raw)
                         else:
                             m.say(text, v, raw)
-                        to_mp3(raw, fn, v.get('tempo', 1.0))
+                        to_mp3(raw, fn, v.get('tempo', 1.0), v.get('color', ''))
                     if os.path.getsize(fn) > 500:
                         ok_v += 1
                         return
