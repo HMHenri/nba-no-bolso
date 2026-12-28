@@ -29,9 +29,9 @@ VOZES = [
     {'id': 'francisca', 'nm': 'Francisca', 'sx': 'f', 'lbl': 'Feminina, animada', 'eng': 'edge', 'voice': 'pt-BR-FranciscaNeural', 'rate': '+4%', 'pitch': '+0Hz'},
     {'id': 'antonio', 'nm': 'Antônio', 'sx': 'm', 'lbl': 'Masculino, empolgado', 'eng': 'edge', 'voice': 'pt-BR-AntonioNeural', 'rate': '+4%', 'pitch': '+0Hz'},
     {'id': 'thalita', 'nm': 'Bia', 'sx': 'f', 'lbl': 'Feminina, jovem e rápida', 'eng': 'kokoro', 'mix': [['pf_dora', 1]], 'speed': 1.08},
-    {'id': 'grave', 'nm': 'Tião', 'sx': 'm', 'lbl': 'Masculino, grave e calmo', 'eng': 'piper', 'model': 'pt_BR-edresson-low', 'tempo': 0.95},
+    {'id': 'grave', 'nm': 'Tião', 'sx': 'm', 'lbl': 'Masculino, grave e calmo', 'eng': 'piper', 'model': ['pt_BR-edresson-low', 'pt_BR-cadu-medium', 'pt_BR-jeff-medium', 'pt_BR-faber-medium'], 'tempo': 0.95},
     {'id': 'cida', 'nm': 'Cida', 'sx': 'f', 'lbl': 'Feminina, mineira tranquila', 'eng': 'gtts', 'tempo': 0.96, 'pre': 'Uai!'},
-    {'id': 'bento', 'nm': 'Bento', 'sx': 'm', 'lbl': 'Masculino, gaúcho firme', 'eng': 'piper', 'model': 'pt_BR-faber-medium', 'tempo': 1.0, 'pre': 'Bah, tchê!'},
+    {'id': 'bento', 'nm': 'Bento', 'sx': 'm', 'lbl': 'Masculino, gaúcho firme', 'eng': 'piper', 'model': ['pt_BR-faber-medium', 'pt_BR-jeff-medium', 'pt_BR-cadu-medium', 'pt_BR-edresson-low'], 'tempo': 1.0, 'pre': 'Bah, tchê!'},
     {'id': 'iara', 'nm': 'Iara', 'sx': 'f', 'lbl': 'Feminina, nordestina arretada', 'eng': 'kokoro', 'mix': [['pf_dora', 0.4], ['af_heart', 0.6]], 'speed': 1.06, 'pre': 'Oxe!'},
     {'id': 'ze', 'nm': 'Zé', 'sx': 'm', 'lbl': 'Masculino, baiano sem pressa', 'eng': 'kokoro', 'mix': [['pm_santa', 1]], 'speed': 0.9, 'pre': 'Ô, meu rei!'},
     {'id': 'luana', 'nm': 'Luana', 'sx': 'f', 'lbl': 'Feminina, carioca debochada', 'eng': 'kokoro', 'mix': [['pf_dora', 0.35], ['af_bella', 0.65]], 'speed': 1.1, 'pre': 'Caraca!'},
@@ -43,6 +43,7 @@ SR = 24000
 def sig(v):
     """Assinatura da configuração: se mudar, a voz é gerada de novo."""
     k = {x: v.get(x) for x in ('eng', 'voice', 'rate', 'pitch', 'mix', 'speed', 'model', 'tempo', 'pre') if v.get(x) is not None}
+    k['rev'] = 2
     return hashlib.sha1(json.dumps(k, sort_keys=True).encode()).hexdigest()[:12]
 
 
@@ -97,25 +98,50 @@ class Kokoro:
 
 
 class Piper:
+    HF = 'https://huggingface.co/rhasspy/piper-voices/resolve/main/'
+
     def __init__(self):
-        from piper import PiperVoice
+        try:
+            from piper_tts import PiperVoice
+        except ImportError:
+            from piper import PiperVoice
         self.PV = PiperVoice
-        self.models = {}
+        self.models, self.used = {}, {}
+        # catálogo oficial: quais modelos pt_BR existem e onde estão os arquivos
+        self.cat = json.loads(urllib.request.urlopen(self.HF + 'voices.json', timeout=60).read())
+        print('    piper pt_BR disponíveis:', sorted(k for k in self.cat if k.startswith('pt_BR')))
+
+    def pick(self, v):
+        """Primeiro modelo da lista da voz que existe no catálogo e ainda não foi usado por outra voz."""
+        if v['id'] in self.used:
+            return self.used[v['id']]
+        L = v['model'] if isinstance(v['model'], list) else [v['model']]
+        taken = set(self.used.values())
+        for name in L:
+            if name in self.cat and name not in taken:
+                self.used[v['id']] = name
+                return name
+        raise RuntimeError('nenhum modelo piper disponível para ' + v['id'])
 
     def model(self, name):
         if name not in self.models:
-            lang, who, q = name.split('-')
-            base = f'https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/{lang}/{who}/{q}/{name}'
             os.makedirs(CACHE, exist_ok=True)
-            for ext in ('.onnx', '.onnx.json'):
-                fn = os.path.join(CACHE, name + ext)
+            files = [f for f in self.cat[name]['files'] if f.endswith('.onnx') or f.endswith('.onnx.json')]
+            for f in files:
+                fn = os.path.join(CACHE, os.path.basename(f))
                 if not os.path.exists(fn):
-                    urllib.request.urlretrieve(base + ext, fn)
+                    urllib.request.urlretrieve(self.HF + f, fn)
             self.models[name] = self.PV.load(os.path.join(CACHE, name + '.onnx'))
         return self.models[name]
 
+    def prepare(self, v):
+        name = self.pick(v)
+        self.model(name)
+        print(f"    {v['id']}: modelo {name}")
+        return name
+
     def say(self, text, v, wav):
-        m = self.model(v['model'])
+        m = self.model(self.pick(v))
         with wave.open(wav, 'wb') as w:
             if hasattr(m, 'synthesize_wav'):  # piper-tts 1.3+
                 m.synthesize_wav(text, w)
@@ -164,7 +190,7 @@ async def main():
         ov = next((x for x in old.get('vozes', []) if x.get('id') == v['id']), None)
         S = sig(v)
         ent = {'id': v['id'], 'nm': v['nm'], 'sx': v['sx'], 'lbl': v['lbl'], 'eng': v['eng'], 'lang': 'pt-BR', 'sig': S, 'pre': v.get('pre', ''),
-               'voice': v.get('voice') or ('pt-BR-' + v['eng'] + '-' + (v.get('model') or '+'.join(x[0] for x in v.get('mix', [])) or 'google')),
+               'voice': v.get('voice') or ('pt-BR-' + v['eng'] + '-' + ('+'.join(x[0] for x in v.get('mix', [])) or ('piper' if v.get('model') else 'google'))),
                'rate': v.get('rate', ''), 'pitch': v.get('pitch', '')}
         same_cfg = (ov and ov.get('sig') == S) or legacy_same(ov, v)
         d = os.path.join(OUT, v['id'])
@@ -183,13 +209,25 @@ async def main():
         if v['eng'] in ('kokoro', 'piper') and not m:
             print(f"  {v['id']}: motor {v['eng']} indisponível; mantenho os arquivos antigos")
             vozes.append(ov or ent); continue
-        print(f"  {v['id']} ({v['eng']}): {len(todo)} falas")
+        if v['eng'] == 'piper':
+            try:
+                ent['voice'] = 'pt-BR-piper-' + m.prepare(v)
+            except Exception as e:
+                print(f"  {v['id']}: piper falhou ao preparar ({e!r}); mantenho os arquivos antigos")
+                vozes.append(ov or ent); continue
+        if v['eng'] == 'kokoro':
+            try:
+                m.voice(v['mix'])
+            except Exception as e:
+                print(f"  {v['id']}: kokoro falhou ao preparar ({e!r}); mantenho os arquivos antigos")
+                vozes.append(ov or ent); continue
+        print(f"  {v['id']} ({v['eng']}): {len(todo)} falas", flush=True)
         ok_v, fail_v = 0, []
 
         async def one(kind, i, txt, fn):
             nonlocal ok_v
             text = (v['pre'] + ' ' + txt) if v.get('pre') else txt
-            for t in range(6):
+            for t in range(3 if v['eng'] in ('kokoro', 'piper') else 6):
                 try:
                     with tempfile.TemporaryDirectory() as td:
                         raw = os.path.join(td, 'a.wav' if v['eng'] in ('kokoro', 'piper') else 'a.mp3')
@@ -207,7 +245,7 @@ async def main():
                         return
                 except Exception as e:
                     print('    tentativa', t + 1, v['id'], kind, i + 1, repr(e)[:200])
-                await asyncio.sleep(1.5 * (t + 1))
+                await asyncio.sleep(0.5 if v['eng'] in ('kokoro', 'piper') else 1.5 * (t + 1))
             fail_v.append(f"{v['id']}/{kind}-{i + 1:02d}")
 
         if v['eng'] in ('kokoro', 'piper'):
