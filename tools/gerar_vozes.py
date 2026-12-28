@@ -69,13 +69,18 @@ TTS_ENF = [(r'\bcu\b', 'cúu'), (r'\bcuzão\b', 'cuzããão'), (r'\bcuzões\b', 
            (r'\bporra\b', 'pôôrra'), (r'\bputa\b', 'púuta'), (r'\bmerda\b', 'mêeerda'), (r'\bbosta\b', 'bóosta'),
            (r'\botário\b', 'otáario'), (r'\bfoder\b', 'fodêer'), (r'\bfoda\b', 'fóoda'), (r'\bdesgraça\b', 'desgraaaça')]  # grafias conferidas no espeak-ng: vogal acentuada + cópia = vogal longa
 
+# Kokoro e Google quebram as palavras muito esticadas ("caraaalho" saiu "cara, alho"; "cuzããão" saiu "cuzenanão" no relatório do Whisper de 28/12):
+# neles a ênfase é só uma vogal a mais nas palavras curtas
+TTS_ENF_LEVE = [(r'\bcu\b', 'cúu'), (r'\bporra\b', 'pôorra'), (r'\bmerda\b', 'mêerda'), (r'\bputa\b', 'púuta'), (r'\bbosta\b', 'bóosta')]
+TTS_ENF_ENG = {'kokoro': TTS_ENF_LEVE, 'gtts': TTS_ENF_LEVE}
+
 
 def norm_tts(t, eng='', enf=False):
     """Texto falado = texto do balão com siglas e letras soltas trocadas, sem emojis nem símbolos que os motores soletram.
     enf=True (falas +18): palavrões com a vogal forte esticada."""
     t = TTS_RISO.sub(lambda m: 'rá rá rá' + (' ' if m.group(0).endswith(' ') else ''), t)
     if enf:
-        for a, b in TTS_ENF:
+        for a, b in TTS_ENF_ENG.get(eng, TTS_ENF):
             t = re.sub(a, b, t, flags=re.I)
     for a, b in TTS_ENG.get(eng, []) + TTS_MAP:
         t = re.sub(a, b, t, flags=re.I if a.islower() else 0)
