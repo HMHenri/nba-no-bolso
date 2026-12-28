@@ -2,6 +2,33 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.28.16
+
+**🤖 Robôs na Batalha normal e 🪙 moedas em cada partida, com multiplicador pela mesa**
+- **Robôs fora do Modo Teste:** na sala, o anfitrião toca em 🤖 Adicionar bot para completar a mesa até 4 (Robô Ana, Robô Beto e Robô Caio) e em "Tirar os bots" para tirá-los.
+  - Os robôs usam a raridade e o tamanho de baralho da sala (o baralho é montado na hora do Jogar), apostam, rolam o 🎲 dado e falam com voz e apelido próprios, com seu/sua.
+  - Eles ficam guardados dentro da sala do anfitrião, e o aparelho do anfitrião joga por eles. Não é preciso mudar as regras do Firestore.
+  - Pessoas têm prioridade: se a sala lotar, o último robô sai.
+  - Na sala, cada lugar mostra 👤 Amigo / 👤 Você / 🤖 Robô.
+  - No Modo Teste continuam os robôs de teste, com "🤖🚪 Robô sai".
+- **🪙 Moedas por partida (novo):** cada partida dá moedas iguais aos seus pontos de batalha × o multiplicador da mesa:
+  - **100%** só com amigos;
+  - **75%** com você + 2 amigos + robô;
+  - **50%** com você + 1 amigo + robôs;
+  - **25%** só você + robôs.
+  - Arredonda para inteiro, com mínimo de 1 moeda; quem sai no meio não ganha.
+  - O selo 🪙 aparece na sala antes do Jogar, no resultado ("+N moedas") e no aviso final.
+  - No extrato de Cartas › Regras há a linha nova "🪙 Batalha de Cartas: moedas de cada partida".
+  - O histórico (`bh`) guarda humanos (`hu`), robôs (`bo`), multiplicador (`mx`) e moedas (`mc`). As partidas de antes desta versão não geram moedas retroativas (a recompensa de atualização compensa).
+- **Anti-farm:**
+  - Os pontos de batalha que contam para o rank, o Top 10 e o prêmio semanal do top 3 também levam o multiplicador.
+  - Vitória só contra robôs não conta para o emblema ⚔️ Duelista (precisa de pelo menos 1 amigo na mesa).
+  - Os robôs não entram no Top 10, no prêmio semanal nem nos recordes.
+  - Nada do que já foi ganho muda: as partidas antigas contam 100%.
+- Regras da Batalha, Guia, Conta › Ajuda e primeira vez nova "Jogar uma Batalha com robôs" (Explorador; o topo do emblema continua em 68).
+- **Recompensa de atualização:** 250 moedas + 1 caixa diária extra (mudança média de economia: fonte nova de moedas e regra nova na Batalha).
+- **Progressão:** níveis e emblemas sem mudança de faixa. O Duelista passa a contar só as vitórias com amigos daqui para a frente.
+
 ## 2026.12.28.15
 
 **Busto reativo na mesa da Batalha, fim de jogo com 3,5 s e vozes com seu/sua e sem pausas longas**

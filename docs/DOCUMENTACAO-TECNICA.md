@@ -607,3 +607,8 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 - Vozes: sintaxe `{masculino|feminino}` no `BT_FALAS` e no `falas18.json`. Gerador: `genero()` grava `<tipo>-NN` (m) e `<tipo>-NN-f`, sprites com as duas. App: `gvar()`, `sexOf(u)` (`gen` para você), `it.fe`, sufixo `-f` em `vozFile`/trecho do sprite. `btSayRound`/`btSayEnd` passam `alvo` (adversário único).
 - Silêncio: `TRIM_AF` (silenceremove: começo, fim e pausas > 0,22 s → 0,12 s) antes do `loudnorm` em `to_mp3`. `TRIM_REV` no manifesto; quando muda, `trim_file()` corta os MP3 existentes sem gravar de novo. A emenda apelido + frase ficou com 15 ms.
 
+### Ajustes de 2026.12.28.16 — robôs da casa e moedas por partida
+- Robôs da casa `rb1–rb3` (`RB_IDS`, `isRB`; `isBotU` inclui `bot1–bot5` no Modo Teste) e `BOTP` (apelido, pele, sexo, cabelo, time e número, usado em `btNick`, `btAv` e `sexOf`). O estado fica em `room.bots[id] = {j, rd, dk, rr, mv, be}` no `bt` do anfitrião; `btB(rb)` = `rbB()` (lê a sala do anfitrião, com o `rid`/`ts` dele). `btCtx` põe os robôs depois das pessoas. `btStart` monta o baralho deles com `tbDeck(RN,RR)` + `prep2`. `rbAdd`/`rbClear` e `rbTick(c)` (chamado no `btTick`; joga em 1,5–6 s com `tbChoose` e aposta como os robôs de teste; tira robô sobrando no lobby).
+- Moedas: `btMult(h,b)` (1; 0,75; 0,5; 0,25), `btMultTxt`, `btMesa(S)`, `btPtsM(p,n,mx)`. `btRecord` grava `hu`, `bo`, `mx`, `mc = max(1, round(btPts × mx))`. `btHist` leva `mx` e `hu` (também nos `all[]`). `btStats` soma `btPtsM` e conta `wd` (vitórias com `hu ≥ 2` ou antigas), e `btWins = wd`. `btWeekly`, `btTop10HTML` e `btRecHTML` ignoram robôs. COINR `btjogo` = soma de `mc` do próprio `bh`.
+- EXPF `a_btbot`; UPREW `2026.12.28.16` (250 moedas + 1 caixa).
+
