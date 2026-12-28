@@ -53,14 +53,17 @@ TTS_MAP = [
     (r'\bPTS\b', 'pontos'), (r'\bREB\b', 'rebotes'), (r'\bAST\b', 'assistências'), (r'\bdunks?\b', 'dânk'),
     (r'\bAll[- ]Star\b', 'ól istár'), (r'\bplayoffs?\b', 'plêiófs'), (r'\btrash talk\b', 'tréch tók'), (r'\bOK\b', 'oquêi'),
 ]
+# ajustes por motor: o Google (gTTS) lê o nome do acento em palavras inventadas com acento ("éni" -> "acento agudo"),
+# conferido no relatório do Whisper de 28/12/2026; para ele, as siglas vão sem acento
+TTS_ENG = {'gtts': [(r'\bNBA\b', 'eni bi ei'), (r'\bWNBA\b', 'dabliu eni bi ei'), (r'\bMVP\b', 'eme ve pe')]}
 # letra acentuada sozinha: o espeak-ng lê o nome do acento ("ô" -> "ó circunflexo", "à" -> "a grave")
 TTS_LETRA = {'Ô': 'Ôh', 'ô': 'ôh', 'Ê': 'Êh', 'ê': 'êh', 'Ã': 'Ãh', 'ã': 'ãh', 'Â': 'Âh', 'â': 'âh', 'À': 'a', 'à': 'a',
              'É': 'é', 'Á': 'á', 'Í': 'í', 'Ó': 'ó', 'Ú': 'ú'}
 
 
-def norm_tts(t):
+def norm_tts(t, eng=''):
     """Texto falado = texto do balão com siglas e letras soltas trocadas, sem emojis nem símbolos que os motores soletram."""
-    for a, b in TTS_MAP:
+    for a, b in TTS_ENG.get(eng, []) + TTS_MAP:
         t = re.sub(a, b, t, flags=re.I if a.islower() else 0)
     t = re.sub(r'(?<![\wÀ-ÿ])([ÔôÊêÃãÂâÀàÉÁÍÓÚ])(?![\wÀ-ÿ])', lambda m: TTS_LETRA[m.group(1)], t)
     t = re.sub(r'[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D]', '', t)  # emojis
@@ -257,7 +260,7 @@ async def main(SET):
             for i, txt in enumerate(L):
                 key = f"{v['id']}/{PX}{kind}-{i + 1:02d}"
                 fn = os.path.join(OUT, key + '.mp3')
-                spoken = norm_tts((v['pre'] + ' ' + txt) if v.get('pre') else txt)
+                spoken = norm_tts((v['pre'] + ' ' + txt) if v.get('pre') else txt, v['eng'])
                 H[key] = h10(spoken)
                 oh = (old.get('h') or {}).get(key)
                 if oh is None:  # manifesto antigo (sem hash): o texto falado era o texto cru
@@ -290,7 +293,7 @@ async def main(SET):
 
         async def one(kind, i, txt, fn):
             nonlocal ok_v
-            text = norm_tts((v['pre'] + ' ' + txt) if v.get('pre') else txt)
+            text = norm_tts((v['pre'] + ' ' + txt) if v.get('pre') else txt, v['eng'])
             for t in range(3 if v['eng'] in ('kokoro', 'piper') else 6):
                 try:
                     with tempfile.TemporaryDirectory() as td:

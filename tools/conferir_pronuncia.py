@@ -26,7 +26,8 @@ def main():
         for i, t in enumerate(L):
             if re.search(r'\bNBA\b|\bMVP\b|^É ', t):
                 alvo.append(('', kind, i, t))
-    alvo = alvo[:4] + [('', 'win', 0, F['win'][0])]
+    pri = [x for x in alvo if re.search(r'NBA|MVP', x[3])] + [x for x in alvo if not re.search(r'NBA|MVP', x[3])]
+    alvo = pri[:4] + [('', 'win', 0, F['win'][0])]
     try:
         F18 = json.load(open(os.path.join(OUT, 'vozes18.json'), encoding='utf-8'))['falas']
         alvo.append(('x-', 'win', 0, F18['win'][0]))
