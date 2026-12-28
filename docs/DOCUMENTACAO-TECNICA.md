@@ -506,3 +506,10 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 - `CARDS.ob[tipo]` conta as caixas abertas por tipo (junta com o maior valor entre aparelhos).
 - `UPREW` ganhou `dyn:'gasto'` (2026.12.28): na hora de receber, o valor = `CARDS.spent` é gravado em `CARDS.rwc[id]` (junta com o maior valor); `coinsEarned().atualiz` usa `rwc` para entradas `dyn`. Conta nova (sem histórico) fica com `rw=0` e não recebe.
 
+### Ajustes de 2026.12.28.2 — apostas, últimas batalhas e revanche
+- `BT_CH=5`, `BT_BMAX=3`. `picks/<id>.bt.be[passo]` = fichas apostadas (junto com `mv`). `btSim` recebe `G.be`, guarda `stock` por jogador e, em cada passo (menos `tie`), `st.bet`, `st.gain` (pontos ganhos = 1 ou 2 + aposta) e `st.lost` (fichas perdidas); jogada por `au` aposta 0. O placar soma `st.gain`. `btPlay` grava `be` com `BT.bet` (zerado a cada passo, `BT.betK`).
+- Mesa: `.btBetBar` (0–3, mostra o que ganha/perde), `.btBet` na revelação, `.btChips`/placas = estoque (`stk(u)`).
+- `bh` ganhou `bw` (rodadas vencidas com aposta), `rv` (revanche), `t` (hora) e `k` (cartas). `btLast()`/`btLastHTML()`: últimas 3 (participantes de `btHist`).
+- Revanche: `btRev(rid)` cria sala privada com `room.rv` e `room.inv` (convidados) e fica pronto. `btInvs()`/`btInvCheck()` (chamado em `btData`, a cada atualização do Firestore) mostram o aviso `.btInvD`; Aceitar → `btJoin` + pronto automático (`BT.autoRd`); Recusar → `bt.dec = rid`. Robôs: `tbTick` responde a `room.inv` (85% aceitam) e aposta.
+- Emblemas `btaposta` (soma de `bw`) e `btrevanche` (`rv` com 1º lugar). `UPREW` 2026.12.28.2: 100 moedas.
+

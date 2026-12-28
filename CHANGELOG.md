@@ -2,6 +2,18 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.28.2
+
+**Batalha: apostas com fichas, últimas 3 batalhas e revanche**
+- **Fichas de aposta** (separadas das cartas): cada jogador começa a partida com 5 fichas. Em cada rodada, junto com a carta, aposta de 0 a 3 (até o que tiver). Venceu a rodada (inclusive empatado no maior valor): pontos da rodada + fichas apostadas (ex.: 1 + 2 = 3; na última, 2 + X) e fica com as fichas. Perdeu: as fichas apostadas saem do estoque. No desempate do total não há aposta; quem joga por tempo (carta aleatória) aposta 0. A aposta fica escondida até a revelação.
+- As fichas na mesa e na placa de cada jogador agora mostram as fichas de aposta (antes mostravam as cartas na mão; as cartas continuam visíveis nas mãos). Na revelação aparece 🪙 +X pts (verde) ou −X (vermelho) em cada carta; fichas perdidas voam para o centro.
+- **Últimas 3 batalhas** na tela Batalha: participantes, colocação, pontos e data.
+- **Revanche** no fim da partida e em cada uma das últimas 3: cria uma sala privada nova e chama as mesmas pessoas. Cada uma recebe um aviso no app, em qualquer tela, com Aceitar ou Recusar; quem aceita entra já pronto. A sala mostra quem entrou, recusou ou ainda não respondeu. No Modo Teste os robôs respondem (a maioria aceita) e também apostam.
+- **Emblemas novos:** 🪙 Apostador certeiro (rodadas vencidas com aposta: 1/5/15/30/60/100) e 🔁 Revanche vencida (1/3/5/10/20/40).
+- Recompensa de atualização: 100 moedas.
+- Regras da Batalha, dicas da tela e Ajuda atualizadas.
+- Progressão: níveis iguais; 2 emblemas novos (fora do teto do Colecionador de emblemas).
+
 ## 2026.12.28
 
 **Garantia mínima por tipo de caixa + recompensa retroativa**
