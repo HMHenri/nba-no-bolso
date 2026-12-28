@@ -9,6 +9,13 @@ OUT = os.path.join(ROOT, 'audio', 'vozes')
 RUIM = re.compile(r'circunflex|\bgrave\b|agudo|\btil\b|ene ?b[eê] ?a|enebea|\bm[eê] v[eê] p[eê]\b', re.I)
 
 
+def pcm(fn):
+    """Áudio em float32 16 kHz decodificado pelo ffmpeg (o decodificador do faster-whisper quebra com algumas versões do PyAV)."""
+    import subprocess, numpy as np
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', fn, '-f', 's16le', '-ac', '1', '-ar', '16000', '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+
+
 def main():
     from faster_whisper import WhisperModel
     m = WhisperModel('small', device='cpu', compute_type='int8')
@@ -32,7 +39,7 @@ def main():
             fn = os.path.join(OUT, v['id'], f'{px}{kind}-{i + 1:02d}.mp3')
             if not os.path.exists(fn):
                 linhas.append(f'  [{px}{kind}-{i + 1:02d}] sem arquivo'); continue
-            segs, _ = m.transcribe(fn, language='pt', beam_size=5)
+            segs, _ = m.transcribe(pcm(fn), language='pt', beam_size=5)
             ouv = ' '.join(s.text.strip() for s in segs)
             ruim = bool(RUIM.search(ouv))
             alertas += ruim
