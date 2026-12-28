@@ -56,9 +56,9 @@ Conferência de pronúncia (Whisper small) · alertas: 0
   [win-35] esperado: Hahaha! Toma essa!
       ouvido:   Kha-ha-ha! Toma essa!
   [x-win-01] esperado: Toma, porra! Essa foi minha!
-      ouvido:   Toma por honra essa foiminha.
+      ouvido:   Toma porra essa foiminha!
   [x-win-02] esperado: Caralho, que carta! Chora, cuzão!
-      ouvido:   Caralho que cartas choram com zanamão.
+      ouvido:   Caralho que carta chora a cozão.
 
 ## Tião (piper) — expressão: -
   [apelido ana] esperado: Ana
@@ -98,7 +98,7 @@ Conferência de pronúncia (Whisper small) · alertas: 0
   [x-win-01] esperado: Uai! Toma, porra! Essa foi minha!
       ouvido:   Uai! Toma! Porra! Essa foi minha!
   [x-win-02] esperado: Uai! Caralho, que carta! Chora, cuzão!
-      ouvido:   Uai! Caralho! Que carta! Chora! Cusãoão!
+      ouvido:   Uai! Caralho! Que carta! Chora! Cusão!
 
 ## Bento (piper) — expressão: Bah, tchê!
   [apelido ana] esperado: Ana
@@ -136,9 +136,9 @@ Conferência de pronúncia (Whisper small) · alertas: 0
   [win-35] esperado: Oxe! Hahaha! Toma essa!
       ouvido:   O Chiharrará toma essa.
   [x-win-01] esperado: Oxe! Toma, porra! Essa foi minha!
-      ouvido:   O Chitoma Pohoha Ressa Foiminha.
+      ouvido:   Oxe, toma porra, essa foi minha.
   [x-win-02] esperado: Oxe! Caralho, que carta! Chora, cuzão!
-      ouvido:   O xícara alho que carta chora cuza nanão.
+      ouvido:   O Checaralho que Carta Chora Cusão.
 
 ## Zé (kokoro) — expressão: Ô, meu rei!
   [apelido ana] esperado: Ana
@@ -156,9 +156,9 @@ Conferência de pronúncia (Whisper small) · alertas: 0
   [win-35] esperado: Ô, meu rei! Hahaha! Toma essa!
       ouvido:   O meu rei ha-ha-ha toma essa.
   [x-win-01] esperado: Ô, meu rei! Toma, porra! Essa foi minha!
-      ouvido:   O meu rei toma por ordem essa foi minha.
+      ouvido:   O meu rei toma porra, essa foi minha.
   [x-win-02] esperado: Ô, meu rei! Caralho, que carta! Chora, cuzão!
-      ouvido:   O meu rei caráalho que carta chora cuzenanão.
+      ouvido:   O meu rei caralho que carta chora cozão.
 
 ## Luana (kokoro) — expressão: Caraca!
   [apelido ana] esperado: Ana
@@ -178,7 +178,7 @@ Conferência de pronúncia (Whisper small) · alertas: 0
   [x-win-01] esperado: Caraca! Toma, porra! Essa foi minha!
       ouvido:   Caraca, toma porra, essa foi minha!
   [x-win-02] esperado: Caraca! Caralho, que carta! Chora, cuzão!
-      ouvido:   Caraca, cara, alho que carta! Chora, cuza mãoão!
+      ouvido:   Caraca, Caralho, que carta! Chora a cozão!
 
 ## Rafa (kokoro) — expressão: Mano!
   [apelido ana] esperado: Ana
@@ -196,6 +196,6 @@ Conferência de pronúncia (Whisper small) · alertas: 0
   [win-35] esperado: Mano! Hahaha! Toma essa!
       ouvido:   Mano, jajajé, toma essa.
   [x-win-01] esperado: Mano! Toma, porra! Essa foi minha!
-      ouvido:   Mano, toma por honra, essa foi minha.
+      ouvido:   Mano, toma porra, essa foi minha.
   [x-win-02] esperado: Mano! Caralho, que carta! Chora, cuzão!
-      ouvido:   Mano, cara, alho que carta chora com o zanhanão.
+      ouvido:   Mano, caralho, que carta chora a cozão.
