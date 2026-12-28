@@ -72,7 +72,7 @@ TTS_ENF = [(r'\bcu\b', 'cúu'), (r'\bcuzão\b', 'cuzããão'), (r'\bcuzões\b', 
 # Kokoro e Google quebram as palavras muito esticadas ("caraaalho" saiu "cara, alho"; "cuzããão" saiu "cuzenanão" no relatório do Whisper de 28/12):
 # neles a ênfase é só uma vogal a mais nas palavras curtas
 TTS_ENF_LEVE = [(r'\bcu\b', 'cúu'), (r'\bporra\b', 'pôorra'), (r'\bmerda\b', 'mêerda'), (r'\bputa\b', 'púuta'), (r'\bbosta\b', 'bóosta')]
-TTS_ENF_ENG = {'kokoro': TTS_ENF_LEVE, 'gtts': TTS_ENF_LEVE}
+TTS_ENF_ENG = {'kokoro': TTS_ENF_LEVE, 'gtts': TTS_ENF_LEVE, 'piper': TTS_ENF_LEVE}  # Piper também (Tião: "caraaalho" virou "calho")
 
 
 def norm_tts(t, eng='', enf=False):
