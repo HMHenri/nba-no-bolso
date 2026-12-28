@@ -68,17 +68,17 @@ Conferência de pronúncia (Whisper small) · alertas: 0
   [gwin-02] esperado: Ganhei! Quem é o MVP?
       ouvido:   E aí, quem é o MVP?
   [gwin-26] esperado: Partida de MVP!
-      ouvido:   Partida de MVP
+      ouvido:   Partida de MVP.
   [win-07] esperado: É do jogo, parceiro!
       ouvido:   É do jogo parceiro.
   [win-01] esperado: Toma essa!
-      ouvido:   Toma essa.
+      ouvido:   Toma essa!
   [win-35] esperado: Hahaha! Toma essa!
       ouvido:   Ha ha ha! Toma essa!
   [x-win-01] esperado: Toma, porra! Essa foi minha!
       ouvido:   Toma! Porra! Essa foi minha!
   [x-win-02] esperado: Caralho, que carta! Chora, cuzão!
-      ouvido:   Calho, que caita! Jora, coza não!
+      ouvido:   Caralho! Que carta! Jora! Cozão!
 
 ## Cida (gtts) — expressão: Uai!
   [apelido ana] esperado: Ana
@@ -88,13 +88,13 @@ Conferência de pronúncia (Whisper small) · alertas: 0
   [gwin-02] esperado: Uai! Ganhei! Quem é o MVP?
       ouvido:   Uai, ganhei! Quem é o MVP?
   [gwin-26] esperado: Uai! Partida de MVP!
-      ouvido:   UI, partida de MVP.
+      ouvido:   UI, partida de MVP
   [win-07] esperado: Uai! É do jogo, parceiro!
-      ouvido:   UI é do jogo parceiro
+      ouvido:   UI, é do jogo, parceiro.
   [win-01] esperado: Uai! Toma essa!
       ouvido:   Uai! Toma essa!
   [win-35] esperado: Uai! Hahaha! Toma essa!
-      ouvido:   Uai! Ha-ha-ha! Toma essa!
+      ouvido:   Uai! Ha, ha, ha! Toma essa!
   [x-win-01] esperado: Uai! Toma, porra! Essa foi minha!
       ouvido:   Uai! Toma! Porra! Essa foi minha!
   [x-win-02] esperado: Uai! Caralho, que carta! Chora, cuzão!
@@ -114,11 +114,11 @@ Conferência de pronúncia (Whisper small) · alertas: 0
   [win-01] esperado: Bah, tchê! Toma essa!
       ouvido:   Pate. Toma essa.
   [win-35] esperado: Bah, tchê! Hahaha! Toma essa!
-      ouvido:   Pati, a-ha-ha. Toma essa.
+      ouvido:   Pate! Arra! Arra! Toma essa!
   [x-win-01] esperado: Bah, tchê! Toma, porra! Essa foi minha!
-      ouvido:   Pate. Toma porra. Essa foi minha.
+      ouvido:   Pati, toma boa. Essa foi minha.
   [x-win-02] esperado: Bah, tchê! Caralho, que carta! Chora, cuzão!
-      ouvido:   Pate. Caralho, que carta. Chora, cuzaão.
+      ouvido:   Pate. Caralho, que carta. Chora, cozão.
 
 ## Iara (kokoro) — expressão: Oxe!
   [apelido ana] esperado: Ana
@@ -136,9 +136,9 @@ Conferência de pronúncia (Whisper small) · alertas: 0
   [win-35] esperado: Oxe! Hahaha! Toma essa!
       ouvido:   O Chiharrará toma essa.
   [x-win-01] esperado: Oxe! Toma, porra! Essa foi minha!
-      ouvido:   Oxe, toma porra, essa foi minha.
+      ouvido:   Aussi toma porra essa foi minha.
   [x-win-02] esperado: Oxe! Caralho, que carta! Chora, cuzão!
-      ouvido:   O Checaralho que Carta Chora Cusão.
+      ouvido:   Oxe Caralho que Carta Chora Cusão!
 
 ## Zé (kokoro) — expressão: Ô, meu rei!
   [apelido ana] esperado: Ana
@@ -154,11 +154,11 @@ Conferência de pronúncia (Whisper small) · alertas: 0
   [win-01] esperado: Ô, meu rei! Toma essa!
       ouvido:   O meu rei toma essa.
   [win-35] esperado: Ô, meu rei! Hahaha! Toma essa!
-      ouvido:   O meu rei ha-ha-ha toma essa.
+      ouvido:   O meu rei, ha-ha-ha, toma essa.
   [x-win-01] esperado: Ô, meu rei! Toma, porra! Essa foi minha!
       ouvido:   O meu rei toma porra, essa foi minha.
   [x-win-02] esperado: Ô, meu rei! Caralho, que carta! Chora, cuzão!
-      ouvido:   O meu rei caralho que carta chora cozão.
+      ouvido:   O meu rei caralho que carta chora a cozão.
 
 ## Luana (kokoro) — expressão: Caraca!
   [apelido ana] esperado: Ana
@@ -166,7 +166,7 @@ Conferência de pronúncia (Whisper small) · alertas: 0
   [win-10] esperado: Caraca! Isso aqui é NBA!
       ouvido:   Caraca e Sua Keane B.A.
   [gwin-02] esperado: Caraca! Ganhei! Quem é o MVP?
-      ouvido:   Caraca, ganhei, quem eu amei ver pé?
+      ouvido:   Caraca, ganhei! Quem é o MVP?
   [gwin-26] esperado: Caraca! Partida de MVP!
       ouvido:   Caraca! Partida de MVP.
   [win-07] esperado: Caraca! É do jogo, parceiro!
@@ -178,7 +178,7 @@ Conferência de pronúncia (Whisper small) · alertas: 0
   [x-win-01] esperado: Caraca! Toma, porra! Essa foi minha!
       ouvido:   Caraca, toma porra, essa foi minha!
   [x-win-02] esperado: Caraca! Caralho, que carta! Chora, cuzão!
-      ouvido:   Caraca, Caralho, que carta! Chora a cozão!
+      ouvido:   Caraca, Caralho que Carta, Chora Cusão!
 
 ## Rafa (kokoro) — expressão: Mano!
   [apelido ana] esperado: Ana
