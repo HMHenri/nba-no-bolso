@@ -38,7 +38,9 @@ async def main():
     import edge_tts
     F = falas()
     try:
-        disp = {v['ShortName'] for v in await edge_tts.list_voices()}
+        LV = await edge_tts.list_voices()
+        disp = {v['ShortName'] for v in LV}
+        print('vozes pt e multilíngues disponíveis:', sorted((v['ShortName'], v.get('Gender')) for v in LV if v['ShortName'].startswith('pt-') or 'Multilingual' in v['ShortName']))
     except Exception as e:  # sem a lista, tenta as vozes principais
         print('aviso: não deu para listar as vozes:', e)
         disp = set()
