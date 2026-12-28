@@ -15,7 +15,13 @@ Tudo é pré-gravado em MP3 (24 kHz, mono, volume igualado); o app não chama ne
 
 Lê o banco de falas BT_FALAS direto do index.html (fonte única), grava audio/vozes/<voz>/<tipo>-NN.mp3, o manifesto
 audio/vozes/vozes.json e o arquivo único de cada voz (spr-<voz>.mp3, usado no link do Claude).
-Só gera de novo o que mudou (texto ou configuração da voz). Se um motor falhar por inteiro, a voz mantém os arquivos antigos.
+Só gera de novo o que mudou (texto falado ou configuração da voz). Se um motor falhar por inteiro, a voz mantém os arquivos antigos.
+
+Desde 2026.12.28.12:
+  - norm_tts(): normalização fonética antes de qualquer motor (siglas do basquete faladas em português, letras acentuadas
+    sozinhas que o espeak-ng soletrava, como "Ô" -> "ó circunflexo", "à" -> "a grave"). O balão do app continua com o texto original.
+  - Falas +18 (opcionais): fonte única em data/falas18.json, gravadas à parte em audio/vozes/<voz>/x-<tipo>-NN.mp3,
+    manifesto audio/vozes/vozes18.json e arquivo único spr18-<voz>.mp3. O app só baixa isso quem ligou "Falas +18" em Conta › Som.
 """
 import asyncio, json, os, re, sys, subprocess, tempfile, wave, hashlib, urllib.request
 
@@ -40,6 +46,32 @@ VOZES = [
 SR = 24000
 
 
+# Siglas e termos do basquete que os motores leem letra por letra em português ("NBA" -> "ene-bê-a"): grafia que soa como
+# se fala no Brasil. Conferido no espeak-ng (usado pelo Kokoro e pelo Piper) e no relatório de pronúncia do workflow.
+TTS_MAP = [
+    (r'\bNBA\b', 'éni bi êi'), (r'\bWNBA\b', 'dábliu éni bi êi'), (r'\bMVP\b', 'eme vê pê'), (r'\b3PT\b', 'três pontos'),
+    (r'\bPTS\b', 'pontos'), (r'\bREB\b', 'rebotes'), (r'\bAST\b', 'assistências'), (r'\bdunks?\b', 'dânk'),
+    (r'\bAll[- ]Star\b', 'ól istár'), (r'\bplayoffs?\b', 'plêiófs'), (r'\btrash talk\b', 'tréch tók'), (r'\bOK\b', 'oquêi'),
+]
+# letra acentuada sozinha: o espeak-ng lê o nome do acento ("ô" -> "ó circunflexo", "à" -> "a grave")
+TTS_LETRA = {'Ô': 'Ôh', 'ô': 'ôh', 'Ê': 'Êh', 'ê': 'êh', 'Ã': 'Ãh', 'ã': 'ãh', 'Â': 'Âh', 'â': 'âh', 'À': 'a', 'à': 'a',
+             'É': 'é', 'Á': 'á', 'Í': 'í', 'Ó': 'ó', 'Ú': 'ú'}
+
+
+def norm_tts(t):
+    """Texto falado = texto do balão com siglas e letras soltas trocadas, sem emojis nem símbolos que os motores soletram."""
+    for a, b in TTS_MAP:
+        t = re.sub(a, b, t, flags=re.I if a.islower() else 0)
+    t = re.sub(r'(?<![\wÀ-ÿ])([ÔôÊêÃãÂâÀàÉÁÍÓÚ])(?![\wÀ-ÿ])', lambda m: TTS_LETRA[m.group(1)], t)
+    t = re.sub(r'[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D]', '', t)  # emojis
+    t = t.replace('…', '...').replace('&', ' e ').replace('%', ' por cento').replace('+', ' mais ').replace('#', '')
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def h10(t):
+    return hashlib.sha1(t.encode()).hexdigest()[:10]
+
+
 def sig(v):
     """Assinatura da configuração: se mudar, a voz é gerada de novo."""
     k = {x: v.get(x) for x in ('eng', 'voice', 'rate', 'pitch', 'mix', 'speed', 'model', 'tempo', 'pre', 'color') if v.get(x) is not None}
@@ -53,6 +85,20 @@ def falas():
     if not m:
         sys.exit('BT_FALAS não encontrado no index.html')
     return json.loads(m.group(1))
+
+
+def falas18():
+    """Falas +18 (opcionais), fonte única em data/falas18.json: {"falas": {tipo: [frases]}}."""
+    fn = os.path.join(ROOT, 'data', 'falas18.json')
+    if not os.path.exists(fn):
+        return {}
+    j = json.load(open(fn, encoding='utf-8'))
+    return {k: L for k, L in (j.get('falas') or {}).items() if isinstance(L, list)}
+
+
+# conjuntos gravados: o padrão (todos ouvem) e o +18 (só quem liga em Conta › Som)
+SETS = [{'nm': 'padrão', 'px': '', 'man': 'vozes.json', 'spr': 'spr-', 'src': falas},
+        {'nm': '+18', 'px': 'x-', 'man': 'vozes18.json', 'spr': 'spr18-', 'src': falas18}]
 
 
 def to_mp3(src, dst, tempo=1.0, color=''):
@@ -168,14 +214,22 @@ def legacy_same(ov, v):
         and ov.get('pitch') == v['pitch'] and (ov.get('pre') or '') == (v.get('pre') or '')
 
 
-async def main():
-    F = falas()
+motores, erro_motor = {}, {}
+
+
+async def main(SET):
+    F = SET['src']()
+    if not F:
+        print(f"conjunto {SET['nm']}: sem falas")
+        return 0
+    PX = SET['px']
     old = {}
     try:
-        old = json.load(open(os.path.join(OUT, 'vozes.json'), encoding='utf-8'))
+        old = json.load(open(os.path.join(OUT, SET['man']), encoding='utf-8'))
     except Exception:
         pass
-    motores, erro_motor = {}, {}
+    print(f"== conjunto {SET['nm']} ==", flush=True)
+    H = {}  # hash do texto falado de cada fala gravada (decide o que regravar quando a normalização muda)
 
     def motor(eng):
         if eng in motores or eng in erro_motor:
@@ -201,9 +255,16 @@ async def main():
         todo = []
         for kind, L in F.items():
             for i, txt in enumerate(L):
-                fn = os.path.join(d, f'{kind}-{i + 1:02d}.mp3')
-                same_txt = (old.get('falas', {}).get(kind) or [None] * 99)[i:i + 1] == [txt]
-                if same_cfg and same_txt and os.path.exists(fn) and os.path.getsize(fn) > 500:
+                key = f"{v['id']}/{PX}{kind}-{i + 1:02d}"
+                fn = os.path.join(OUT, key + '.mp3')
+                spoken = norm_tts((v['pre'] + ' ' + txt) if v.get('pre') else txt)
+                H[key] = h10(spoken)
+                oh = (old.get('h') or {}).get(key)
+                if oh is None:  # manifesto antigo (sem hash): o texto falado era o texto cru
+                    otxt = (old.get('falas', {}).get(kind) or [None] * 999)[i:i + 1]
+                    opre = (ov or {}).get('pre') or ''
+                    oh = h10((opre + ' ' + otxt[0]) if opre else otxt[0]) if otxt and otxt[0] is not None else ''
+                if same_cfg and oh == H[key] and os.path.exists(fn) and os.path.getsize(fn) > 500:
                     continue
                 todo.append((kind, i, txt, fn))
         if not todo:
@@ -229,7 +290,7 @@ async def main():
 
         async def one(kind, i, txt, fn):
             nonlocal ok_v
-            text = (v['pre'] + ' ' + txt) if v.get('pre') else txt
+            text = norm_tts((v['pre'] + ' ' + txt) if v.get('pre') else txt)
             for t in range(3 if v['eng'] in ('kokoro', 'piper') else 6):
                 try:
                     with tempfile.TemporaryDirectory() as td:
@@ -249,7 +310,7 @@ async def main():
                 except Exception as e:
                     print('    tentativa', t + 1, v['id'], kind, i + 1, repr(e)[:200])
                 await asyncio.sleep(0.5 if v['eng'] in ('kokoro', 'piper') else 1.5 * (t + 1))
-            fail_v.append(f"{v['id']}/{kind}-{i + 1:02d}")
+            fail_v.append(f"{v['id']}/{PX}{kind}-{i + 1:02d}")
 
         if v['eng'] in ('kokoro', 'piper'):
             for x in todo:
@@ -258,23 +319,29 @@ async def main():
             await asyncio.gather(*[one(*x) for x in todo])
         if not ok_v and ov:  # o motor não gerou nada: fica a voz antiga inteira
             print(f"  {v['id']}: nada gerado; mantenho a voz antiga")
+            for k in list(H):
+                if k.startswith(v['id'] + '/') and (old.get('h') or {}).get(k):
+                    H[k] = old['h'][k]
             vozes.append(ov); continue
         feitos += ok_v
         falta += fail_v
         vozes.append(ent)
-    man = {'v': 2, 'vozes': vozes, 'falas': F, 'falta': sorted(falta)}
+    man = {'v': 2, 'vozes': vozes, 'falas': F, 'falta': sorted(falta), 'h': H}
     if old.get('spr') and not feitos:
         man['spr'] = old['spr']
-    json.dump(man, open(os.path.join(OUT, 'vozes.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print(f'gerados: {feitos} · faltando: {len(falta)}', ', '.join(falta[:30]))
+    json.dump(man, open(os.path.join(OUT, SET['man']), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(f"[{SET['nm']}] gerados: {feitos} · faltando: {len(falta)}", ', '.join(falta[:30]))
     if erro_motor:
         print('motores com erro:', erro_motor)
     return feitos
 
 
-def sprites():
-    """Junta as falas de cada voz num arquivo só (audio/vozes/spr-<voz>.mp3), com início e duração de cada fala no manifesto."""
-    man = json.load(open(os.path.join(OUT, 'vozes.json'), encoding='utf-8'))
+def sprites(SET):
+    """Junta as falas de cada voz num arquivo só (audio/vozes/spr-<voz>.mp3 ou spr18-<voz>.mp3), com início e duração de cada fala no manifesto."""
+    fm = os.path.join(OUT, SET['man'])
+    if not os.path.exists(fm):
+        return
+    man = json.load(open(fm, encoding='utf-8'))
     GAP = 0.25
     man['spr'] = {}
     for v in man['vozes']:
@@ -282,7 +349,7 @@ def sprites():
         for kind, L in man['falas'].items():
             for i in range(len(L)):
                 f = f"{kind}-{i + 1:02d}"
-                fn = os.path.join(OUT, v['id'], f + '.mp3')
+                fn = os.path.join(OUT, v['id'], SET['px'] + f + '.mp3')
                 if not os.path.exists(fn):
                     continue
                 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', fn, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
@@ -290,15 +357,18 @@ def sprites():
                 mp[f] = [round(pos, 3), round(d, 3)]
                 pcm += raw + b'\x00\x00' * int(GAP * SR)
                 pos += d + GAP
-        out = os.path.join(OUT, f"spr-{v['id']}.mp3")
+        out = os.path.join(OUT, f"{SET['spr']}{v['id']}.mp3")
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ac', '1', '-ar', str(SR), '-i', '-', '-c:a', 'libmp3lame', '-b:a', '40k', out], input=pcm, check=True)
-        man['spr'][v['id']] = {'f': f"audio/vozes/spr-{v['id']}.mp3", 'm': mp}
-    json.dump(man, open(os.path.join(OUT, 'vozes.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print('sprites:', {k: len(x['m']) for k, x in man['spr'].items()})
+        man['spr'][v['id']] = {'f': f"audio/vozes/{SET['spr']}{v['id']}.mp3", 'm': mp}
+    json.dump(man, open(fm, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(f"sprites {SET['nm']}:", {k: len(x['m']) for k, x in man['spr'].items()})
 
 
 if __name__ == '__main__':
-    novos = 0 if '--sprites' in sys.argv else asyncio.run(main())
-    faltam = not all(os.path.exists(os.path.join(OUT, f"spr-{v['id']}.mp3")) for v in VOZES)
-    if '--sprites' in sys.argv or novos or faltam:
-        sprites()
+    for SET in SETS:
+        if not SET['src']():
+            continue
+        novos = 0 if '--sprites' in sys.argv else asyncio.run(main(SET))
+        faltam = not all(os.path.exists(os.path.join(OUT, f"{SET['spr']}{v['id']}.mp3")) for v in VOZES)
+        if '--sprites' in sys.argv or novos or faltam:
+            sprites(SET)

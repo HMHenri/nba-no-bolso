@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Confere a pronúncia das vozes gravadas (2026.12.28.12): transcreve algumas falas de cada voz com o Whisper (faster-whisper,
+modelo aberto, roda no GitHub Actions) e grava audio/vozes/pronuncia.txt com o texto esperado, o que foi ouvido e alertas
+(acento lido pelo nome, sigla soletrada em português). Não muda nenhum áudio."""
+import json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'audio', 'vozes')
+RUIM = re.compile(r'circunflex|\bgrave\b|agudo|\btil\b|ene ?b[eê] ?a|enebea|\bm[eê] v[eê] p[eê]\b', re.I)
+
+
+def main():
+    from faster_whisper import WhisperModel
+    m = WhisperModel('small', device='cpu', compute_type='int8')
+    man = json.load(open(os.path.join(OUT, 'vozes.json'), encoding='utf-8'))
+    F = man['falas']
+    alvo = []  # (tipo, índice) com sigla, acento no começo, ou a 1ª fala (com a expressão regional da voz)
+    for kind, L in F.items():
+        for i, t in enumerate(L):
+            if re.search(r'\bNBA\b|\bMVP\b|^É ', t):
+                alvo.append(('', kind, i, t))
+    alvo = alvo[:4] + [('', 'win', 0, F['win'][0])]
+    try:
+        F18 = json.load(open(os.path.join(OUT, 'vozes18.json'), encoding='utf-8'))['falas']
+        alvo.append(('x-', 'win', 0, F18['win'][0]))
+    except Exception:
+        pass
+    linhas, alertas = [], 0
+    for v in man['vozes']:
+        linhas.append(f"\n## {v['nm']} ({v['eng']}) — expressão: {v.get('pre') or '-'}")
+        for px, kind, i, t in alvo:
+            fn = os.path.join(OUT, v['id'], f'{px}{kind}-{i + 1:02d}.mp3')
+            if not os.path.exists(fn):
+                linhas.append(f'  [{px}{kind}-{i + 1:02d}] sem arquivo'); continue
+            segs, _ = m.transcribe(fn, language='pt', beam_size=5)
+            ouv = ' '.join(s.text.strip() for s in segs)
+            ruim = bool(RUIM.search(ouv))
+            alertas += ruim
+            linhas.append(f"  [{px}{kind}-{i + 1:02d}] {'⚠️ ' if ruim else ''}esperado: {(v.get('pre') or '') + ' ' + t if v.get('pre') else t}\n      ouvido:   {ouv}")
+    txt = f'Conferência de pronúncia (Whisper small) · alertas: {alertas}\n' + '\n'.join(linhas) + '\n'
+    open(os.path.join(OUT, 'pronuncia.txt'), 'w', encoding='utf-8').write(txt)
+    print(txt)
+
+
+if __name__ == '__main__':
+    main()

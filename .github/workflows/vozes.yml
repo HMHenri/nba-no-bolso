@@ -1,6 +1,7 @@
 name: Gerar vozes da Batalha
 
 # Gera as falas da Batalha de Cartas com 10 vozes gratuitas em pt-BR, de motores diferentes (edge-tts, Google, Kokoro e Piper), e grava em audio/vozes/.
+# Também grava as falas +18 opcionais (data/falas18.json -> vozes18.json e spr18-*.mp3) e confere a pronúncia com o Whisper.
 # Roda pelo botão "Run workflow" e sempre que o banco de falas (index.html) ou o gerador mudarem.
 # Só gera de novo as falas que mudaram. Não depende do Claude.
 on:
@@ -9,6 +10,8 @@ on:
     branches: [main]
     paths:
       - 'tools/gerar_vozes.py'
+      - 'tools/conferir_pronuncia.py'
+      - 'data/falas18.json'
       - 'index.html'
 
 permissions:
@@ -32,8 +35,13 @@ jobs:
           sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install edge-tts gTTS piper-tts "kokoro>=0.9.4" soundfile numpy
-      - name: Gerar as falas
+      - name: Gerar as falas (padrão e +18)
         run: python -u tools/gerar_vozes.py
+      - name: Conferir a pronúncia (Whisper) e gravar audio/vozes/pronuncia.txt
+        continue-on-error: true
+        run: |
+          pip install faster-whisper
+          python -u tools/conferir_pronuncia.py
       - name: Gravar no repositório (só se mudou)
         run: |
           git config user.name "github-actions[bot]"

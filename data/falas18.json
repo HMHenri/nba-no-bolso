@@ -1,0 +1,85 @@
+{
+ "_leia": "Falas +18 da Batalha (opcionais). Só tocam para quem liga 'Falas +18 / Trash talk' em Conta › Som depois de confirmar 18 anos ou mais. Regra: palavrão e zoeira esportiva liberados; nenhum xingamento homofóbico, racista, machista ou de ódio. Gravadas pelo workflow 'Gerar vozes da Batalha' (tools/gerar_vozes.py).",
+ "falas": {
+  "win": [
+   "Toma, porra! Essa foi minha!",
+   "Caralho, que carta! Chora, cuzão!",
+   "Vai tomar no olho do centro do seu cu!",
+   "Senta e chora, otário!",
+   "Puta que pariu, que pancada!",
+   "Engole essa, filho de uma puta!",
+   "É pra cagar de medo, hein!",
+   "Toma no cu, essa rodada é minha!",
+   "Porra, joguei demais! Aprende, cuzão!",
+   "Vem buscar, seu merda!",
+   "Que surra do caralho!",
+   "Desce do salto, otário, aqui é cesta!",
+   "Sai daí, seu bosta, a quadra é minha!",
+   "Isso aqui é aula, porra! Anota aí!"
+  ],
+  "lose": [
+   "Porra, não acredito nessa merda!",
+   "Caralho, que carta de bosta!",
+   "Filho de uma puta sortudo!",
+   "Puta que pariu, roubaram minha rodada!",
+   "Que merda foi essa?",
+   "Vai se foder, foi sorte!",
+   "Cuzão, essa você roubou!",
+   "Essa carta é uma bosta, caralho!",
+   "Puta merda, me ferrei bonito!",
+   "Porra, joguei igual um bosta!",
+   "Desgraça! Na próxima eu te pego!",
+   "Merda! Pode rir agora, cuzão!",
+   "Porra, essa doeu no fundo da alma!",
+   "Caralho, tô jogando com o cu hoje!"
+  ],
+  "tie": [
+   "Empatou, porra! Ninguém ganha nessa merda!",
+   "Caralho, deu empate!",
+   "Puta que pariu, os dois iguais!",
+   "Que merda, ficou igual!",
+   "Empatou, cuzão! Bora de novo!",
+   "Porra, nem pra ganhar um do outro!",
+   "Empate do caralho, ninguém leva!",
+   "Puta merda, dividiu a bola!",
+   "Igualzinho, seus filhos da puta!",
+   "Empate, seus merdas!"
+  ],
+  "last": [
+   "Última rodada, porra! Agora é na raça!",
+   "Caralho, chegou a hora da verdade!",
+   "Vale dois, seus cuzões! Se borrem!",
+   "Puta que pariu, é a decisão!",
+   "Agora é pegar minha bola de basquete e botar nesse seu cuzinho, otário!",
+   "Última, porra! Quem amarelar é cuzão!",
+   "Bora, caralho! Último quarto!",
+   "É agora ou nunca, filhos da puta!",
+   "Rola esse dado aí, porra!",
+   "Decisão, caralho! Sem chorar depois!"
+  ],
+  "gwin": [
+   "Campeão, porra! Chupa!",
+   "Caralho, ganhei! Vão tomar no cu!",
+   "Sou foda pra caralho!",
+   "Ganhei, seus filhos da puta!",
+   "Chora, cuzão! O anel é meu!",
+   "Puta que pariu, que campeão!",
+   "Vai tomar no olho do centro do seu cu, ganhei!",
+   "É campeão, porra! Pode chorar!",
+   "Ninguém segura essa porra!",
+   "Ganhei de lavada, seus merdas!"
+  ],
+  "glose": [
+   "Porra, perdi essa merda!",
+   "Caralho, quero revanche agora!",
+   "Filho de uma puta, me ganhou!",
+   "Puta que pariu, que vergonha!",
+   "Vai se foder, na próxima eu ganho!",
+   "Merda! Joguei igual um cuzão!",
+   "Que bosta de partida!",
+   "Desgraça, perdi pra esse otário!",
+   "Porra, essas cartas são uma merda!",
+   "Tá bom, cuzão, dessa vez você ganhou!"
+  ]
+ }
+}
