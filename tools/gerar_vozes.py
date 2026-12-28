@@ -15,14 +15,17 @@ import asyncio, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'audio', 'vozes')
 
-# 4 vozes, nesta ordem (o app usa o índice 0 a 3). Cada uma tem alternativas caso a voz não exista na lista do serviço.
+# 4 vozes, nesta ordem (o app usa o índice 0 a 3). Cada uma tem candidatas em ordem de preferência: vale a primeira que existir no serviço.
+# Em 28/12/2026 o edge-tts tinha só 2 vozes pt-BR (Francisca e Antônio); as outras duas são vozes neurais multilíngues, que falam português.
 VOZES = [
-    {'id': 'francisca', 'nm': 'Francisca', 'sx': 'f', 'lbl': 'Feminina, animada', 'want': ['pt-BR-FranciscaNeural'], 'rate': '+4%', 'pitch': '+0Hz'},
-    {'id': 'antonio', 'nm': 'Antônio', 'sx': 'm', 'lbl': 'Masculina, empolgado', 'want': ['pt-BR-AntonioNeural'], 'rate': '+4%', 'pitch': '+0Hz'},
-    {'id': 'thalita', 'nm': 'Thalita', 'sx': 'f', 'lbl': 'Feminina, jovem', 'want': ['pt-BR-ThalitaMultilingualNeural', 'pt-BR-ThalitaNeural'], 'rate': '+6%', 'pitch': '+0Hz',
-     'alt': {'voice': 'pt-BR-FranciscaNeural', 'rate': '+10%', 'pitch': '+14Hz', 'lbl': 'Feminina, aguda'}},
-    {'id': 'grave', 'nm': 'Macério', 'sx': 'm', 'lbl': 'Masculina, grave', 'want': ['pt-BR-MacerioMultilingualNeural'], 'rate': '+0%', 'pitch': '+0Hz',
-     'alt': {'voice': 'pt-BR-AntonioNeural', 'rate': '-6%', 'pitch': '-16Hz', 'nm': 'Antônio grave', 'lbl': 'Masculina, grave'}},
+    {'id': 'francisca', 'opts': [{'voice': 'pt-BR-FranciscaNeural', 'nm': 'Francisca', 'sx': 'f', 'lbl': 'Feminina, animada', 'rate': '+4%', 'pitch': '+0Hz'}]},
+    {'id': 'antonio', 'opts': [{'voice': 'pt-BR-AntonioNeural', 'nm': 'Antônio', 'sx': 'm', 'lbl': 'Masculina, empolgado', 'rate': '+4%', 'pitch': '+0Hz'}]},
+    {'id': 'thalita', 'opts': [{'voice': 'pt-BR-ThalitaMultilingualNeural', 'nm': 'Thalita', 'sx': 'f', 'lbl': 'Feminina, jovem', 'rate': '+6%', 'pitch': '+0Hz'},
+                               {'voice': 'en-US-AvaMultilingualNeural', 'nm': 'Ava', 'sx': 'f', 'lbl': 'Feminina, suave', 'rate': '+4%', 'pitch': '+0Hz'},
+                               {'voice': 'pt-BR-FranciscaNeural', 'nm': 'Francisca aguda', 'sx': 'f', 'lbl': 'Feminina, aguda', 'rate': '+10%', 'pitch': '+14Hz'}]},
+    {'id': 'grave', 'opts': [{'voice': 'pt-BR-MacerioMultilingualNeural', 'nm': 'Macério', 'sx': 'm', 'lbl': 'Masculina, grave', 'rate': '+0%', 'pitch': '+0Hz'},
+                             {'voice': 'en-US-AndrewMultilingualNeural', 'nm': 'Andrew', 'sx': 'm', 'lbl': 'Masculina, grave', 'rate': '+2%', 'pitch': '+0Hz'},
+                             {'voice': 'pt-BR-AntonioNeural', 'nm': 'Antônio grave', 'sx': 'm', 'lbl': 'Masculina, grave', 'rate': '-6%', 'pitch': '-16Hz'}]},
 ]
 
 
@@ -51,14 +54,8 @@ async def main():
         pass
     vozes = []
     for V in VOZES:
-        voice = next((w for w in V['want'] if not disp or w in disp), None)
-        cfg = {'id': V['id'], 'nm': V['nm'], 'sx': V['sx'], 'lbl': V['lbl'], 'voice': voice, 'rate': V['rate'], 'pitch': V['pitch']}
-        if voice is None:
-            A = V['alt']
-            cfg.update({'voice': A['voice'], 'rate': A['rate'], 'pitch': A['pitch'], 'lbl': A.get('lbl', V['lbl'])})
-            if 'nm' in A:
-                cfg['nm'] = A['nm']
-        vozes.append(cfg)
+        o = next((x for x in V['opts'] if not disp or x['voice'] in disp), V['opts'][-1])
+        vozes.append({'id': V['id'], 'nm': o['nm'], 'sx': o['sx'], 'lbl': o['lbl'], 'voice': o['voice'], 'rate': o['rate'], 'pitch': o['pitch']})
     print('vozes:', [(v['id'], v['voice'], v['rate'], v['pitch']) for v in vozes])
 
     sem = asyncio.Semaphore(4)
