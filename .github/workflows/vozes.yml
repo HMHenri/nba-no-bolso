@@ -12,6 +12,7 @@ on:
       - 'tools/gerar_vozes.py'
       - 'tools/conferir_pronuncia.py'
       - 'data/falas18.json'
+      - 'data/apelidos.json'
       - 'index.html'
 
 permissions:

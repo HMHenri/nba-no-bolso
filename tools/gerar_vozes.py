@@ -61,8 +61,22 @@ TTS_LETRA = {'Ô': 'Ôh', 'ô': 'ôh', 'Ê': 'Êh', 'ê': 'êh', 'Ã': 'Ãh', '�
              'É': 'é', 'Á': 'á', 'Í': 'í', 'Ó': 'ó', 'Ú': 'ú'}
 
 
-def norm_tts(t, eng=''):
-    """Texto falado = texto do balão com siglas e letras soltas trocadas, sem emojis nem símbolos que os motores soletram."""
+# risadas (2026.12.28.13): "kkkk" o espeak soletra ("cá cá cá") e "haha" sai mudo ("aaa", o h não soa em português);
+# "rá rá rá" tem o r forte do português (som de h aspirado), que soa como risada nos 4 motores
+TTS_RISO = re.compile(r'(?<![\wÀ-ÿ])(?:k{3,}|(?:h[aá]){2,}h?|(?:h[eé]){2,}h?|(?:rs){2,}|(?:r[aá] ?){3,})(?![\wÀ-ÿ])', re.I)
+# ênfase nas falas +18: a vogal forte do palavrão é esticada (o motor alonga a sílaba e cai a entonação de grito)
+TTS_ENF = [(r'\bcu\b', 'cúu'), (r'\bcuzão\b', 'cuzããão'), (r'\bcuzões\b', 'cuzõõões'), (r'\bcaralho\b', 'caraaalho'),
+           (r'\bporra\b', 'pôôrra'), (r'\bputa\b', 'púuta'), (r'\bmerda\b', 'mêeerda'), (r'\bbosta\b', 'bóosta'),
+           (r'\botário\b', 'otáario'), (r'\bfoder\b', 'fodêer'), (r'\bfoda\b', 'fóoda'), (r'\bdesgraça\b', 'desgraaaça')]  # grafias conferidas no espeak-ng: vogal acentuada + cópia = vogal longa
+
+
+def norm_tts(t, eng='', enf=False):
+    """Texto falado = texto do balão com siglas e letras soltas trocadas, sem emojis nem símbolos que os motores soletram.
+    enf=True (falas +18): palavrões com a vogal forte esticada."""
+    t = TTS_RISO.sub(lambda m: 'rá rá rá' + (' ' if m.group(0).endswith(' ') else ''), t)
+    if enf:
+        for a, b in TTS_ENF:
+            t = re.sub(a, b, t, flags=re.I)
     for a, b in TTS_ENG.get(eng, []) + TTS_MAP:
         t = re.sub(a, b, t, flags=re.I if a.islower() else 0)
     t = re.sub(r'(?<![\wÀ-ÿ])([ÔôÊêÃãÂâÀàÉÁÍÓÚ])(?![\wÀ-ÿ])', lambda m: TTS_LETRA[m.group(1)], t)
@@ -100,8 +114,40 @@ def falas18():
 
 
 # conjuntos gravados: o padrão (todos ouvem) e o +18 (só quem liga em Conta › Som)
-SETS = [{'nm': 'padrão', 'px': '', 'man': 'vozes.json', 'spr': 'spr-', 'src': falas},
-        {'nm': '+18', 'px': 'x-', 'man': 'vozes18.json', 'spr': 'spr18-', 'src': falas18}]
+SETS = [{'nm': 'padrão', 'px': '', 'man': 'vozes.json', 'spr': 'spr-', 'src': falas, 'nomes': True},
+        {'nm': '+18', 'px': 'x-', 'man': 'vozes18.json', 'spr': 'spr18-', 'src': falas18, 'enf': True}]
+
+
+def slug(nome):
+    """Chave do apelido (igual à nmSlug do app): sem emoji, sem "Robô " no começo, sem acento, só letras e números."""
+    import unicodedata
+    t = re.sub(r'[^\w\s]', '', nome, flags=re.U).strip()
+    t = unicodedata.normalize('NFD', t)
+    t = ''.join(c for c in t if unicodedata.category(c) != 'Mn').lower()
+    t = re.sub(r'^rob[oô]\s+', '', t)
+    return re.sub(r'[^a-z0-9]', '', t)
+
+
+def nome_falado(nome):
+    t = re.sub(r'[^\w\s-]', '', nome, flags=re.U).strip()
+    return re.sub(r'^Rob[oô]\s+', '', t, flags=re.I)
+
+
+def apelidos():
+    """Apelidos com clipe próprio em cada voz (data/apelidos.json): robôs do Modo Teste e os jogadores que o dono listar.
+    Nas falas com {n} o app toca o clipe do apelido e, logo depois, a frase; sem clipe, toca só a frase."""
+    fn = os.path.join(ROOT, 'data', 'apelidos.json')
+    if not os.path.exists(fn):
+        return {}
+    L = json.load(open(fn, encoding='utf-8')).get('nomes') or []
+    return {slug(n): nome_falado(n) for n in L if slug(n)}
+
+
+def falado(v, txt, enf=False):
+    """Texto que o motor fala. Falas com {n} (apelido) gravam só a frase, sem o apelido e sem a expressão regional."""
+    if '{n}' in txt:
+        return norm_tts(txt.replace('{n}', '').strip(' ,'), v['eng'], enf)
+    return norm_tts((v['pre'] + ' ' + txt) if v.get('pre') else txt, v['eng'], enf)
 
 
 def to_mp3(src, dst, tempo=1.0, color=''):
@@ -232,6 +278,7 @@ async def main(SET):
     except Exception:
         pass
     print(f"== conjunto {SET['nm']} ==", flush=True)
+    NOMES = apelidos()
     H = {}  # hash do texto falado de cada fala gravada (decide o que regravar quando a normalização muda)
 
     def motor(eng):
@@ -260,7 +307,7 @@ async def main(SET):
             for i, txt in enumerate(L):
                 key = f"{v['id']}/{PX}{kind}-{i + 1:02d}"
                 fn = os.path.join(OUT, key + '.mp3')
-                spoken = norm_tts((v['pre'] + ' ' + txt) if v.get('pre') else txt, v['eng'])
+                spoken = falado(v, txt, SET.get('enf'))
                 H[key] = h10(spoken)
                 oh = (old.get('h') or {}).get(key)
                 if oh is None:  # manifesto antigo (sem hash): o texto falado era o texto cru
@@ -269,7 +316,15 @@ async def main(SET):
                     oh = h10((opre + ' ' + otxt[0]) if opre else otxt[0]) if otxt and otxt[0] is not None else ''
                 if same_cfg and oh == H[key] and os.path.exists(fn) and os.path.getsize(fn) > 500:
                     continue
-                todo.append((kind, i, txt, fn))
+                todo.append((key, fn, spoken))
+        for sl, nome in (NOMES.items() if SET.get('nomes') else []):
+            key = f"{v['id']}/n-{sl}"
+            fn = os.path.join(OUT, key + '.mp3')
+            spoken = norm_tts(nome + ',', v['eng'])
+            H[key] = h10(spoken)
+            if same_cfg and (old.get('h') or {}).get(key) == H[key] and os.path.exists(fn) and os.path.getsize(fn) > 500:
+                continue
+            todo.append((key, fn, spoken))
         if not todo:
             vozes.append(ent); continue
         m = motor(v['eng'])
@@ -291,9 +346,8 @@ async def main(SET):
         print(f"  {v['id']} ({v['eng']}): {len(todo)} falas", flush=True)
         ok_v, fail_v = 0, []
 
-        async def one(kind, i, txt, fn):
+        async def one(key, fn, text):
             nonlocal ok_v
-            text = norm_tts((v['pre'] + ' ' + txt) if v.get('pre') else txt, v['eng'])
             for t in range(3 if v['eng'] in ('kokoro', 'piper') else 6):
                 try:
                     with tempfile.TemporaryDirectory() as td:
@@ -311,9 +365,9 @@ async def main(SET):
                         ok_v += 1
                         return
                 except Exception as e:
-                    print('    tentativa', t + 1, v['id'], kind, i + 1, repr(e)[:200])
+                    print('    tentativa', t + 1, key, repr(e)[:200])
                 await asyncio.sleep(0.5 if v['eng'] in ('kokoro', 'piper') else 1.5 * (t + 1))
-            fail_v.append(f"{v['id']}/{PX}{kind}-{i + 1:02d}")
+            fail_v.append(key)
 
         if v['eng'] in ('kokoro', 'piper'):
             for x in todo:
@@ -330,6 +384,8 @@ async def main(SET):
         falta += fail_v
         vozes.append(ent)
     man = {'v': 2, 'vozes': vozes, 'falas': F, 'falta': sorted(falta), 'h': H}
+    if SET.get('nomes'):
+        man['nomes'] = NOMES
     if old.get('spr') and not feitos:
         man['spr'] = old['spr']
     json.dump(man, open(os.path.join(OUT, SET['man']), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -360,6 +416,16 @@ def sprites(SET):
                 mp[f] = [round(pos, 3), round(d, 3)]
                 pcm += raw + b'\x00\x00' * int(GAP * SR)
                 pos += d + GAP
+        for sl in (man.get('nomes') or {}):
+            f = 'n-' + sl
+            fn = os.path.join(OUT, v['id'], f + '.mp3')
+            if not os.path.exists(fn):
+                continue
+            raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', fn, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
+            d = len(raw) / 2 / SR
+            mp[f] = [round(pos, 3), round(d, 3)]
+            pcm += raw + b'\x00\x00' * int(GAP * SR)
+            pos += d + GAP
         out = os.path.join(OUT, f"{SET['spr']}{v['id']}.mp3")
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ac', '1', '-ar', str(SR), '-i', '-', '-c:a', 'libmp3lame', '-b:a', '40k', out], input=pcm, check=True)
         man['spr'][v['id']] = {'f': f"audio/vozes/{SET['spr']}{v['id']}.mp3", 'm': mp}

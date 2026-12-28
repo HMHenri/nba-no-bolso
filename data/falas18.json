@@ -1,5 +1,5 @@
 {
- "_leia": "Falas +18 da Batalha (opcionais). Só tocam para quem liga 'Falas +18 / Trash talk' em Conta › Som depois de confirmar 18 anos ou mais. Regra: palavrão e zoeira esportiva liberados; nenhum xingamento homofóbico, racista, machista ou de ódio. Gravadas pelo workflow 'Gerar vozes da Batalha' (tools/gerar_vozes.py).",
+ "_leia": "Falas +18 da Batalha (opcionais). Só tocam para quem liga 'Falas +18 / Trash talk' em Conta › Som depois de confirmar 18 anos ou mais. Regra: palavrão e zoeira esportiva liberados; nenhum xingamento homofóbico, racista, machista ou de ódio. Gravadas pelo workflow 'Gerar vozes da Batalha' (tools/gerar_vozes.py). Falas com {n} levam o apelido de quem venceu a rodada (nwin) ou de quem jogou a carta mais fraca (fraca).",
  "falas": {
   "win": [
    "Toma, porra! Essa foi minha!",
@@ -15,7 +15,9 @@
    "Que surra do caralho!",
    "Desce do salto, otário, aqui é cesta!",
    "Sai daí, seu bosta, a quadra é minha!",
-   "Isso aqui é aula, porra! Anota aí!"
+   "Isso aqui é aula, porra! Anota aí!",
+   "Hahaha! Chora, cuzão!",
+   "Kkkk, toma no cu, otário!"
   ],
   "lose": [
    "Porra, não acredito nessa merda!",
@@ -31,7 +33,8 @@
    "Desgraça! Na próxima eu te pego!",
    "Merda! Pode rir agora, cuzão!",
    "Porra, essa doeu no fundo da alma!",
-   "Caralho, tô jogando com o cu hoje!"
+   "Caralho, tô jogando com o cu hoje!",
+   "Hahaha, essa doeu, caralho!"
   ],
   "tie": [
    "Empatou, porra! Ninguém ganha nessa merda!",
@@ -67,7 +70,8 @@
    "Vai tomar no olho do centro do seu cu, ganhei!",
    "É campeão, porra! Pode chorar!",
    "Ninguém segura essa porra!",
-   "Ganhei de lavada, seus merdas!"
+   "Ganhei de lavada, seus merdas!",
+   "Hahaha! Campeão, porra! Vão chorar!"
   ],
   "glose": [
    "Porra, perdi essa merda!",
@@ -80,6 +84,26 @@
    "Desgraça, perdi pra esse otário!",
    "Porra, essas cartas são uma merda!",
    "Tá bom, cuzão, dessa vez você ganhou!"
+  ],
+  "nwin": [
+   "{n}, levou essa, porra!",
+   "{n} tá jogando pra caralho!",
+   "{n}, filho de uma puta sortudo!",
+   "{n} amassou, caralho!",
+   "{n}, vai se foder, que carta!",
+   "{n} tá impossível, porra!",
+   "{n}, sorte do caralho!",
+   "{n} meteu essa sem dó, puta que pariu!"
+  ],
+  "fraca": [
+   "{n} mandou essa merda de carta!",
+   "{n}, que carta de bosta é essa?",
+   "{n} jogou a pior, otário!",
+   "{n}, essa carta é uma merda!",
+   "{n}, joga direito, porra!",
+   "{n} tá de sacanagem com essa carta!",
+   "{n}, enfia essa carta no cu!",
+   "{n}, até a minha vó joga mais, caralho!"
   ]
  }
 }

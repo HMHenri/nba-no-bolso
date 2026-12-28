@@ -6,7 +6,7 @@ import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'audio', 'vozes')
-RUIM = re.compile(r'circunflex|\bgrave\b|agudo|\btil\b|ene ?b[eê] ?a|enebea|\bm[eê] v[eê] p[eê]\b', re.I)
+RUIM = re.compile(r'circunflex|\bgrave\b|agudo|\btil\b|ene ?b[eê] ?a|enebea|\bm[eê] v[eê] p[eê]\b|\bk ?k ?k|\bc[aá] c[aá] c[aá]', re.I)
 
 
 def pcm(fn):
@@ -28,14 +28,28 @@ def main():
                 alvo.append(('', kind, i, t))
     pri = [x for x in alvo if re.search(r'NBA|MVP', x[3])] + [x for x in alvo if not re.search(r'NBA|MVP', x[3])]
     alvo = pri[:4] + [('', 'win', 0, F['win'][0])]
+    # risada (2026.12.28.13)
+    for kind, L in F.items():
+        i = next((k for k, t in enumerate(L) if re.search(r'haha|kkk', t, re.I)), None)
+        if i is not None:
+            alvo.append(('', kind, i, L[i])); break
     try:
         F18 = json.load(open(os.path.join(OUT, 'vozes18.json'), encoding='utf-8'))['falas']
         alvo.append(('x-', 'win', 0, F18['win'][0]))
+        i = next((k for k, t in enumerate(F18['win']) if re.search(r'\bcu\b|cuzão', t)), None)
+        if i is not None:
+            alvo.append(('x-', 'win', i, F18['win'][i]))
     except Exception:
         pass
+    nm = sorted((man.get('nomes') or {}).items())[:1]
     linhas, alertas = [], 0
     for v in man['vozes']:
         linhas.append(f"\n## {v['nm']} ({v['eng']}) — expressão: {v.get('pre') or '-'}")
+        for sl, nome in nm:
+            fn = os.path.join(OUT, v['id'], f'n-{sl}.mp3')
+            if os.path.exists(fn):
+                segs, _ = m.transcribe(pcm(fn), language='pt', beam_size=5)
+                linhas.append(f"  [apelido {sl}] esperado: {nome}\n      ouvido:   {' '.join(x.text.strip() for x in segs)}")
         for px, kind, i, t in alvo:
             fn = os.path.join(OUT, v['id'], f'{px}{kind}-{i + 1:02d}.mp3')
             if not os.path.exists(fn):

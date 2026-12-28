@@ -2,6 +2,18 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.28.13
+
+**Dado com inércia de verdade, vozes com risada, ênfase e apelido, e recordes e gráfico da semana na Batalha**
+- **🎲 Física do dado:** antes, ao soltar o arrasto (ou parar de chacoalhar), o dado parava e de repente voltava a girar sozinho: era uma animação nova, com voltas extras, por cima do movimento. Agora ele ganha velocidade com o seu movimento, segue girando no mesmo sentido e freia em ritmo constante até assentar na face sorteada, sem nunca acelerar de novo (o eixo que gira menos chega junto, pelo caminho mais curto). Solto parado, ele só se acomoda na face. Depois de assentar, a entrada fica travada: nenhum sensor, clique ou relógio mexe mais nele. As batidas do som saem cada vez que ele vira de face, então ficam mais espaçadas conforme desacelera, até o quique final. Conferido medindo a velocidade a cada 50 ms (arrasto rápido, arrasto parado, botão e eventos depois de assentar).
+- **😂 Risadas:** "kkkk" era soletrado ("cá cá cá") e "haha" saía mudo (o h não soa em português). Agora toda risada é falada como "rá rá rá", com o r forte, que soa como risada nos 4 motores. Entraram 4 falas novas com risada nas normais e 4 nas +18.
+- **Ênfase nas Falas +18:** os palavrões têm a vogal forte esticada no áudio ("cúu", "caraaalho", "pôôrra", "mêeerda", "cuzããão"…), com as grafias conferidas no espeak-ng para virarem vogal longa e não letra soletrada. O texto do balão não muda.
+- **🗣️ Falas com o apelido:** às vezes alguém da mesa cita quem venceu a rodada ("Ana, levou essa!") ou zoa quem jogou a carta mais fraca da rodada ("Caio mandou logo a mais fraca!"). São 20 falas normais e 16 +18, sem repetição na partida. Para não misturar timbres, o apelido também é gravado em cada uma das 10 vozes (lista em `data/apelidos.json`: os robôs do Modo Teste e quem você colocar lá). O app toca o apelido e emenda a frase na mesma voz. Apelido sem gravação: o balão mostra o nome e a voz fala só a frase, sem atraso.
+- **🏆 Recordes de pontuação** (Batalha › Tabela): maior pontuação numa rodada e numa partida, da mesa toda (com quem e quando) e os seus. O recorde de partida usa todo o histórico salvo. A maior rodada é guardada a partir desta versão (o histórico antigo não tinha esse dado); até lá aparece um aviso.
+- **📊 Sua semana, dia a dia** (Batalha › Tabela): gráfico de domingo a sábado com vitórias (1º lugar), outras posições e os pontos de batalha de cada dia, nas cores do gráfico de Rodadas, com o dia de hoje destacado.
+- Guia, Conta › Ajuda e Regras atualizados.
+- **Progressão:** sem mudança. Os recordes não viraram emblema para não criar meta que só um jogador alcança. Sem recompensa de atualização (não muda regra nem economia).
+
 ## 2026.12.28.12
 
 **Pronúncia das vozes corrigida e 🔞 Falas +18 / Trash talk (opcional)**

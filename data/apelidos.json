@@ -1,0 +1,11 @@
+{
+ "_leia": "Apelidos com clipe próprio nas 10 vozes da Batalha (falas com o nome de quem venceu a rodada ou jogou a carta mais fraca). Coloque aqui os apelidos dos jogadores como aparecem no app; o workflow 'Gerar vozes da Batalha' grava os clipes sozinho. Apelido sem clipe: o balão mostra o nome e a voz fala só a frase.",
+ "nomes": [
+  "Robô Ana",
+  "Robô Beto",
+  "Robô Caio",
+  "Robô Duda",
+  "Robô Edu",
+  "Testador"
+ ]
+}
