@@ -2,6 +2,16 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.28.5
+
+**Correções de voz e revanche, nova aba Conta › 🔊 Som e efeitos de datas comemorativas**
+- **Vozes só em português (pt-BR):** a 3ª e a 4ª voz (Ava e Andrew, multilíngues) às vezes liam frases em inglês. Agora as 4 vozes são gravadas só com vozes pt-BR: **Francisca**, **Antônio**, **Bia** (Francisca mais aguda e rápida) e **Tião** (Antônio mais grave e calmo). O gerador recusa qualquer voz que não seja `pt-BR-*`, o app ignora arquivos gravados com outra voz e a voz reserva do aparelho só fala se for uma voz em português. Sem voz em português no aparelho, aparece só o balão (nunca em inglês). Os arquivos de áudio têm a marca da geração no endereço, para o celular não usar uma gravação antiga guardada.
+- **Mesma fala para todos na sala:** quem fala, a frase e a voz agora saem da semente da sala + número da rodada, então todos os aparelhos tocam a mesma fala, com a mesma voz e na mesma ordem (antes cada aparelho sorteava a sua). Não precisa gravar nada no Firestore para isso.
+- **Revanche:** o convite (Aceitar/Recusar) não fecha mais sozinho (a limpeza do aviso de sair da partida apagava o convite); ele só some quando você responde ou quando a sala deixa de existir por 8 s. A presença na sala agora conta a hora em que o sinal chegou no seu aparelho, então relógios diferentes entre celulares não deixam mais ninguém de fora da lista nem da partida. Ao aceitar, o app abre a sala direto (`#batalha=SALA`) e já deixa você pronto. Quando o anfitrião começa, todos da mesa vão juntos para a Batalha, mesmo quem estava em outra tela.
+- **Conta › 🔊 Som (nova):** volume geral com −/+ e botão de silenciar tudo; volume do beat, dos efeitos de carta, das falas e da torcida, cada um com ▶️ para testar; "Silenciar só a Batalha neste aparelho"; a escolha da voz do seu jogador com prévia (saiu de Meu jogador, que agora tem um atalho). Vale na hora, inclusive no meio da Batalha. Fica no aparelho (`nba-snd`) e na conta (`prefs.snd`); sem ajuste vale o padrão do #admin.
+- **Efeitos de datas comemorativas:** neve no Natal (1 a 25/12), confetes e brilhos no Ano Novo (26/12 a 3/1), confetes no Carnaval, ovinhos na Páscoa, corações no Dia dos Namorados (12/6), bandeirinhas e milho na Festa Junina, verde e amarelo no 7 de Setembro e abóboras e morcegos no Halloween (25 a 31/10). Meio transparentes, não pegam toques, somem durante a Batalha, com "reduzir movimento" e com o app em segundo plano. Liga e desliga em **Conta › Visual** (salvo no aparelho e na conta).
+- Guia, dicas da tela e Ajuda atualizados. Progressão e economia sem mudança.
+
 ## 2026.12.28.4
 
 **4 vozes naturais na Batalha + escolha da voz pelo jogador**
