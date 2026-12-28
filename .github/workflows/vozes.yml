@@ -1,6 +1,6 @@
 name: Gerar vozes da Batalha
 
-# Gera as falas da Batalha de Cartas com 4 vozes neurais gratuitas em pt-BR (edge-tts) e grava em audio/vozes/.
+# Gera as falas da Batalha de Cartas com 10 vozes neurais gratuitas em pt-BR (edge-tts) e grava em audio/vozes/.
 # Roda pelo botão "Run workflow" e sempre que o banco de falas (index.html) ou o gerador mudarem.
 # Só gera de novo as falas que mudaram. Não depende do Claude.
 on:

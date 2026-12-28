@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera as falas da Batalha de Cartas com 4 vozes neurais gratuitas em pt-BR (edge-tts).
+"""Gera as falas da Batalha de Cartas com 10 vozes neurais gratuitas em pt-BR (edge-tts): 5 femininas e 5 masculinas.
 
 Roda no GitHub Actions (workflow "Gerar vozes da Batalha") ou no PC:
     pip install edge-tts
@@ -15,7 +15,7 @@ import asyncio, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'audio', 'vozes')
 
-# 4 vozes, nesta ordem (o app usa o índice 0 a 3). SÓ vozes pt-BR (28/12/2026: as multilíngues Ava/Andrew às vezes liam em inglês).
+# 10 vozes, nesta ordem (o app usa o índice 0 a 9). SÓ vozes pt-BR (28/12/2026: as multilíngues Ava/Andrew às vezes liam em inglês).
 # O serviço gratuito tem 2 vozes pt-BR (Francisca e Antônio); as outras duas são as mesmas vozes com tom e ritmo bem diferentes.
 VOZES = [
     {'id': 'francisca', 'opts': [{'voice': 'pt-BR-FranciscaNeural', 'nm': 'Francisca', 'sx': 'f', 'lbl': 'Feminina, animada', 'rate': '+4%', 'pitch': '+0Hz'}]},
@@ -24,6 +24,14 @@ VOZES = [
                                {'voice': 'pt-BR-FranciscaNeural', 'nm': 'Bia', 'sx': 'f', 'lbl': 'Feminina, aguda e rápida', 'rate': '+12%', 'pitch': '+22Hz'}]},
     {'id': 'grave', 'opts': [{'voice': 'pt-BR-MacerioNeural', 'nm': 'Macério', 'sx': 'm', 'lbl': 'Masculina, grave', 'rate': '+0%', 'pitch': '+0Hz'},
                              {'voice': 'pt-BR-AntonioNeural', 'nm': 'Tião', 'sx': 'm', 'lbl': 'Masculina, grave e calma', 'rate': '-8%', 'pitch': '-22Hz'}]},
+    # 28/12/2026 (2026.12.28.6): mais 6 vozes, cada uma com personalidade e um jeito regional de falar. O serviço gratuito só tem 2 vozes
+    # neurais pt-BR, então o "sotaque" vem do ritmo, do tom e de uma expressão típica antes de cada fala ('pre', que o app também mostra no balão).
+    {'id': 'cida', 'opts': [{'voice': 'pt-BR-FranciscaNeural', 'nm': 'Cida', 'sx': 'f', 'lbl': 'Feminina, mineira tranquila', 'rate': '-12%', 'pitch': '-10Hz', 'pre': 'Uai!'}]},
+    {'id': 'bento', 'opts': [{'voice': 'pt-BR-AntonioNeural', 'nm': 'Bento', 'sx': 'm', 'lbl': 'Masculino, gaúcho firme', 'rate': '+0%', 'pitch': '-10Hz', 'pre': 'Bah, tchê!'}]},
+    {'id': 'iara', 'opts': [{'voice': 'pt-BR-FranciscaNeural', 'nm': 'Iara', 'sx': 'f', 'lbl': 'Feminina, nordestina arretada', 'rate': '+8%', 'pitch': '+12Hz', 'pre': 'Oxe!'}]},
+    {'id': 'ze', 'opts': [{'voice': 'pt-BR-AntonioNeural', 'nm': 'Zé', 'sx': 'm', 'lbl': 'Masculino, baiano sem pressa', 'rate': '-16%', 'pitch': '-4Hz', 'pre': 'Ô, meu rei!'}]},
+    {'id': 'luana', 'opts': [{'voice': 'pt-BR-FranciscaNeural', 'nm': 'Luana', 'sx': 'f', 'lbl': 'Feminina, carioca debochada', 'rate': '+16%', 'pitch': '+5Hz', 'pre': 'Caraca!'}]},
+    {'id': 'rafa', 'opts': [{'voice': 'pt-BR-AntonioNeural', 'nm': 'Rafa', 'sx': 'm', 'lbl': 'Masculino, paulista narrador', 'rate': '+14%', 'pitch': '+10Hz', 'pre': 'Mano!'}]},
 ]
 
 
@@ -54,7 +62,7 @@ async def main():
     for V in VOZES:
         o = next((x for x in V['opts'] if x['voice'].startswith('pt-BR-') and (not disp or x['voice'] in disp)), V['opts'][-1])
         assert o['voice'].startswith('pt-BR-'), 'só vozes pt-BR'
-        vozes.append({'id': V['id'], 'nm': o['nm'], 'sx': o['sx'], 'lbl': o['lbl'], 'voice': o['voice'], 'rate': o['rate'], 'pitch': o['pitch']})
+        vozes.append({'id': V['id'], 'nm': o['nm'], 'sx': o['sx'], 'lbl': o['lbl'], 'voice': o['voice'], 'rate': o['rate'], 'pitch': o['pitch'], 'pre': o.get('pre', '')})
     print('vozes:', [(v['id'], v['voice'], v['rate'], v['pitch']) for v in vozes])
 
     sem = asyncio.Semaphore(2)
@@ -67,14 +75,14 @@ async def main():
         os.makedirs(d, exist_ok=True)
         fn = os.path.join(d, f'{kind}-{i + 1:02d}.mp3')
         ov = next((x for x in old.get('vozes', []) if x.get('id') == v['id']), None)
-        same = ov and ov.get('voice') == v['voice'] and ov.get('rate') == v['rate'] and ov.get('pitch') == v['pitch'] \
+        same = ov and ov.get('voice') == v['voice'] and ov.get('rate') == v['rate'] and ov.get('pitch') == v['pitch'] and (ov.get('pre') or '') == v['pre'] \
             and (old.get('falas', {}).get(kind) or [None] * 99)[i:i + 1] == [txt]
         if same and os.path.exists(fn) and os.path.getsize(fn) > 500:
             return
         async with sem:
             for t in range(8):
                 try:
-                    c = edge_tts.Communicate(txt, v['voice'], rate=v['rate'], pitch=v['pitch'])
+                    c = edge_tts.Communicate((v['pre'] + ' ' + txt) if v['pre'] else txt, v['voice'], rate=v['rate'], pitch=v['pitch'])
                     await c.save(fn)
                     if os.path.getsize(fn) > 500:
                         feitos += 1
