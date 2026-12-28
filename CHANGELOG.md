@@ -2,6 +2,16 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.28.14
+
+**Fim de jogo do Meu time em tela cheia, no estilo das referências (Acertando.gif e Errando.gif)**
+- **Vitória (~2,5 s):** a cena é uma quadra escura com plateia em silhueta nas laterais. O jogador entra correndo e quicando a bola, sobe na bandeja e a bola cai na rede, que balança. A quadra acende com um holofote, cai confete nas cores do time (com gravidade, resistência do ar e papel girando) e ele comemora dançando enquanto a plateia pula. No alto fica o placar (sigla do Meu time, placar e adversário) e a faixa "MVP" com o cestinha do Meu time no jogo, tirado da lista de cestinhas do dia (ou dos destaques de ontem).
+- **Derrota (~2 s):** a tela fica levemente dessaturada e a plateia fica parada nas laterais. Na bandeja, a bola bate no aro (o aro treme), quica para fora e rola pela quadra. O jogador para com as mãos na cintura e a cabeça baixa. Na tela, só "FIM DE JOGO" e "Não deu hoje", sem ícones nem balões.
+- **Formato e som** (escolhas do usuário): tela cheia (no computador, a cena fica numa coluna central e a plateia preenche os lados); torcida mais som da rede (vitória) ou do aro e dos quiques (derrota); um toque ou Esc pula. O aviso de vitória/derrota no topo saiu, porque o placar já aparece na cena.
+- "Ver a cesta" e "Ver o erro" em Meu jogador mostram a mesma cena (Prévia, com placar de exemplo). Com "reduzir movimento", aparece só o aviso com o placar.
+- Guia (Jogos) e Conta › Ajuda atualizados.
+- **Progressão:** sem mudança.
+
 ## 2026.12.28.13
 
 **Dado com inércia de verdade, vozes com risada, ênfase e apelido, e recordes e gráfico da semana na Batalha**
