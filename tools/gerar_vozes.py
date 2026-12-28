@@ -15,17 +15,15 @@ import asyncio, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'audio', 'vozes')
 
-# 4 vozes, nesta ordem (o app usa o índice 0 a 3). Cada uma tem candidatas em ordem de preferência: vale a primeira que existir no serviço.
-# Em 28/12/2026 o edge-tts tinha só 2 vozes pt-BR (Francisca e Antônio); as outras duas são vozes neurais multilíngues, que falam português.
+# 4 vozes, nesta ordem (o app usa o índice 0 a 3). SÓ vozes pt-BR (28/12/2026: as multilíngues Ava/Andrew às vezes liam em inglês).
+# O serviço gratuito tem 2 vozes pt-BR (Francisca e Antônio); as outras duas são as mesmas vozes com tom e ritmo bem diferentes.
 VOZES = [
     {'id': 'francisca', 'opts': [{'voice': 'pt-BR-FranciscaNeural', 'nm': 'Francisca', 'sx': 'f', 'lbl': 'Feminina, animada', 'rate': '+4%', 'pitch': '+0Hz'}]},
     {'id': 'antonio', 'opts': [{'voice': 'pt-BR-AntonioNeural', 'nm': 'Antônio', 'sx': 'm', 'lbl': 'Masculina, empolgado', 'rate': '+4%', 'pitch': '+0Hz'}]},
-    {'id': 'thalita', 'opts': [{'voice': 'pt-BR-ThalitaMultilingualNeural', 'nm': 'Thalita', 'sx': 'f', 'lbl': 'Feminina, jovem', 'rate': '+6%', 'pitch': '+0Hz'},
-                               {'voice': 'en-US-AvaMultilingualNeural', 'nm': 'Ava', 'sx': 'f', 'lbl': 'Feminina, suave', 'rate': '+4%', 'pitch': '+0Hz'},
-                               {'voice': 'pt-BR-FranciscaNeural', 'nm': 'Francisca aguda', 'sx': 'f', 'lbl': 'Feminina, aguda', 'rate': '+10%', 'pitch': '+14Hz'}]},
-    {'id': 'grave', 'opts': [{'voice': 'pt-BR-MacerioMultilingualNeural', 'nm': 'Macério', 'sx': 'm', 'lbl': 'Masculina, grave', 'rate': '+0%', 'pitch': '+0Hz'},
-                             {'voice': 'en-US-AndrewMultilingualNeural', 'nm': 'Andrew', 'sx': 'm', 'lbl': 'Masculina, grave', 'rate': '+2%', 'pitch': '+0Hz'},
-                             {'voice': 'pt-BR-AntonioNeural', 'nm': 'Antônio grave', 'sx': 'm', 'lbl': 'Masculina, grave', 'rate': '-6%', 'pitch': '-16Hz'}]},
+    {'id': 'thalita', 'opts': [{'voice': 'pt-BR-ThalitaNeural', 'nm': 'Thalita', 'sx': 'f', 'lbl': 'Feminina, jovem', 'rate': '+6%', 'pitch': '+0Hz'},
+                               {'voice': 'pt-BR-FranciscaNeural', 'nm': 'Bia', 'sx': 'f', 'lbl': 'Feminina, aguda e rápida', 'rate': '+12%', 'pitch': '+22Hz'}]},
+    {'id': 'grave', 'opts': [{'voice': 'pt-BR-MacerioNeural', 'nm': 'Macério', 'sx': 'm', 'lbl': 'Masculina, grave', 'rate': '+0%', 'pitch': '+0Hz'},
+                             {'voice': 'pt-BR-AntonioNeural', 'nm': 'Tião', 'sx': 'm', 'lbl': 'Masculina, grave e calma', 'rate': '-8%', 'pitch': '-22Hz'}]},
 ]
 
 
@@ -54,7 +52,8 @@ async def main():
         pass
     vozes = []
     for V in VOZES:
-        o = next((x for x in V['opts'] if not disp or x['voice'] in disp), V['opts'][-1])
+        o = next((x for x in V['opts'] if x['voice'].startswith('pt-BR-') and (not disp or x['voice'] in disp)), V['opts'][-1])
+        assert o['voice'].startswith('pt-BR-'), 'só vozes pt-BR'
         vozes.append({'id': V['id'], 'nm': o['nm'], 'sx': o['sx'], 'lbl': o['lbl'], 'voice': o['voice'], 'rate': o['rate'], 'pitch': o['pitch']})
     print('vozes:', [(v['id'], v['voice'], v['rate'], v['pitch']) for v in vozes])
 
