@@ -67,3 +67,5 @@ Toda versão que mude regras, economia ou rebalanceie algo que afete quem já jo
 1. Acrescente uma entrada em `UPREW` no `index.html`: `{id:'<APP_VER>', c:<moedas>, x:<caixas diárias extras>, t:'<o que mudou, curto>'}`. Referência: mudança grande = 500 moedas + 3 caixas; média = 250 + 1; pequena = 100.
 2. Não mude nem apague entradas antigas (o id é o que garante que cada conta receba uma vez só).
 3. Atualize Cartas › Regras (a lista sai sozinha de `UPREW`), CHANGELOG e a doc do projeto, e diga na entrega qual recompensa entrou.
+
+- **Recompensa variável (28/12/2026):** quando a recompensa depende do histórico da conta, use `dyn` no `UPREW` e grave o valor uma vez em `CARDS.rwc[id]` na hora de receber (nunca recalcular depois). Para caixas por tipo, use `CARDS.ob`.

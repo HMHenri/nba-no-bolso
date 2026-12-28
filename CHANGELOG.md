@@ -2,6 +2,19 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.28
+
+**Garantia mínima por tipo de caixa + recompensa retroativa**
+- Toda caixa da loja entrega no mínimo partes do próprio tipo (cartas de jogadores, nunca tênis ou bola), na abertura de uma caixa, em Várias… e em Abrir todas:
+  - Comum: 2 Comuns · Rara: 2 Raras · Lendária: 1 Lendária · Vintage: todas as 4 Vintage · Diamante: 1 Diamante.
+  - As outras partes seguem as chances de antes; a Caixa Diamante continua sem Comuns e Raras. As garantidas saem em posição aleatória na caixa.
+  - Lendária e Diamante garantem 1 (e não 2) para continuarem raras.
+  - Conferido em 300 caixas de cada tipo: nenhuma abaixo da garantia e nenhuma Comum/Rara/tênis/bola na Caixa Diamante.
+- **Recompensa retroativa:** o app não guardava quantas caixas de cada tipo cada conta abriu. Por isso quem já jogava recebe, uma vez por conta, **em moedas, tudo o que tinha gasto em caixas da loja**, com aviso na tela. O valor fica fixado na conta (`CARDS.rwc`) e entra uma vez no extrato ("Recompensas de atualização"), sem contar duas vezes.
+- Daqui em diante o app conta as caixas abertas por tipo (`CARDS.ob`).
+- Cartas › Regras (novo parágrafo e garantia abaixo da tabela de chances), texto das caixas na loja, dicas da tela e Ajuda atualizados.
+- Progressão: níveis e emblemas sem mudança.
+
 ## 2026.12.27
 
 **4 caixas diárias por dia + abrir e comprar caixas em lote**

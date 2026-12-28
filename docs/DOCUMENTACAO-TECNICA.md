@@ -501,3 +501,8 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 - `boxBuy(t)`: janela `.bxbuy` com −/+, campo numérico (1 a Máx.), botão Máx., custo total e saldo depois; Enter confirma, Esc fecha. Na interface: `[data-boxall]` (Abrir todas) e `[data-buyn]` (Várias…).
 - Missão `m_caixa`: `dUsed()>0`. Emblemas: `diarias` = dias (rótulo novo), `caixas` + nível 1000. `UPREW` 2026.12.27: 250 moedas + 3 caixas.
 
+### Ajustes de 2026.12.28 — garantia por tipo de caixa e recompensa retroativa
+- `BOXES[t].gt=[raridade, quantidade]`: comum `[0,2]`, rara `[1,2]`, lendária `[3,1]`, vintage `[5,4]`, diamante `[4,1]`; a diária não tem `gt` (segue `min:1`). Em `boxRoll`, as primeiras `gt[1]` partes saem obrigatoriamente da raridade `gt[0]` (carta de jogador; o sorteio de tênis/bola é pulado nelas); as outras seguem `odds`/`min`/`floor`. Depois o resultado é embaralhado. `gtTxt(t)` e `RARPL` montam os textos.
+- `CARDS.ob[tipo]` conta as caixas abertas por tipo (junta com o maior valor entre aparelhos).
+- `UPREW` ganhou `dyn:'gasto'` (2026.12.28): na hora de receber, o valor = `CARDS.spent` é gravado em `CARDS.rwc[id]` (junta com o maior valor); `coinsEarned().atualiz` usa `rwc` para entradas `dyn`. Conta nova (sem histórico) fica com `rw=0` e não recebe.
+
