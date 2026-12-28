@@ -2,6 +2,14 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.28.9
+
+**Raridade da sala travada de verdade e placa do jogador na mesa sem sobreposição**
+- **Sala de uma raridade só:** no "Meu baralho" dentro da sala, o filtro de raridade fica travado na raridade da sala (🔒), a lista mostra só cartas dela, a contagem vira "🔒 Só Épica 3/5" e escolher carta de outra raridade é recusado. "⚡ Montar com as mais fortes" usa só cartas dessa raridade (e avisa quantas vêm emprestadas 🔁). Se você já estava pronto, o baralho da partida é refeito na hora.
+- **Robôs do Modo Teste:** entravam com cartas de várias raridades; agora montam o baralho só com a raridade da sala e refazem quando o anfitrião troca. O começo da partida também confere: todos (pessoas e robôs) precisam estar com a raridade certa, e nenhuma carta de outra raridade entra.
+- **Placa do jogador na mesa (PC e celular):** o avatar ficava maior que o espaço dele e cobria o começo do "0 pts", e o círculo laranja do nível ficava em cima do rosto. Agora o avatar tem o tamanho exato do espaço, o texto começa depois dele com folga e o nível fica no canto de baixo, fora do rosto. Conferido nas posições de você, do topo e das laterais, em 1280 px e no celular deitado.
+- Progressão e economia sem mudança.
+
 ## 2026.12.28.8
 
 **Som no computador, avatares, mesa na Web, falas sem repetição, raridade da sala, em chamas, alerta dos 7 s, mesa por rank, topo, Cartas em 3 partes, menus e deslizar entre telas**

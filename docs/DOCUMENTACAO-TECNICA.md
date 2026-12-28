@@ -567,3 +567,8 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 - **Cartas:** `CDT` ('regras', 'loja', 'album'; `nba-cdtab`), `cdTab()`, `.cdTabs` sticky em `top:var(--hdH)` (altura do `#topHd` por ResizeObserver), painéis `.cdTabP` com `hidden`; `misGo` abre a parte certa.
 - **Menus:** `header.top` e `nav.tabs` arredondados; `#navTog` (criado no JS) alterna `body.navHid` (`nba-navhid`) só abaixo de 1000 px. **Deslizar:** touchstart/touchend no documento, só com ponteiro grosso e < 1000 px, |dx| ≥ 80 px, < 700 ms, ignorando bordas de 22 px, campos, `[data-pgw]`, listas com rolagem lateral, `#btArena`, janelas abertas; segue a ordem de `nav.tabs a[data-v]`. EXPF `a_btrar`, `a_cdtab`, `a_navhid`, `a_swipe`.
 
+### Ajustes de 2026.12.28.9 — trava da raridade da sala e placa da mesa
+- `btRk(k)` (raridade real: Diamante 4, Vintage 5, senão `min(3,r)`) e `btLobbyRR()` (raridade da sala em que estou, no lobby). `btDeckHTML`: com `RRL` o filtro `[data-btf=r]` fica `disabled`, a lista filtra por `btRk`, chip "🔒 Só X n/N" e nota `.btRrL`. Ações `tog`/`auto` têm um ramo para sala de uma raridade (cota = tamanho do baralho; `auto` pega as mais fortes da raridade e, se já pronto, refaz `btSnap(n,rr)`).
+- Robôs: `tbDeck(n,rr)`; `tbAdd` grava `rr`; reajuste no `btTick` quando muda tamanho ou raridade. `btStart` exige `rr` igual para todos (sem exceção para robôs) e filtra `x.r===RR` no `room.dk`.
+- Placa `.btPlate`: `.bav` com 2,6cqw (mín. 20 px) e `svg` 100%; nível `.bav i` no canto inferior esquerdo, fora do rosto; `gap` .9cqw.
+

@@ -1562,6 +1562,14 @@ header.top{border-radius:0 0 20px 20px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
   body.navHid nav.tabs{transform:translateY(100%)}}
 @media (min-width:1000px){#navTog{display:none}}
 @media (prefers-reduced-motion:reduce){.btH2.fire .btHc,.btSl2.fire,.btH2.fire .btFanH::before,.btStage.rk8::before,.btStage.rk9::before{animation:none!important}.btSl2.zm.fire{animation:none!important}nav.tabs{transition:none}}
+
+/* ===== 2026.12.28.9: placa do jogador na mesa — avatar do tamanho certo (não cobre o texto) e nível fora do rosto ===== */
+.btPlate{gap:.9cqw;padding-left:1cqw}
+.btPlate .bav{width:2.6cqw!important;height:2.6cqw!important;min-width:20px;min-height:20px;flex:0 0 auto!important;overflow:visible}
+.btPlate .bav svg{width:100%!important;height:100%!important}
+.btPlate .bav i{right:auto;left:-.75cqw;bottom:-.55cqw;min-width:1.35cqw;height:1.35cqw;padding:0 .2cqw;border-width:.14cqw;border-color:#141c2b;font:800 .85cqw/1.07cqw system-ui}
+@media (max-width:900px){.btPlate .bav i{min-width:12px;height:12px;font-size:8px;line-height:9px;left:-6px;bottom:-4px}}
+.btRrL{border-left:3px solid var(--org);padding-left:8px}
 </style>
 
 <script>
@@ -5218,7 +5226,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.28.8';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.28.9';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // Versão nova: limpa caches antigos sozinho (sem sair da conta nem apagar dados) e, ao voltar para o app, confere se há versão publicada mais nova.
 async function cacheClear(){try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
   try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}}catch(e){}}
@@ -5977,6 +5985,9 @@ const btRoomN=c=>Math.max(5,Math.min(14,+((c&&c.room)||{}).n||14));
 // raridade da sala (2026.12.28.8): -1/sem valor = todas; 0 Comum, 1 Rara, 2 Épica, 3 Lendária, 4 Diamante, 5 Vintage
 const btRoomR=c=>{const v=((c&&c.room)||{}).rar;return v==null||v===''||+v<0||+v>5?null:+v};
 const BT_RARN=['Comum','Rara','Épica','Lendária','💎 Diamante','🏆 Vintage'];
+// trava da raridade (2026.12.28.9): na sala de uma raridade só, o baralho, o filtro e o "Montar com as mais fortes" ficam presos a ela
+const btRk=k=>isDia(k)?4:isVin(k)?5:Math.min(3,+(CARDS.f[k]||{}).r||0);
+function btLobbyRR(){try{const c=btCtx();return c&&!c.gone&&c.room&&c.room.st==='lobby'&&c.seats.includes(BF.uid)?btRoomR(c):null}catch(e){return null}}
 const btRarSel=()=>{const x=$('#btRar');const v=x?x.value:'';try{localStorage.setItem('nba-btrar',v)}catch(e){}return v===''?-1:+v};
 const btQtxt=n=>{const q=BT_Q(n);return [4,3,2,1,0].filter(r=>q[4-r]).map(r=>q[4-r]+' '+(q[4-r]>1?['Comuns','Raras','Épicas','Lendárias','Diamantes'][r]:RAR[r][1])).join(', ')};
 function btJoin(rid){rid=String(rid||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(rid.length!==6){toast('Código da sala inválido: são 6 letras e números.','#c92a2a');return}
@@ -6011,8 +6022,8 @@ function btReady(){const me=btMe()||{};if(me.rd){btUp({rd:0,dk:[]});return}if(bt
   const c=btCtx(),rr=c&&c.room?btRoomR(c):null,dk=btSnap(c&&c.room?btRoomN(c):0,rr);if(dk.length<5){toast('Não deu para montar o baralho.','#c92a2a');return}BT.rsn=c?c.rid+':'+btRoomN(c)+':'+rr:'';btUp({rd:1,dk,rr:rr==null?-1:rr});expHit('a_btdeck')}
 function btStart(){const c=btCtx();if(!c||!c.isHost||c.room.st!=='lobby')return;btFull();const S=c.seats.slice(0,BT_MAX);
   if(S.length<2||!S.every(u=>btB(u).rd&&(btB(u).dk||[]).length>=5)){toast('Precisa de 2 a 4 jogadores, todos prontos.','#e8590c');return}
-  const RN=btRoomN(c),RR=btRoomR(c),RRv=RR==null?-1:RR;if(!S.every(u=>(btB(u).dk||[]).length===RN&&((window.TESTMODE&&/^bot/.test(u))||(btB(u).rr==null?-1:btB(u).rr)===RRv))){toast('Esperando os baralhos se ajustarem a '+RN+' cartas…','#e8590c');return}
-  btUp({mv:[],be:[],au:[],room:Object.assign({},c.room,{st:'play',seats:S,seed:Math.floor(Math.random()*2147483647)+1,t:Date.now(),dk:S.map(u=>{let nd=0;return {u,c:(btB(u).dk||[]).slice(0,RN).map(x=>{const pe=btPool()[x.key],D=isDia(x.key),v=pe?(D?diaS(pe.p.n,pe.p):pe.p):null;return Object.assign({},x,{r:D?4:isVin(x.key)?5:Math.min(3,+x.r||0)},v?{p:+v.ppg||0,b:+v.rpg||0,a:+v.apg||0}:{})}).filter(x=>x.r!==4||RR===4||!nd++)}})})})}
+  const RN=btRoomN(c),RR=btRoomR(c),RRv=RR==null?-1:RR;if(!S.every(u=>(btB(u).dk||[]).length===RN&&(btB(u).rr==null?-1:btB(u).rr)===RRv)){toast('Esperando os baralhos se ajustarem a '+RN+' cartas…','#e8590c');return}
+  btUp({mv:[],be:[],au:[],room:Object.assign({},c.room,{st:'play',seats:S,seed:Math.floor(Math.random()*2147483647)+1,t:Date.now(),dk:S.map(u=>{let nd=0;return {u,c:(btB(u).dk||[]).slice(0,RN).map(x=>{const pe=btPool()[x.key],D=isDia(x.key),v=pe?(D?diaS(pe.p.n,pe.p):pe.p):null;return Object.assign({},x,{r:D?4:isVin(x.key)?5:Math.min(3,+x.r||0)},v?{p:+v.ppg||0,b:+v.rpg||0,a:+v.apg||0}:{})}).filter(x=>(RR==null||x.r===RR)&&(x.r!==4||RR===4||!nd++))}})})})}
 function btPlay(idx){const c=btCtx();if(!c||c.gone||(btMe()||{}).gone)return;const g=btGame(c),s=g.cur;if(!s||!s.miss.includes(BF.uid))return;
   try{sfx('throw')}catch(e){}const me=btMe(),mv=(me.mv||[]).slice(),be=(me.be||[]).slice();while(mv.length<s.i)mv.push(-1);while(be.length<s.i)be.push(0);mv[s.i]=idx;
   be[s.i]=s.kind==='tie'?0:Math.max(0,Math.min(BT_BMAX,(g.stock||{})[BF.uid]==null?BT_CH:g.stock[BF.uid],BT.betK===c.rid+':'+s.i?+BT.bet||0:0));BT.sel=-1;btUp({mv,be});try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}}
@@ -6026,7 +6037,7 @@ function btTick(){
   // sala: baralhos prontos se ajustam à quantidade escolhida pelo anfitrião
   if(c&&!c.gone&&c.room.st==='lobby'&&c.seats.includes(BF.uid)){try{const n=btRoomN(c),rr=btRoomR(c),m=btMe()||{},key=c.rid+':'+n+':'+rr;
     if(m.rd&&((m.dk||[]).length!==n||(m.rr==null?-1:m.rr)!==(rr==null?-1:rr))&&BT.rsn!==key){BT.rsn=key;const dk=btSnap(n,rr);if(dk.length>=5)btUp({dk,rr:rr==null?-1:rr},true)}
-    if(window.TESTMODE&&c.isHost)c.seats.forEach(u=>{if(tbIds().includes(u)){const b=btB(u);if(b.rd&&(b.dk||[]).length!==n)tbSave(u,Object.assign({},b,{dk:tbDeck(n)}))}})}catch(e){}}
+    if(window.TESTMODE&&c.isHost)c.seats.forEach(u=>{if(tbIds().includes(u)){const b=btB(u),rrv=rr==null?-1:rr;if(b.rd&&((b.dk||[]).length!==n||(b.rr==null?-1:b.rr)!==rrv))tbSave(u,Object.assign({},b,{dk:tbDeck(n,rr),rr:rrv}))}})}catch(e){}}
   if(BT.autoRd&&c&&!c.gone&&c.rid===BT.autoRd&&c.room.st==='lobby'&&c.seats.includes(BF.uid)){const m=btMe()||{};if(!m.rd&&btOwn().length>=5)btReady();BT.autoRd=''}
   if(window.TESTMODE)try{tbTick(c)}catch(e){}
   try{btAudio(document.body.classList.contains('btPlay'))}catch(e){}
@@ -6111,16 +6122,16 @@ function btHomeHTML(ok){
   h+='</div>';
   return h}
 function btDeckHTML(dis){
-  const d=btDeck(),q=BT_Q(d.n),own=btOwn(),ownS=new Set(own),sel=d.k.filter(k=>ownS.has(k)),cnt=[0,1,2,3,4].map(r=>sel.filter(k=>btSlot(CARDS.f[k].r)===r).length);
+  const d=btDeck(),q=BT_Q(d.n),own=btOwn(),ownS=new Set(own),sel=d.k.filter(k=>ownS.has(k)),cnt=[0,1,2,3,4].map(r=>sel.filter(k=>btSlot(CARDS.f[k].r)===r).length),RRL=btLobbyRR(),fr=RRL!=null?String(RRL):BT.f.r;
   const teams=Object.keys(T).sort((a,b)=>T[a][0].localeCompare(T[b][0]));
   let h='<details class="card btDeck" id="btDeck"'+(BT.deckOpen?' open':'')+'><summary>🃏 Meu baralho · '+d.n+' cartas ('+sel.length+' escolhidas)</summary>';
   h+='<div class="btDq"><label>Cartas no baralho <select data-btf="n">'+[5,6,7,8,9,10,11,12,13,14].map(n=>'<option value="'+n+'"'+(n===d.n?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
-    [4,3,2,1,0].filter(r=>q[4-r]||cnt[r]).map(r=>'<span class="btq" style="--rc:'+RAR[r][3]+'">'+(r===4?'💎 ':'')+RAR[r][1]+(r===3?' ou 🏆 Vintage':'')+' '+cnt[r]+'/'+q[4-r]+'</span>').join('')+'</div>';
+    (RRL!=null?'<span class="btq" style="--rc:'+RAR[RRL][3]+'">🔒 Só '+BT_RARN[RRL]+' '+sel.filter(k=>btRk(k)===RRL).length+'/'+d.n+'</span>':[4,3,2,1,0].filter(r=>q[4-r]||cnt[r]).map(r=>'<span class="btq" style="--rc:'+RAR[r][3]+'">'+(r===4?'💎 ':'')+RAR[r][1]+(r===3?' ou 🏆 Vintage':'')+' '+cnt[r]+'/'+q[4-r]+'</span>').join(''))+'</div>'+(RRL!=null?'<p class="note btRrL">🔒 Esta sala é só de cartas <b>'+BT_RARN[RRL]+'</b>: a lista, o filtro e o "Montar com as mais fortes" mostram só essa raridade, e o baralho da partida terá só ela (faltando suas, entram emprestadas 🔁 da mesma raridade).</p>':'');
   h+='<p class="note">Vagas vazias são completadas na hora do "Pronto" com as suas outras cartas completas da raridade (as mais fortes) e, se faltar, com cartas emprestadas aleatórias 🔁. Os valores (PTS, REB, AST) são os reais da temporada nesse momento; na carta Diamante 💎, os totais da carreira. No máximo 1 Diamante por baralho (a partir de 8 cartas); quem não tiver uma completa recebe uma emprestada 🔁. Cartas 🏆 Vintage (aposentados, média por jogo da carreira) entram nas vagas de Lendária; não há Vintage emprestada.</p>';
-  h+='<div class="cdFil"><select data-btf="r" aria-label="Raridade"><option value="all">Todas as raridades</option>'+RAR.map((x,r)=>'<option value="'+r+'"'+(String(r)===BT.f.r?' selected':'')+'>'+x[1]+'</option>').join('')+'</select><select data-btf="t" aria-label="Time"><option value="all">Todos os times</option>'+teams.map(k=>'<option value="'+k+'"'+(k===BT.f.t?' selected':'')+'>'+esc(T[k][0])+'</option>').join('')+'</select><select data-btf="s" aria-label="Força"><option value="all">Qualquer força</option><option value="35"'+(BT.f.s==='35'?' selected':'')+'>Força 35+</option><option value="25"'+(BT.f.s==='25'?' selected':'')+'>Força 25 a 34,9</option><option value="15"'+(BT.f.s==='15'?' selected':'')+'>Força 15 a 24,9</option><option value="0"'+(BT.f.s==='0'?' selected':'')+'>Força abaixo de 15</option></select></div>';
+  h+='<div class="cdFil">'+(RRL!=null?'<select data-btf="r" aria-label="Raridade (travada pela sala)" disabled><option>🔒 Só '+BT_RARN[RRL]+'</option></select>':'<select data-btf="r" aria-label="Raridade"><option value="all">Todas as raridades</option>'+RAR.map((x,r)=>'<option value="'+r+'"'+(String(r)===BT.f.r?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>')+'<select data-btf="t" aria-label="Time"><option value="all">Todos os times</option>'+teams.map(k=>'<option value="'+k+'"'+(k===BT.f.t?' selected':'')+'>'+esc(T[k][0])+'</option>').join('')+'</select><select data-btf="s" aria-label="Força"><option value="all">Qualquer força</option><option value="35"'+(BT.f.s==='35'?' selected':'')+'>Força 35+</option><option value="25"'+(BT.f.s==='25'?' selected':'')+'>Força 25 a 34,9</option><option value="15"'+(BT.f.s==='15'?' selected':'')+'>Força 15 a 24,9</option><option value="0"'+(BT.f.s==='0'?' selected':'')+'>Força abaixo de 15</option></select></div>';
   h+='<div class="bfbtns"><button type="button" class="bfbtn" data-bt="auto">⚡ Montar com as mais fortes</button><button type="button" class="bfbtn" data-bt="clear">Limpar</button></div>';
   const rng={'35':[35,1e9],'25':[25,35],'15':[15,25],'0':[-1,15]}[BT.f.s];
-  const L0=own.map(k=>btCard(k)).filter(c=>(BT.f.r==='all'||String(c.r)===BT.f.r)&&(BT.f.t==='all'||c.k===BT.f.t)&&(!rng||(btStr(c)>=rng[0]&&btStr(c)<rng[1]))),L=pgSort(L0,PG.btd.o,btStr),PGB=pgPage('btd',L);
+  const L0=own.map(k=>btCard(k)).filter(c=>(RRL!=null?btRk(c.key)===RRL:(fr==='all'||String(c.r)===fr))&&(BT.f.t==='all'||c.k===BT.f.t)&&(!rng||(btStr(c)>=rng[0]&&btStr(c)<rng[1]))),L=pgSort(L0,PG.btd.o,btStr),PGB=pgPage('btd',L);
   h+=L.length?pgBar('btd',L.length,PGB.np,PGB.p,1)+'<div class="btGrid" data-pgw="btd">'+PGB.L.map(c=>{const on=sel.includes(c.key);return '<button type="button" class="btPick'+(on?' on':'')+'" data-bt="tog" data-k="'+esc(c.key)+'" aria-pressed="'+on+'"'+(dis?' disabled':'')+'><span class="btSt">💪 '+String(btStr(c)).replace('.',',')+'</span>'+btMini(c)+'</button>'}).join('')+'</div>'+(L.length>PG_N?pgBar('btd',L.length,PGB.np,PGB.p,0):''):'<p class="note">'+(own.length?'Nenhuma carta completa com esse filtro.':'Você ainda não tem cartas completas.')+'</p>';
   h+='<p class="note">💪 Força = PTS + REB + AST por jogo (na Diamante 💎, os totais da carreira).</p></details>';return h}
 function btTop10HTML(){const H=btHist(),W=btWk(),L=Object.keys(H).map(u=>Object.assign({u},btWeek(u,H))).filter(x=>x.m).sort((a,b)=>b.bp-a.bp||b.w-a.w).slice(0,10);
@@ -6261,7 +6272,9 @@ $('#v-batalha').addEventListener('click',e=>{const b=e.target.closest('[data-bt]
   else if(a==='copy'){const i=$('.btInv input');try{navigator.clipboard.writeText(i.value);toast('🔗 Link copiado','#2b8a3e')}catch(er){i.select()}}
   else if(a==='pick'){if(Date.now()-(BT.pu||0)<700)return;btPick(+b.dataset.i)}else if(a==='full')btFull();
   else if(a==='play'){if(BT.sel>=0)btPlay(BT.sel)}
+  else if(a==='tog'&&btLobbyRR()!=null){const RR=btLobbyRR(),d=btDeck(),k=b.dataset.k,ks=d.k.slice(),i=ks.indexOf(k);if(i>=0)ks.splice(i,1);else{if(btRk(k)!==RR){toast('Esta sala é só de cartas '+BT_RARN[RR]+'.','#e8590c');return}if(ks.filter(x=>CARDS.f[x]&&btRk(x)===RR).length>=d.n){toast('O baralho já tem '+d.n+' cartas '+BT_RARN[RR]+'.','#e8590c');return}ks.push(k)}BT.deckOpen=true;btSetDeck({n:d.n,k:ks});btRender(true)}
   else if(a==='tog'){const d=btDeck(),k=b.dataset.k,r=btSlot(CARDS.f[k].r),ks=d.k.slice(),i=ks.indexOf(k);if(i>=0)ks.splice(i,1);else{const q=btQr(d.n,r),n=ks.filter(x=>CARDS.f[x]&&btSlot(CARDS.f[x].r)===r).length;if(n>=q){toast('Com '+d.n+' cartas, o limite de '+RAR[r][1]+'s'+(r===3?' (com as Vintage)':'')+' é '+q+'.','#e8590c');return}ks.push(k)}BT.deckOpen=true;btSetDeck({n:d.n,k:ks});btRender(true)}
+  else if(a==='auto'&&btLobbyRR()!=null){const RR=btLobbyRR(),d=btDeck(),ks=btOwn().filter(k=>btRk(k)===RR).map(k=>btCard(k)).sort((x,y)=>btStr(y)-btStr(x)).slice(0,d.n).map(x=>x.key);BT.deckOpen=true;btSetDeck({n:d.n,k:ks});if(!ks.length)toast('Você ainda não tem cartas '+BT_RARN[RR]+' completas: o baralho da partida vem com emprestadas 🔁.','#e8590c');else if(ks.length<d.n)toast('Você tem '+ks.length+' cartas '+BT_RARN[RR]+' completas; as outras '+(d.n-ks.length)+' vêm emprestadas 🔁.','#1971c2');{const me=btMe()||{};if(me.rd){const c=btCtx();const dk=btSnap(btRoomN(c),RR);if(dk.length>=5)btUp({dk,rr:RR},true)}}btRender(true)}
   else if(a==='auto'){const d=btDeck(),own=btOwn().map(k=>btCard(k)).sort((x,y)=>btStr(y)-btStr(x)),ks=[];[4,3,2,1,0].forEach(r=>own.filter(x=>btSlot(x.r)===r).slice(0,btQr(d.n,r)).forEach(x=>ks.push(x.key)));BT.deckOpen=true;btSetDeck({n:d.n,k:ks});btRender(true)}
   else if(a==='clear'){const d=btDeck();BT.deckOpen=true;btSetDeck({n:d.n,k:[]});btRender(true)}});
 // redesenha a mesa só quando o tamanho da tela muda de verdade (antes, qualquer resize/fullscreenchange refazia a mesa no meio do clique)
@@ -6333,9 +6346,9 @@ function testBotsBF(){
     if(Object.keys(up).length)try{BF.db.doc('picks/'+u).update({r:up})}catch(e){}})}
 // Batalha: bots entram na sala do anfitrião, ficam prontos, jogam no tempo (às vezes deixam estourar) e gravam o resultado
 function tbSave(u,o){o=Object.assign({rid:'',j:0,rd:0,dk:[],mv:[],be:[],au:[],room:null,gone:0},o);o.v=Date.now();o.ts=o.v;BF.picks[u]=Object.assign({},BF.picks[u],{bt:o});try{BF.db.doc('picks/'+u).update({bt:JSON.parse(JSON.stringify(o))})}catch(e){}}
-function tbDeck(n){const out=[];for(let r=4;r>=0;r--){const L=(r===4?diaBorrow():cardPool()).filter(x=>x.r===r);for(let i=0;i<btQr(n,r)&&L.length;i++){const x=L.splice(Math.floor(Math.random()*L.length),1)[0],c=btCard(x.key,1);c.bor=0;out.push(c)}}return out}
+function tbDeck(n,rr){if(rr!=null&&rr>=0){const P=(rr===4?diaBorrow():rr===5?vinPool():cardPool()).filter(x=>rr>=4||x.r===rr).slice(),out=[];while(out.length<n&&P.length){const x=P.splice(Math.floor(Math.random()*P.length),1)[0],c=btCard(x.key,1);c.bor=0;c.r=rr;out.push(c)}return out}const out=[];for(let r=4;r>=0;r--){const L=(r===4?diaBorrow():cardPool()).filter(x=>x.r===r);for(let i=0;i<btQr(n,r)&&L.length;i++){const x=L.splice(Math.floor(Math.random()*L.length),1)[0],c=btCard(x.key,1);c.bor=0;out.push(c)}}return out}
 function tbAdd(){if(!window.TESTMODE)return;const c=btCtx();if(!c||c.gone||!c.isHost||c.room.st!=='lobby')return;if(c.seats.length>=BT_MAX){toast('A sala já tem 4 jogadores.','#e8590c');return}
-  const u=tbIds().find(b=>!c.seats.includes(b)&&!btB(b).rid);if(!u)return;tbSave(u,{rid:c.rid,j:Date.now(),rd:1,dk:tbDeck(btRoomN(c))});btRender(true)}
+  const u=tbIds().find(b=>!c.seats.includes(b)&&!btB(b).rid);if(!u)return;{const rr=btRoomR(c);tbSave(u,{rid:c.rid,j:Date.now(),rd:1,dk:tbDeck(btRoomN(c),rr),rr:rr==null?-1:rr})}btRender(true)}
 function tbLeave(){if(!window.TESTMODE)return;const c=btCtx();if(!c||c.gone||c.room.st!=='play')return;const O=c.room.out||{},u=c.seats.find(x=>tbIds().includes(x)&&O[x]==null&&btB(x).ab!==c.rid);if(!u){toast('Nenhum robô para sair.','#3a3a3c');return}
   const b=btB(u),d0=new Date(c.room.t||Date.now()).toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'});try{BF.db.doc('picks/'+u).update({bh:{[c.rid]:{d:d0,p:c.seats.length,n:c.seats.length,s:0,ab:1}}})}catch(e){}
   tbSave(u,Object.assign({},b,{gone:1,ab:c.rid}));toast('🤖🚪 '+btNick(u)+' saiu da partida.','#7048e8');btRender(true)}
