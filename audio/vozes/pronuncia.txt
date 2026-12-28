@@ -1,0 +1,141 @@
+Conferência de pronúncia (Whisper small) · alertas: 1
+
+## Francisca (edge) — expressão: -
+  [win-07] esperado: É do jogo, parceiro!
+      ouvido:   É do jogo parceiro.
+  [win-10] esperado: Isso aqui é NBA!
+      ouvido:   Isso aqui é NBA!
+  [win-22] esperado: É enterrada!
+      ouvido:   É enterrada.
+  [last-03] esperado: É o último quarto!
+      ouvido:   É o último quarto.
+  [win-01] esperado: Toma essa!
+      ouvido:   Toma essa.
+  [x-win-01] esperado: Toma, porra! Essa foi minha!
+      ouvido:   Toma porra! Essa foi minha!
+
+## Antônio (edge) — expressão: -
+  [win-07] esperado: É do jogo, parceiro!
+      ouvido:   É do jogo, parceiro.
+  [win-10] esperado: Isso aqui é NBA!
+      ouvido:   Isso aqui é NBA!
+  [win-22] esperado: É enterrada!
+      ouvido:   É enterrada.
+  [last-03] esperado: É o último quarto!
+      ouvido:   É o último quarto.
+  [win-01] esperado: Toma essa!
+      ouvido:   Toma o alias!
+  [x-win-01] esperado: Toma, porra! Essa foi minha!
+      ouvido:   Toma, porra! Essa foi minha!
+
+## Bia (kokoro) — expressão: -
+  [win-07] esperado: É do jogo, parceiro!
+      ouvido:   É do jogo parceiro.
+  [win-10] esperado: Isso aqui é NBA!
+      ouvido:   Iswaki MNBA
+  [win-22] esperado: É enterrada!
+      ouvido:   é enterrada.
+  [last-03] esperado: É o último quarto!
+      ouvido:   É o último quarto.
+  [win-01] esperado: Toma essa!
+      ouvido:   Toma essa.
+  [x-win-01] esperado: Toma, porra! Essa foi minha!
+      ouvido:   Toma porra, essa foi minha!
+
+## Tião (piper) — expressão: -
+  [win-07] esperado: É do jogo, parceiro!
+      ouvido:   É do jogo parceiro.
+  [win-10] esperado: Isso aqui é NBA!
+      ouvido:   Isso aqui é NBA.
+  [win-22] esperado: É enterrada!
+      ouvido:   Enterrada.
+  [last-03] esperado: É o último quarto!
+      ouvido:   É o último quarto.
+  [win-01] esperado: Toma essa!
+      ouvido:   Toma essa.
+  [x-win-01] esperado: Toma, porra! Essa foi minha!
+      ouvido:   Toma, porra, essa foi minha!
+
+## Cida (gtts) — expressão: Uai!
+  [win-07] esperado: Uai! É do jogo, parceiro!
+      ouvido:   UI é do jogo parceiro
+  [win-10] ⚠️ esperado: Uai! Isso aqui é NBA!
+      ouvido:   Uai. Isso aqui é acento agudo Nib é acento circunflexo I.
+  [win-22] esperado: Uai! É enterrada!
+      ouvido:   O AI é enterrada.
+  [last-03] esperado: Uai! É o último quarto!
+      ouvido:   Uai, é o último quarto.
+  [win-01] esperado: Uai! Toma essa!
+      ouvido:   Uai! Toma essa!
+  [x-win-01] esperado: Uai! Toma, porra! Essa foi minha!
+      ouvido:   Uai! Toma! Porra! Essa foi minha!
+
+## Bento (piper) — expressão: Bah, tchê!
+  [win-07] esperado: Bah, tchê! É do jogo, parceiro!
+      ouvido:   Pat, é do jogo parceiro.
+  [win-10] esperado: Bah, tchê! Isso aqui é NBA!
+      ouvido:   Pache. Isso aqui é NB.
+  [win-22] esperado: Bah, tchê! É enterrada!
+      ouvido:   Parti. Enterrada.
+  [last-03] esperado: Bah, tchê! É o último quarto!
+      ouvido:   Pat, é o último quarto.
+  [win-01] esperado: Bah, tchê! Toma essa!
+      ouvido:   Pate. Toma essa.
+  [x-win-01] esperado: Bah, tchê! Toma, porra! Essa foi minha!
+      ouvido:   Pate. Toma porra. Essa foi minha.
+
+## Iara (kokoro) — expressão: Oxe!
+  [win-07] esperado: Oxe! É do jogo, parceiro!
+      ouvido:   Oxy é do jogo parceiro.
+  [win-10] esperado: Oxe! Isso aqui é NBA!
+      ouvido:   Osci e Suakieni B.A.
+  [win-22] esperado: Oxe! É enterrada!
+      ouvido:   Oxe é enterrada.
+  [last-03] esperado: Oxe! É o último quarto!
+      ouvido:   Hoje é o último quarto.
+  [win-01] esperado: Oxe! Toma essa!
+      ouvido:   Oxe, toma essa!
+  [x-win-01] esperado: Oxe! Toma, porra! Essa foi minha!
+      ouvido:   Aussi toma porra essa foi minha.
+
+## Zé (kokoro) — expressão: Ô, meu rei!
+  [win-07] esperado: Ô, meu rei! É do jogo, parceiro!
+      ouvido:   O meu rei é do jogo parceiro.
+  [win-10] esperado: Ô, meu rei! Isso aqui é NBA!
+      ouvido:   Ô meu rei, isso aqui é anibias.
+  [win-22] esperado: Ô, meu rei! É enterrada!
+      ouvido:   O meu reis enterrada.
+  [last-03] esperado: Ô, meu rei! É o último quarto!
+      ouvido:   O meu rei é o último quarto.
+  [win-01] esperado: Ô, meu rei! Toma essa!
+      ouvido:   O meu rei toma essa.
+  [x-win-01] esperado: Ô, meu rei! Toma, porra! Essa foi minha!
+      ouvido:   O meu rei toma porra, essa foi minha.
+
+## Luana (kokoro) — expressão: Caraca!
+  [win-07] esperado: Caraca! É do jogo, parceiro!
+      ouvido:   Caraca é do jogo parceiro.
+  [win-10] esperado: Caraca! Isso aqui é NBA!
+      ouvido:   Caraca e Sua Keane B.A.
+  [win-22] esperado: Caraca! É enterrada!
+      ouvido:   Caraca é enterrada.
+  [last-03] esperado: Caraca! É o último quarto!
+      ouvido:   Caraca, é o último quarto.
+  [win-01] esperado: Caraca! Toma essa!
+      ouvido:   Caraca, toma essa!
+  [x-win-01] esperado: Caraca! Toma, porra! Essa foi minha!
+      ouvido:   Caraca, toma porra, essa foi minha.
+
+## Rafa (kokoro) — expressão: Mano!
+  [win-07] esperado: Mano! É do jogo, parceiro!
+      ouvido:   Mano é do jogo parceiro.
+  [win-10] esperado: Mano! Isso aqui é NBA!
+      ouvido:   Mano, isso aqui é NBR.
+  [win-22] esperado: Mano! É enterrada!
+      ouvido:   Manos enterradas.
+  [last-03] esperado: Mano! É o último quarto!
+      ouvido:   Mano é o último quarto.
+  [win-01] esperado: Mano! Toma essa!
+      ouvido:   Mano, toma essa.
+  [x-win-01] esperado: Mano! Toma, porra! Essa foi minha!
+      ouvido:   Mano, toma porra, essa foi minha.
