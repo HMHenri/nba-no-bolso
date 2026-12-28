@@ -49,7 +49,7 @@
    "lang": "pt-BR",
    "sig": "d098be9325ed",
    "pre": "",
-   "voice": "pt-BR-piper-piper",
+   "voice": "pt-BR-piper-pt_BR-cadu-medium",
    "rate": "",
    "pitch": ""
   },
@@ -75,7 +75,7 @@
    "lang": "pt-BR",
    "sig": "769e810c713e",
    "pre": "Bah, tchê!",
-   "voice": "pt-BR-piper-piper",
+   "voice": "pt-BR-piper-pt_BR-faber-medium",
    "rate": "",
    "pitch": ""
   },
@@ -167,7 +167,9 @@
    "Fiz chover na quadra!",
    "Arremesso de longe e chuá!",
    "Tá vendo o placar?",
-   "Assistência pra mim mesmo!"
+   "Assistência pra mim mesmo!",
+   "Hahaha! Toma essa!",
+   "Kkkk, essa foi fácil demais!"
   ],
   "lose": [
    "Eu deixei, haha!",
@@ -203,7 +205,8 @@
    "Calma, é só um quarto!",
    "Minha carta tremeu!",
    "Ainda tem jogo, viu!",
-   "Errei o passe, foi mal!"
+   "Errei o passe, foi mal!",
+   "Hahaha, deixei você ganhar essa!"
   ],
   "tie": [
    "Empatou! Ninguém ganha de ninguém!",
@@ -305,7 +308,8 @@
    "Pode tocar o hino!",
    "Hoje teve show!",
    "Medalha de ouro pra mim!",
-   "Essa vai pro álbum!"
+   "Essa vai pro álbum!",
+   "Hahaha! Campeão, pode chorar!"
   ],
   "glose": [
    "Quero revanche agora!",
@@ -340,6 +344,30 @@
    "Ainda vou virar esse placar!",
    "Faltou sorte nas cartas!",
    "Vou montar um time novo!"
+  ],
+  "nwin": [
+   "{n}, levou essa!",
+   "{n} tá voando hoje!",
+   "{n} mandou bem demais!",
+   "{n} tá impossível!",
+   "{n} levou a rodada!",
+   "{n} é o cara da rodada!",
+   "{n}, pegou essa no talento!",
+   "{n} amassou!",
+   "{n} tá com a mão quente!",
+   "{n}, assim não dá pra gente!"
+  ],
+  "fraca": [
+   "{n} mandou logo a mais fraca!",
+   "{n}, que carta é essa?",
+   "{n} jogou a pior da mesa!",
+   "{n}, essa carta é do banco de reservas!",
+   "{n} tá guardando as boas pra quando?",
+   "{n}, isso foi carta ou figurinha?",
+   "{n} entregou a rodada!",
+   "{n}, até o reserva joga mais!",
+   "{n} jogou a carta mais fraca, hein!",
+   "{n}, assim fica fácil pra gente!"
   ]
  },
  "falta": [],
@@ -378,7 +406,9 @@
   "francisca/win-32": "3d3b5eaf4c",
   "francisca/win-33": "a420a519d3",
   "francisca/win-34": "46ed521d20",
-  "francisca/lose-01": "f26850113c",
+  "francisca/win-35": "5d29c6f1d5",
+  "francisca/win-36": "1388c77bb6",
+  "francisca/lose-01": "f4c6698596",
   "francisca/lose-02": "76757ae6d7",
   "francisca/lose-03": "c7248f0bd2",
   "francisca/lose-04": "4df6d55232",
@@ -412,6 +442,7 @@
   "francisca/lose-32": "447952deff",
   "francisca/lose-33": "eabad9d308",
   "francisca/lose-34": "8c93c5142c",
+  "francisca/lose-35": "0dc40c8ebc",
   "francisca/tie-01": "c720b278c7",
   "francisca/tie-02": "a55f30ddaf",
   "francisca/tie-03": "c5c81197c0",
@@ -508,6 +539,7 @@
   "francisca/gwin-30": "93469b46eb",
   "francisca/gwin-31": "d7a80580b1",
   "francisca/gwin-32": "46f19aad59",
+  "francisca/gwin-33": "8965baa1bf",
   "francisca/glose-01": "692abe1704",
   "francisca/glose-02": "a37c8bb5fe",
   "francisca/glose-03": "589512950c",
@@ -540,6 +572,32 @@
   "francisca/glose-30": "73933ee2a6",
   "francisca/glose-31": "b80e9353b2",
   "francisca/glose-32": "b05f2261be",
+  "francisca/nwin-01": "2dceb7235d",
+  "francisca/nwin-02": "9b592ede83",
+  "francisca/nwin-03": "cec8a969b1",
+  "francisca/nwin-04": "83609db852",
+  "francisca/nwin-05": "9f635d28f7",
+  "francisca/nwin-06": "52f4e31978",
+  "francisca/nwin-07": "57cddf3555",
+  "francisca/nwin-08": "29299df999",
+  "francisca/nwin-09": "e33e6b796c",
+  "francisca/nwin-10": "9db17a1280",
+  "francisca/fraca-01": "8c2061c9e9",
+  "francisca/fraca-02": "b5e0f9a576",
+  "francisca/fraca-03": "f4b949eeb6",
+  "francisca/fraca-04": "ae9aa559f0",
+  "francisca/fraca-05": "2d19638f7a",
+  "francisca/fraca-06": "74d028fe6d",
+  "francisca/fraca-07": "7bcf6c2642",
+  "francisca/fraca-08": "47627dd5ab",
+  "francisca/fraca-09": "25d1b961db",
+  "francisca/fraca-10": "f262e0ea0a",
+  "francisca/n-ana": "f8d36044e7",
+  "francisca/n-beto": "dbeb06f38d",
+  "francisca/n-caio": "e6f172e239",
+  "francisca/n-duda": "db367bf15d",
+  "francisca/n-edu": "003d6d31b4",
+  "francisca/n-testador": "ebbd2d0db1",
   "antonio/win-01": "c98ce0fd81",
   "antonio/win-02": "ca5bbeb0dd",
   "antonio/win-03": "c85be32be9",
@@ -574,7 +632,9 @@
   "antonio/win-32": "3d3b5eaf4c",
   "antonio/win-33": "a420a519d3",
   "antonio/win-34": "46ed521d20",
-  "antonio/lose-01": "f26850113c",
+  "antonio/win-35": "5d29c6f1d5",
+  "antonio/win-36": "1388c77bb6",
+  "antonio/lose-01": "f4c6698596",
   "antonio/lose-02": "76757ae6d7",
   "antonio/lose-03": "c7248f0bd2",
   "antonio/lose-04": "4df6d55232",
@@ -608,6 +668,7 @@
   "antonio/lose-32": "447952deff",
   "antonio/lose-33": "eabad9d308",
   "antonio/lose-34": "8c93c5142c",
+  "antonio/lose-35": "0dc40c8ebc",
   "antonio/tie-01": "c720b278c7",
   "antonio/tie-02": "a55f30ddaf",
   "antonio/tie-03": "c5c81197c0",
@@ -704,6 +765,7 @@
   "antonio/gwin-30": "93469b46eb",
   "antonio/gwin-31": "d7a80580b1",
   "antonio/gwin-32": "46f19aad59",
+  "antonio/gwin-33": "8965baa1bf",
   "antonio/glose-01": "692abe1704",
   "antonio/glose-02": "a37c8bb5fe",
   "antonio/glose-03": "589512950c",
@@ -736,6 +798,32 @@
   "antonio/glose-30": "73933ee2a6",
   "antonio/glose-31": "b80e9353b2",
   "antonio/glose-32": "b05f2261be",
+  "antonio/nwin-01": "2dceb7235d",
+  "antonio/nwin-02": "9b592ede83",
+  "antonio/nwin-03": "cec8a969b1",
+  "antonio/nwin-04": "83609db852",
+  "antonio/nwin-05": "9f635d28f7",
+  "antonio/nwin-06": "52f4e31978",
+  "antonio/nwin-07": "57cddf3555",
+  "antonio/nwin-08": "29299df999",
+  "antonio/nwin-09": "e33e6b796c",
+  "antonio/nwin-10": "9db17a1280",
+  "antonio/fraca-01": "8c2061c9e9",
+  "antonio/fraca-02": "b5e0f9a576",
+  "antonio/fraca-03": "f4b949eeb6",
+  "antonio/fraca-04": "ae9aa559f0",
+  "antonio/fraca-05": "2d19638f7a",
+  "antonio/fraca-06": "74d028fe6d",
+  "antonio/fraca-07": "7bcf6c2642",
+  "antonio/fraca-08": "47627dd5ab",
+  "antonio/fraca-09": "25d1b961db",
+  "antonio/fraca-10": "f262e0ea0a",
+  "antonio/n-ana": "f8d36044e7",
+  "antonio/n-beto": "dbeb06f38d",
+  "antonio/n-caio": "e6f172e239",
+  "antonio/n-duda": "db367bf15d",
+  "antonio/n-edu": "003d6d31b4",
+  "antonio/n-testador": "ebbd2d0db1",
   "thalita/win-01": "c98ce0fd81",
   "thalita/win-02": "ca5bbeb0dd",
   "thalita/win-03": "c85be32be9",
@@ -770,7 +858,9 @@
   "thalita/win-32": "3d3b5eaf4c",
   "thalita/win-33": "a420a519d3",
   "thalita/win-34": "46ed521d20",
-  "thalita/lose-01": "f26850113c",
+  "thalita/win-35": "5d29c6f1d5",
+  "thalita/win-36": "1388c77bb6",
+  "thalita/lose-01": "f4c6698596",
   "thalita/lose-02": "76757ae6d7",
   "thalita/lose-03": "c7248f0bd2",
   "thalita/lose-04": "4df6d55232",
@@ -804,6 +894,7 @@
   "thalita/lose-32": "447952deff",
   "thalita/lose-33": "eabad9d308",
   "thalita/lose-34": "8c93c5142c",
+  "thalita/lose-35": "0dc40c8ebc",
   "thalita/tie-01": "c720b278c7",
   "thalita/tie-02": "a55f30ddaf",
   "thalita/tie-03": "c5c81197c0",
@@ -900,6 +991,7 @@
   "thalita/gwin-30": "93469b46eb",
   "thalita/gwin-31": "d7a80580b1",
   "thalita/gwin-32": "46f19aad59",
+  "thalita/gwin-33": "8965baa1bf",
   "thalita/glose-01": "692abe1704",
   "thalita/glose-02": "a37c8bb5fe",
   "thalita/glose-03": "589512950c",
@@ -932,6 +1024,32 @@
   "thalita/glose-30": "73933ee2a6",
   "thalita/glose-31": "b80e9353b2",
   "thalita/glose-32": "b05f2261be",
+  "thalita/nwin-01": "2dceb7235d",
+  "thalita/nwin-02": "9b592ede83",
+  "thalita/nwin-03": "cec8a969b1",
+  "thalita/nwin-04": "83609db852",
+  "thalita/nwin-05": "9f635d28f7",
+  "thalita/nwin-06": "52f4e31978",
+  "thalita/nwin-07": "57cddf3555",
+  "thalita/nwin-08": "29299df999",
+  "thalita/nwin-09": "e33e6b796c",
+  "thalita/nwin-10": "9db17a1280",
+  "thalita/fraca-01": "8c2061c9e9",
+  "thalita/fraca-02": "b5e0f9a576",
+  "thalita/fraca-03": "f4b949eeb6",
+  "thalita/fraca-04": "ae9aa559f0",
+  "thalita/fraca-05": "2d19638f7a",
+  "thalita/fraca-06": "74d028fe6d",
+  "thalita/fraca-07": "7bcf6c2642",
+  "thalita/fraca-08": "47627dd5ab",
+  "thalita/fraca-09": "25d1b961db",
+  "thalita/fraca-10": "f262e0ea0a",
+  "thalita/n-ana": "f8d36044e7",
+  "thalita/n-beto": "dbeb06f38d",
+  "thalita/n-caio": "e6f172e239",
+  "thalita/n-duda": "db367bf15d",
+  "thalita/n-edu": "003d6d31b4",
+  "thalita/n-testador": "ebbd2d0db1",
   "grave/win-01": "c98ce0fd81",
   "grave/win-02": "ca5bbeb0dd",
   "grave/win-03": "c85be32be9",
@@ -966,7 +1084,9 @@
   "grave/win-32": "3d3b5eaf4c",
   "grave/win-33": "a420a519d3",
   "grave/win-34": "46ed521d20",
-  "grave/lose-01": "f26850113c",
+  "grave/win-35": "5d29c6f1d5",
+  "grave/win-36": "1388c77bb6",
+  "grave/lose-01": "f4c6698596",
   "grave/lose-02": "76757ae6d7",
   "grave/lose-03": "c7248f0bd2",
   "grave/lose-04": "4df6d55232",
@@ -1000,6 +1120,7 @@
   "grave/lose-32": "447952deff",
   "grave/lose-33": "eabad9d308",
   "grave/lose-34": "8c93c5142c",
+  "grave/lose-35": "0dc40c8ebc",
   "grave/tie-01": "c720b278c7",
   "grave/tie-02": "a55f30ddaf",
   "grave/tie-03": "c5c81197c0",
@@ -1096,6 +1217,7 @@
   "grave/gwin-30": "93469b46eb",
   "grave/gwin-31": "d7a80580b1",
   "grave/gwin-32": "46f19aad59",
+  "grave/gwin-33": "8965baa1bf",
   "grave/glose-01": "692abe1704",
   "grave/glose-02": "a37c8bb5fe",
   "grave/glose-03": "589512950c",
@@ -1128,6 +1250,32 @@
   "grave/glose-30": "73933ee2a6",
   "grave/glose-31": "b80e9353b2",
   "grave/glose-32": "b05f2261be",
+  "grave/nwin-01": "2dceb7235d",
+  "grave/nwin-02": "9b592ede83",
+  "grave/nwin-03": "cec8a969b1",
+  "grave/nwin-04": "83609db852",
+  "grave/nwin-05": "9f635d28f7",
+  "grave/nwin-06": "52f4e31978",
+  "grave/nwin-07": "57cddf3555",
+  "grave/nwin-08": "29299df999",
+  "grave/nwin-09": "e33e6b796c",
+  "grave/nwin-10": "9db17a1280",
+  "grave/fraca-01": "8c2061c9e9",
+  "grave/fraca-02": "b5e0f9a576",
+  "grave/fraca-03": "f4b949eeb6",
+  "grave/fraca-04": "ae9aa559f0",
+  "grave/fraca-05": "2d19638f7a",
+  "grave/fraca-06": "74d028fe6d",
+  "grave/fraca-07": "7bcf6c2642",
+  "grave/fraca-08": "47627dd5ab",
+  "grave/fraca-09": "25d1b961db",
+  "grave/fraca-10": "f262e0ea0a",
+  "grave/n-ana": "f8d36044e7",
+  "grave/n-beto": "dbeb06f38d",
+  "grave/n-caio": "e6f172e239",
+  "grave/n-duda": "db367bf15d",
+  "grave/n-edu": "003d6d31b4",
+  "grave/n-testador": "ebbd2d0db1",
   "cida/win-01": "e0ee79e3e6",
   "cida/win-02": "a615b8dbfa",
   "cida/win-03": "dfb315a5c4",
@@ -1162,7 +1310,9 @@
   "cida/win-32": "0455acad8a",
   "cida/win-33": "b4bd6f74d4",
   "cida/win-34": "199673cc7e",
-  "cida/lose-01": "867ffbda04",
+  "cida/win-35": "09675c8dd9",
+  "cida/win-36": "4d98ac65c3",
+  "cida/lose-01": "e7b701c27d",
   "cida/lose-02": "f844374086",
   "cida/lose-03": "6d42f9ad8d",
   "cida/lose-04": "9b689eee5e",
@@ -1196,6 +1346,7 @@
   "cida/lose-32": "c84a0e409d",
   "cida/lose-33": "0d04f09d91",
   "cida/lose-34": "8312b7e138",
+  "cida/lose-35": "11bd66e4ba",
   "cida/tie-01": "158eac7e19",
   "cida/tie-02": "fbc948eff7",
   "cida/tie-03": "7aaad49b94",
@@ -1292,6 +1443,7 @@
   "cida/gwin-30": "c84e5a832b",
   "cida/gwin-31": "33c4d3c065",
   "cida/gwin-32": "afcf817400",
+  "cida/gwin-33": "08a950f7bb",
   "cida/glose-01": "f9c97a40b9",
   "cida/glose-02": "a2924646c8",
   "cida/glose-03": "454aae19bf",
@@ -1324,6 +1476,32 @@
   "cida/glose-30": "9b3a5ed07d",
   "cida/glose-31": "04779ab2a2",
   "cida/glose-32": "2d5ea678d9",
+  "cida/nwin-01": "2dceb7235d",
+  "cida/nwin-02": "9b592ede83",
+  "cida/nwin-03": "cec8a969b1",
+  "cida/nwin-04": "83609db852",
+  "cida/nwin-05": "9f635d28f7",
+  "cida/nwin-06": "52f4e31978",
+  "cida/nwin-07": "57cddf3555",
+  "cida/nwin-08": "29299df999",
+  "cida/nwin-09": "e33e6b796c",
+  "cida/nwin-10": "9db17a1280",
+  "cida/fraca-01": "8c2061c9e9",
+  "cida/fraca-02": "b5e0f9a576",
+  "cida/fraca-03": "f4b949eeb6",
+  "cida/fraca-04": "ae9aa559f0",
+  "cida/fraca-05": "2d19638f7a",
+  "cida/fraca-06": "74d028fe6d",
+  "cida/fraca-07": "7bcf6c2642",
+  "cida/fraca-08": "47627dd5ab",
+  "cida/fraca-09": "25d1b961db",
+  "cida/fraca-10": "f262e0ea0a",
+  "cida/n-ana": "f8d36044e7",
+  "cida/n-beto": "dbeb06f38d",
+  "cida/n-caio": "e6f172e239",
+  "cida/n-duda": "db367bf15d",
+  "cida/n-edu": "003d6d31b4",
+  "cida/n-testador": "ebbd2d0db1",
   "bento/win-01": "132f41f516",
   "bento/win-02": "45510c55d6",
   "bento/win-03": "7d2dbb864c",
@@ -1358,7 +1536,9 @@
   "bento/win-32": "95dfc4acc6",
   "bento/win-33": "20f30a25e7",
   "bento/win-34": "7779db5887",
-  "bento/lose-01": "8b4e8faa4f",
+  "bento/win-35": "7665b3d01d",
+  "bento/win-36": "0a00817f61",
+  "bento/lose-01": "8128106a86",
   "bento/lose-02": "52bebd7515",
   "bento/lose-03": "526cdd4e44",
   "bento/lose-04": "27cbc394e9",
@@ -1392,6 +1572,7 @@
   "bento/lose-32": "44892f0f0a",
   "bento/lose-33": "789f8fa6fc",
   "bento/lose-34": "139dced985",
+  "bento/lose-35": "b6caa09b45",
   "bento/tie-01": "57a908b9cc",
   "bento/tie-02": "a77279153b",
   "bento/tie-03": "695008989b",
@@ -1488,6 +1669,7 @@
   "bento/gwin-30": "fd3e828872",
   "bento/gwin-31": "57143979bd",
   "bento/gwin-32": "cae5ded9f8",
+  "bento/gwin-33": "1fd1c2dc27",
   "bento/glose-01": "0bfcdc6250",
   "bento/glose-02": "6e04ae4120",
   "bento/glose-03": "a30d628b59",
@@ -1520,6 +1702,32 @@
   "bento/glose-30": "27658ad73a",
   "bento/glose-31": "4226bae10b",
   "bento/glose-32": "22283ca607",
+  "bento/nwin-01": "2dceb7235d",
+  "bento/nwin-02": "9b592ede83",
+  "bento/nwin-03": "cec8a969b1",
+  "bento/nwin-04": "83609db852",
+  "bento/nwin-05": "9f635d28f7",
+  "bento/nwin-06": "52f4e31978",
+  "bento/nwin-07": "57cddf3555",
+  "bento/nwin-08": "29299df999",
+  "bento/nwin-09": "e33e6b796c",
+  "bento/nwin-10": "9db17a1280",
+  "bento/fraca-01": "8c2061c9e9",
+  "bento/fraca-02": "b5e0f9a576",
+  "bento/fraca-03": "f4b949eeb6",
+  "bento/fraca-04": "ae9aa559f0",
+  "bento/fraca-05": "2d19638f7a",
+  "bento/fraca-06": "74d028fe6d",
+  "bento/fraca-07": "7bcf6c2642",
+  "bento/fraca-08": "47627dd5ab",
+  "bento/fraca-09": "25d1b961db",
+  "bento/fraca-10": "f262e0ea0a",
+  "bento/n-ana": "f8d36044e7",
+  "bento/n-beto": "dbeb06f38d",
+  "bento/n-caio": "e6f172e239",
+  "bento/n-duda": "db367bf15d",
+  "bento/n-edu": "003d6d31b4",
+  "bento/n-testador": "ebbd2d0db1",
   "iara/win-01": "53ac54cc70",
   "iara/win-02": "bfa1f9a1b4",
   "iara/win-03": "03fd3d5335",
@@ -1554,7 +1762,9 @@
   "iara/win-32": "bd27bd6f93",
   "iara/win-33": "b7895e5057",
   "iara/win-34": "0834487ab1",
-  "iara/lose-01": "2c56f553df",
+  "iara/win-35": "517b45ba84",
+  "iara/win-36": "0400fd2ede",
+  "iara/lose-01": "6bbecbf36a",
   "iara/lose-02": "8853ae7370",
   "iara/lose-03": "fac5ba1577",
   "iara/lose-04": "d67d38d488",
@@ -1588,6 +1798,7 @@
   "iara/lose-32": "c81d6e37d0",
   "iara/lose-33": "a6709cd4cc",
   "iara/lose-34": "01add909c0",
+  "iara/lose-35": "a7d1ba6391",
   "iara/tie-01": "b36f93ebd8",
   "iara/tie-02": "b973ee3c74",
   "iara/tie-03": "fd33807997",
@@ -1684,6 +1895,7 @@
   "iara/gwin-30": "6b58e6cb29",
   "iara/gwin-31": "acf9c59a55",
   "iara/gwin-32": "0ebc228d5b",
+  "iara/gwin-33": "3ce4639e17",
   "iara/glose-01": "6f3eded2c0",
   "iara/glose-02": "b799f6790f",
   "iara/glose-03": "85c025cc86",
@@ -1716,6 +1928,32 @@
   "iara/glose-30": "61ec93fd0a",
   "iara/glose-31": "544ca39a14",
   "iara/glose-32": "c550dae062",
+  "iara/nwin-01": "2dceb7235d",
+  "iara/nwin-02": "9b592ede83",
+  "iara/nwin-03": "cec8a969b1",
+  "iara/nwin-04": "83609db852",
+  "iara/nwin-05": "9f635d28f7",
+  "iara/nwin-06": "52f4e31978",
+  "iara/nwin-07": "57cddf3555",
+  "iara/nwin-08": "29299df999",
+  "iara/nwin-09": "e33e6b796c",
+  "iara/nwin-10": "9db17a1280",
+  "iara/fraca-01": "8c2061c9e9",
+  "iara/fraca-02": "b5e0f9a576",
+  "iara/fraca-03": "f4b949eeb6",
+  "iara/fraca-04": "ae9aa559f0",
+  "iara/fraca-05": "2d19638f7a",
+  "iara/fraca-06": "74d028fe6d",
+  "iara/fraca-07": "7bcf6c2642",
+  "iara/fraca-08": "47627dd5ab",
+  "iara/fraca-09": "25d1b961db",
+  "iara/fraca-10": "f262e0ea0a",
+  "iara/n-ana": "f8d36044e7",
+  "iara/n-beto": "dbeb06f38d",
+  "iara/n-caio": "e6f172e239",
+  "iara/n-duda": "db367bf15d",
+  "iara/n-edu": "003d6d31b4",
+  "iara/n-testador": "ebbd2d0db1",
   "ze/win-01": "924b3f8b1b",
   "ze/win-02": "95c195f21a",
   "ze/win-03": "54dbd4c670",
@@ -1750,7 +1988,9 @@
   "ze/win-32": "cad51c343b",
   "ze/win-33": "b04e36ab4a",
   "ze/win-34": "639cfdc278",
-  "ze/lose-01": "82cdfa4665",
+  "ze/win-35": "dc1e021dc3",
+  "ze/win-36": "727b14ef9e",
+  "ze/lose-01": "7ac4dc2f84",
   "ze/lose-02": "9b293cfbb3",
   "ze/lose-03": "0f2dfe1362",
   "ze/lose-04": "315b8a7c33",
@@ -1784,6 +2024,7 @@
   "ze/lose-32": "a1d886d5ab",
   "ze/lose-33": "bd0a7703fc",
   "ze/lose-34": "9dae2d10a1",
+  "ze/lose-35": "6ba936b38a",
   "ze/tie-01": "7b6bacea21",
   "ze/tie-02": "8971116106",
   "ze/tie-03": "9413d7fd42",
@@ -1880,6 +2121,7 @@
   "ze/gwin-30": "b0362487bb",
   "ze/gwin-31": "0098f4ea0b",
   "ze/gwin-32": "d716eba82e",
+  "ze/gwin-33": "68e9675e45",
   "ze/glose-01": "c245d6dde7",
   "ze/glose-02": "4746a8970a",
   "ze/glose-03": "febfa513d0",
@@ -1912,6 +2154,32 @@
   "ze/glose-30": "26be0413c5",
   "ze/glose-31": "7a50af547c",
   "ze/glose-32": "0344daaeee",
+  "ze/nwin-01": "2dceb7235d",
+  "ze/nwin-02": "9b592ede83",
+  "ze/nwin-03": "cec8a969b1",
+  "ze/nwin-04": "83609db852",
+  "ze/nwin-05": "9f635d28f7",
+  "ze/nwin-06": "52f4e31978",
+  "ze/nwin-07": "57cddf3555",
+  "ze/nwin-08": "29299df999",
+  "ze/nwin-09": "e33e6b796c",
+  "ze/nwin-10": "9db17a1280",
+  "ze/fraca-01": "8c2061c9e9",
+  "ze/fraca-02": "b5e0f9a576",
+  "ze/fraca-03": "f4b949eeb6",
+  "ze/fraca-04": "ae9aa559f0",
+  "ze/fraca-05": "2d19638f7a",
+  "ze/fraca-06": "74d028fe6d",
+  "ze/fraca-07": "7bcf6c2642",
+  "ze/fraca-08": "47627dd5ab",
+  "ze/fraca-09": "25d1b961db",
+  "ze/fraca-10": "f262e0ea0a",
+  "ze/n-ana": "f8d36044e7",
+  "ze/n-beto": "dbeb06f38d",
+  "ze/n-caio": "e6f172e239",
+  "ze/n-duda": "db367bf15d",
+  "ze/n-edu": "003d6d31b4",
+  "ze/n-testador": "ebbd2d0db1",
   "luana/win-01": "a1bb5c1940",
   "luana/win-02": "b54f2e249a",
   "luana/win-03": "f345f2c331",
@@ -1946,7 +2214,9 @@
   "luana/win-32": "a990edb18e",
   "luana/win-33": "2287f00d35",
   "luana/win-34": "1f3ff9f766",
-  "luana/lose-01": "ca9de0f293",
+  "luana/win-35": "5e4b5e472c",
+  "luana/win-36": "549f621dbf",
+  "luana/lose-01": "1080b0118e",
   "luana/lose-02": "8dcd59a8cf",
   "luana/lose-03": "0858138919",
   "luana/lose-04": "9589cdc6c3",
@@ -1980,6 +2250,7 @@
   "luana/lose-32": "d5f3616f3a",
   "luana/lose-33": "ac5e4ec60a",
   "luana/lose-34": "17e970b008",
+  "luana/lose-35": "cf5ec7f4b1",
   "luana/tie-01": "c39e0e33be",
   "luana/tie-02": "3e69226acd",
   "luana/tie-03": "c9a6f5f92f",
@@ -2076,6 +2347,7 @@
   "luana/gwin-30": "91535d1374",
   "luana/gwin-31": "55885b71b9",
   "luana/gwin-32": "52ec4f106e",
+  "luana/gwin-33": "da907bacab",
   "luana/glose-01": "2b50bb1131",
   "luana/glose-02": "0131b5705d",
   "luana/glose-03": "4af37b1524",
@@ -2108,6 +2380,32 @@
   "luana/glose-30": "a799c5d300",
   "luana/glose-31": "8be10a0ad3",
   "luana/glose-32": "6a95bd25ec",
+  "luana/nwin-01": "2dceb7235d",
+  "luana/nwin-02": "9b592ede83",
+  "luana/nwin-03": "cec8a969b1",
+  "luana/nwin-04": "83609db852",
+  "luana/nwin-05": "9f635d28f7",
+  "luana/nwin-06": "52f4e31978",
+  "luana/nwin-07": "57cddf3555",
+  "luana/nwin-08": "29299df999",
+  "luana/nwin-09": "e33e6b796c",
+  "luana/nwin-10": "9db17a1280",
+  "luana/fraca-01": "8c2061c9e9",
+  "luana/fraca-02": "b5e0f9a576",
+  "luana/fraca-03": "f4b949eeb6",
+  "luana/fraca-04": "ae9aa559f0",
+  "luana/fraca-05": "2d19638f7a",
+  "luana/fraca-06": "74d028fe6d",
+  "luana/fraca-07": "7bcf6c2642",
+  "luana/fraca-08": "47627dd5ab",
+  "luana/fraca-09": "25d1b961db",
+  "luana/fraca-10": "f262e0ea0a",
+  "luana/n-ana": "f8d36044e7",
+  "luana/n-beto": "dbeb06f38d",
+  "luana/n-caio": "e6f172e239",
+  "luana/n-duda": "db367bf15d",
+  "luana/n-edu": "003d6d31b4",
+  "luana/n-testador": "ebbd2d0db1",
   "rafa/win-01": "8f0437a073",
   "rafa/win-02": "13386e3459",
   "rafa/win-03": "ca8188d77a",
@@ -2142,7 +2440,9 @@
   "rafa/win-32": "0d1e4bcfb5",
   "rafa/win-33": "f376e6e841",
   "rafa/win-34": "e26cebe7da",
-  "rafa/lose-01": "291b33a287",
+  "rafa/win-35": "d92b788eae",
+  "rafa/win-36": "827a07b785",
+  "rafa/lose-01": "4854d22a98",
   "rafa/lose-02": "73682a5d4e",
   "rafa/lose-03": "6d0a56cfee",
   "rafa/lose-04": "083320d26e",
@@ -2176,6 +2476,7 @@
   "rafa/lose-32": "4b27a30fe3",
   "rafa/lose-33": "e13c0bc518",
   "rafa/lose-34": "9bcae94c3c",
+  "rafa/lose-35": "a95b4ee8ff",
   "rafa/tie-01": "2f01031d19",
   "rafa/tie-02": "400b6f7b0b",
   "rafa/tie-03": "297ef2cdb3",
@@ -2272,6 +2573,7 @@
   "rafa/gwin-30": "868aaffb68",
   "rafa/gwin-31": "8c4d4b7b12",
   "rafa/gwin-32": "14f267e1b3",
+  "rafa/gwin-33": "f711033aa9",
   "rafa/glose-01": "30e9f3e0f0",
   "rafa/glose-02": "c16ae261eb",
   "rafa/glose-03": "a3a6e51bd6",
@@ -2303,7 +2605,41 @@
   "rafa/glose-29": "0ce5d36916",
   "rafa/glose-30": "66c376f054",
   "rafa/glose-31": "2c8cc30659",
-  "rafa/glose-32": "b86f6541b7"
+  "rafa/glose-32": "b86f6541b7",
+  "rafa/nwin-01": "2dceb7235d",
+  "rafa/nwin-02": "9b592ede83",
+  "rafa/nwin-03": "cec8a969b1",
+  "rafa/nwin-04": "83609db852",
+  "rafa/nwin-05": "9f635d28f7",
+  "rafa/nwin-06": "52f4e31978",
+  "rafa/nwin-07": "57cddf3555",
+  "rafa/nwin-08": "29299df999",
+  "rafa/nwin-09": "e33e6b796c",
+  "rafa/nwin-10": "9db17a1280",
+  "rafa/fraca-01": "8c2061c9e9",
+  "rafa/fraca-02": "b5e0f9a576",
+  "rafa/fraca-03": "f4b949eeb6",
+  "rafa/fraca-04": "ae9aa559f0",
+  "rafa/fraca-05": "2d19638f7a",
+  "rafa/fraca-06": "74d028fe6d",
+  "rafa/fraca-07": "7bcf6c2642",
+  "rafa/fraca-08": "47627dd5ab",
+  "rafa/fraca-09": "25d1b961db",
+  "rafa/fraca-10": "f262e0ea0a",
+  "rafa/n-ana": "f8d36044e7",
+  "rafa/n-beto": "dbeb06f38d",
+  "rafa/n-caio": "e6f172e239",
+  "rafa/n-duda": "db367bf15d",
+  "rafa/n-edu": "003d6d31b4",
+  "rafa/n-testador": "ebbd2d0db1"
+ },
+ "nomes": {
+  "ana": "Ana",
+  "beto": "Beto",
+  "caio": "Caio",
+  "duda": "Duda",
+  "edu": "Edu",
+  "testador": "Testador"
  },
  "spr": {
   "francisca": {
@@ -2445,653 +2781,773 @@
      76.386,
      2.328
     ],
-    "lose-01": [
+    "win-35": [
      78.964,
-     1.992
+     2.544
+    ],
+    "win-36": [
+     81.758,
+     2.928
+    ],
+    "lose-01": [
+     84.936,
+     2.28
     ],
     "lose-02": [
-     81.206,
+     87.466,
      1.872
     ],
     "lose-03": [
-     83.328,
+     89.588,
      1.944
     ],
     "lose-04": [
-     85.522,
+     91.782,
      2.448
     ],
     "lose-05": [
-     88.22,
+     94.48,
      1.968
     ],
     "lose-06": [
-     90.438,
+     96.698,
      1.872
     ],
     "lose-07": [
-     92.56,
+     98.82,
      2.016
     ],
     "lose-08": [
-     94.826,
+     101.086,
      1.944
     ],
     "lose-09": [
-     97.02,
+     103.28,
      2.16
     ],
     "lose-10": [
-     99.43,
+     105.69,
      2.112
     ],
     "lose-11": [
-     101.792,
+     108.052,
      1.872
     ],
     "lose-12": [
-     103.914,
+     110.174,
      2.112
     ],
     "lose-13": [
-     106.276,
+     112.536,
      2.184
     ],
     "lose-14": [
-     108.71,
+     114.97,
      1.872
     ],
     "lose-15": [
-     110.832,
+     117.092,
      1.92
     ],
     "lose-16": [
-     113.002,
+     119.262,
      1.896
     ],
     "lose-17": [
-     115.148,
+     121.408,
      2.208
     ],
     "lose-18": [
-     117.606,
+     123.866,
      1.92
     ],
     "lose-19": [
-     119.776,
+     126.036,
      2.112
     ],
     "lose-20": [
-     122.138,
+     128.398,
      2.304
     ],
     "lose-21": [
-     124.692,
+     130.952,
      1.968
     ],
     "lose-22": [
-     126.91,
+     133.17,
      2.088
     ],
     "lose-23": [
-     129.248,
+     135.508,
      2.64
     ],
     "lose-24": [
-     132.138,
+     138.398,
      2.16
     ],
     "lose-25": [
-     134.548,
+     140.808,
      2.304
     ],
     "lose-26": [
-     137.102,
+     143.362,
      2.184
     ],
     "lose-27": [
-     139.536,
+     145.796,
      2.328
     ],
     "lose-28": [
-     142.114,
+     148.374,
      2.112
     ],
     "lose-29": [
-     144.476,
+     150.736,
      2.328
     ],
     "lose-30": [
-     147.054,
+     153.314,
      2.088
     ],
     "lose-31": [
-     149.392,
+     155.652,
      2.304
     ],
     "lose-32": [
-     151.946,
+     158.206,
      1.968
     ],
     "lose-33": [
-     154.164,
+     160.424,
      2.136
     ],
     "lose-34": [
-     156.55,
+     162.81,
      2.256
     ],
+    "lose-35": [
+     165.316,
+     2.88
+    ],
     "tie-01": [
-     159.056,
+     168.446,
      3.12
     ],
     "tie-02": [
-     162.426,
+     171.816,
      2.16
     ],
     "tie-03": [
-     164.836,
+     174.226,
      1.968
     ],
     "tie-04": [
-     167.054,
+     176.444,
      1.896
     ],
     "tie-05": [
-     169.2,
+     178.59,
      1.872
     ],
     "tie-06": [
-     171.322,
+     180.712,
      2.016
     ],
     "tie-07": [
-     173.588,
+     182.978,
      2.184
     ],
     "tie-08": [
-     176.022,
+     185.412,
      1.872
     ],
     "tie-09": [
-     178.144,
+     187.534,
      1.944
     ],
     "tie-10": [
-     180.338,
+     189.728,
      1.872
     ],
     "tie-11": [
-     182.46,
+     191.85,
      1.872
     ],
     "tie-12": [
-     184.582,
+     193.972,
      1.944
     ],
     "tie-13": [
-     186.776,
+     196.166,
      1.992
     ],
     "tie-14": [
-     189.018,
+     198.408,
      2.184
     ],
     "tie-15": [
-     191.452,
+     200.842,
      2.208
     ],
     "tie-16": [
-     193.91,
+     203.3,
      1.992
     ],
     "tie-17": [
-     196.152,
+     205.542,
      1.872
     ],
     "tie-18": [
-     198.274,
+     207.664,
      2.784
     ],
     "tie-19": [
-     201.308,
+     210.698,
      2.088
     ],
     "tie-20": [
-     203.646,
+     213.036,
      1.872
     ],
     "tie-21": [
-     205.768,
+     215.158,
      2.28
     ],
     "tie-22": [
-     208.298,
+     217.688,
      2.592
     ],
     "tie-23": [
-     211.14,
+     220.53,
      1.968
     ],
     "tie-24": [
-     213.358,
+     222.748,
      2.472
     ],
     "tie-25": [
-     216.08,
+     225.47,
      2.496
     ],
     "tie-26": [
-     218.826,
+     228.216,
      2.472
     ],
     "tie-27": [
-     221.548,
+     230.938,
      1.848
     ],
     "tie-28": [
-     223.646,
+     233.036,
      2.184
     ],
     "tie-29": [
-     226.08,
+     235.47,
      2.112
     ],
     "tie-30": [
-     228.442,
+     237.832,
      1.944
     ],
     "tie-31": [
-     230.636,
+     240.026,
      2.4
     ],
     "tie-32": [
-     233.286,
+     242.676,
      2.424
     ],
     "last-01": [
-     235.96,
+     245.35,
      3.144
     ],
     "last-02": [
-     239.354,
+     248.744,
      1.944
     ],
     "last-03": [
-     241.548,
+     250.938,
      1.992
     ],
     "last-04": [
-     243.79,
+     253.18,
      2.448
     ],
     "last-05": [
-     246.488,
+     255.878,
      1.872
     ],
     "last-06": [
-     248.61,
+     258.0,
      1.872
     ],
     "last-07": [
-     250.732,
+     260.122,
      1.872
     ],
     "last-08": [
-     252.854,
+     262.244,
      2.064
     ],
     "last-09": [
-     255.168,
+     264.558,
      2.016
     ],
     "last-10": [
-     257.434,
+     266.824,
      2.112
     ],
     "last-11": [
-     259.796,
+     269.186,
      2.328
     ],
     "last-12": [
-     262.374,
+     271.764,
      2.568
     ],
     "last-13": [
-     265.192,
+     274.582,
      2.544
     ],
     "last-14": [
-     267.986,
+     277.376,
      2.16
     ],
     "last-15": [
-     270.396,
+     279.786,
      2.088
     ],
     "last-16": [
-     272.734,
+     282.124,
      1.872
     ],
     "last-17": [
-     274.856,
+     284.246,
      2.16
     ],
     "last-18": [
-     277.266,
+     286.656,
      1.872
     ],
     "last-19": [
-     279.388,
+     288.778,
      2.064
     ],
     "last-20": [
-     281.702,
+     291.092,
      1.872
     ],
     "last-21": [
-     283.824,
+     293.214,
      2.496
     ],
     "last-22": [
-     286.57,
+     295.96,
      2.232
     ],
     "last-23": [
-     289.052,
+     298.442,
      1.968
     ],
     "last-24": [
-     291.27,
+     300.66,
      2.592
     ],
     "last-25": [
-     294.112,
+     303.502,
      1.872
     ],
     "last-26": [
-     296.234,
+     305.624,
      1.92
     ],
     "last-27": [
-     298.404,
+     307.794,
      2.184
     ],
     "last-28": [
-     300.838,
+     310.228,
      2.064
     ],
     "last-29": [
-     303.152,
+     312.542,
      1.92
     ],
     "last-30": [
-     305.322,
+     314.712,
      2.304
     ],
     "last-31": [
-     307.876,
+     317.266,
      2.904
     ],
     "last-32": [
-     311.03,
+     320.42,
      2.52
     ],
     "gwin-01": [
-     313.8,
+     323.19,
      2.952
     ],
     "gwin-02": [
-     317.002,
+     326.392,
      2.808
     ],
     "gwin-03": [
-     320.06,
+     329.45,
      1.872
     ],
     "gwin-04": [
-     322.182,
+     331.572,
      2.832
     ],
     "gwin-05": [
-     325.264,
+     334.654,
      1.872
     ],
     "gwin-06": [
-     327.386,
+     336.776,
      2.088
     ],
     "gwin-07": [
-     329.724,
+     339.114,
      2.016
     ],
     "gwin-08": [
-     331.99,
+     341.38,
      1.896
     ],
     "gwin-09": [
-     334.136,
+     343.526,
      2.208
     ],
     "gwin-10": [
-     336.594,
+     345.984,
      1.896
     ],
     "gwin-11": [
-     338.74,
+     348.13,
      1.92
     ],
     "gwin-12": [
-     340.91,
+     350.3,
      2.568
     ],
     "gwin-13": [
-     343.728,
+     353.118,
      2.352
     ],
     "gwin-14": [
-     346.33,
+     355.72,
      2.088
     ],
     "gwin-15": [
-     348.668,
+     358.058,
      1.872
     ],
     "gwin-16": [
-     350.79,
+     360.18,
      1.992
     ],
     "gwin-17": [
-     353.032,
+     362.422,
      1.944
     ],
     "gwin-18": [
-     355.226,
+     364.616,
      2.088
     ],
     "gwin-19": [
-     357.564,
+     366.954,
      2.232
     ],
     "gwin-20": [
-     360.046,
+     369.436,
      1.872
     ],
     "gwin-21": [
-     362.168,
+     371.558,
      1.944
     ],
     "gwin-22": [
-     364.362,
+     373.752,
      1.896
     ],
     "gwin-23": [
-     366.508,
+     375.898,
      2.784
     ],
     "gwin-24": [
-     369.542,
+     378.932,
      2.232
     ],
     "gwin-25": [
-     372.024,
+     381.414,
      2.328
     ],
     "gwin-26": [
-     374.602,
+     383.992,
      2.208
     ],
     "gwin-27": [
-     377.06,
+     386.45,
      2.232
     ],
     "gwin-28": [
-     379.542,
+     388.932,
      2.088
     ],
     "gwin-29": [
-     381.88,
+     391.27,
      1.992
     ],
     "gwin-30": [
-     384.122,
+     393.512,
      1.92
     ],
     "gwin-31": [
-     386.292,
+     395.682,
      2.232
     ],
     "gwin-32": [
-     388.774,
+     398.164,
      1.968
     ],
+    "gwin-33": [
+     400.382,
+     3.168
+    ],
     "glose-01": [
-     390.992,
+     403.8,
      2.016
     ],
     "glose-02": [
-     393.258,
+     406.066,
      2.424
     ],
     "glose-03": [
-     395.932,
+     408.74,
      2.256
     ],
     "glose-04": [
-     398.438,
+     411.246,
      1.872
     ],
     "glose-05": [
-     400.56,
+     413.368,
      2.376
     ],
     "glose-06": [
-     403.186,
+     415.994,
      2.016
     ],
     "glose-07": [
-     405.452,
+     418.26,
      2.712
     ],
     "glose-08": [
-     408.414,
+     421.222,
      1.872
     ],
     "glose-09": [
-     410.536,
+     423.344,
      2.448
     ],
     "glose-10": [
-     413.234,
+     426.042,
      1.872
     ],
     "glose-11": [
-     415.356,
+     428.164,
      2.112
     ],
     "glose-12": [
-     417.718,
+     430.526,
      1.872
     ],
     "glose-13": [
-     419.84,
+     432.648,
      1.872
     ],
     "glose-14": [
-     421.962,
+     434.77,
      2.28
     ],
     "glose-15": [
-     424.492,
+     437.3,
      2.208
     ],
     "glose-16": [
-     426.95,
+     439.758,
      2.136
     ],
     "glose-17": [
-     429.336,
+     442.144,
      2.76
     ],
     "glose-18": [
-     432.346,
+     445.154,
      2.136
     ],
     "glose-19": [
-     434.732,
+     447.54,
      1.872
     ],
     "glose-20": [
-     436.854,
+     449.662,
      1.872
     ],
     "glose-21": [
-     438.976,
+     451.784,
      2.52
     ],
     "glose-22": [
-     441.746,
+     454.554,
      2.256
     ],
     "glose-23": [
-     444.252,
+     457.06,
      2.64
     ],
     "glose-24": [
-     447.142,
+     459.95,
      2.352
     ],
     "glose-25": [
-     449.744,
+     462.552,
      2.136
     ],
     "glose-26": [
-     452.13,
+     464.938,
      2.376
     ],
     "glose-27": [
-     454.756,
+     467.564,
      2.352
     ],
     "glose-28": [
-     457.358,
+     470.166,
      1.968
     ],
     "glose-29": [
-     459.576,
+     472.384,
      2.208
     ],
     "glose-30": [
-     462.034,
+     474.842,
      2.424
     ],
     "glose-31": [
-     464.708,
+     477.516,
      2.568
     ],
     "glose-32": [
-     467.526,
+     480.334,
      2.232
+    ],
+    "nwin-01": [
+     482.816,
+     1.872
+    ],
+    "nwin-02": [
+     484.938,
+     1.872
+    ],
+    "nwin-03": [
+     487.06,
+     2.112
+    ],
+    "nwin-04": [
+     489.422,
+     1.872
+    ],
+    "nwin-05": [
+     491.544,
+     1.872
+    ],
+    "nwin-06": [
+     493.666,
+     2.04
+    ],
+    "nwin-07": [
+     495.956,
+     2.112
+    ],
+    "nwin-08": [
+     498.318,
+     1.872
+    ],
+    "nwin-09": [
+     500.44,
+     2.04
+    ],
+    "nwin-10": [
+     502.73,
+     2.304
+    ],
+    "fraca-01": [
+     505.284,
+     2.4
+    ],
+    "fraca-02": [
+     507.934,
+     1.944
+    ],
+    "fraca-03": [
+     510.128,
+     2.256
+    ],
+    "fraca-04": [
+     512.634,
+     2.856
+    ],
+    "fraca-05": [
+     515.74,
+     2.664
+    ],
+    "fraca-06": [
+     518.654,
+     2.544
+    ],
+    "fraca-07": [
+     521.448,
+     1.992
+    ],
+    "fraca-08": [
+     523.69,
+     2.472
+    ],
+    "fraca-09": [
+     526.412,
+     2.616
+    ],
+    "fraca-10": [
+     529.278,
+     2.544
+    ],
+    "n-ana": [
+     532.072,
+     1.872
+    ],
+    "n-beto": [
+     534.194,
+     1.872
+    ],
+    "n-caio": [
+     536.316,
+     1.872
+    ],
+    "n-duda": [
+     538.438,
+     1.872
+    ],
+    "n-edu": [
+     540.56,
+     1.872
+    ],
+    "n-testador": [
+     542.682,
+     1.872
     ]
    }
   },
@@ -3234,653 +3690,773 @@
      81.628,
      2.623
     ],
-    "lose-01": [
+    "win-35": [
      84.501,
-     2.407
+     3.342
+    ],
+    "win-36": [
+     88.093,
+     3.413
+    ],
+    "lose-01": [
+     91.756,
+     2.55
     ],
     "lose-02": [
-     87.157,
+     94.556,
      1.883
     ],
     "lose-03": [
-     89.29,
+     96.689,
      2.166
     ],
     "lose-04": [
-     91.706,
+     99.105,
      2.669
     ],
     "lose-05": [
-     94.625,
+     102.024,
      1.974
     ],
     "lose-06": [
-     96.849,
+     104.248,
      1.923
     ],
     "lose-07": [
-     99.022,
+     106.421,
      2.285
     ],
     "lose-08": [
-     101.557,
+     108.956,
      2.093
     ],
     "lose-09": [
-     103.9,
+     111.299,
      2.261
     ],
     "lose-10": [
-     106.411,
+     113.81,
      2.407
     ],
     "lose-11": [
-     109.068,
+     116.466,
      1.91
     ],
     "lose-12": [
-     111.228,
+     118.626,
      2.215
     ],
     "lose-13": [
-     113.692,
+     121.091,
      2.261
     ],
     "lose-14": [
-     116.203,
+     123.602,
      1.886
     ],
     "lose-15": [
-     118.339,
+     125.738,
      2.023
     ],
     "lose-16": [
-     120.612,
+     128.01,
      1.974
     ],
     "lose-17": [
-     122.836,
+     130.234,
      2.599
     ],
     "lose-18": [
-     125.685,
+     133.083,
      2.069
     ],
     "lose-19": [
-     128.003,
+     135.402,
      2.239
     ],
     "lose-20": [
-     130.492,
+     137.891,
      2.55
     ],
     "lose-21": [
-     133.292,
+     140.691,
      2.117
     ],
     "lose-22": [
-     135.66,
+     143.058,
      2.166
     ],
     "lose-23": [
-     138.075,
+     145.474,
      2.766
     ],
     "lose-24": [
-     141.092,
+     148.49,
      2.309
     ],
     "lose-25": [
-     143.651,
+     151.05,
      2.453
     ],
     "lose-26": [
-     146.354,
+     153.752,
      2.453
     ],
     "lose-27": [
-     149.057,
+     156.455,
      2.718
     ],
     "lose-28": [
-     152.024,
+     159.423,
      2.261
     ],
     "lose-29": [
-     154.535,
+     161.934,
      2.526
     ],
     "lose-30": [
-     157.311,
+     164.709,
      2.215
     ],
     "lose-31": [
-     159.775,
+     167.174,
      2.453
     ],
     "lose-32": [
-     162.478,
+     169.877,
      2.166
     ],
     "lose-33": [
-     164.894,
+     172.293,
      2.55
     ],
     "lose-34": [
-     167.694,
+     175.093,
      2.55
     ],
+    "lose-35": [
+     177.892,
+     3.367
+    ],
     "tie-01": [
-     170.494,
+     181.509,
      3.894
     ],
     "tie-02": [
-     174.638,
+     185.653,
      2.382
     ],
     "tie-03": [
-     177.27,
+     188.285,
      2.117
     ],
     "tie-04": [
-     179.638,
+     190.653,
      1.974
     ],
     "tie-05": [
-     181.862,
+     192.877,
      2.093
     ],
     "tie-06": [
-     184.205,
+     195.22,
      2.093
     ],
     "tie-07": [
-     186.548,
+     197.563,
      2.334
     ],
     "tie-08": [
-     189.131,
+     200.147,
      1.974
     ],
     "tie-09": [
-     191.355,
+     202.37,
      2.047
     ],
     "tie-10": [
-     193.652,
+     204.667,
      1.886
     ],
     "tie-11": [
-     195.788,
+     206.803,
      1.887
     ],
     "tie-12": [
-     197.926,
+     208.941,
      2.023
     ],
     "tie-13": [
-     200.198,
+     211.213,
      2.166
     ],
     "tie-14": [
-     202.614,
+     213.629,
      2.431
     ],
     "tie-15": [
-     205.295,
+     216.31,
      2.358
     ],
     "tie-16": [
-     207.903,
+     218.918,
      2.093
     ],
     "tie-17": [
-     210.246,
+     221.261,
      1.911
     ],
     "tie-18": [
-     212.407,
+     223.422,
      3.15
     ],
     "tie-19": [
-     215.808,
+     226.823,
      2.261
     ],
     "tie-20": [
-     218.318,
+     229.333,
      1.885
     ],
     "tie-21": [
-     220.454,
+     231.469,
      2.407
     ],
     "tie-22": [
-     223.11,
+     234.125,
      2.983
     ],
     "tie-23": [
-     226.343,
+     237.358,
      2.117
     ],
     "tie-24": [
-     228.71,
+     239.725,
      2.861
     ],
     "tie-25": [
-     231.821,
+     242.836,
      2.669
     ],
     "tie-26": [
-     234.74,
+     245.755,
      2.815
     ],
     "tie-27": [
-     237.805,
+     248.82,
      1.974
     ],
     "tie-28": [
-     240.029,
+     251.044,
      2.215
     ],
     "tie-29": [
-     242.494,
+     253.509,
      2.215
     ],
     "tie-30": [
-     244.958,
+     255.973,
      2.239
     ],
     "tie-31": [
-     247.447,
+     258.462,
      2.574
     ],
     "tie-32": [
-     250.271,
+     261.287,
      2.501
     ],
     "last-01": [
-     253.023,
+     264.038,
      3.989
     ],
     "last-02": [
-     257.262,
+     268.277,
      2.334
     ],
     "last-03": [
-     259.845,
+     270.86,
      2.166
     ],
     "last-04": [
-     262.261,
+     273.276,
      2.645
     ],
     "last-05": [
-     265.156,
+     276.171,
      2.047
     ],
     "last-06": [
-     267.453,
+     278.468,
      1.924
     ],
     "last-07": [
-     269.627,
+     280.642,
      1.885
     ],
     "last-08": [
-     271.762,
+     282.777,
      2.261
     ],
     "last-09": [
-     274.273,
+     285.288,
      2.093
     ],
     "last-10": [
-     276.616,
+     287.631,
      2.285
     ],
     "last-11": [
-     279.151,
+     290.166,
      2.766
     ],
     "last-12": [
-     282.168,
+     293.183,
      2.861
     ],
     "last-13": [
-     285.279,
+     296.294,
      2.766
     ],
     "last-14": [
-     288.295,
+     299.31,
      2.215
     ],
     "last-15": [
-     290.759,
+     301.775,
      2.239
     ],
     "last-16": [
-     293.248,
+     304.263,
      1.974
     ],
     "last-17": [
-     295.472,
+     306.487,
      2.407
     ],
     "last-18": [
-     298.129,
+     309.144,
      1.932
     ],
     "last-19": [
-     300.311,
+     311.326,
      2.261
     ],
     "last-20": [
-     302.822,
+     313.837,
      1.998
     ],
     "last-21": [
-     305.07,
+     316.085,
      2.742
     ],
     "last-22": [
-     308.062,
+     319.077,
      2.599
     ],
     "last-23": [
-     310.91,
+     321.925,
      2.19
     ],
     "last-24": [
-     313.351,
+     324.366,
      2.718
     ],
     "last-25": [
-     316.318,
+     327.333,
      2.069
     ],
     "last-26": [
-     318.637,
+     329.652,
      2.142
     ],
     "last-27": [
-     321.029,
+     332.044,
      2.382
     ],
     "last-28": [
-     323.661,
+     334.676,
      2.261
     ],
     "last-29": [
-     326.172,
+     337.187,
      2.142
     ],
     "last-30": [
-     328.563,
+     339.579,
      2.334
     ],
     "last-31": [
-     331.147,
+     342.162,
      3.102
     ],
     "last-32": [
-     334.499,
+     345.514,
      2.718
     ],
     "gwin-01": [
-     337.466,
+     348.482,
      3.726
     ],
     "gwin-02": [
-     341.443,
+     352.458,
      3.605
     ],
     "gwin-03": [
-     345.298,
+     356.313,
      1.929
     ],
     "gwin-04": [
-     347.476,
+     358.491,
      2.983
     ],
     "gwin-05": [
-     350.709,
+     361.724,
      1.912
     ],
     "gwin-06": [
-     352.871,
+     363.886,
      2.215
     ],
     "gwin-07": [
-     355.335,
+     366.351,
      2.285
     ],
     "gwin-08": [
-     357.871,
+     368.886,
      2.093
     ],
     "gwin-09": [
-     360.214,
+     371.229,
      2.334
     ],
     "gwin-10": [
-     362.797,
+     373.812,
      1.93
     ],
     "gwin-11": [
-     364.977,
+     375.992,
      2.093
     ],
     "gwin-12": [
-     367.32,
+     378.335,
      2.599
     ],
     "gwin-13": [
-     370.169,
+     381.184,
      2.815
     ],
     "gwin-14": [
-     373.234,
+     384.249,
      2.215
     ],
     "gwin-15": [
-     375.698,
+     386.713,
      1.887
     ],
     "gwin-16": [
-     377.835,
+     388.85,
      2.117
     ],
     "gwin-17": [
-     380.203,
+     391.218,
      1.998
     ],
     "gwin-18": [
-     382.451,
+     393.466,
      2.574
     ],
     "gwin-19": [
-     385.275,
+     396.29,
      2.239
     ],
     "gwin-20": [
-     387.764,
+     398.779,
      1.886
     ],
     "gwin-21": [
-     389.9,
+     400.915,
      2.069
     ],
     "gwin-22": [
-     392.219,
+     403.234,
      1.998
     ],
     "gwin-23": [
-     394.467,
+     405.482,
      3.077
     ],
     "gwin-24": [
-     397.794,
+     408.809,
      2.382
     ],
     "gwin-25": [
-     400.426,
+     411.442,
      2.431
     ],
     "gwin-26": [
-     403.107,
+     414.122,
      2.453
     ],
     "gwin-27": [
-     405.81,
+     416.825,
      2.431
     ],
     "gwin-28": [
-     408.491,
+     419.506,
      2.239
     ],
     "gwin-29": [
-     410.98,
+     421.995,
      2.047
     ],
     "gwin-30": [
-     413.277,
+     424.292,
      2.047
     ],
     "gwin-31": [
-     415.574,
+     426.589,
      2.431
     ],
     "gwin-32": [
-     418.254,
+     429.27,
      2.19
     ],
+    "gwin-33": [
+     431.71,
+     4.159
+    ],
     "glose-01": [
-     420.695,
+     436.119,
      2.239
     ],
     "glose-02": [
-     423.184,
+     438.608,
      2.791
     ],
     "glose-03": [
-     426.224,
+     441.648,
      2.334
     ],
     "glose-04": [
-     428.808,
+     444.232,
      1.883
     ],
     "glose-05": [
-     430.941,
+     446.365,
      2.55
     ],
     "glose-06": [
-     433.741,
+     449.165,
      2.142
     ],
     "glose-07": [
-     436.133,
+     451.557,
      3.053
     ],
     "glose-08": [
-     439.436,
+     454.86,
      1.932
     ],
     "glose-09": [
-     441.618,
+     457.042,
      2.91
     ],
     "glose-10": [
-     444.778,
+     460.201,
      1.885
     ],
     "glose-11": [
-     446.913,
+     462.337,
      2.239
     ],
     "glose-12": [
-     449.402,
+     464.826,
      1.931
     ],
     "glose-13": [
-     451.582,
+     467.006,
      1.886
     ],
     "glose-14": [
-     453.718,
+     469.142,
      2.453
     ],
     "glose-15": [
-     456.421,
+     471.845,
      2.407
     ],
     "glose-16": [
-     459.077,
+     474.501,
      2.334
     ],
     "glose-17": [
-     461.661,
+     477.085,
      2.934
     ],
     "glose-18": [
-     464.845,
+     480.269,
      2.239
     ],
     "glose-19": [
-     467.334,
+     482.758,
      2.382
     ],
     "glose-20": [
-     469.966,
+     485.39,
      2.215
     ],
     "glose-21": [
-     472.431,
+     487.855,
      2.815
     ],
     "glose-22": [
-     475.496,
+     490.92,
      2.431
     ],
     "glose-23": [
-     478.176,
+     493.6,
      2.693
     ],
     "glose-24": [
-     481.12,
+     496.544,
      2.693
     ],
     "glose-25": [
-     484.063,
+     499.487,
      2.239
     ],
     "glose-26": [
-     486.552,
+     501.976,
      2.742
     ],
     "glose-27": [
-     489.544,
+     504.968,
      2.55
     ],
     "glose-28": [
-     492.344,
+     507.768,
      1.974
     ],
     "glose-29": [
-     494.568,
+     509.992,
      2.358
     ],
     "glose-30": [
-     497.176,
+     512.6,
      2.55
     ],
     "glose-31": [
-     499.976,
+     515.4,
      2.718
     ],
     "glose-32": [
-     502.944,
+     518.368,
      2.526
+    ],
+    "nwin-01": [
+     521.143,
+     1.915
+    ],
+    "nwin-02": [
+     523.308,
+     2.023
+    ],
+    "nwin-03": [
+     525.581,
+     2.358
+    ],
+    "nwin-04": [
+     528.189,
+     1.923
+    ],
+    "nwin-05": [
+     530.361,
+     2.069
+    ],
+    "nwin-06": [
+     532.68,
+     2.215
+    ],
+    "nwin-07": [
+     535.145,
+     2.407
+    ],
+    "nwin-08": [
+     537.801,
+     1.885
+    ],
+    "nwin-09": [
+     539.937,
+     2.142
+    ],
+    "nwin-10": [
+     542.328,
+     2.382
+    ],
+    "fraca-01": [
+     544.961,
+     2.55
+    ],
+    "fraca-02": [
+     547.76,
+     1.998
+    ],
+    "fraca-03": [
+     550.009,
+     2.407
+    ],
+    "fraca-04": [
+     552.665,
+     3.221
+    ],
+    "fraca-05": [
+     556.136,
+     2.623
+    ],
+    "fraca-06": [
+     559.009,
+     2.55
+    ],
+    "fraca-07": [
+     561.809,
+     2.19
+    ],
+    "fraca-08": [
+     564.249,
+     2.791
+    ],
+    "fraca-09": [
+     567.29,
+     2.934
+    ],
+    "fraca-10": [
+     570.474,
+     2.742
+    ],
+    "n-ana": [
+     573.466,
+     1.885
+    ],
+    "n-beto": [
+     575.601,
+     1.887
+    ],
+    "n-caio": [
+     577.738,
+     1.885
+    ],
+    "n-duda": [
+     579.873,
+     1.885
+    ],
+    "n-edu": [
+     582.008,
+     1.885
+    ],
+    "n-testador": [
+     584.143,
+     1.885
     ]
    }
   },
@@ -4023,653 +4599,773 @@
      56.959,
      1.851
     ],
-    "lose-01": [
+    "win-35": [
      59.06,
-     1.301
+     1.652
+    ],
+    "win-36": [
+     60.962,
+     2.327
+    ],
+    "lose-01": [
+     63.539,
+     1.627
     ],
     "lose-02": [
-     60.611,
+     65.415,
      0.992
     ],
     "lose-03": [
-     61.853,
+     66.658,
      1.327
     ],
     "lose-04": [
-     63.43,
+     68.234,
      1.802
     ],
     "lose-05": [
-     65.482,
+     70.286,
      1.452
     ],
     "lose-06": [
-     67.184,
+     71.989,
      1.251
     ],
     "lose-07": [
-     68.685,
+     73.49,
      1.502
     ],
     "lose-08": [
-     70.437,
+     75.241,
      1.401
     ],
     "lose-09": [
-     72.088,
+     76.892,
      1.602
     ],
     "lose-10": [
-     73.94,
+     78.745,
      1.726
     ],
     "lose-11": [
-     75.916,
+     80.72,
      1.226
     ],
     "lose-12": [
-     77.392,
+     82.197,
      1.701
     ],
     "lose-13": [
-     79.343,
+     84.148,
      1.701
     ],
     "lose-14": [
-     81.294,
+     86.099,
      1.052
     ],
     "lose-15": [
-     82.596,
+     87.401,
      1.426
     ],
     "lose-16": [
-     84.272,
+     89.077,
      1.426
     ],
     "lose-17": [
-     85.948,
+     90.752,
      1.602
     ],
     "lose-18": [
-     87.8,
+     92.604,
      1.477
     ],
     "lose-19": [
-     89.527,
+     94.331,
      1.551
     ],
     "lose-20": [
-     91.328,
+     96.132,
      1.701
     ],
     "lose-21": [
-     93.279,
+     98.083,
      1.327
     ],
     "lose-22": [
-     94.856,
+     99.66,
      1.526
     ],
     "lose-23": [
-     96.632,
+     101.437,
      2.052
     ],
     "lose-24": [
-     98.934,
+     103.738,
      1.551
     ],
     "lose-25": [
-     100.735,
+     105.54,
      1.652
     ],
     "lose-26": [
-     102.636,
+     107.441,
      1.576
     ],
     "lose-27": [
-     104.462,
+     109.267,
      1.802
     ],
     "lose-28": [
-     106.514,
+     111.319,
      1.602
     ],
     "lose-29": [
-     108.366,
+     113.171,
      1.752
     ],
     "lose-30": [
-     110.368,
+     115.173,
      1.627
     ],
     "lose-31": [
-     112.245,
+     117.05,
      1.602
     ],
     "lose-32": [
-     114.097,
+     118.902,
      1.452
     ],
     "lose-33": [
-     115.799,
+     120.604,
      1.602
     ],
     "lose-34": [
-     117.651,
+     122.456,
      1.602
     ],
+    "lose-35": [
+     124.308,
+     2.378
+    ],
     "tie-01": [
-     119.503,
+     126.936,
      1.927
     ],
     "tie-02": [
-     121.68,
+     129.112,
      1.526
     ],
     "tie-03": [
-     123.456,
+     130.889,
      1.352
     ],
     "tie-04": [
-     125.058,
+     132.49,
      1.376
     ],
     "tie-05": [
-     126.684,
+     134.117,
      1.426
     ],
     "tie-06": [
-     128.36,
+     135.793,
      1.426
     ],
     "tie-07": [
-     130.036,
+     137.469,
      1.676
     ],
     "tie-08": [
-     131.962,
+     139.395,
      1.276
     ],
     "tie-09": [
-     133.488,
+     140.921,
      1.376
     ],
     "tie-10": [
-     135.114,
+     142.547,
      0.927
     ],
     "tie-11": [
-     136.291,
+     143.724,
      1.126
     ],
     "tie-12": [
-     137.667,
+     145.1,
      1.452
     ],
     "tie-13": [
-     139.369,
+     146.802,
      1.526
     ],
     "tie-14": [
-     141.145,
+     148.578,
      1.826
     ],
     "tie-15": [
-     143.222,
+     150.654,
      1.502
     ],
     "tie-16": [
-     144.973,
+     152.406,
      1.426
     ],
     "tie-17": [
-     146.649,
+     154.082,
      1.327
     ],
     "tie-18": [
-     148.226,
+     155.659,
      2.251
     ],
     "tie-19": [
-     150.727,
+     158.16,
      1.652
     ],
     "tie-20": [
-     152.629,
+     160.062,
      1.126
     ],
     "tie-21": [
-     154.005,
+     161.438,
      1.802
     ],
     "tie-22": [
-     156.057,
+     163.49,
      1.976
     ],
     "tie-23": [
-     158.283,
+     165.716,
      1.477
     ],
     "tie-24": [
-     160.01,
+     167.443,
      1.951
     ],
     "tie-25": [
-     162.211,
+     169.644,
      1.951
     ],
     "tie-26": [
-     164.413,
+     171.845,
      1.826
     ],
     "tie-27": [
-     166.489,
+     173.922,
      1.251
     ],
     "tie-28": [
-     167.99,
+     175.423,
      1.576
     ],
     "tie-29": [
-     169.816,
+     177.249,
      1.726
     ],
     "tie-30": [
-     171.792,
+     179.225,
      1.526
     ],
     "tie-31": [
-     173.568,
+     181.001,
      1.951
     ],
     "tie-32": [
-     175.77,
+     183.202,
      1.802
     ],
     "last-01": [
-     177.822,
+     185.254,
      2.202
     ],
     "last-02": [
-     180.274,
+     187.706,
      1.401
     ],
     "last-03": [
-     181.925,
+     189.357,
      1.477
     ],
     "last-04": [
-     183.651,
+     191.084,
      1.851
     ],
     "last-05": [
-     185.752,
+     193.185,
      1.327
     ],
     "last-06": [
-     187.329,
+     194.762,
      1.202
     ],
     "last-07": [
-     188.781,
+     196.214,
      1.226
     ],
     "last-08": [
-     190.258,
+     197.69,
      1.401
     ],
     "last-09": [
-     191.909,
+     199.342,
      1.426
     ],
     "last-10": [
-     193.585,
+     201.017,
      1.551
     ],
     "last-11": [
-     195.386,
+     202.819,
      1.726
     ],
     "last-12": [
-     197.362,
+     204.794,
      2.026
     ],
     "last-13": [
-     199.638,
+     207.07,
      2.202
     ],
     "last-14": [
-     202.089,
+     209.522,
      1.551
     ],
     "last-15": [
-     203.891,
+     211.323,
      1.477
     ],
     "last-16": [
-     205.617,
+     213.05,
      1.301
     ],
     "last-17": [
-     207.168,
+     214.601,
      1.477
     ],
     "last-18": [
-     208.895,
+     216.327,
      1.327
     ],
     "last-19": [
-     210.472,
+     217.904,
      1.551
     ],
     "last-20": [
-     212.273,
+     219.705,
      1.226
     ],
     "last-21": [
-     213.749,
+     221.182,
      2.026
     ],
     "last-22": [
-     216.025,
+     223.458,
      1.676
     ],
     "last-23": [
-     217.951,
+     225.384,
      1.452
     ],
     "last-24": [
-     219.653,
+     227.086,
      2.001
     ],
     "last-25": [
-     221.904,
+     229.337,
      1.327
     ],
     "last-26": [
-     223.481,
+     230.914,
      1.452
     ],
     "last-27": [
-     225.183,
+     232.616,
      1.576
     ],
     "last-28": [
-     227.009,
+     234.442,
      1.602
     ],
     "last-29": [
-     228.861,
+     236.294,
      1.502
     ],
     "last-30": [
-     230.613,
+     238.045,
      1.627
     ],
     "last-31": [
-     232.489,
+     239.922,
      2.502
     ],
     "last-32": [
-     235.241,
+     242.674,
      1.976
     ],
     "gwin-01": [
-     237.467,
+     244.9,
      2.001
     ],
     "gwin-02": [
-     239.718,
+     247.151,
      1.726
     ],
     "gwin-03": [
-     241.694,
+     249.127,
      1.251
     ],
     "gwin-04": [
-     243.195,
+     250.628,
      2.126
     ],
     "gwin-05": [
-     245.571,
+     253.004,
      1.151
     ],
     "gwin-06": [
-     246.972,
+     254.405,
      1.526
     ],
     "gwin-07": [
-     248.749,
+     256.181,
      1.502
     ],
     "gwin-08": [
-     250.5,
+     257.933,
      1.477
     ],
     "gwin-09": [
-     252.227,
+     259.66,
      1.752
     ],
     "gwin-10": [
-     254.229,
+     261.662,
      1.401
     ],
     "gwin-11": [
-     255.88,
+     263.313,
      1.452
     ],
     "gwin-12": [
-     257.582,
+     265.015,
      2.101
     ],
     "gwin-13": [
-     259.934,
+     267.366,
      1.851
     ],
     "gwin-14": [
-     262.035,
+     269.467,
      1.526
     ],
     "gwin-15": [
-     263.811,
+     271.244,
      1.052
     ],
     "gwin-16": [
-     265.113,
+     272.545,
      1.477
     ],
     "gwin-17": [
-     266.839,
+     274.272,
      1.352
     ],
     "gwin-18": [
-     268.441,
+     275.874,
      1.401
     ],
     "gwin-19": [
-     270.092,
+     277.525,
      1.676
     ],
     "gwin-20": [
-     272.019,
+     279.451,
      1.202
     ],
     "gwin-21": [
-     273.471,
+     280.903,
      1.426
     ],
     "gwin-22": [
-     275.146,
+     282.579,
      1.352
     ],
     "gwin-23": [
-     276.748,
+     284.181,
      2.101
     ],
     "gwin-24": [
-     279.1,
+     286.532,
      1.652
     ],
     "gwin-25": [
-     281.001,
+     288.434,
      1.826
     ],
     "gwin-26": [
-     283.077,
+     290.51,
      1.726
     ],
     "gwin-27": [
-     285.053,
+     292.486,
      1.676
     ],
     "gwin-28": [
-     286.979,
+     294.412,
      1.627
     ],
     "gwin-29": [
-     288.856,
+     296.289,
      1.452
     ],
     "gwin-30": [
-     290.558,
+     297.991,
      1.327
     ],
     "gwin-31": [
-     292.135,
+     299.568,
      1.778
     ],
     "gwin-32": [
-     294.163,
+     301.596,
      1.452
     ],
+    "gwin-33": [
+     303.298,
+     2.227
+    ],
     "glose-01": [
-     295.865,
+     305.774,
      1.576
     ],
     "glose-02": [
-     297.691,
+     307.6,
      1.826
     ],
     "glose-03": [
-     299.767,
+     309.676,
      1.726
     ],
     "glose-04": [
-     301.743,
+     311.652,
      1.226
     ],
     "glose-05": [
-     303.22,
+     313.129,
      1.951
     ],
     "glose-06": [
-     305.421,
+     315.33,
      1.526
     ],
     "glose-07": [
-     307.197,
+     317.107,
      2.202
     ],
     "glose-08": [
-     309.649,
+     319.558,
      1.327
     ],
     "glose-09": [
-     311.226,
+     321.135,
      1.802
     ],
     "glose-10": [
-     313.278,
+     323.187,
      1.276
     ],
     "glose-11": [
-     314.804,
+     324.713,
      1.652
     ],
     "glose-12": [
-     316.705,
+     326.615,
      1.376
     ],
     "glose-13": [
-     318.332,
+     328.241,
      1.001
     ],
     "glose-14": [
-     319.583,
+     329.492,
      1.627
     ],
     "glose-15": [
-     321.459,
+     331.369,
      1.726
     ],
     "glose-16": [
-     323.435,
+     333.344,
      1.551
     ],
     "glose-17": [
-     325.236,
+     335.146,
      2.126
     ],
     "glose-18": [
-     327.612,
+     337.522,
      1.602
     ],
     "glose-19": [
-     329.464,
+     339.374,
      1.251
     ],
     "glose-20": [
-     330.966,
+     340.875,
      1.301
     ],
     "glose-21": [
-     332.516,
+     342.426,
      1.876
     ],
     "glose-22": [
-     334.642,
+     344.551,
      1.701
     ],
     "glose-23": [
-     336.593,
+     346.502,
      2.026
     ],
     "glose-24": [
-     338.869,
+     348.778,
      1.752
     ],
     "glose-25": [
-     340.871,
+     350.78,
      1.576
     ],
     "glose-26": [
-     342.697,
+     352.606,
      1.927
     ],
     "glose-27": [
-     344.873,
+     354.783,
      1.802
     ],
     "glose-28": [
-     346.925,
+     356.835,
      1.551
     ],
     "glose-29": [
-     348.727,
+     358.636,
      1.676
     ],
     "glose-30": [
-     350.653,
+     360.562,
      1.976
     ],
     "glose-31": [
-     352.879,
+     362.788,
      1.851
     ],
     "glose-32": [
-     354.98,
+     364.889,
      1.778
+    ],
+    "nwin-01": [
+     366.917,
+     1.126
+    ],
+    "nwin-02": [
+     368.293,
+     1.327
+    ],
+    "nwin-03": [
+     369.87,
+     1.526
+    ],
+    "nwin-04": [
+     371.646,
+     1.251
+    ],
+    "nwin-05": [
+     373.148,
+     1.401
+    ],
+    "nwin-06": [
+     374.799,
+     1.602
+    ],
+    "nwin-07": [
+     376.651,
+     1.602
+    ],
+    "nwin-08": [
+     378.503,
+     0.902
+    ],
+    "nwin-09": [
+     379.655,
+     1.551
+    ],
+    "nwin-10": [
+     381.456,
+     1.676
+    ],
+    "fraca-01": [
+     383.382,
+     1.752
+    ],
+    "fraca-02": [
+     385.384,
+     1.401
+    ],
+    "fraca-03": [
+     387.035,
+     1.676
+    ],
+    "fraca-04": [
+     388.961,
+     2.352
+    ],
+    "fraca-05": [
+     391.563,
+     2.126
+    ],
+    "fraca-06": [
+     393.939,
+     2.052
+    ],
+    "fraca-07": [
+     396.241,
+     1.551
+    ],
+    "fraca-08": [
+     398.042,
+     1.876
+    ],
+    "fraca-09": [
+     400.168,
+     2.176
+    ],
+    "fraca-10": [
+     402.594,
+     2.101
+    ],
+    "n-ana": [
+     404.945,
+     0.764
+    ],
+    "n-beto": [
+     405.96,
+     0.759
+    ],
+    "n-caio": [
+     406.968,
+     0.702
+    ],
+    "n-duda": [
+     407.921,
+     0.727
+    ],
+    "n-edu": [
+     408.898,
+     0.727
+    ],
+    "n-testador": [
+     409.875,
+     1.001
     ]
    }
   },
@@ -4812,653 +5508,773 @@
      63.228,
      2.052
     ],
-    "lose-01": [
+    "win-35": [
      65.53,
-     1.571
+     2.347
+    ],
+    "win-36": [
+     68.126,
+     2.855
+    ],
+    "lose-01": [
+     71.232,
+     2.139
     ],
     "lose-02": [
-     67.351,
+     73.621,
      1.127
     ],
     "lose-03": [
-     68.728,
+     74.998,
      1.533
     ],
     "lose-04": [
-     70.511,
+     76.781,
      2.138
     ],
     "lose-05": [
-     72.899,
+     79.169,
      1.654
     ],
     "lose-06": [
-     74.803,
+     81.073,
      1.361
     ],
     "lose-07": [
-     76.414,
+     82.683,
      1.926
     ],
     "lose-08": [
-     78.59,
+     84.86,
      1.493
     ],
     "lose-09": [
-     80.333,
+     86.602,
      1.747
     ],
     "lose-10": [
-     82.33,
+     88.599,
      1.809
     ],
     "lose-11": [
-     84.389,
+     90.658,
      1.425
     ],
     "lose-12": [
-     86.064,
+     92.334,
      1.822
     ],
     "lose-13": [
-     88.136,
+     94.406,
      1.747
     ],
     "lose-14": [
-     90.133,
+     96.403,
      1.261
     ],
     "lose-15": [
-     91.644,
+     97.913,
      1.555
     ],
     "lose-16": [
-     93.448,
+     99.718,
      1.534
     ],
     "lose-17": [
-     95.233,
+     101.502,
      1.941
     ],
     "lose-18": [
-     97.423,
+     103.693,
      1.579
     ],
     "lose-19": [
-     99.252,
+     105.522,
      1.743
     ],
     "lose-20": [
-     101.245,
+     107.515,
      1.874
     ],
     "lose-21": [
-     103.369,
+     109.639,
      1.472
     ],
     "lose-22": [
-     105.091,
+     111.361,
      1.692
     ],
     "lose-23": [
-     107.033,
+     113.303,
      2.102
     ],
     "lose-24": [
-     109.385,
+     115.655,
      1.898
     ],
     "lose-25": [
-     111.533,
+     117.803,
      1.798
     ],
     "lose-26": [
-     113.581,
+     119.85,
      1.84
     ],
     "lose-27": [
-     115.671,
+     121.94,
      2.066
     ],
     "lose-28": [
-     117.987,
+     124.256,
      1.782
     ],
     "lose-29": [
-     120.019,
+     126.289,
      1.894
     ],
     "lose-30": [
-     122.163,
+     128.433,
      1.569
     ],
     "lose-31": [
-     123.982,
+     130.252,
      1.91
     ],
     "lose-32": [
-     126.142,
+     132.412,
      1.586
     ],
     "lose-33": [
-     127.979,
+     134.249,
      2.068
     ],
     "lose-34": [
-     130.297,
+     136.567,
      2.197
     ],
+    "lose-35": [
+     139.014,
+     2.584
+    ],
     "tie-01": [
-     132.744,
+     141.847,
      2.731
     ],
     "tie-02": [
-     135.725,
+     144.828,
      1.898
     ],
     "tie-03": [
-     137.873,
+     146.976,
      1.57
     ],
     "tie-04": [
-     139.692,
+     148.796,
      1.446
     ],
     "tie-05": [
-     141.388,
+     150.492,
      1.73
     ],
     "tie-06": [
-     143.368,
+     152.471,
      1.552
     ],
     "tie-07": [
-     145.17,
+     154.274,
      1.698
     ],
     "tie-08": [
-     147.119,
+     156.222,
      1.531
     ],
     "tie-09": [
-     148.9,
+     158.003,
      1.503
     ],
     "tie-10": [
-     150.653,
+     159.756,
      1.145
     ],
     "tie-11": [
-     152.048,
+     161.152,
      1.274
     ],
     "tie-12": [
-     153.572,
+     162.676,
      1.566
     ],
     "tie-13": [
-     155.388,
+     164.491,
      1.674
     ],
     "tie-14": [
-     157.311,
+     166.415,
      1.874
     ],
     "tie-15": [
-     159.435,
+     168.539,
      1.744
     ],
     "tie-16": [
-     161.429,
+     170.533,
      1.698
     ],
     "tie-17": [
-     163.377,
+     172.481,
      1.354
     ],
     "tie-18": [
-     164.981,
+     174.085,
      2.526
     ],
     "tie-19": [
-     167.757,
+     176.861,
      1.706
     ],
     "tie-20": [
-     169.713,
+     178.817,
      1.322
     ],
     "tie-21": [
-     171.285,
+     180.389,
      1.904
     ],
     "tie-22": [
-     173.44,
+     182.543,
      2.47
     ],
     "tie-23": [
-     176.16,
+     185.263,
      1.607
     ],
     "tie-24": [
-     178.017,
+     187.12,
      2.251
     ],
     "tie-25": [
-     180.518,
+     189.621,
      2.259
     ],
     "tie-26": [
-     183.027,
+     192.131,
      2.414
     ],
     "tie-27": [
-     185.691,
+     194.795,
      1.385
     ],
     "tie-28": [
-     187.326,
+     196.429,
      1.743
     ],
     "tie-29": [
-     189.318,
+     198.422,
      1.766
     ],
     "tie-30": [
-     191.334,
+     200.437,
      1.75
     ],
     "tie-31": [
-     193.334,
+     202.437,
      2.116
     ],
     "tie-32": [
-     195.7,
+     204.803,
      2.021
     ],
     "last-01": [
-     197.971,
+     207.075,
      2.885
     ],
     "last-02": [
-     201.106,
+     210.21,
      1.759
     ],
     "last-03": [
-     203.115,
+     212.219,
      1.666
     ],
     "last-04": [
-     205.031,
+     214.135,
      2.01
     ],
     "last-05": [
-     207.291,
+     216.395,
      1.359
     ],
     "last-06": [
-     208.9,
+     218.004,
      1.431
     ],
     "last-07": [
-     210.581,
+     219.685,
      1.304
     ],
     "last-08": [
-     212.135,
+     221.239,
      1.578
     ],
     "last-09": [
-     213.963,
+     223.066,
      1.568
     ],
     "last-10": [
-     215.78,
+     224.884,
      1.665
     ],
     "last-11": [
-     217.696,
+     226.799,
      2.378
     ],
     "last-12": [
-     220.324,
+     229.427,
      2.248
     ],
     "last-13": [
-     222.822,
+     231.925,
      2.21
     ],
     "last-14": [
-     225.282,
+     234.385,
      1.678
     ],
     "last-15": [
-     227.209,
+     236.313,
      1.866
     ],
     "last-16": [
-     229.325,
+     238.429,
      1.443
     ],
     "last-17": [
-     231.018,
+     240.121,
      1.934
     ],
     "last-18": [
-     233.202,
+     242.305,
      1.439
     ],
     "last-19": [
-     234.89,
+     243.994,
      1.602
     ],
     "last-20": [
-     236.742,
+     245.846,
      1.469
     ],
     "last-21": [
-     238.461,
+     247.565,
      2.399
     ],
     "last-22": [
-     241.11,
+     250.214,
      2.21
     ],
     "last-23": [
-     243.571,
+     252.674,
      1.594
     ],
     "last-24": [
-     245.414,
+     254.518,
      2.125
     ],
     "last-25": [
-     247.789,
+     256.893,
      1.565
     ],
     "last-26": [
-     249.605,
+     258.708,
      1.555
     ],
     "last-27": [
-     251.41,
+     260.513,
      1.808
     ],
     "last-28": [
-     253.467,
+     262.571,
      1.815
     ],
     "last-29": [
-     255.532,
+     264.636,
      1.414
     ],
     "last-30": [
-     257.197,
+     266.3,
      1.74
     ],
     "last-31": [
-     259.187,
+     268.291,
      2.516
     ],
     "last-32": [
-     261.954,
+     271.057,
      2.17
     ],
     "gwin-01": [
-     264.373,
+     273.477,
      2.707
     ],
     "gwin-02": [
-     267.331,
+     276.434,
      2.687
     ],
     "gwin-03": [
-     270.268,
+     279.372,
      1.322
     ],
     "gwin-04": [
-     271.84,
+     280.944,
      2.286
     ],
     "gwin-05": [
-     274.376,
+     283.479,
      1.329
     ],
     "gwin-06": [
-     275.955,
+     285.059,
      1.617
     ],
     "gwin-07": [
-     277.822,
+     286.926,
      1.61
     ],
     "gwin-08": [
-     279.682,
+     288.786,
      1.689
     ],
     "gwin-09": [
-     281.621,
+     290.725,
      1.816
     ],
     "gwin-10": [
-     283.687,
+     292.791,
      1.503
     ],
     "gwin-11": [
-     285.44,
+     294.543,
      1.531
     ],
     "gwin-12": [
-     287.221,
+     296.325,
      2.018
     ],
     "gwin-13": [
-     289.489,
+     298.593,
      2.251
     ],
     "gwin-14": [
-     291.99,
+     301.094,
      1.59
     ],
     "gwin-15": [
-     293.83,
+     302.933,
      1.217
     ],
     "gwin-16": [
-     295.297,
+     304.4,
      1.667
     ],
     "gwin-17": [
-     297.213,
+     306.317,
      1.562
     ],
     "gwin-18": [
-     299.025,
+     308.129,
      1.959
     ],
     "gwin-19": [
-     301.234,
+     310.338,
      1.961
     ],
     "gwin-20": [
-     303.445,
+     312.549,
      1.191
     ],
     "gwin-21": [
-     304.886,
+     313.99,
      1.518
     ],
     "gwin-22": [
-     306.654,
+     315.758,
      1.597
     ],
     "gwin-23": [
-     308.501,
+     317.605,
      2.618
     ],
     "gwin-24": [
-     311.369,
+     320.473,
      1.713
     ],
     "gwin-25": [
-     313.332,
+     322.436,
      1.811
     ],
     "gwin-26": [
-     315.394,
+     324.497,
      1.721
     ],
     "gwin-27": [
-     317.365,
+     326.469,
      1.791
     ],
     "gwin-28": [
-     319.406,
+     328.51,
      1.8
     ],
     "gwin-29": [
-     321.456,
+     330.56,
      1.599
     ],
     "gwin-30": [
-     323.305,
+     332.409,
      1.341
     ],
     "gwin-31": [
-     324.897,
+     334.0,
      1.809
     ],
     "gwin-32": [
-     326.956,
+     336.059,
      1.663
     ],
+    "gwin-33": [
+     337.973,
+     3.098
+    ],
     "glose-01": [
-     328.869,
+     341.321,
      1.658
     ],
     "glose-02": [
-     330.777,
+     343.229,
      2.214
     ],
     "glose-03": [
-     333.241,
+     345.693,
      1.683
     ],
     "glose-04": [
-     335.174,
+     347.626,
      1.25
     ],
     "glose-05": [
-     336.674,
+     349.126,
      1.869
     ],
     "glose-06": [
-     338.793,
+     351.245,
      1.532
     ],
     "glose-07": [
-     340.575,
+     353.027,
      2.234
     ],
     "glose-08": [
-     343.059,
+     355.511,
      1.645
     ],
     "glose-09": [
-     344.954,
+     357.406,
      2.316
     ],
     "glose-10": [
-     347.52,
+     359.972,
      1.49
     ],
     "glose-11": [
-     349.26,
+     361.712,
      1.75
     ],
     "glose-12": [
-     351.26,
+     363.712,
      1.419
     ],
     "glose-13": [
-     352.929,
+     365.381,
      1.188
     ],
     "glose-14": [
-     354.368,
+     366.82,
      1.703
     ],
     "glose-15": [
-     356.321,
+     368.773,
      1.802
     ],
     "glose-16": [
-     358.373,
+     370.825,
      1.724
     ],
     "glose-17": [
-     360.347,
+     372.799,
      2.474
     ],
     "glose-18": [
-     363.071,
+     375.523,
      1.742
     ],
     "glose-19": [
-     365.062,
+     377.514,
      1.634
     ],
     "glose-20": [
-     366.946,
+     379.398,
      1.678
     ],
     "glose-21": [
-     368.874,
+     381.326,
      2.058
     ],
     "glose-22": [
-     371.183,
+     383.635,
      1.936
     ],
     "glose-23": [
-     373.369,
+     385.821,
      2.016
     ],
     "glose-24": [
-     375.635,
+     388.087,
      2.312
     ],
     "glose-25": [
-     378.197,
+     390.649,
      1.891
     ],
     "glose-26": [
-     380.337,
+     392.789,
      2.278
     ],
     "glose-27": [
-     382.866,
+     395.318,
      1.884
     ],
     "glose-28": [
-     385.0,
+     397.452,
      1.59
     ],
     "glose-29": [
-     386.839,
+     399.291,
      1.722
     ],
     "glose-30": [
-     388.811,
+     401.263,
      1.926
     ],
     "glose-31": [
-     390.987,
+     403.439,
      2.187
     ],
     "glose-32": [
-     393.425,
+     405.877,
      1.659
+    ],
+    "nwin-01": [
+     407.786,
+     1.411
+    ],
+    "nwin-02": [
+     409.447,
+     1.43
+    ],
+    "nwin-03": [
+     411.127,
+     1.701
+    ],
+    "nwin-04": [
+     413.078,
+     1.37
+    ],
+    "nwin-05": [
+     414.698,
+     1.576
+    ],
+    "nwin-06": [
+     416.524,
+     1.626
+    ],
+    "nwin-07": [
+     418.399,
+     1.638
+    ],
+    "nwin-08": [
+     420.287,
+     1.164
+    ],
+    "nwin-09": [
+     421.701,
+     1.586
+    ],
+    "nwin-10": [
+     423.537,
+     1.875
+    ],
+    "fraca-01": [
+     425.661,
+     1.975
+    ],
+    "fraca-02": [
+     427.886,
+     1.689
+    ],
+    "fraca-03": [
+     429.825,
+     1.757
+    ],
+    "fraca-04": [
+     431.832,
+     2.659
+    ],
+    "fraca-05": [
+     434.742,
+     2.266
+    ],
+    "fraca-06": [
+     437.257,
+     2.234
+    ],
+    "fraca-07": [
+     439.741,
+     1.639
+    ],
+    "fraca-08": [
+     441.63,
+     2.174
+    ],
+    "fraca-09": [
+     444.054,
+     2.528
+    ],
+    "fraca-10": [
+     446.832,
+     2.328
+    ],
+    "n-ana": [
+     449.41,
+     0.986
+    ],
+    "n-beto": [
+     450.646,
+     1.02
+    ],
+    "n-caio": [
+     451.916,
+     0.996
+    ],
+    "n-duda": [
+     453.161,
+     1.092
+    ],
+    "n-edu": [
+     454.503,
+     1.021
+    ],
+    "n-testador": [
+     455.774,
+     1.232
     ]
    }
   },
@@ -5601,653 +6417,773 @@
      112.954,
      3.595
     ],
-    "lose-01": [
+    "win-35": [
      116.799,
-     3.399
+     3.799
+    ],
+    "win-36": [
+     120.848,
+     5.199
+    ],
+    "lose-01": [
+     126.297,
+     3.923
     ],
     "lose-02": [
-     120.448,
+     130.47,
      2.297
     ],
     "lose-03": [
-     122.995,
+     133.017,
      2.973
     ],
     "lose-04": [
-     126.218,
+     136.24,
      4.246
     ],
     "lose-05": [
-     130.714,
+     140.735,
      2.971
     ],
     "lose-06": [
-     133.934,
+     143.956,
      2.571
     ],
     "lose-07": [
-     136.756,
+     146.777,
      3.748
     ],
     "lose-08": [
-     140.753,
+     150.775,
      2.948
     ],
     "lose-09": [
-     143.951,
+     153.973,
      3.299
     ],
     "lose-10": [
-     147.5,
+     157.522,
      3.55
     ],
     "lose-11": [
-     151.3,
+     161.322,
      2.722
     ],
     "lose-12": [
-     154.272,
+     164.294,
      3.245
     ],
     "lose-13": [
-     157.767,
+     167.789,
      3.476
     ],
     "lose-14": [
-     161.494,
+     171.515,
      2.273
     ],
     "lose-15": [
-     164.017,
+     174.038,
      2.973
     ],
     "lose-16": [
-     167.239,
+     177.261,
      2.875
     ],
     "lose-17": [
-     170.364,
+     180.386,
      3.923
     ],
     "lose-18": [
-     174.538,
+     184.559,
      2.873
     ],
     "lose-19": [
-     177.66,
+     187.682,
      3.147
     ],
     "lose-20": [
-     181.057,
+     191.079,
      4.097
     ],
     "lose-21": [
-     185.404,
+     195.426,
      2.948
     ],
     "lose-22": [
-     188.602,
+     198.624,
      3.148
     ],
     "lose-23": [
-     192.0,
+     202.022,
      4.073
     ],
     "lose-24": [
-     196.323,
+     206.344,
      3.299
     ],
     "lose-25": [
-     199.872,
+     209.893,
      3.32
     ],
     "lose-26": [
-     203.442,
+     213.464,
      3.449
     ],
     "lose-27": [
-     207.141,
+     217.163,
      4.172
     ],
     "lose-28": [
-     211.563,
+     221.584,
      3.148
     ],
     "lose-29": [
-     214.96,
+     224.982,
      3.517
     ],
     "lose-30": [
-     218.728,
+     228.749,
      3.273
     ],
     "lose-31": [
-     222.251,
+     232.273,
      3.999
     ],
     "lose-32": [
-     226.5,
+     236.522,
      3.05
     ],
     "lose-33": [
-     229.8,
+     239.822,
      4.174
     ],
     "lose-34": [
-     234.224,
+     244.246,
      4.098
     ],
+    "lose-35": [
+     248.594,
+     5.372
+    ],
     "tie-01": [
-     238.572,
+     254.216,
      4.397
     ],
     "tie-02": [
-     243.219,
+     258.862,
      3.351
     ],
     "tie-03": [
-     246.82,
+     262.464,
      2.846
     ],
     "tie-04": [
-     249.916,
+     265.559,
      2.898
     ],
     "tie-05": [
-     253.064,
+     268.708,
      3.223
     ],
     "tie-06": [
-     256.537,
+     272.181,
      2.997
     ],
     "tie-07": [
-     259.784,
+     275.428,
      3.549
     ],
     "tie-08": [
-     263.583,
+     279.227,
      2.649
     ],
     "tie-09": [
-     266.482,
+     282.125,
      2.949
     ],
     "tie-10": [
-     269.68,
+     285.324,
      2.271
     ],
     "tie-11": [
-     272.201,
+     287.845,
      2.423
     ],
     "tie-12": [
-     274.874,
+     290.518,
      2.895
     ],
     "tie-13": [
-     278.019,
+     293.663,
      2.822
     ],
     "tie-14": [
-     281.091,
+     296.735,
      3.423
     ],
     "tie-15": [
-     284.764,
+     300.408,
      3.174
     ],
     "tie-16": [
-     288.188,
+     303.832,
      2.925
     ],
     "tie-17": [
-     291.363,
+     307.006,
      2.674
     ],
     "tie-18": [
-     294.286,
+     309.93,
      4.274
     ],
     "tie-19": [
-     298.81,
+     314.454,
      3.246
     ],
     "tie-20": [
-     302.307,
+     317.95,
      2.495
     ],
     "tie-21": [
-     305.052,
+     320.696,
      3.198
     ],
     "tie-22": [
-     308.5,
+     324.144,
      4.774
     ],
     "tie-23": [
-     313.524,
+     329.168,
      2.973
     ],
     "tie-24": [
-     316.747,
+     332.391,
      4.498
     ],
     "tie-25": [
-     321.495,
+     337.139,
      3.897
     ],
     "tie-26": [
-     325.642,
+     341.286,
      4.373
     ],
     "tie-27": [
-     330.265,
+     345.909,
      2.847
     ],
     "tie-28": [
-     333.363,
+     349.007,
      3.273
     ],
     "tie-29": [
-     336.886,
+     352.53,
      3.25
     ],
     "tie-30": [
-     340.386,
+     356.03,
      3.449
     ],
     "tie-31": [
-     344.085,
+     359.728,
      3.747
     ],
     "tie-32": [
-     348.082,
+     363.726,
      3.523
     ],
     "last-01": [
-     351.855,
+     367.499,
      4.721
     ],
     "last-02": [
-     356.826,
+     372.47,
      3.295
     ],
     "last-03": [
-     360.372,
+     376.015,
      3.05
     ],
     "last-04": [
-     363.672,
+     379.315,
      3.899
     ],
     "last-05": [
-     367.821,
+     383.465,
      2.872
     ],
     "last-06": [
-     370.942,
+     386.586,
      2.673
     ],
     "last-07": [
-     373.865,
+     389.509,
      2.644
     ],
     "last-08": [
-     376.759,
+     392.403,
      3.07
     ],
     "last-09": [
-     380.079,
+     395.723,
      3.071
     ],
     "last-10": [
-     383.4,
+     399.044,
      3.372
     ],
     "last-11": [
-     387.022,
+     402.666,
      4.175
     ],
     "last-12": [
-     391.447,
+     407.091,
      4.224
     ],
     "last-13": [
-     395.921,
+     411.565,
      4.223
     ],
     "last-14": [
-     400.393,
+     416.037,
      3.124
     ],
     "last-15": [
-     403.767,
+     419.411,
      3.098
     ],
     "last-16": [
-     407.116,
+     422.759,
      2.873
     ],
     "last-17": [
-     410.239,
+     425.883,
      3.448
     ],
     "last-18": [
-     413.937,
+     429.581,
      2.621
     ],
     "last-19": [
-     416.808,
+     432.452,
      3.046
     ],
     "last-20": [
-     420.104,
+     435.747,
      2.799
     ],
     "last-21": [
-     423.153,
+     438.797,
      4.216
     ],
     "last-22": [
-     427.619,
+     443.263,
      4.223
     ],
     "last-23": [
-     432.092,
+     447.736,
      3.074
     ],
     "last-24": [
-     435.416,
+     451.06,
      4.123
     ],
     "last-25": [
-     439.789,
+     455.433,
      2.849
     ],
     "last-26": [
-     442.888,
+     458.532,
      2.946
     ],
     "last-27": [
-     446.084,
+     461.727,
      3.175
     ],
     "last-28": [
-     449.509,
+     465.153,
      3.146
     ],
     "last-29": [
-     452.905,
+     468.549,
      2.925
     ],
     "last-30": [
-     456.08,
+     471.723,
      3.374
     ],
     "last-31": [
-     459.703,
+     475.347,
      4.901
     ],
     "last-32": [
-     464.854,
+     480.498,
      3.898
     ],
     "gwin-01": [
-     469.002,
+     484.646,
      4.298
     ],
     "gwin-02": [
-     473.55,
+     489.194,
      4.25
     ],
     "gwin-03": [
-     478.05,
+     493.694,
      2.649
     ],
     "gwin-04": [
-     480.949,
+     496.593,
      4.349
     ],
     "gwin-05": [
-     485.548,
+     501.192,
      2.724
     ],
     "gwin-06": [
-     488.522,
+     504.166,
      3.147
     ],
     "gwin-07": [
-     491.92,
+     507.563,
      3.074
     ],
     "gwin-08": [
-     495.244,
+     510.887,
      2.899
     ],
     "gwin-09": [
-     498.393,
+     514.036,
      3.523
     ],
     "gwin-10": [
-     502.166,
+     517.809,
      2.872
     ],
     "gwin-11": [
-     505.287,
+     520.931,
      2.998
     ],
     "gwin-12": [
-     508.536,
+     524.18,
      3.999
     ],
     "gwin-13": [
-     512.785,
+     528.429,
      4.199
     ],
     "gwin-14": [
-     517.234,
+     532.878,
      3.124
     ],
     "gwin-15": [
-     520.608,
+     536.252,
      2.416
     ],
     "gwin-16": [
-     523.275,
+     538.919,
      3.0
     ],
     "gwin-17": [
-     526.525,
+     542.169,
      2.723
     ],
     "gwin-18": [
-     529.498,
+     545.142,
      3.698
     ],
     "gwin-19": [
-     533.446,
+     549.09,
      3.196
     ],
     "gwin-20": [
-     536.892,
+     552.536,
      2.598
     ],
     "gwin-21": [
-     539.74,
+     555.384,
      2.898
     ],
     "gwin-22": [
-     542.889,
+     558.533,
      2.996
     ],
     "gwin-23": [
-     546.135,
+     561.779,
      4.898
     ],
     "gwin-24": [
-     551.283,
+     566.927,
      3.247
     ],
     "gwin-25": [
-     554.78,
+     570.424,
      3.749
     ],
     "gwin-26": [
-     558.779,
+     574.423,
      3.549
     ],
     "gwin-27": [
-     562.578,
+     578.222,
      3.648
     ],
     "gwin-28": [
-     566.476,
+     582.119,
      2.996
     ],
     "gwin-29": [
-     569.722,
+     585.366,
      2.971
     ],
     "gwin-30": [
-     572.943,
+     588.587,
      2.77
     ],
     "gwin-31": [
-     575.963,
+     591.607,
      3.473
     ],
     "gwin-32": [
-     579.686,
+     595.33,
      2.923
     ],
+    "gwin-33": [
+     598.502,
+     5.349
+    ],
     "glose-01": [
-     582.858,
+     604.101,
      3.221
     ],
     "glose-02": [
-     586.329,
+     607.572,
      4.423
     ],
     "glose-03": [
-     591.002,
+     612.245,
      3.324
     ],
     "glose-04": [
-     594.577,
+     615.819,
      2.624
     ],
     "glose-05": [
-     597.451,
+     618.693,
      3.872
     ],
     "glose-06": [
-     601.573,
+     622.816,
      2.822
     ],
     "glose-07": [
-     604.646,
+     625.888,
      4.874
     ],
     "glose-08": [
-     609.769,
+     631.012,
      2.797
     ],
     "glose-09": [
-     612.817,
+     634.059,
      4.224
     ],
     "glose-10": [
-     617.29,
+     638.533,
      2.597
     ],
     "glose-11": [
-     620.137,
+     641.38,
      3.222
     ],
     "glose-12": [
-     623.609,
+     644.851,
      2.723
     ],
     "glose-13": [
-     626.582,
+     647.825,
      2.448
     ],
     "glose-14": [
-     629.28,
+     650.523,
      3.297
     ],
     "glose-15": [
-     632.827,
+     654.07,
      3.3
     ],
     "glose-16": [
-     636.377,
+     657.619,
      3.349
     ],
     "glose-17": [
-     639.976,
+     661.219,
      4.698
     ],
     "glose-18": [
-     644.924,
+     666.167,
      3.148
     ],
     "glose-19": [
-     648.322,
+     669.565,
      3.274
     ],
     "glose-20": [
-     651.846,
+     673.089,
      3.198
     ],
     "glose-21": [
-     655.294,
+     676.537,
      4.023
     ],
     "glose-22": [
-     659.568,
+     680.81,
      3.396
     ],
     "glose-23": [
-     663.213,
+     684.456,
      3.998
     ],
     "glose-24": [
-     667.462,
+     688.704,
      4.25
     ],
     "glose-25": [
-     671.962,
+     693.204,
      3.222
     ],
     "glose-26": [
-     675.434,
+     696.676,
      4.275
     ],
     "glose-27": [
-     679.959,
+     701.201,
      3.798
     ],
     "glose-28": [
-     684.006,
+     705.249,
      2.849
     ],
     "glose-29": [
-     687.105,
+     708.348,
      3.297
     ],
     "glose-30": [
-     690.652,
+     711.895,
      3.849
     ],
     "glose-31": [
-     694.751,
+     715.994,
      3.675
     ],
     "glose-32": [
-     698.675,
+     719.918,
      3.698
+    ],
+    "nwin-01": [
+     723.866,
+     1.571
+    ],
+    "nwin-02": [
+     725.687,
+     1.922
+    ],
+    "nwin-03": [
+     727.859,
+     2.124
+    ],
+    "nwin-04": [
+     730.233,
+     1.721
+    ],
+    "nwin-05": [
+     732.204,
+     1.898
+    ],
+    "nwin-06": [
+     734.352,
+     2.374
+    ],
+    "nwin-07": [
+     736.976,
+     2.446
+    ],
+    "nwin-08": [
+     739.672,
+     1.298
+    ],
+    "nwin-09": [
+     741.22,
+     2.325
+    ],
+    "nwin-10": [
+     743.795,
+     2.598
+    ],
+    "fraca-01": [
+     746.643,
+     2.898
+    ],
+    "fraca-02": [
+     749.791,
+     1.947
+    ],
+    "fraca-03": [
+     751.988,
+     2.647
+    ],
+    "fraca-04": [
+     754.885,
+     3.498
+    ],
+    "fraca-05": [
+     758.633,
+     3.124
+    ],
+    "fraca-06": [
+     762.006,
+     2.874
+    ],
+    "fraca-07": [
+     765.13,
+     2.074
+    ],
+    "fraca-08": [
+     767.454,
+     3.048
+    ],
+    "fraca-09": [
+     770.752,
+     3.848
+    ],
+    "fraca-10": [
+     774.85,
+     3.048
+    ],
+    "n-ana": [
+     778.148,
+     0.949
+    ],
+    "n-beto": [
+     779.347,
+     1.098
+    ],
+    "n-caio": [
+     780.695,
+     1.046
+    ],
+    "n-duda": [
+     781.991,
+     1.025
+    ],
+    "n-edu": [
+     783.265,
+     0.974
+    ],
+    "n-testador": [
+     784.489,
+     1.325
     ]
    }
   },
@@ -6390,653 +7326,773 @@
      94.785,
      3.03
     ],
-    "lose-01": [
+    "win-35": [
      98.065,
-     2.485
+     3.39
+    ],
+    "win-36": [
+     101.705,
+     3.611
+    ],
+    "lose-01": [
+     105.566,
+     2.786
     ],
     "lose-02": [
-     100.799,
+     108.602,
      2.171
     ],
     "lose-03": [
-     103.221,
+     111.023,
      2.498
     ],
     "lose-04": [
-     105.968,
+     113.771,
      2.821
     ],
     "lose-05": [
-     109.04,
+     116.842,
      2.519
     ],
     "lose-06": [
-     111.809,
+     119.612,
      2.357
     ],
     "lose-07": [
-     114.416,
+     122.219,
      2.858
     ],
     "lose-08": [
-     117.524,
+     125.327,
      2.508
     ],
     "lose-09": [
-     120.282,
+     128.084,
      2.752
     ],
     "lose-10": [
-     123.283,
+     131.086,
      2.879
     ],
     "lose-11": [
-     126.413,
+     134.215,
      2.252
     ],
     "lose-12": [
-     128.915,
+     136.718,
      2.589
     ],
     "lose-13": [
-     131.754,
+     139.557,
      2.798
     ],
     "lose-14": [
-     134.802,
+     142.605,
      2.183
     ],
     "lose-15": [
-     137.235,
+     145.037,
      2.589
     ],
     "lose-16": [
-     140.074,
+     147.876,
      2.519
     ],
     "lose-17": [
-     142.843,
+     150.646,
      2.775
     ],
     "lose-18": [
-     145.868,
+     153.671,
      2.519
     ],
     "lose-19": [
-     148.637,
+     156.44,
      2.705
     ],
     "lose-20": [
-     151.592,
+     159.395,
      2.775
     ],
     "lose-21": [
-     154.617,
+     162.42,
      2.519
     ],
     "lose-22": [
-     157.387,
+     165.189,
      2.67
     ],
     "lose-23": [
-     160.307,
+     168.11,
      3.019
     ],
     "lose-24": [
-     163.576,
+     171.378,
      2.937
     ],
     "lose-25": [
-     166.763,
+     174.566,
      2.717
     ],
     "lose-26": [
-     169.73,
+     177.532,
      2.891
     ],
     "lose-27": [
-     172.871,
+     180.673,
      2.972
     ],
     "lose-28": [
-     176.093,
+     183.895,
      2.705
     ],
     "lose-29": [
-     179.048,
+     186.851,
      2.961
     ],
     "lose-30": [
-     182.258,
+     190.061,
      2.694
     ],
     "lose-31": [
-     185.202,
+     193.005,
      2.891
     ],
     "lose-32": [
-     188.343,
+     196.146,
      2.566
     ],
     "lose-33": [
-     191.159,
+     198.961,
      2.914
     ],
     "lose-34": [
-     194.323,
+     202.126,
      3.1
     ],
+    "lose-35": [
+     205.475,
+     3.68
+    ],
     "tie-01": [
-     197.673,
+     209.406,
      3.855
     ],
     "tie-02": [
-     201.777,
+     213.51,
      2.821
     ],
     "tie-03": [
-     204.849,
+     216.582,
      2.508
     ],
     "tie-04": [
-     207.606,
+     219.339,
      2.543
     ],
     "tie-05": [
-     210.399,
+     222.132,
      2.682
     ],
     "tie-06": [
-     213.331,
+     225.064,
      2.531
     ],
     "tie-07": [
-     216.112,
+     227.845,
      2.682
     ],
     "tie-08": [
-     219.044,
+     230.777,
      2.45
     ],
     "tie-09": [
-     221.744,
+     233.477,
      2.519
     ],
     "tie-10": [
-     224.513,
+     236.246,
      2.229
     ],
     "tie-11": [
-     226.992,
+     238.725,
      2.241
     ],
     "tie-12": [
-     229.483,
+     241.216,
      2.601
     ],
     "tie-13": [
-     232.334,
+     244.067,
      2.577
     ],
     "tie-14": [
-     235.161,
+     246.894,
      2.937
     ],
     "tie-15": [
-     238.348,
+     250.081,
      2.717
     ],
     "tie-16": [
-     241.315,
+     253.048,
      2.67
     ],
     "tie-17": [
-     244.235,
+     255.969,
      2.415
     ],
     "tie-18": [
-     246.9,
+     258.633,
      3.379
     ],
     "tie-19": [
-     250.529,
+     262.262,
      2.728
     ],
     "tie-20": [
-     253.507,
+     265.24,
      2.368
     ],
     "tie-21": [
-     256.126,
+     267.859,
      2.775
     ],
     "tie-22": [
-     259.151,
+     270.884,
      3.204
     ],
     "tie-23": [
-     262.605,
+     274.338,
      2.74
     ],
     "tie-24": [
-     265.595,
+     277.328,
      3.158
     ],
     "tie-25": [
-     269.003,
+     280.736,
      3.1
     ],
     "tie-26": [
-     272.353,
+     284.086,
      3.135
     ],
     "tie-27": [
-     275.737,
+     287.47,
      2.392
     ],
     "tie-28": [
-     278.379,
+     290.112,
      2.728
     ],
     "tie-29": [
-     281.357,
+     293.09,
      2.682
     ],
     "tie-30": [
-     284.289,
+     296.022,
      2.694
     ],
     "tie-31": [
-     287.233,
+     298.966,
      2.902
     ],
     "tie-32": [
-     290.385,
+     302.118,
      2.868
     ],
     "last-01": [
-     293.503,
+     305.236,
      4.168
     ],
     "last-02": [
-     297.921,
+     309.654,
      2.426
     ],
     "last-03": [
-     300.598,
+     312.331,
      2.647
     ],
     "last-04": [
-     303.495,
+     315.228,
      2.949
     ],
     "last-05": [
-     306.694,
+     318.427,
      2.498
     ],
     "last-06": [
-     309.442,
+     321.175,
      2.438
     ],
     "last-07": [
-     312.13,
+     323.863,
      2.299
     ],
     "last-08": [
-     314.678,
+     326.412,
      2.67
     ],
     "last-09": [
-     317.599,
+     329.332,
      2.566
     ],
     "last-10": [
-     320.415,
+     332.148,
      2.728
     ],
     "last-11": [
-     323.393,
+     335.126,
      2.984
     ],
     "last-12": [
-     326.627,
+     338.36,
      3.239
     ],
     "last-13": [
-     330.116,
+     341.849,
      3.216
     ],
     "last-14": [
-     333.582,
+     345.315,
      2.728
     ],
     "last-15": [
-     336.56,
+     348.293,
      2.67
     ],
     "last-16": [
-     339.481,
+     351.214,
      2.474
     ],
     "last-17": [
-     342.205,
+     353.938,
      2.821
     ],
     "last-18": [
-     345.276,
+     357.009,
      2.438
     ],
     "last-19": [
-     347.964,
+     359.697,
      2.752
     ],
     "last-20": [
-     350.966,
+     362.699,
      2.415
     ],
     "last-21": [
-     353.631,
+     365.364,
      3.158
     ],
     "last-22": [
-     357.038,
+     368.772,
      2.81
     ],
     "last-23": [
-     360.098,
+     371.832,
      2.612
     ],
     "last-24": [
-     362.961,
+     374.694,
      3.03
     ],
     "last-25": [
-     366.241,
+     377.974,
      2.566
     ],
     "last-26": [
-     369.057,
+     380.79,
      2.601
     ],
     "last-27": [
-     371.907,
+     383.64,
      2.858
     ],
     "last-28": [
-     375.015,
+     386.748,
      2.752
     ],
     "last-29": [
-     378.017,
+     389.75,
      2.531
     ],
     "last-30": [
-     380.798,
+     392.531,
      2.984
     ],
     "last-31": [
-     384.032,
+     395.765,
      3.564
     ],
     "last-32": [
-     387.846,
+     399.579,
      3.158
     ],
     "gwin-01": [
-     391.254,
+     402.987,
      3.587
     ],
     "gwin-02": [
-     395.091,
+     406.825,
      3.495
     ],
     "gwin-03": [
-     398.836,
+     410.569,
      2.426
     ],
     "gwin-04": [
-     401.513,
+     413.246,
      3.262
     ],
     "gwin-05": [
-     405.025,
+     416.758,
      2.438
     ],
     "gwin-06": [
-     407.713,
+     419.446,
      2.543
     ],
     "gwin-07": [
-     410.506,
+     422.239,
      2.659
     ],
     "gwin-08": [
-     413.414,
+     425.147,
      2.577
     ],
     "gwin-09": [
-     416.242,
+     427.975,
      2.834
     ],
     "gwin-10": [
-     419.326,
+     431.059,
      2.461
     ],
     "gwin-11": [
-     422.037,
+     433.77,
      2.531
     ],
     "gwin-12": [
-     424.818,
+     436.551,
      2.949
     ],
     "gwin-13": [
-     428.017,
+     439.75,
      3.158
     ],
     "gwin-14": [
-     431.425,
+     443.158,
      2.612
     ],
     "gwin-15": [
-     434.287,
+     446.02,
      2.229
     ],
     "gwin-16": [
-     436.766,
+     448.499,
      2.67
     ],
     "gwin-17": [
-     439.687,
+     451.42,
      2.45
     ],
     "gwin-18": [
-     442.387,
+     454.12,
      2.926
     ],
     "gwin-19": [
-     445.562,
+     457.296,
      2.694
     ],
     "gwin-20": [
-     448.506,
+     460.239,
      2.299
     ],
     "gwin-21": [
-     451.055,
+     462.788,
      2.531
     ],
     "gwin-22": [
-     453.836,
+     465.569,
      2.577
     ],
     "gwin-23": [
-     456.663,
+     468.396,
      3.39
     ],
     "gwin-24": [
-     460.303,
+     472.036,
      2.694
     ],
     "gwin-25": [
-     463.247,
+     474.98,
      2.798
     ],
     "gwin-26": [
-     466.295,
+     478.028,
      2.659
     ],
     "gwin-27": [
-     469.204,
+     480.937,
      2.844
     ],
     "gwin-28": [
-     472.298,
+     484.031,
      2.577
     ],
     "gwin-29": [
-     475.125,
+     486.859,
      2.589
     ],
     "gwin-30": [
-     477.965,
+     489.698,
      2.45
     ],
     "gwin-31": [
-     480.664,
+     492.398,
      2.775
     ],
     "gwin-32": [
-     483.689,
+     495.422,
      2.554
     ],
+    "gwin-33": [
+     498.227,
+     3.901
+    ],
     "glose-01": [
-     486.493,
+     502.377,
      2.647
     ],
     "glose-02": [
-     489.391,
+     505.275,
      3.135
     ],
     "glose-03": [
-     492.775,
+     508.659,
      2.74
     ],
     "glose-04": [
-     495.765,
+     511.649,
      2.403
     ],
     "glose-05": [
-     498.419,
+     514.303,
      2.937
     ],
     "glose-06": [
-     501.606,
+     517.49,
      2.67
     ],
     "glose-07": [
-     504.526,
+     520.41,
      3.39
     ],
     "glose-08": [
-     508.166,
+     524.05,
      2.426
     ],
     "glose-09": [
-     510.843,
+     526.727,
      3.158
     ],
     "glose-10": [
-     514.251,
+     530.135,
      2.31
     ],
     "glose-11": [
-     516.811,
+     532.695,
      2.752
     ],
     "glose-12": [
-     519.813,
+     535.697,
      2.438
     ],
     "glose-13": [
-     522.501,
+     538.385,
      2.264
     ],
     "glose-14": [
-     525.015,
+     540.899,
      2.763
     ],
     "glose-15": [
-     528.028,
+     543.912,
      2.728
     ],
     "glose-16": [
-     531.006,
+     546.89,
      2.705
     ],
     "glose-17": [
-     533.962,
+     549.846,
      3.309
     ],
     "glose-18": [
-     537.52,
+     553.404,
      2.786
     ],
     "glose-19": [
-     540.557,
+     556.441,
      2.357
     ],
     "glose-20": [
-     543.164,
+     559.048,
      2.67
     ],
     "glose-21": [
-     546.084,
+     561.968,
      3.053
     ],
     "glose-22": [
-     549.387,
+     565.271,
      2.902
     ],
     "glose-23": [
-     552.54,
+     568.424,
      3.042
     ],
     "glose-24": [
-     555.832,
+     571.716,
      2.984
     ],
     "glose-25": [
-     559.066,
+     574.95,
      2.798
     ],
     "glose-26": [
-     562.114,
+     577.998,
      3.053
     ],
     "glose-27": [
-     565.417,
+     581.301,
      3.053
     ],
     "glose-28": [
-     568.721,
+     584.605,
      2.519
     ],
     "glose-29": [
-     571.49,
+     587.374,
      2.834
     ],
     "glose-30": [
-     574.574,
+     590.458,
      3.019
     ],
     "glose-31": [
-     577.842,
+     593.727,
      3.065
     ],
     "glose-32": [
-     581.158,
+     597.042,
      2.821
+    ],
+    "nwin-01": [
+     600.113,
+     1.277
+    ],
+    "nwin-02": [
+     601.64,
+     1.324
+    ],
+    "nwin-03": [
+     603.213,
+     1.579
+    ],
+    "nwin-04": [
+     605.042,
+     1.289
+    ],
+    "nwin-05": [
+     606.581,
+     1.335
+    ],
+    "nwin-06": [
+     608.166,
+     1.498
+    ],
+    "nwin-07": [
+     609.914,
+     1.672
+    ],
+    "nwin-08": [
+     611.836,
+     1.091
+    ],
+    "nwin-09": [
+     613.177,
+     1.509
+    ],
+    "nwin-10": [
+     614.937,
+     1.672
+    ],
+    "fraca-01": [
+     616.858,
+     1.788
+    ],
+    "fraca-02": [
+     618.896,
+     1.394
+    ],
+    "fraca-03": [
+     620.54,
+     1.591
+    ],
+    "fraca-04": [
+     622.381,
+     2.299
+    ],
+    "fraca-05": [
+     624.93,
+     1.881
+    ],
+    "fraca-06": [
+     627.061,
+     1.997
+    ],
+    "fraca-07": [
+     629.308,
+     1.486
+    ],
+    "fraca-08": [
+     631.044,
+     2.02
+    ],
+    "fraca-09": [
+     633.314,
+     2.287
+    ],
+    "fraca-10": [
+     635.851,
+     1.927
+    ],
+    "n-ana": [
+     638.028,
+     0.94
+    ],
+    "n-beto": [
+     639.219,
+     0.871
+    ],
+    "n-caio": [
+     640.339,
+     0.929
+    ],
+    "n-duda": [
+     641.518,
+     0.859
+    ],
+    "n-edu": [
+     642.627,
+     0.848
+    ],
+    "n-testador": [
+     643.725,
+     1.022
     ]
    }
   },
@@ -7179,653 +8235,773 @@
      73.558,
      2.33
     ],
-    "lose-01": [
+    "win-35": [
      76.138,
-     1.755
+     2.155
+    ],
+    "win-36": [
+     78.542,
+     2.681
+    ],
+    "lose-01": [
+     81.473,
+     2.08
     ],
     "lose-02": [
-     78.143,
+     83.803,
      1.531
     ],
     "lose-03": [
-     79.923,
+     85.584,
      1.905
     ],
     "lose-04": [
-     82.078,
+     87.739,
      2.306
     ],
     "lose-05": [
-     84.634,
+     90.295,
      1.93
     ],
     "lose-06": [
-     86.815,
+     92.475,
      1.73
     ],
     "lose-07": [
-     88.795,
+     94.455,
      2.03
     ],
     "lose-08": [
-     91.075,
+     96.735,
      1.88
     ],
     "lose-09": [
-     93.205,
+     98.865,
      2.23
     ],
     "lose-10": [
-     95.685,
+     101.346,
      2.282
     ],
     "lose-11": [
-     98.217,
+     103.878,
      1.706
     ],
     "lose-12": [
-     100.173,
+     105.834,
      2.18
     ],
     "lose-13": [
-     102.603,
+     108.264,
      2.131
     ],
     "lose-14": [
-     104.984,
+     110.644,
      1.63
     ],
     "lose-15": [
-     106.864,
+     112.525,
      1.856
     ],
     "lose-16": [
-     108.97,
+     114.631,
      2.005
     ],
     "lose-17": [
-     111.225,
+     116.885,
      2.131
     ],
     "lose-18": [
-     113.606,
+     119.266,
      1.78
     ],
     "lose-19": [
-     115.636,
+     121.296,
      2.08
     ],
     "lose-20": [
-     117.966,
+     123.627,
      2.205
     ],
     "lose-21": [
-     120.421,
+     126.082,
      1.905
     ],
     "lose-22": [
-     122.577,
+     128.237,
      2.005
     ],
     "lose-23": [
-     124.831,
+     130.492,
      2.556
     ],
     "lose-24": [
-     127.637,
+     133.298,
      2.106
     ],
     "lose-25": [
-     129.993,
+     135.653,
      2.131
     ],
     "lose-26": [
-     132.373,
+     138.034,
      2.055
     ],
     "lose-27": [
-     134.679,
+     140.339,
      2.306
     ],
     "lose-28": [
-     137.235,
+     142.895,
      2.005
     ],
     "lose-29": [
-     139.489,
+     145.15,
      2.33
     ],
     "lose-30": [
-     142.069,
+     147.73,
      2.155
     ],
     "lose-31": [
-     144.474,
+     150.135,
      2.08
     ],
     "lose-32": [
-     146.805,
+     152.465,
      2.08
     ],
     "lose-33": [
-     149.135,
+     154.796,
      2.005
     ],
     "lose-34": [
-     151.39,
+     157.05,
      2.131
     ],
+    "lose-35": [
+     159.431,
+     2.706
+    ],
     "tie-01": [
-     153.771,
+     162.387,
      2.505
     ],
     "tie-02": [
-     156.526,
+     165.142,
      2.03
     ],
     "tie-03": [
-     158.806,
+     167.422,
      1.88
     ],
     "tie-04": [
-     160.936,
+     169.552,
      1.956
     ],
     "tie-05": [
-     163.141,
+     171.758,
      1.93
     ],
     "tie-06": [
-     165.322,
+     173.938,
      1.956
     ],
     "tie-07": [
-     167.527,
+     176.144,
      2.106
     ],
     "tie-08": [
-     169.883,
+     178.499,
      1.78
     ],
     "tie-09": [
-     171.913,
+     180.53,
      1.93
     ],
     "tie-10": [
-     174.094,
+     182.71,
      1.455
     ],
     "tie-11": [
-     175.799,
+     184.415,
      1.655
     ],
     "tie-12": [
-     177.704,
+     186.32,
      1.831
     ],
     "tie-13": [
-     179.785,
+     188.401,
      2.08
     ],
     "tie-14": [
-     182.115,
+     190.731,
      2.256
     ],
     "tie-15": [
-     184.621,
+     193.237,
      2.03
     ],
     "tie-16": [
-     186.901,
+     195.517,
      1.956
     ],
     "tie-17": [
-     189.106,
+     197.723,
      1.806
     ],
     "tie-18": [
-     191.162,
+     199.778,
      2.556
     ],
     "tie-19": [
-     193.967,
+     202.584,
      2.106
     ],
     "tie-20": [
-     196.323,
+     204.939,
      1.755
     ],
     "tie-21": [
-     198.328,
+     206.945,
      2.18
     ],
     "tie-22": [
-     200.758,
+     209.375,
      2.505
     ],
     "tie-23": [
-     203.513,
+     212.13,
      1.88
     ],
     "tie-24": [
-     205.643,
+     214.26,
      2.48
     ],
     "tie-25": [
-     208.373,
+     216.99,
      2.48
     ],
     "tie-26": [
-     211.104,
+     219.72,
      2.282
     ],
     "tie-27": [
-     213.635,
+     222.252,
      1.905
     ],
     "tie-28": [
-     215.791,
+     224.407,
      2.08
     ],
     "tie-29": [
-     218.121,
+     226.737,
      2.155
     ],
     "tie-30": [
-     220.526,
+     229.142,
      2.005
     ],
     "tie-31": [
-     222.781,
+     231.397,
      2.38
     ],
     "tie-32": [
-     225.411,
+     234.027,
      2.282
     ],
     "last-01": [
-     227.943,
+     236.559,
      2.63
     ],
     "last-02": [
-     230.823,
+     239.44,
      1.956
     ],
     "last-03": [
-     233.029,
+     241.645,
      2.03
     ],
     "last-04": [
-     235.309,
+     243.925,
      2.406
     ],
     "last-05": [
-     237.964,
+     246.581,
      1.956
     ],
     "last-06": [
-     240.17,
+     248.786,
      1.78
     ],
     "last-07": [
-     242.2,
+     250.817,
      1.806
     ],
     "last-08": [
-     244.256,
+     252.872,
      1.93
     ],
     "last-09": [
-     246.436,
+     255.053,
      1.88
     ],
     "last-10": [
-     248.566,
+     257.182,
      2.03
     ],
     "last-11": [
-     250.846,
+     259.462,
      2.306
     ],
     "last-12": [
-     253.402,
+     262.018,
      2.605
     ],
     "last-13": [
-     256.257,
+     264.873,
      2.556
     ],
     "last-14": [
-     259.063,
+     267.679,
      2.005
     ],
     "last-15": [
-     261.317,
+     269.934,
      2.131
     ],
     "last-16": [
-     263.698,
+     272.315,
      1.905
     ],
     "last-17": [
-     265.853,
+     274.47,
      1.981
     ],
     "last-18": [
-     268.084,
+     276.701,
      1.78
     ],
     "last-19": [
-     270.114,
+     278.731,
      1.981
     ],
     "last-20": [
-     272.345,
+     280.962,
      1.78
     ],
     "last-21": [
-     274.375,
+     282.992,
      2.48
     ],
     "last-22": [
-     277.106,
+     285.722,
      2.106
     ],
     "last-23": [
-     279.461,
+     288.078,
      2.03
     ],
     "last-24": [
-     281.741,
+     290.358,
      2.556
     ],
     "last-25": [
-     284.547,
+     293.163,
      1.806
     ],
     "last-26": [
-     286.602,
+     295.219,
      1.956
     ],
     "last-27": [
-     288.808,
+     297.424,
      2.155
     ],
     "last-28": [
-     291.213,
+     299.829,
      2.005
     ],
     "last-29": [
-     293.468,
+     302.084,
      1.856
     ],
     "last-30": [
-     295.573,
+     304.19,
      2.205
     ],
     "last-31": [
-     298.029,
+     306.645,
      2.88
     ],
     "last-32": [
-     301.159,
+     309.775,
      2.306
     ],
     "gwin-01": [
-     303.714,
+     312.331,
      2.655
     ],
     "gwin-02": [
-     306.62,
+     315.236,
      2.18
     ],
     "gwin-03": [
-     309.05,
+     317.666,
      1.806
     ],
     "gwin-04": [
-     311.105,
+     319.722,
      2.581
     ],
     "gwin-05": [
-     313.936,
+     322.553,
      1.73
     ],
     "gwin-06": [
-     315.916,
+     324.533,
      1.905
     ],
     "gwin-07": [
-     318.071,
+     326.688,
      1.956
     ],
     "gwin-08": [
-     320.277,
+     328.893,
      1.956
     ],
     "gwin-09": [
-     322.482,
+     331.099,
      2.18
     ],
     "gwin-10": [
-     324.912,
+     333.529,
      1.856
     ],
     "gwin-11": [
-     327.018,
+     335.635,
      2.03
     ],
     "gwin-12": [
-     329.298,
+     337.915,
      2.581
     ],
     "gwin-13": [
-     332.129,
+     340.746,
      2.355
     ],
     "gwin-14": [
-     334.734,
+     343.351,
      1.93
     ],
     "gwin-15": [
-     336.915,
+     345.531,
      1.58
     ],
     "gwin-16": [
-     338.745,
+     347.361,
      2.005
     ],
     "gwin-17": [
-     341.0,
+     349.616,
      1.856
     ],
     "gwin-18": [
-     343.105,
+     351.722,
      1.856
     ],
     "gwin-19": [
-     345.211,
+     353.828,
      2.205
     ],
     "gwin-20": [
-     347.667,
+     356.283,
      1.706
     ],
     "gwin-21": [
-     349.623,
+     358.239,
      1.93
     ],
     "gwin-22": [
-     351.803,
+     360.419,
      1.93
     ],
     "gwin-23": [
-     353.983,
+     362.6,
      2.581
     ],
     "gwin-24": [
-     356.814,
+     365.431,
      2.08
     ],
     "gwin-25": [
-     359.145,
+     367.761,
      2.282
     ],
     "gwin-26": [
-     361.677,
+     370.293,
      2.005
     ],
     "gwin-27": [
-     363.931,
+     372.548,
      2.18
     ],
     "gwin-28": [
-     366.361,
+     374.978,
      1.981
     ],
     "gwin-29": [
-     368.592,
+     377.208,
      1.981
     ],
     "gwin-30": [
-     370.823,
+     379.439,
      1.78
     ],
     "gwin-31": [
-     372.853,
+     381.469,
      2.131
     ],
     "gwin-32": [
-     375.234,
+     383.85,
      1.981
     ],
+    "gwin-33": [
+     386.081,
+     2.706
+    ],
     "glose-01": [
-     377.465,
+     389.037,
      2.08
     ],
     "glose-02": [
-     379.795,
+     391.367,
      2.256
     ],
     "glose-03": [
-     382.301,
+     393.873,
      2.205
     ],
     "glose-04": [
-     384.756,
+     396.328,
      1.806
     ],
     "glose-05": [
-     386.811,
+     398.383,
      2.406
     ],
     "glose-06": [
-     389.467,
+     401.039,
      1.905
     ],
     "glose-07": [
-     391.622,
+     403.194,
      2.505
     ],
     "glose-08": [
-     394.377,
+     405.95,
      1.905
     ],
     "glose-09": [
-     396.533,
+     408.105,
      2.282
     ],
     "glose-10": [
-     399.065,
+     410.637,
      1.806
     ],
     "glose-11": [
-     401.12,
+     412.692,
      2.03
     ],
     "glose-12": [
-     403.4,
+     414.972,
      1.88
     ],
     "glose-13": [
-     405.53,
+     417.102,
      1.63
     ],
     "glose-14": [
-     407.41,
+     418.982,
      2.03
     ],
     "glose-15": [
-     409.69,
+     421.262,
      2.08
     ],
     "glose-16": [
-     412.021,
+     423.593,
      2.005
     ],
     "glose-17": [
-     414.275,
+     425.848,
      2.505
     ],
     "glose-18": [
-     417.031,
+     428.603,
      2.08
     ],
     "glose-19": [
-     419.361,
+     430.933,
      1.806
     ],
     "glose-20": [
-     421.417,
+     432.989,
      1.831
     ],
     "glose-21": [
-     423.497,
+     435.069,
      2.256
     ],
     "glose-22": [
-     426.003,
+     437.575,
      2.106
     ],
     "glose-23": [
-     428.359,
+     439.931,
      2.455
     ],
     "glose-24": [
-     431.063,
+     442.636,
      2.256
     ],
     "glose-25": [
-     433.569,
+     445.141,
      2.131
     ],
     "glose-26": [
-     435.95,
+     447.522,
      2.355
     ],
     "glose-27": [
-     438.555,
+     450.127,
      2.282
     ],
     "glose-28": [
-     441.087,
+     452.659,
      2.005
     ],
     "glose-29": [
-     443.342,
+     454.914,
      2.205
     ],
     "glose-30": [
-     445.797,
+     457.369,
      2.431
     ],
     "glose-31": [
-     448.478,
+     460.05,
      2.282
     ],
     "glose-32": [
-     451.01,
+     462.582,
      2.256
+    ],
+    "nwin-01": [
+     465.088,
+     1.406
+    ],
+    "nwin-02": [
+     466.743,
+     1.556
+    ],
+    "nwin-03": [
+     468.549,
+     1.755
+    ],
+    "nwin-04": [
+     470.554,
+     1.48
+    ],
+    "nwin-05": [
+     472.284,
+     1.655
+    ],
+    "nwin-06": [
+     474.19,
+     1.93
+    ],
+    "nwin-07": [
+     476.37,
+     1.981
+    ],
+    "nwin-08": [
+     478.601,
+     1.18
+    ],
+    "nwin-09": [
+     480.031,
+     1.78
+    ],
+    "nwin-10": [
+     482.061,
+     1.981
+    ],
+    "fraca-01": [
+     484.292,
+     2.03
+    ],
+    "fraca-02": [
+     486.572,
+     1.682
+    ],
+    "fraca-03": [
+     488.504,
+     1.88
+    ],
+    "fraca-04": [
+     490.634,
+     2.63
+    ],
+    "fraca-05": [
+     493.514,
+     2.33
+    ],
+    "fraca-06": [
+     496.094,
+     2.282
+    ],
+    "fraca-07": [
+     498.626,
+     1.806
+    ],
+    "fraca-08": [
+     500.682,
+     2.08
+    ],
+    "fraca-09": [
+     503.012,
+     2.33
+    ],
+    "fraca-10": [
+     505.592,
+     2.38
+    ],
+    "n-ana": [
+     508.223,
+     1.01
+    ],
+    "n-beto": [
+     509.483,
+     1.018
+    ],
+    "n-caio": [
+     510.751,
+     0.895
+    ],
+    "n-duda": [
+     511.896,
+     1.005
+    ],
+    "n-edu": [
+     513.151,
+     1.055
+    ],
+    "n-testador": [
+     514.457,
+     1.28
     ]
    }
   },
@@ -7968,653 +9144,773 @@
      83.004,
      2.706
     ],
-    "lose-01": [
+    "win-35": [
      85.96,
-     2.005
+     2.48
+    ],
+    "win-36": [
+     88.69,
+     3.105
+    ],
+    "lose-01": [
+     92.045,
+     2.455
     ],
     "lose-02": [
-     88.215,
+     94.75,
      1.88
     ],
     "lose-03": [
-     90.344,
+     96.88,
      2.106
     ],
     "lose-04": [
-     92.7,
+     99.236,
      2.531
     ],
     "lose-05": [
-     95.481,
+     102.016,
      2.256
     ],
     "lose-06": [
-     97.986,
+     104.522,
      2.131
     ],
     "lose-07": [
-     100.367,
+     106.903,
      2.306
     ],
     "lose-08": [
-     102.923,
+     109.459,
      2.18
     ],
     "lose-09": [
-     105.353,
+     111.889,
      2.48
     ],
     "lose-10": [
-     108.083,
+     114.619,
      2.531
     ],
     "lose-11": [
-     110.864,
+     117.399,
      2.03
     ],
     "lose-12": [
-     113.144,
+     119.679,
      2.406
     ],
     "lose-13": [
-     115.799,
+     122.335,
      2.455
     ],
     "lose-14": [
-     118.504,
+     125.04,
      1.956
     ],
     "lose-15": [
-     120.71,
+     127.245,
      2.205
     ],
     "lose-16": [
-     123.165,
+     129.701,
      2.306
     ],
     "lose-17": [
-     125.721,
+     132.257,
      2.431
     ],
     "lose-18": [
-     128.402,
+     134.937,
      2.23
     ],
     "lose-19": [
-     130.882,
+     137.418,
      2.306
     ],
     "lose-20": [
-     133.438,
+     139.974,
      2.406
     ],
     "lose-21": [
-     136.094,
+     142.629,
      2.18
     ],
     "lose-22": [
-     138.524,
+     145.059,
      2.38
     ],
     "lose-23": [
-     141.154,
+     147.69,
      2.831
     ],
     "lose-24": [
-     144.235,
+     150.77,
      2.505
     ],
     "lose-25": [
-     146.99,
+     153.526,
      2.531
     ],
     "lose-26": [
-     149.771,
+     156.306,
      2.38
     ],
     "lose-27": [
-     152.401,
+     158.937,
      2.556
     ],
     "lose-28": [
-     155.207,
+     161.743,
      2.38
     ],
     "lose-29": [
-     157.837,
+     164.373,
      2.63
     ],
     "lose-30": [
-     160.717,
+     167.253,
      2.38
     ],
     "lose-31": [
-     163.348,
+     169.884,
      2.406
     ],
     "lose-32": [
-     166.004,
+     172.539,
      2.282
     ],
     "lose-33": [
-     168.536,
+     175.071,
      2.33
     ],
     "lose-34": [
-     171.116,
+     177.651,
      2.455
     ],
+    "lose-35": [
+     180.356,
+     3.08
+    ],
     "tie-01": [
-     173.821,
+     183.686,
      2.955
     ],
     "tie-02": [
-     177.026,
+     186.892,
      2.355
     ],
     "tie-03": [
-     179.631,
+     189.497,
      2.131
     ],
     "tie-04": [
-     182.012,
+     191.878,
      2.205
     ],
     "tie-05": [
-     184.467,
+     194.333,
      2.205
     ],
     "tie-06": [
-     186.922,
+     196.788,
      2.155
     ],
     "tie-07": [
-     189.327,
+     199.193,
      2.48
     ],
     "tie-08": [
-     192.057,
+     201.923,
      2.005
     ],
     "tie-09": [
-     194.312,
+     204.178,
      2.205
     ],
     "tie-10": [
-     196.767,
+     206.633,
      1.806
     ],
     "tie-11": [
-     198.823,
+     208.689,
      1.981
     ],
     "tie-12": [
-     201.054,
+     210.92,
      2.18
     ],
     "tie-13": [
-     203.484,
+     213.35,
      2.33
     ],
     "tie-14": [
-     206.064,
+     215.93,
      2.556
     ],
     "tie-15": [
-     208.869,
+     218.735,
      2.355
     ],
     "tie-16": [
-     211.475,
+     221.341,
      2.306
     ],
     "tie-17": [
-     214.031,
+     223.897,
      2.106
     ],
     "tie-18": [
-     216.386,
+     226.252,
      3.03
     ],
     "tie-19": [
-     219.666,
+     229.532,
      2.406
     ],
     "tie-20": [
-     222.322,
+     232.188,
      1.93
     ],
     "tie-21": [
-     224.502,
+     234.368,
      2.505
     ],
     "tie-22": [
-     227.257,
+     237.123,
      2.78
     ],
     "tie-23": [
-     230.288,
+     240.154,
      2.205
     ],
     "tie-24": [
-     232.743,
+     242.609,
      2.755
     ],
     "tie-25": [
-     235.748,
+     245.614,
      2.906
     ],
     "tie-26": [
-     238.904,
+     248.77,
      2.655
     ],
     "tie-27": [
-     241.809,
+     251.675,
      2.131
     ],
     "tie-28": [
-     244.19,
+     254.056,
      2.431
     ],
     "tie-29": [
-     246.871,
+     256.737,
      2.531
     ],
     "tie-30": [
-     249.651,
+     259.517,
      2.205
     ],
     "tie-31": [
-     252.107,
+     261.972,
      2.655
     ],
     "tie-32": [
-     255.012,
+     264.878,
      2.681
     ],
     "last-01": [
-     257.942,
+     267.808,
      3.23
     ],
     "last-02": [
-     261.423,
+     271.289,
      2.205
     ],
     "last-03": [
-     263.878,
+     273.744,
      2.355
     ],
     "last-04": [
-     266.483,
+     276.349,
      2.805
     ],
     "last-05": [
-     269.539,
+     279.405,
      2.155
     ],
     "last-06": [
-     271.943,
+     281.809,
      2.106
     ],
     "last-07": [
-     274.299,
+     284.165,
      1.956
     ],
     "last-08": [
-     276.505,
+     286.371,
      2.23
     ],
     "last-09": [
-     278.985,
+     288.851,
      2.205
     ],
     "last-10": [
-     281.44,
+     291.306,
      2.48
     ],
     "last-11": [
-     284.17,
+     294.036,
      2.581
     ],
     "last-12": [
-     287.001,
+     296.867,
      2.906
     ],
     "last-13": [
-     290.157,
+     300.023,
      2.955
     ],
     "last-14": [
-     293.363,
+     303.229,
      2.355
     ],
     "last-15": [
-     295.968,
+     305.834,
      2.38
     ],
     "last-16": [
-     298.598,
+     308.464,
      2.055
     ],
     "last-17": [
-     300.904,
+     310.77,
      2.33
     ],
     "last-18": [
-     303.484,
+     313.35,
      2.03
     ],
     "last-19": [
-     305.764,
+     315.63,
      2.38
     ],
     "last-20": [
-     308.394,
+     318.26,
      2.106
     ],
     "last-21": [
-     310.75,
+     320.616,
      2.805
     ],
     "last-22": [
-     313.805,
+     323.671,
      2.38
     ],
     "last-23": [
-     316.436,
+     326.301,
      2.256
     ],
     "last-24": [
-     318.941,
+     328.807,
      2.88
     ],
     "last-25": [
-     322.071,
+     331.937,
      2.131
     ],
     "last-26": [
-     324.452,
+     334.318,
      2.23
     ],
     "last-27": [
-     326.932,
+     336.798,
      2.505
     ],
     "last-28": [
-     329.688,
+     339.553,
      2.38
     ],
     "last-29": [
-     332.318,
+     342.184,
      2.33
     ],
     "last-30": [
-     334.898,
+     344.764,
      2.48
     ],
     "last-31": [
-     337.628,
+     347.494,
      3.355
     ],
     "last-32": [
-     341.233,
+     351.099,
      2.681
     ],
     "gwin-01": [
-     344.164,
+     354.03,
      2.831
     ],
     "gwin-02": [
-     347.244,
+     357.11,
      2.581
     ],
     "gwin-03": [
-     350.075,
+     359.941,
      2.03
     ],
     "gwin-04": [
-     352.355,
+     362.221,
      3.08
     ],
     "gwin-05": [
-     355.686,
+     365.552,
      1.981
     ],
     "gwin-06": [
-     357.916,
+     367.782,
      2.282
     ],
     "gwin-07": [
-     360.448,
+     370.314,
      2.256
     ],
     "gwin-08": [
-     362.954,
+     372.82,
      2.205
     ],
     "gwin-09": [
-     365.409,
+     375.275,
      2.556
     ],
     "gwin-10": [
-     368.215,
+     378.081,
      2.08
     ],
     "gwin-11": [
-     370.545,
+     380.411,
      2.205
     ],
     "gwin-12": [
-     373.001,
+     382.866,
      2.981
     ],
     "gwin-13": [
-     376.231,
+     386.097,
      2.63
     ],
     "gwin-14": [
-     379.111,
+     388.977,
      2.256
     ],
     "gwin-15": [
-     381.617,
+     391.483,
      1.905
     ],
     "gwin-16": [
-     383.772,
+     393.638,
      2.33
     ],
     "gwin-17": [
-     386.352,
+     396.218,
      2.055
     ],
     "gwin-18": [
-     388.657,
+     398.523,
      2.18
     ],
     "gwin-19": [
-     391.087,
+     400.953,
      2.581
     ],
     "gwin-20": [
-     393.918,
+     403.784,
      1.905
     ],
     "gwin-21": [
-     396.073,
+     405.939,
      2.256
     ],
     "gwin-22": [
-     398.579,
+     408.445,
      2.155
     ],
     "gwin-23": [
-     400.984,
+     410.85,
      2.981
     ],
     "gwin-24": [
-     404.215,
+     414.08,
      2.455
     ],
     "gwin-25": [
-     406.919,
+     416.785,
      2.581
     ],
     "gwin-26": [
-     409.75,
+     419.616,
      2.48
     ],
     "gwin-27": [
-     412.48,
+     422.346,
      2.455
     ],
     "gwin-28": [
-     415.185,
+     425.051,
      2.306
     ],
     "gwin-29": [
-     417.741,
+     427.607,
      2.256
     ],
     "gwin-30": [
-     420.247,
+     430.113,
      2.08
     ],
     "gwin-31": [
-     422.577,
+     432.443,
      2.556
     ],
     "gwin-32": [
-     425.383,
+     435.249,
      2.23
     ],
+    "gwin-33": [
+     437.729,
+     3.08
+    ],
     "glose-01": [
-     427.864,
+     441.06,
      2.355
     ],
     "glose-02": [
-     430.469,
+     443.665,
      2.556
     ],
     "glose-03": [
-     433.274,
+     446.471,
      2.505
     ],
     "glose-04": [
-     436.03,
+     449.226,
      2.055
     ],
     "glose-05": [
-     438.335,
+     451.531,
      2.805
     ],
     "glose-06": [
-     441.39,
+     454.587,
      2.256
     ],
     "glose-07": [
-     443.896,
+     457.092,
      3.006
     ],
     "glose-08": [
-     447.152,
+     460.348,
      2.23
     ],
     "glose-09": [
-     449.632,
+     462.828,
      2.581
     ],
     "glose-10": [
-     452.463,
+     465.659,
      2.155
     ],
     "glose-11": [
-     454.868,
+     468.064,
      2.455
     ],
     "glose-12": [
-     457.573,
+     470.769,
      2.18
     ],
     "glose-13": [
-     460.003,
+     473.199,
      1.856
     ],
     "glose-14": [
-     462.109,
+     475.305,
      2.431
     ],
     "glose-15": [
-     464.79,
+     477.986,
      2.531
     ],
     "glose-16": [
-     467.57,
+     480.766,
      2.306
     ],
     "glose-17": [
-     470.126,
+     483.322,
      2.805
     ],
     "glose-18": [
-     473.182,
+     486.378,
      2.48
     ],
     "glose-19": [
-     475.912,
+     489.108,
      2.03
     ],
     "glose-20": [
-     478.192,
+     491.388,
      2.03
     ],
     "glose-21": [
-     480.472,
+     493.668,
      2.73
     ],
     "glose-22": [
-     483.451,
+     496.648,
      2.431
     ],
     "glose-23": [
-     486.132,
+     499.328,
      2.906
     ],
     "glose-24": [
-     489.288,
+     502.484,
      2.531
     ],
     "glose-25": [
-     492.069,
+     505.265,
      2.455
     ],
     "glose-26": [
-     494.774,
+     507.97,
      2.73
     ],
     "glose-27": [
-     497.753,
+     510.95,
      2.63
     ],
     "glose-28": [
-     500.634,
+     513.83,
      2.306
     ],
     "glose-29": [
-     503.19,
+     516.386,
      2.531
     ],
     "glose-30": [
-     505.97,
+     519.166,
      2.856
     ],
     "glose-31": [
-     509.076,
+     522.272,
      2.681
     ],
     "glose-32": [
-     512.006,
+     525.203,
      2.556
+    ],
+    "nwin-01": [
+     528.008,
+     1.455
+    ],
+    "nwin-02": [
+     529.713,
+     1.63
+    ],
+    "nwin-03": [
+     531.594,
+     1.905
+    ],
+    "nwin-04": [
+     533.749,
+     1.556
+    ],
+    "nwin-05": [
+     535.555,
+     1.755
+    ],
+    "nwin-06": [
+     537.56,
+     1.88
+    ],
+    "nwin-07": [
+     539.69,
+     2.08
+    ],
+    "nwin-08": [
+     542.02,
+     1.205
+    ],
+    "nwin-09": [
+     543.475,
+     1.831
+    ],
+    "nwin-10": [
+     545.556,
+     2.005
+    ],
+    "fraca-01": [
+     547.811,
+     2.155
+    ],
+    "fraca-02": [
+     550.216,
+     1.655
+    ],
+    "fraca-03": [
+     552.121,
+     2.005
+    ],
+    "fraca-04": [
+     554.376,
+     2.78
+    ],
+    "fraca-05": [
+     557.406,
+     2.38
+    ],
+    "fraca-06": [
+     560.037,
+     2.256
+    ],
+    "fraca-07": [
+     562.542,
+     1.88
+    ],
+    "fraca-08": [
+     564.672,
+     2.282
+    ],
+    "fraca-09": [
+     567.204,
+     2.505
+    ],
+    "fraca-10": [
+     569.959,
+     2.406
+    ],
+    "n-ana": [
+     572.615,
+     0.981
+    ],
+    "n-beto": [
+     573.846,
+     0.956
+    ],
+    "n-caio": [
+     575.051,
+     0.88
+    ],
+    "n-duda": [
+     576.182,
+     0.98
+    ],
+    "n-edu": [
+     577.411,
+     1.005
+    ],
+    "n-testador": [
+     578.666,
+     1.28
     ]
    }
   },
@@ -8757,653 +10053,773 @@
      82.726,
      2.675
     ],
-    "lose-01": [
+    "win-35": [
      85.651,
-     1.975
+     2.45
+    ],
+    "win-36": [
+     88.351,
+     3.1
+    ],
+    "lose-01": [
+     91.701,
+     2.375
     ],
     "lose-02": [
-     87.876,
+     94.326,
      1.875
     ],
     "lose-03": [
-     90.001,
+     96.451,
      2.15
     ],
     "lose-04": [
-     92.401,
+     98.851,
      2.525
     ],
     "lose-05": [
-     95.176,
+     101.626,
      2.25
     ],
     "lose-06": [
-     97.676,
+     104.126,
      2.1
     ],
     "lose-07": [
-     100.026,
+     106.476,
      2.3
     ],
     "lose-08": [
-     102.576,
+     109.026,
      2.225
     ],
     "lose-09": [
-     105.051,
+     111.501,
      2.5
     ],
     "lose-10": [
-     107.801,
+     114.251,
      2.6
     ],
     "lose-11": [
-     110.651,
+     117.101,
      1.95
     ],
     "lose-12": [
-     112.851,
+     119.301,
      2.375
     ],
     "lose-13": [
-     115.476,
+     121.926,
      2.45
     ],
     "lose-14": [
-     118.176,
+     124.626,
      1.875
     ],
     "lose-15": [
-     120.301,
+     126.751,
      2.1
     ],
     "lose-16": [
-     122.651,
+     129.101,
      2.275
     ],
     "lose-17": [
-     125.176,
+     131.626,
      2.325
     ],
     "lose-18": [
-     127.751,
+     134.201,
      2.125
     ],
     "lose-19": [
-     130.126,
+     136.576,
      2.4
     ],
     "lose-20": [
-     132.776,
+     139.226,
      2.45
     ],
     "lose-21": [
-     135.476,
+     141.926,
      2.15
     ],
     "lose-22": [
-     137.876,
+     144.326,
      2.3
     ],
     "lose-23": [
-     140.426,
+     146.876,
      2.85
     ],
     "lose-24": [
-     143.526,
+     149.976,
      2.325
     ],
     "lose-25": [
-     146.101,
+     152.551,
      2.35
     ],
     "lose-26": [
-     148.701,
+     155.151,
      2.426
     ],
     "lose-27": [
-     151.377,
+     157.827,
      2.525
     ],
     "lose-28": [
-     154.152,
+     160.602,
      2.35
     ],
     "lose-29": [
-     156.752,
+     163.202,
      2.65
     ],
     "lose-30": [
-     159.652,
+     166.102,
      2.35
     ],
     "lose-31": [
-     162.252,
+     168.702,
      2.426
     ],
     "lose-32": [
-     164.928,
+     171.378,
      2.25
     ],
     "lose-33": [
-     167.428,
+     173.878,
      2.275
     ],
     "lose-34": [
-     169.953,
+     176.403,
      2.35
     ],
+    "lose-35": [
+     179.003,
+     3.05
+    ],
     "tie-01": [
-     172.553,
+     182.303,
      3.075
     ],
     "tie-02": [
-     175.878,
+     185.628,
      2.3
     ],
     "tie-03": [
-     178.428,
+     188.178,
      2.125
     ],
     "tie-04": [
-     180.803,
+     190.553,
      2.2
     ],
     "tie-05": [
-     183.253,
+     193.003,
      2.1
     ],
     "tie-06": [
-     185.603,
+     195.353,
      2.2
     ],
     "tie-07": [
-     188.053,
+     197.803,
      2.35
     ],
     "tie-08": [
-     190.653,
+     200.403,
      2.075
     ],
     "tie-09": [
-     192.978,
+     202.728,
      2.2
     ],
     "tie-10": [
-     195.428,
+     205.178,
      1.826
     ],
     "tie-11": [
-     197.504,
+     207.254,
      1.975
     ],
     "tie-12": [
-     199.729,
+     209.479,
      2.175
     ],
     "tie-13": [
-     202.154,
+     211.904,
      2.375
     ],
     "tie-14": [
-     204.779,
+     214.529,
      2.525
     ],
     "tie-15": [
-     207.554,
+     217.304,
      2.25
     ],
     "tie-16": [
-     210.054,
+     219.804,
      2.2
     ],
     "tie-17": [
-     212.504,
+     222.254,
      2.075
     ],
     "tie-18": [
-     214.829,
+     224.579,
      2.975
     ],
     "tie-19": [
-     218.054,
+     227.804,
      2.375
     ],
     "tie-20": [
-     220.679,
+     230.429,
      2.0
     ],
     "tie-21": [
-     222.929,
+     232.679,
      2.575
     ],
     "tie-22": [
-     225.754,
+     235.504,
      2.825
     ],
     "tie-23": [
-     228.829,
+     238.579,
      2.2
     ],
     "tie-24": [
-     231.279,
+     241.029,
      2.775
     ],
     "tie-25": [
-     234.304,
+     244.054,
      2.75
     ],
     "tie-26": [
-     237.304,
+     247.054,
      2.7
     ],
     "tie-27": [
-     240.254,
+     250.004,
      2.15
     ],
     "tie-28": [
-     242.654,
+     252.404,
      2.4
     ],
     "tie-29": [
-     245.304,
+     255.054,
      2.475
     ],
     "tie-30": [
-     248.029,
+     257.779,
      2.175
     ],
     "tie-31": [
-     250.454,
+     260.204,
      2.7
     ],
     "tie-32": [
-     253.404,
+     263.154,
      2.426
     ],
     "last-01": [
-     256.08,
+     265.83,
      3.225
     ],
     "last-02": [
-     259.555,
+     269.305,
      2.15
     ],
     "last-03": [
-     261.955,
+     271.705,
      2.375
     ],
     "last-04": [
-     264.58,
+     274.33,
      2.8
     ],
     "last-05": [
-     267.63,
+     277.38,
      2.225
     ],
     "last-06": [
-     270.105,
+     279.855,
      2.075
     ],
     "last-07": [
-     272.43,
+     282.18,
      2.025
     ],
     "last-08": [
-     274.705,
+     284.455,
      2.2
     ],
     "last-09": [
-     277.155,
+     286.905,
      2.25
     ],
     "last-10": [
-     279.655,
+     289.405,
      2.375
     ],
     "last-11": [
-     282.28,
+     292.03,
      2.675
     ],
     "last-12": [
-     285.205,
+     294.955,
      2.925
     ],
     "last-13": [
-     288.38,
+     298.13,
      2.9
     ],
     "last-14": [
-     291.53,
+     301.28,
      2.325
     ],
     "last-15": [
-     294.105,
+     303.855,
      2.4
     ],
     "last-16": [
-     296.755,
+     306.505,
      2.075
     ],
     "last-17": [
-     299.08,
+     308.83,
      2.375
     ],
     "last-18": [
-     301.705,
+     311.455,
      2.075
     ],
     "last-19": [
-     304.03,
+     313.78,
      2.25
     ],
     "last-20": [
-     306.53,
+     316.28,
      2.1
     ],
     "last-21": [
-     308.88,
+     318.63,
      2.85
     ],
     "last-22": [
-     311.98,
+     321.73,
      2.475
     ],
     "last-23": [
-     314.705,
+     324.455,
      2.3
     ],
     "last-24": [
-     317.255,
+     327.005,
      2.925
     ],
     "last-25": [
-     320.43,
+     330.18,
      2.125
     ],
     "last-26": [
-     322.805,
+     332.555,
      2.2
     ],
     "last-27": [
-     325.255,
+     335.005,
      2.426
     ],
     "last-28": [
-     327.931,
+     337.681,
      2.375
     ],
     "last-29": [
-     330.556,
+     340.306,
      2.15
     ],
     "last-30": [
-     332.956,
+     342.706,
      2.475
     ],
     "last-31": [
-     335.681,
+     345.431,
      3.3
     ],
     "last-32": [
-     339.231,
+     348.981,
      2.7
     ],
     "gwin-01": [
-     342.181,
+     351.931,
      3.1
     ],
     "gwin-02": [
-     345.531,
+     355.281,
      2.725
     ],
     "gwin-03": [
-     348.506,
+     358.256,
      2.075
     ],
     "gwin-04": [
-     350.831,
+     360.581,
      2.95
     ],
     "gwin-05": [
-     354.031,
+     363.781,
      2.025
     ],
     "gwin-06": [
-     356.306,
+     366.056,
      2.2
     ],
     "gwin-07": [
-     358.756,
+     368.506,
      2.175
     ],
     "gwin-08": [
-     361.181,
+     370.931,
      2.15
     ],
     "gwin-09": [
-     363.581,
+     373.331,
      2.475
     ],
     "gwin-10": [
-     366.306,
+     376.056,
      2.15
     ],
     "gwin-11": [
-     368.706,
+     378.456,
      2.125
     ],
     "gwin-12": [
-     371.081,
+     380.831,
      2.825
     ],
     "gwin-13": [
-     374.156,
+     383.906,
      2.6
     ],
     "gwin-14": [
-     377.006,
+     386.756,
      2.175
     ],
     "gwin-15": [
-     379.431,
+     389.181,
      2.0
     ],
     "gwin-16": [
-     381.681,
+     391.431,
      2.275
     ],
     "gwin-17": [
-     384.206,
+     393.956,
      2.175
     ],
     "gwin-18": [
-     386.631,
+     396.381,
      2.1
     ],
     "gwin-19": [
-     388.981,
+     398.731,
      2.4
     ],
     "gwin-20": [
-     391.631,
+     401.381,
      2.025
     ],
     "gwin-21": [
-     393.906,
+     403.656,
      2.225
     ],
     "gwin-22": [
-     396.381,
+     406.131,
      2.175
     ],
     "gwin-23": [
-     398.806,
+     408.556,
      2.975
     ],
     "gwin-24": [
-     402.031,
+     411.781,
      2.35
     ],
     "gwin-25": [
-     404.631,
+     414.381,
      2.525
     ],
     "gwin-26": [
-     407.406,
+     417.156,
      2.325
     ],
     "gwin-27": [
-     409.981,
+     419.731,
      2.475
     ],
     "gwin-28": [
-     412.706,
+     422.456,
      2.275
     ],
     "gwin-29": [
-     415.231,
+     424.981,
      2.175
     ],
     "gwin-30": [
-     417.656,
+     427.406,
      2.1
     ],
     "gwin-31": [
-     420.006,
+     429.756,
      2.4
     ],
     "gwin-32": [
-     422.656,
+     432.406,
      2.3
     ],
+    "gwin-33": [
+     434.956,
+     3.1
+    ],
     "glose-01": [
-     425.206,
+     438.306,
      2.4
     ],
     "glose-02": [
-     427.856,
+     440.956,
      2.525
     ],
     "glose-03": [
-     430.631,
+     443.731,
      2.426
     ],
     "glose-04": [
-     433.307,
+     446.407,
      2.025
     ],
     "glose-05": [
-     435.582,
+     448.682,
      2.725
     ],
     "glose-06": [
-     438.557,
+     451.657,
      2.225
     ],
     "glose-07": [
-     441.032,
+     454.132,
      2.875
     ],
     "glose-08": [
-     444.157,
+     457.257,
      2.15
     ],
     "glose-09": [
-     446.557,
+     459.657,
      2.575
     ],
     "glose-10": [
-     449.382,
+     462.482,
      2.125
     ],
     "glose-11": [
-     451.757,
+     464.857,
      2.35
     ],
     "glose-12": [
-     454.357,
+     467.457,
      2.05
     ],
     "glose-13": [
-     456.657,
+     469.757,
      1.925
     ],
     "glose-14": [
-     458.832,
+     471.932,
      2.3
     ],
     "glose-15": [
-     461.382,
+     474.482,
      2.4
     ],
     "glose-16": [
-     464.032,
+     477.132,
      2.325
     ],
     "glose-17": [
-     466.607,
+     479.707,
      2.8
     ],
     "glose-18": [
-     469.657,
+     482.757,
      2.4
     ],
     "glose-19": [
-     472.307,
+     485.407,
      2.0
     ],
     "glose-20": [
-     474.557,
+     487.657,
      2.1
     ],
     "glose-21": [
-     476.907,
+     490.007,
      2.55
     ],
     "glose-22": [
-     479.707,
+     492.807,
      2.45
     ],
     "glose-23": [
-     482.407,
+     495.507,
      2.825
     ],
     "glose-24": [
-     485.482,
+     498.582,
      2.6
     ],
     "glose-25": [
-     488.332,
+     501.432,
      2.3
     ],
     "glose-26": [
-     490.882,
+     503.982,
      2.675
     ],
     "glose-27": [
-     493.807,
+     506.907,
      2.55
     ],
     "glose-28": [
-     496.607,
+     509.707,
      2.25
     ],
     "glose-29": [
-     499.107,
+     512.207,
      2.4
     ],
     "glose-30": [
-     501.757,
+     514.857,
      2.7
     ],
     "glose-31": [
-     504.707,
+     517.807,
      2.575
     ],
     "glose-32": [
-     507.532,
+     520.632,
      2.6
+    ],
+    "nwin-01": [
+     523.482,
+     1.45
+    ],
+    "nwin-02": [
+     525.182,
+     1.525
+    ],
+    "nwin-03": [
+     526.957,
+     1.75
+    ],
+    "nwin-04": [
+     528.957,
+     1.575
+    ],
+    "nwin-05": [
+     530.782,
+     1.6
+    ],
+    "nwin-06": [
+     532.632,
+     1.75
+    ],
+    "nwin-07": [
+     534.632,
+     1.925
+    ],
+    "nwin-08": [
+     536.807,
+     1.275
+    ],
+    "nwin-09": [
+     538.332,
+     1.7
+    ],
+    "nwin-10": [
+     540.282,
+     1.95
+    ],
+    "fraca-01": [
+     542.482,
+     1.95
+    ],
+    "fraca-02": [
+     544.682,
+     1.65
+    ],
+    "fraca-03": [
+     546.582,
+     1.9
+    ],
+    "fraca-04": [
+     548.732,
+     2.725
+    ],
+    "fraca-05": [
+     551.707,
+     2.325
+    ],
+    "fraca-06": [
+     554.282,
+     2.275
+    ],
+    "fraca-07": [
+     556.807,
+     1.725
+    ],
+    "fraca-08": [
+     558.782,
+     2.1
+    ],
+    "fraca-09": [
+     561.132,
+     2.35
+    ],
+    "fraca-10": [
+     563.732,
+     2.3
+    ],
+    "n-ana": [
+     566.282,
+     1.15
+    ],
+    "n-beto": [
+     567.682,
+     1.15
+    ],
+    "n-caio": [
+     569.082,
+     1.05
+    ],
+    "n-duda": [
+     570.382,
+     1.15
+    ],
+    "n-edu": [
+     571.782,
+     1.175
+    ],
+    "n-testador": [
+     573.207,
+     1.375
     ]
    }
   },
@@ -9546,653 +10962,773 @@
      64.933,
      2.078
     ],
-    "lose-01": [
+    "win-35": [
      67.26,
-     1.552
+     1.928
+    ],
+    "win-36": [
+     69.438,
+     2.577
+    ],
+    "lose-01": [
+     72.265,
+     1.877
     ],
     "lose-02": [
-     69.063,
+     74.392,
      1.328
     ],
     "lose-03": [
-     70.64,
+     75.97,
      1.653
     ],
     "lose-04": [
-     72.543,
+     77.872,
      1.977
     ],
     "lose-05": [
-     74.77,
+     80.1,
      1.727
     ],
     "lose-06": [
-     76.747,
+     82.077,
      1.478
     ],
     "lose-07": [
-     78.475,
+     83.804,
      1.802
     ],
     "lose-08": [
-     80.527,
+     85.857,
      1.603
     ],
     "lose-09": [
-     82.38,
+     87.71,
      1.977
     ],
     "lose-10": [
-     84.607,
+     89.937,
      1.977
     ],
     "lose-11": [
-     86.835,
+     92.164,
      1.427
     ],
     "lose-12": [
-     88.512,
+     93.841,
      1.877
     ],
     "lose-13": [
-     90.639,
+     95.968,
      1.928
     ],
     "lose-14": [
-     92.816,
+     98.146,
      1.377
     ],
     "lose-15": [
-     94.444,
+     99.773,
      1.628
     ],
     "lose-16": [
-     96.321,
+     101.651,
      1.754
     ],
     "lose-17": [
-     98.325,
+     103.655,
      1.903
     ],
     "lose-18": [
-     100.478,
+     105.808,
      1.628
     ],
     "lose-19": [
-     102.356,
+     107.685,
      1.802
     ],
     "lose-20": [
-     104.408,
+     109.738,
      1.903
     ],
     "lose-21": [
-     106.561,
+     111.891,
      1.677
     ],
     "lose-22": [
-     108.488,
+     113.818,
      1.778
     ],
     "lose-23": [
-     110.516,
+     115.846,
      2.228
     ],
     "lose-24": [
-     112.994,
+     118.323,
      1.802
     ],
     "lose-25": [
-     115.046,
+     120.376,
      1.928
     ],
     "lose-26": [
-     117.224,
+     122.554,
      1.903
     ],
     "lose-27": [
-     119.377,
+     124.706,
      2.028
     ],
     "lose-28": [
-     121.654,
+     126.984,
      1.778
     ],
     "lose-29": [
-     123.682,
+     129.012,
      2.002
     ],
     "lose-30": [
-     125.935,
+     131.264,
      1.852
     ],
     "lose-31": [
-     128.037,
+     133.366,
      1.802
     ],
     "lose-32": [
-     130.089,
+     135.419,
      1.802
     ],
     "lose-33": [
-     132.142,
+     137.471,
      1.754
     ],
     "lose-34": [
-     134.146,
+     139.475,
      1.903
     ],
+    "lose-35": [
+     141.628,
+     2.602
+    ],
     "tie-01": [
-     136.299,
+     144.48,
      2.277
     ],
     "tie-02": [
-     138.826,
+     147.007,
      1.827
     ],
     "tie-03": [
-     140.903,
+     149.085,
      1.603
     ],
     "tie-04": [
-     142.756,
+     150.938,
      1.653
     ],
     "tie-05": [
-     144.658,
+     152.84,
      1.653
     ],
     "tie-06": [
-     146.561,
+     154.743,
      1.778
     ],
     "tie-07": [
-     148.589,
+     156.771,
      1.903
     ],
     "tie-08": [
-     150.742,
+     158.923,
      1.478
     ],
     "tie-09": [
-     152.469,
+     160.651,
      1.603
     ],
     "tie-10": [
-     154.322,
+     162.504,
      1.277
     ],
     "tie-11": [
-     155.849,
+     164.031,
      1.453
     ],
     "tie-12": [
-     157.552,
+     165.734,
      1.677
     ],
     "tie-13": [
-     159.479,
+     167.661,
      1.727
     ],
     "tie-14": [
-     161.456,
+     169.638,
      1.952
     ],
     "tie-15": [
-     163.659,
+     171.84,
      1.702
     ],
     "tie-16": [
-     165.611,
+     173.793,
      1.702
     ],
     "tie-17": [
-     167.563,
+     175.745,
      1.577
     ],
     "tie-18": [
-     169.39,
+     177.572,
      2.402
     ],
     "tie-19": [
-     172.043,
+     180.224,
      1.852
     ],
     "tie-20": [
-     174.145,
+     182.327,
      1.402
     ],
     "tie-21": [
-     175.797,
+     183.979,
      1.903
     ],
     "tie-22": [
-     177.95,
+     186.132,
      2.228
     ],
     "tie-23": [
-     180.428,
+     188.609,
      1.727
     ],
     "tie-24": [
-     182.405,
+     190.586,
      2.203
     ],
     "tie-25": [
-     184.857,
+     193.039,
      2.252
     ],
     "tie-26": [
-     187.36,
+     195.541,
      2.078
     ],
     "tie-27": [
-     189.687,
+     197.869,
      1.577
     ],
     "tie-28": [
-     191.514,
+     199.696,
      1.827
     ],
     "tie-29": [
-     193.592,
+     201.774,
      1.903
     ],
     "tie-30": [
-     195.745,
+     203.926,
      1.677
     ],
     "tie-31": [
-     197.672,
+     205.854,
      2.028
     ],
     "tie-32": [
-     199.95,
+     208.131,
      2.053
     ],
     "last-01": [
-     202.252,
+     210.434,
      2.378
     ],
     "last-02": [
-     204.88,
+     213.062,
      1.677
     ],
     "last-03": [
-     206.808,
+     214.989,
      1.754
     ],
     "last-04": [
-     208.812,
+     216.993,
      2.152
     ],
     "last-05": [
-     211.214,
+     219.396,
      1.653
     ],
     "last-06": [
-     213.116,
+     221.298,
      1.478
     ],
     "last-07": [
-     214.844,
+     223.026,
      1.552
     ],
     "last-08": [
-     216.646,
+     224.828,
      1.653
     ],
     "last-09": [
-     218.549,
+     226.73,
      1.702
     ],
     "last-10": [
-     220.501,
+     228.683,
      1.827
     ],
     "last-11": [
-     222.578,
+     230.76,
      2.028
     ],
     "last-12": [
-     224.856,
+     233.038,
      2.152
     ],
     "last-13": [
-     227.258,
+     235.44,
      2.277
     ],
     "last-14": [
-     229.786,
+     237.967,
      1.727
     ],
     "last-15": [
-     231.763,
+     239.944,
      1.778
     ],
     "last-16": [
-     233.791,
+     241.972,
      1.577
     ],
     "last-17": [
-     235.618,
+     243.799,
      1.802
     ],
     "last-18": [
-     237.67,
+     245.852,
      1.478
     ],
     "last-19": [
-     239.398,
+     247.58,
      1.827
     ],
     "last-20": [
-     241.475,
+     249.657,
      1.503
     ],
     "last-21": [
-     243.228,
+     251.409,
      2.228
     ],
     "last-22": [
-     245.705,
+     253.887,
      1.852
     ],
     "last-23": [
-     247.808,
+     255.989,
      1.754
     ],
     "last-24": [
-     249.812,
+     257.993,
      2.277
     ],
     "last-25": [
-     252.339,
+     260.52,
      1.603
     ],
     "last-26": [
-     254.192,
+     262.373,
      1.653
     ],
     "last-27": [
-     256.094,
+     264.276,
      1.928
     ],
     "last-28": [
-     258.272,
+     266.453,
      1.802
     ],
     "last-29": [
-     260.324,
+     268.506,
      1.702
     ],
     "last-30": [
-     262.276,
+     270.458,
      1.852
     ],
     "last-31": [
-     264.379,
+     272.56,
      2.653
     ],
     "last-32": [
-     267.281,
+     275.463,
      2.152
     ],
     "gwin-01": [
-     269.683,
+     277.865,
      2.354
     ],
     "gwin-02": [
-     272.287,
+     280.469,
      1.977
     ],
     "gwin-03": [
-     274.515,
+     282.696,
      1.552
     ],
     "gwin-04": [
-     276.317,
+     284.499,
      2.378
     ],
     "gwin-05": [
-     278.945,
+     287.126,
      1.453
     ],
     "gwin-06": [
-     280.648,
+     288.829,
      1.702
     ],
     "gwin-07": [
-     282.6,
+     290.781,
      1.702
     ],
     "gwin-08": [
-     284.552,
+     292.734,
      1.653
     ],
     "gwin-09": [
-     286.454,
+     294.636,
      2.002
     ],
     "gwin-10": [
-     288.707,
+     296.888,
      1.677
     ],
     "gwin-11": [
-     290.634,
+     298.816,
      1.702
     ],
     "gwin-12": [
-     292.586,
+     300.768,
      2.354
     ],
     "gwin-13": [
-     295.19,
+     303.372,
      2.078
     ],
     "gwin-14": [
-     297.518,
+     305.699,
      1.702
     ],
     "gwin-15": [
-     299.47,
+     307.652,
      1.402
     ],
     "gwin-16": [
-     301.122,
+     309.304,
      1.754
     ],
     "gwin-17": [
-     303.126,
+     311.308,
      1.577
     ],
     "gwin-18": [
-     304.953,
+     313.135,
      1.702
     ],
     "gwin-19": [
-     306.905,
+     315.087,
      1.952
     ],
     "gwin-20": [
-     309.108,
+     317.29,
      1.402
     ],
     "gwin-21": [
-     310.76,
+     318.942,
      1.653
     ],
     "gwin-22": [
-     312.663,
+     320.844,
      1.653
     ],
     "gwin-23": [
-     314.565,
+     322.747,
      2.427
     ],
     "gwin-24": [
-     317.242,
+     325.424,
      1.827
     ],
     "gwin-25": [
-     319.32,
+     327.501,
      2.102
     ],
     "gwin-26": [
-     321.672,
+     329.854,
      1.877
     ],
     "gwin-27": [
-     323.799,
+     331.981,
      1.852
     ],
     "gwin-28": [
-     325.901,
+     334.083,
      1.702
     ],
     "gwin-29": [
-     327.854,
+     336.035,
      1.702
     ],
     "gwin-30": [
-     329.806,
+     337.988,
      1.527
     ],
     "gwin-31": [
-     331.583,
+     339.765,
      1.928
     ],
     "gwin-32": [
-     333.761,
+     341.943,
      1.727
     ],
+    "gwin-33": [
+     343.92,
+     2.503
+    ],
     "glose-01": [
-     335.738,
+     346.672,
      1.852
     ],
     "glose-02": [
-     337.84,
+     348.775,
      2.053
     ],
     "glose-03": [
-     340.143,
+     351.077,
      1.952
     ],
     "glose-04": [
-     342.345,
+     353.28,
      1.552
     ],
     "glose-05": [
-     344.148,
+     355.082,
      2.178
     ],
     "glose-06": [
-     346.575,
+     357.51,
      1.702
     ],
     "glose-07": [
-     348.528,
+     359.462,
      2.354
     ],
     "glose-08": [
-     351.132,
+     362.066,
      1.677
     ],
     "glose-09": [
-     353.059,
+     363.993,
      2.002
     ],
     "glose-10": [
-     355.311,
+     366.245,
      1.577
     ],
     "glose-11": [
-     357.138,
+     368.073,
      1.852
     ],
     "glose-12": [
-     359.24,
+     370.175,
      1.702
     ],
     "glose-13": [
-     361.193,
+     372.127,
      1.402
     ],
     "glose-14": [
-     362.845,
+     373.779,
      1.852
     ],
     "glose-15": [
-     364.947,
+     375.881,
      1.977
     ],
     "glose-16": [
-     367.174,
+     378.109,
      1.754
     ],
     "glose-17": [
-     369.178,
+     380.113,
      2.228
     ],
     "glose-18": [
-     371.656,
+     382.59,
      1.903
     ],
     "glose-19": [
-     373.809,
+     384.743,
      1.552
     ],
     "glose-20": [
-     375.611,
+     386.545,
      1.577
     ],
     "glose-21": [
-     377.438,
+     388.372,
      2.078
     ],
     "glose-22": [
-     379.766,
+     390.7,
      1.852
     ],
     "glose-23": [
-     381.868,
+     392.802,
      2.203
     ],
     "glose-24": [
-     384.321,
+     395.255,
      2.002
     ],
     "glose-25": [
-     386.573,
+     397.507,
      1.827
     ],
     "glose-26": [
-     388.65,
+     399.584,
      2.152
     ],
     "glose-27": [
-     391.052,
+     401.987,
      2.152
     ],
     "glose-28": [
-     393.454,
+     404.389,
      1.754
     ],
     "glose-29": [
-     395.458,
+     406.393,
      1.928
     ],
     "glose-30": [
-     397.636,
+     408.57,
      2.252
     ],
     "glose-31": [
-     400.138,
+     411.073,
      2.078
     ],
     "glose-32": [
-     402.466,
+     413.4,
      2.053
+    ],
+    "nwin-01": [
+     415.703,
+     1.178
+    ],
+    "nwin-02": [
+     417.131,
+     1.353
+    ],
+    "nwin-03": [
+     418.733,
+     1.552
+    ],
+    "nwin-04": [
+     420.536,
+     1.277
+    ],
+    "nwin-05": [
+     422.063,
+     1.453
+    ],
+    "nwin-06": [
+     423.766,
+     1.603
+    ],
+    "nwin-07": [
+     425.618,
+     1.677
+    ],
+    "nwin-08": [
+     427.546,
+     0.952
+    ],
+    "nwin-09": [
+     428.748,
+     1.603
+    ],
+    "nwin-10": [
+     430.601,
+     1.727
+    ],
+    "fraca-01": [
+     432.578,
+     1.827
+    ],
+    "fraca-02": [
+     434.655,
+     1.427
+    ],
+    "fraca-03": [
+     436.332,
+     1.702
+    ],
+    "fraca-04": [
+     438.285,
+     2.354
+    ],
+    "fraca-05": [
+     440.888,
+     2.127
+    ],
+    "fraca-06": [
+     443.266,
+     2.053
+    ],
+    "fraca-07": [
+     445.568,
+     1.577
+    ],
+    "fraca-08": [
+     447.396,
+     1.928
+    ],
+    "fraca-09": [
+     449.573,
+     2.228
+    ],
+    "fraca-10": [
+     452.051,
+     2.178
+    ],
+    "n-ana": [
+     454.479,
+     0.777
+    ],
+    "n-beto": [
+     455.506,
+     0.766
+    ],
+    "n-caio": [
+     456.522,
+     0.678
+    ],
+    "n-duda": [
+     457.45,
+     0.728
+    ],
+    "n-edu": [
+     458.428,
+     0.728
+    ],
+    "n-testador": [
+     459.405,
+     1.002
     ]
    }
   }

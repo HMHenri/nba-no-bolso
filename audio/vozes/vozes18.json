@@ -49,7 +49,7 @@
    "lang": "pt-BR",
    "sig": "d098be9325ed",
    "pre": "",
-   "voice": "pt-BR-piper-piper",
+   "voice": "pt-BR-piper-pt_BR-cadu-medium",
    "rate": "",
    "pitch": ""
   },
@@ -75,7 +75,7 @@
    "lang": "pt-BR",
    "sig": "769e810c713e",
    "pre": "Bah, tchê!",
-   "voice": "pt-BR-piper-piper",
+   "voice": "pt-BR-piper-pt_BR-faber-medium",
    "rate": "",
    "pitch": ""
   },
@@ -147,7 +147,9 @@
    "Que surra do caralho!",
    "Desce do salto, otário, aqui é cesta!",
    "Sai daí, seu bosta, a quadra é minha!",
-   "Isso aqui é aula, porra! Anota aí!"
+   "Isso aqui é aula, porra! Anota aí!",
+   "Hahaha! Chora, cuzão!",
+   "Kkkk, toma no cu, otário!"
   ],
   "lose": [
    "Porra, não acredito nessa merda!",
@@ -163,7 +165,8 @@
    "Desgraça! Na próxima eu te pego!",
    "Merda! Pode rir agora, cuzão!",
    "Porra, essa doeu no fundo da alma!",
-   "Caralho, tô jogando com o cu hoje!"
+   "Caralho, tô jogando com o cu hoje!",
+   "Hahaha, essa doeu, caralho!"
   ],
   "tie": [
    "Empatou, porra! Ninguém ganha nessa merda!",
@@ -199,7 +202,8 @@
    "Vai tomar no olho do centro do seu cu, ganhei!",
    "É campeão, porra! Pode chorar!",
    "Ninguém segura essa porra!",
-   "Ganhei de lavada, seus merdas!"
+   "Ganhei de lavada, seus merdas!",
+   "Hahaha! Campeão, porra! Vão chorar!"
   ],
   "glose": [
    "Porra, perdi essa merda!",
@@ -212,690 +216,910 @@
    "Desgraça, perdi pra esse otário!",
    "Porra, essas cartas são uma merda!",
    "Tá bom, cuzão, dessa vez você ganhou!"
+  ],
+  "nwin": [
+   "{n}, levou essa, porra!",
+   "{n} tá jogando pra caralho!",
+   "{n}, filho de uma puta sortudo!",
+   "{n} amassou, caralho!",
+   "{n}, vai se foder, que carta!",
+   "{n} tá impossível, porra!",
+   "{n}, sorte do caralho!",
+   "{n} meteu essa sem dó, puta que pariu!"
+  ],
+  "fraca": [
+   "{n} mandou essa merda de carta!",
+   "{n}, que carta de bosta é essa?",
+   "{n} jogou a pior, otário!",
+   "{n}, essa carta é uma merda!",
+   "{n}, joga direito, porra!",
+   "{n} tá de sacanagem com essa carta!",
+   "{n}, enfia essa carta no cu!",
+   "{n}, até a minha vó joga mais, caralho!"
   ]
  },
  "falta": [],
  "h": {
-  "francisca/x-win-01": "ac0c2895a3",
-  "francisca/x-win-02": "d639e9c7cd",
-  "francisca/x-win-03": "de5ae4e3f0",
-  "francisca/x-win-04": "ab5b216572",
-  "francisca/x-win-05": "b32edc1152",
-  "francisca/x-win-06": "40cbcbfbdb",
+  "francisca/x-win-01": "13eae92575",
+  "francisca/x-win-02": "b820c389bd",
+  "francisca/x-win-03": "363eb0ccfe",
+  "francisca/x-win-04": "945b68c916",
+  "francisca/x-win-05": "9714a5ad87",
+  "francisca/x-win-06": "679a195cb5",
   "francisca/x-win-07": "4aa89a7140",
-  "francisca/x-win-08": "9a1e9f64d4",
-  "francisca/x-win-09": "0dda15daa2",
-  "francisca/x-win-10": "e4147d7e31",
-  "francisca/x-win-11": "1c74dbb17b",
-  "francisca/x-win-12": "4ea6a14ef6",
-  "francisca/x-win-13": "0f85451f28",
-  "francisca/x-win-14": "a10d655bf2",
-  "francisca/x-lose-01": "85f7059cad",
-  "francisca/x-lose-02": "a517cc12cd",
-  "francisca/x-lose-03": "6fed14be94",
-  "francisca/x-lose-04": "a80d60ab24",
-  "francisca/x-lose-05": "840f6e0773",
-  "francisca/x-lose-06": "ae7ff47183",
-  "francisca/x-lose-07": "4bf156ba3a",
-  "francisca/x-lose-08": "fb2af637d3",
-  "francisca/x-lose-09": "378e0a0ff2",
-  "francisca/x-lose-10": "b61faa4a6e",
-  "francisca/x-lose-11": "65690b69f0",
-  "francisca/x-lose-12": "fed83d2300",
-  "francisca/x-lose-13": "c76b31b0e7",
-  "francisca/x-lose-14": "6c67a89d59",
-  "francisca/x-tie-01": "479fa4ea41",
-  "francisca/x-tie-02": "a355bd5ee3",
-  "francisca/x-tie-03": "ddcb4b4edc",
-  "francisca/x-tie-04": "ebe928d03d",
-  "francisca/x-tie-05": "4fdc27a3ce",
-  "francisca/x-tie-06": "d0f9b790ac",
-  "francisca/x-tie-07": "a8c652844a",
-  "francisca/x-tie-08": "5048f7fd5d",
-  "francisca/x-tie-09": "6782a205f7",
+  "francisca/x-win-08": "a758888515",
+  "francisca/x-win-09": "d6a7fd0a34",
+  "francisca/x-win-10": "1618350107",
+  "francisca/x-win-11": "057710acfa",
+  "francisca/x-win-12": "af99396d01",
+  "francisca/x-win-13": "05b019331f",
+  "francisca/x-win-14": "c69add9fc4",
+  "francisca/x-win-15": "f81959a47f",
+  "francisca/x-win-16": "146910ccfe",
+  "francisca/x-lose-01": "efa092276b",
+  "francisca/x-lose-02": "7d9bb5c5a5",
+  "francisca/x-lose-03": "a9e009504a",
+  "francisca/x-lose-04": "31c0abd755",
+  "francisca/x-lose-05": "38595022d6",
+  "francisca/x-lose-06": "f60970047a",
+  "francisca/x-lose-07": "df0ddccea3",
+  "francisca/x-lose-08": "0293b77e6d",
+  "francisca/x-lose-09": "93d6d99adb",
+  "francisca/x-lose-10": "a24ffb4e74",
+  "francisca/x-lose-11": "b51dd5f83c",
+  "francisca/x-lose-12": "ae0bfcd0f9",
+  "francisca/x-lose-13": "4974289029",
+  "francisca/x-lose-14": "1e64abf3af",
+  "francisca/x-lose-15": "1d9a93f6ea",
+  "francisca/x-tie-01": "cd2b62e8fb",
+  "francisca/x-tie-02": "7731f09ad5",
+  "francisca/x-tie-03": "4b61524dde",
+  "francisca/x-tie-04": "2b0f922eda",
+  "francisca/x-tie-05": "238fa3e911",
+  "francisca/x-tie-06": "f3f74f64ed",
+  "francisca/x-tie-07": "5058d23b1c",
+  "francisca/x-tie-08": "c5220c5cc6",
+  "francisca/x-tie-09": "d5c9fcb942",
   "francisca/x-tie-10": "8dc98dc743",
-  "francisca/x-last-01": "aa119616f4",
-  "francisca/x-last-02": "02f2ac5752",
-  "francisca/x-last-03": "e9de3275ea",
-  "francisca/x-last-04": "0b909f3fc4",
-  "francisca/x-last-05": "11f5cb6548",
-  "francisca/x-last-06": "7c7ffe04df",
-  "francisca/x-last-07": "4f13af1111",
-  "francisca/x-last-08": "b566ddea04",
-  "francisca/x-last-09": "c2361c858b",
-  "francisca/x-last-10": "53effcc7c8",
-  "francisca/x-gwin-01": "f1fd94e1de",
-  "francisca/x-gwin-02": "41d5dc62b2",
-  "francisca/x-gwin-03": "c972196a13",
-  "francisca/x-gwin-04": "4ede946bbe",
-  "francisca/x-gwin-05": "bd44d2a703",
-  "francisca/x-gwin-06": "2c23356e7e",
-  "francisca/x-gwin-07": "9ed9bb168f",
-  "francisca/x-gwin-08": "36c131062f",
-  "francisca/x-gwin-09": "5c1f4cca1e",
+  "francisca/x-last-01": "09ef7fb0c8",
+  "francisca/x-last-02": "20f678590e",
+  "francisca/x-last-03": "7761502029",
+  "francisca/x-last-04": "2e0df813ec",
+  "francisca/x-last-05": "0ec7f3267b",
+  "francisca/x-last-06": "2bb8faf9d8",
+  "francisca/x-last-07": "ca725f2547",
+  "francisca/x-last-08": "c7e27f2d9c",
+  "francisca/x-last-09": "596fae48d1",
+  "francisca/x-last-10": "4eadde6ae3",
+  "francisca/x-gwin-01": "cd606acded",
+  "francisca/x-gwin-02": "f429045734",
+  "francisca/x-gwin-03": "74759d8e3e",
+  "francisca/x-gwin-04": "353406a230",
+  "francisca/x-gwin-05": "532ed0a9c4",
+  "francisca/x-gwin-06": "0d71b2487e",
+  "francisca/x-gwin-07": "5504530a79",
+  "francisca/x-gwin-08": "9f793995f9",
+  "francisca/x-gwin-09": "13d1db29f0",
   "francisca/x-gwin-10": "c70ba722fc",
-  "francisca/x-glose-01": "567b5dc9e3",
-  "francisca/x-glose-02": "0f7e9f5b53",
-  "francisca/x-glose-03": "7c5512d6a3",
-  "francisca/x-glose-04": "e0b75b5f4c",
-  "francisca/x-glose-05": "8348fb00d7",
-  "francisca/x-glose-06": "0c8622614f",
-  "francisca/x-glose-07": "699bceb3f6",
-  "francisca/x-glose-08": "1df70a4b33",
-  "francisca/x-glose-09": "97d607e4ad",
-  "francisca/x-glose-10": "d40297d45d",
-  "antonio/x-win-01": "ac0c2895a3",
-  "antonio/x-win-02": "d639e9c7cd",
-  "antonio/x-win-03": "de5ae4e3f0",
-  "antonio/x-win-04": "ab5b216572",
-  "antonio/x-win-05": "b32edc1152",
-  "antonio/x-win-06": "40cbcbfbdb",
+  "francisca/x-gwin-11": "25677cfe23",
+  "francisca/x-glose-01": "b555ee1880",
+  "francisca/x-glose-02": "48caa3ca41",
+  "francisca/x-glose-03": "cbdc900619",
+  "francisca/x-glose-04": "87d5a99471",
+  "francisca/x-glose-05": "fa1a2f6794",
+  "francisca/x-glose-06": "c63d7ea83a",
+  "francisca/x-glose-07": "376e90ffd0",
+  "francisca/x-glose-08": "eabea9286a",
+  "francisca/x-glose-09": "fbfd939ff4",
+  "francisca/x-glose-10": "c449252d01",
+  "francisca/x-nwin-01": "48688ec6a6",
+  "francisca/x-nwin-02": "ce9010fbe5",
+  "francisca/x-nwin-03": "eec3751b1f",
+  "francisca/x-nwin-04": "05e2d8c3d6",
+  "francisca/x-nwin-05": "214c2f2a6e",
+  "francisca/x-nwin-06": "0ac1c4a52f",
+  "francisca/x-nwin-07": "5bf70dc8fb",
+  "francisca/x-nwin-08": "510e7f5eec",
+  "francisca/x-fraca-01": "0ec50d1e96",
+  "francisca/x-fraca-02": "79933a494c",
+  "francisca/x-fraca-03": "bf2dd97b04",
+  "francisca/x-fraca-04": "b376b94c19",
+  "francisca/x-fraca-05": "4ddf425d44",
+  "francisca/x-fraca-06": "2ccc4c8b8c",
+  "francisca/x-fraca-07": "4ed403c369",
+  "francisca/x-fraca-08": "231c18d098",
+  "antonio/x-win-01": "13eae92575",
+  "antonio/x-win-02": "b820c389bd",
+  "antonio/x-win-03": "363eb0ccfe",
+  "antonio/x-win-04": "945b68c916",
+  "antonio/x-win-05": "9714a5ad87",
+  "antonio/x-win-06": "679a195cb5",
   "antonio/x-win-07": "4aa89a7140",
-  "antonio/x-win-08": "9a1e9f64d4",
-  "antonio/x-win-09": "0dda15daa2",
-  "antonio/x-win-10": "e4147d7e31",
-  "antonio/x-win-11": "1c74dbb17b",
-  "antonio/x-win-12": "4ea6a14ef6",
-  "antonio/x-win-13": "0f85451f28",
-  "antonio/x-win-14": "a10d655bf2",
-  "antonio/x-lose-01": "85f7059cad",
-  "antonio/x-lose-02": "a517cc12cd",
-  "antonio/x-lose-03": "6fed14be94",
-  "antonio/x-lose-04": "a80d60ab24",
-  "antonio/x-lose-05": "840f6e0773",
-  "antonio/x-lose-06": "ae7ff47183",
-  "antonio/x-lose-07": "4bf156ba3a",
-  "antonio/x-lose-08": "fb2af637d3",
-  "antonio/x-lose-09": "378e0a0ff2",
-  "antonio/x-lose-10": "b61faa4a6e",
-  "antonio/x-lose-11": "65690b69f0",
-  "antonio/x-lose-12": "fed83d2300",
-  "antonio/x-lose-13": "c76b31b0e7",
-  "antonio/x-lose-14": "6c67a89d59",
-  "antonio/x-tie-01": "479fa4ea41",
-  "antonio/x-tie-02": "a355bd5ee3",
-  "antonio/x-tie-03": "ddcb4b4edc",
-  "antonio/x-tie-04": "ebe928d03d",
-  "antonio/x-tie-05": "4fdc27a3ce",
-  "antonio/x-tie-06": "d0f9b790ac",
-  "antonio/x-tie-07": "a8c652844a",
-  "antonio/x-tie-08": "5048f7fd5d",
-  "antonio/x-tie-09": "6782a205f7",
+  "antonio/x-win-08": "a758888515",
+  "antonio/x-win-09": "d6a7fd0a34",
+  "antonio/x-win-10": "1618350107",
+  "antonio/x-win-11": "057710acfa",
+  "antonio/x-win-12": "af99396d01",
+  "antonio/x-win-13": "05b019331f",
+  "antonio/x-win-14": "c69add9fc4",
+  "antonio/x-win-15": "f81959a47f",
+  "antonio/x-win-16": "146910ccfe",
+  "antonio/x-lose-01": "efa092276b",
+  "antonio/x-lose-02": "7d9bb5c5a5",
+  "antonio/x-lose-03": "a9e009504a",
+  "antonio/x-lose-04": "31c0abd755",
+  "antonio/x-lose-05": "38595022d6",
+  "antonio/x-lose-06": "f60970047a",
+  "antonio/x-lose-07": "df0ddccea3",
+  "antonio/x-lose-08": "0293b77e6d",
+  "antonio/x-lose-09": "93d6d99adb",
+  "antonio/x-lose-10": "a24ffb4e74",
+  "antonio/x-lose-11": "b51dd5f83c",
+  "antonio/x-lose-12": "ae0bfcd0f9",
+  "antonio/x-lose-13": "4974289029",
+  "antonio/x-lose-14": "1e64abf3af",
+  "antonio/x-lose-15": "1d9a93f6ea",
+  "antonio/x-tie-01": "cd2b62e8fb",
+  "antonio/x-tie-02": "7731f09ad5",
+  "antonio/x-tie-03": "4b61524dde",
+  "antonio/x-tie-04": "2b0f922eda",
+  "antonio/x-tie-05": "238fa3e911",
+  "antonio/x-tie-06": "f3f74f64ed",
+  "antonio/x-tie-07": "5058d23b1c",
+  "antonio/x-tie-08": "c5220c5cc6",
+  "antonio/x-tie-09": "d5c9fcb942",
   "antonio/x-tie-10": "8dc98dc743",
-  "antonio/x-last-01": "aa119616f4",
-  "antonio/x-last-02": "02f2ac5752",
-  "antonio/x-last-03": "e9de3275ea",
-  "antonio/x-last-04": "0b909f3fc4",
-  "antonio/x-last-05": "11f5cb6548",
-  "antonio/x-last-06": "7c7ffe04df",
-  "antonio/x-last-07": "4f13af1111",
-  "antonio/x-last-08": "b566ddea04",
-  "antonio/x-last-09": "c2361c858b",
-  "antonio/x-last-10": "53effcc7c8",
-  "antonio/x-gwin-01": "f1fd94e1de",
-  "antonio/x-gwin-02": "41d5dc62b2",
-  "antonio/x-gwin-03": "c972196a13",
-  "antonio/x-gwin-04": "4ede946bbe",
-  "antonio/x-gwin-05": "bd44d2a703",
-  "antonio/x-gwin-06": "2c23356e7e",
-  "antonio/x-gwin-07": "9ed9bb168f",
-  "antonio/x-gwin-08": "36c131062f",
-  "antonio/x-gwin-09": "5c1f4cca1e",
+  "antonio/x-last-01": "09ef7fb0c8",
+  "antonio/x-last-02": "20f678590e",
+  "antonio/x-last-03": "7761502029",
+  "antonio/x-last-04": "2e0df813ec",
+  "antonio/x-last-05": "0ec7f3267b",
+  "antonio/x-last-06": "2bb8faf9d8",
+  "antonio/x-last-07": "ca725f2547",
+  "antonio/x-last-08": "c7e27f2d9c",
+  "antonio/x-last-09": "596fae48d1",
+  "antonio/x-last-10": "4eadde6ae3",
+  "antonio/x-gwin-01": "cd606acded",
+  "antonio/x-gwin-02": "f429045734",
+  "antonio/x-gwin-03": "74759d8e3e",
+  "antonio/x-gwin-04": "353406a230",
+  "antonio/x-gwin-05": "532ed0a9c4",
+  "antonio/x-gwin-06": "0d71b2487e",
+  "antonio/x-gwin-07": "5504530a79",
+  "antonio/x-gwin-08": "9f793995f9",
+  "antonio/x-gwin-09": "13d1db29f0",
   "antonio/x-gwin-10": "c70ba722fc",
-  "antonio/x-glose-01": "567b5dc9e3",
-  "antonio/x-glose-02": "0f7e9f5b53",
-  "antonio/x-glose-03": "7c5512d6a3",
-  "antonio/x-glose-04": "e0b75b5f4c",
-  "antonio/x-glose-05": "8348fb00d7",
-  "antonio/x-glose-06": "0c8622614f",
-  "antonio/x-glose-07": "699bceb3f6",
-  "antonio/x-glose-08": "1df70a4b33",
-  "antonio/x-glose-09": "97d607e4ad",
-  "antonio/x-glose-10": "d40297d45d",
-  "thalita/x-win-01": "ac0c2895a3",
-  "thalita/x-win-02": "d639e9c7cd",
-  "thalita/x-win-03": "de5ae4e3f0",
-  "thalita/x-win-04": "ab5b216572",
-  "thalita/x-win-05": "b32edc1152",
-  "thalita/x-win-06": "40cbcbfbdb",
+  "antonio/x-gwin-11": "25677cfe23",
+  "antonio/x-glose-01": "b555ee1880",
+  "antonio/x-glose-02": "48caa3ca41",
+  "antonio/x-glose-03": "cbdc900619",
+  "antonio/x-glose-04": "87d5a99471",
+  "antonio/x-glose-05": "fa1a2f6794",
+  "antonio/x-glose-06": "c63d7ea83a",
+  "antonio/x-glose-07": "376e90ffd0",
+  "antonio/x-glose-08": "eabea9286a",
+  "antonio/x-glose-09": "fbfd939ff4",
+  "antonio/x-glose-10": "c449252d01",
+  "antonio/x-nwin-01": "48688ec6a6",
+  "antonio/x-nwin-02": "ce9010fbe5",
+  "antonio/x-nwin-03": "eec3751b1f",
+  "antonio/x-nwin-04": "05e2d8c3d6",
+  "antonio/x-nwin-05": "214c2f2a6e",
+  "antonio/x-nwin-06": "0ac1c4a52f",
+  "antonio/x-nwin-07": "5bf70dc8fb",
+  "antonio/x-nwin-08": "510e7f5eec",
+  "antonio/x-fraca-01": "0ec50d1e96",
+  "antonio/x-fraca-02": "79933a494c",
+  "antonio/x-fraca-03": "bf2dd97b04",
+  "antonio/x-fraca-04": "b376b94c19",
+  "antonio/x-fraca-05": "4ddf425d44",
+  "antonio/x-fraca-06": "2ccc4c8b8c",
+  "antonio/x-fraca-07": "4ed403c369",
+  "antonio/x-fraca-08": "231c18d098",
+  "thalita/x-win-01": "13eae92575",
+  "thalita/x-win-02": "b820c389bd",
+  "thalita/x-win-03": "363eb0ccfe",
+  "thalita/x-win-04": "945b68c916",
+  "thalita/x-win-05": "9714a5ad87",
+  "thalita/x-win-06": "679a195cb5",
   "thalita/x-win-07": "4aa89a7140",
-  "thalita/x-win-08": "9a1e9f64d4",
-  "thalita/x-win-09": "0dda15daa2",
-  "thalita/x-win-10": "e4147d7e31",
-  "thalita/x-win-11": "1c74dbb17b",
-  "thalita/x-win-12": "4ea6a14ef6",
-  "thalita/x-win-13": "0f85451f28",
-  "thalita/x-win-14": "a10d655bf2",
-  "thalita/x-lose-01": "85f7059cad",
-  "thalita/x-lose-02": "a517cc12cd",
-  "thalita/x-lose-03": "6fed14be94",
-  "thalita/x-lose-04": "a80d60ab24",
-  "thalita/x-lose-05": "840f6e0773",
-  "thalita/x-lose-06": "ae7ff47183",
-  "thalita/x-lose-07": "4bf156ba3a",
-  "thalita/x-lose-08": "fb2af637d3",
-  "thalita/x-lose-09": "378e0a0ff2",
-  "thalita/x-lose-10": "b61faa4a6e",
-  "thalita/x-lose-11": "65690b69f0",
-  "thalita/x-lose-12": "fed83d2300",
-  "thalita/x-lose-13": "c76b31b0e7",
-  "thalita/x-lose-14": "6c67a89d59",
-  "thalita/x-tie-01": "479fa4ea41",
-  "thalita/x-tie-02": "a355bd5ee3",
-  "thalita/x-tie-03": "ddcb4b4edc",
-  "thalita/x-tie-04": "ebe928d03d",
-  "thalita/x-tie-05": "4fdc27a3ce",
-  "thalita/x-tie-06": "d0f9b790ac",
-  "thalita/x-tie-07": "a8c652844a",
-  "thalita/x-tie-08": "5048f7fd5d",
-  "thalita/x-tie-09": "6782a205f7",
+  "thalita/x-win-08": "a758888515",
+  "thalita/x-win-09": "d6a7fd0a34",
+  "thalita/x-win-10": "1618350107",
+  "thalita/x-win-11": "057710acfa",
+  "thalita/x-win-12": "af99396d01",
+  "thalita/x-win-13": "05b019331f",
+  "thalita/x-win-14": "c69add9fc4",
+  "thalita/x-win-15": "f81959a47f",
+  "thalita/x-win-16": "146910ccfe",
+  "thalita/x-lose-01": "efa092276b",
+  "thalita/x-lose-02": "7d9bb5c5a5",
+  "thalita/x-lose-03": "a9e009504a",
+  "thalita/x-lose-04": "31c0abd755",
+  "thalita/x-lose-05": "38595022d6",
+  "thalita/x-lose-06": "f60970047a",
+  "thalita/x-lose-07": "df0ddccea3",
+  "thalita/x-lose-08": "0293b77e6d",
+  "thalita/x-lose-09": "93d6d99adb",
+  "thalita/x-lose-10": "a24ffb4e74",
+  "thalita/x-lose-11": "b51dd5f83c",
+  "thalita/x-lose-12": "ae0bfcd0f9",
+  "thalita/x-lose-13": "4974289029",
+  "thalita/x-lose-14": "1e64abf3af",
+  "thalita/x-lose-15": "1d9a93f6ea",
+  "thalita/x-tie-01": "cd2b62e8fb",
+  "thalita/x-tie-02": "7731f09ad5",
+  "thalita/x-tie-03": "4b61524dde",
+  "thalita/x-tie-04": "2b0f922eda",
+  "thalita/x-tie-05": "238fa3e911",
+  "thalita/x-tie-06": "f3f74f64ed",
+  "thalita/x-tie-07": "5058d23b1c",
+  "thalita/x-tie-08": "c5220c5cc6",
+  "thalita/x-tie-09": "d5c9fcb942",
   "thalita/x-tie-10": "8dc98dc743",
-  "thalita/x-last-01": "aa119616f4",
-  "thalita/x-last-02": "02f2ac5752",
-  "thalita/x-last-03": "e9de3275ea",
-  "thalita/x-last-04": "0b909f3fc4",
-  "thalita/x-last-05": "11f5cb6548",
-  "thalita/x-last-06": "7c7ffe04df",
-  "thalita/x-last-07": "4f13af1111",
-  "thalita/x-last-08": "b566ddea04",
-  "thalita/x-last-09": "c2361c858b",
-  "thalita/x-last-10": "53effcc7c8",
-  "thalita/x-gwin-01": "f1fd94e1de",
-  "thalita/x-gwin-02": "41d5dc62b2",
-  "thalita/x-gwin-03": "c972196a13",
-  "thalita/x-gwin-04": "4ede946bbe",
-  "thalita/x-gwin-05": "bd44d2a703",
-  "thalita/x-gwin-06": "2c23356e7e",
-  "thalita/x-gwin-07": "9ed9bb168f",
-  "thalita/x-gwin-08": "36c131062f",
-  "thalita/x-gwin-09": "5c1f4cca1e",
+  "thalita/x-last-01": "09ef7fb0c8",
+  "thalita/x-last-02": "20f678590e",
+  "thalita/x-last-03": "7761502029",
+  "thalita/x-last-04": "2e0df813ec",
+  "thalita/x-last-05": "0ec7f3267b",
+  "thalita/x-last-06": "2bb8faf9d8",
+  "thalita/x-last-07": "ca725f2547",
+  "thalita/x-last-08": "c7e27f2d9c",
+  "thalita/x-last-09": "596fae48d1",
+  "thalita/x-last-10": "4eadde6ae3",
+  "thalita/x-gwin-01": "cd606acded",
+  "thalita/x-gwin-02": "f429045734",
+  "thalita/x-gwin-03": "74759d8e3e",
+  "thalita/x-gwin-04": "353406a230",
+  "thalita/x-gwin-05": "532ed0a9c4",
+  "thalita/x-gwin-06": "0d71b2487e",
+  "thalita/x-gwin-07": "5504530a79",
+  "thalita/x-gwin-08": "9f793995f9",
+  "thalita/x-gwin-09": "13d1db29f0",
   "thalita/x-gwin-10": "c70ba722fc",
-  "thalita/x-glose-01": "567b5dc9e3",
-  "thalita/x-glose-02": "0f7e9f5b53",
-  "thalita/x-glose-03": "7c5512d6a3",
-  "thalita/x-glose-04": "e0b75b5f4c",
-  "thalita/x-glose-05": "8348fb00d7",
-  "thalita/x-glose-06": "0c8622614f",
-  "thalita/x-glose-07": "699bceb3f6",
-  "thalita/x-glose-08": "1df70a4b33",
-  "thalita/x-glose-09": "97d607e4ad",
-  "thalita/x-glose-10": "d40297d45d",
-  "grave/x-win-01": "ac0c2895a3",
-  "grave/x-win-02": "d639e9c7cd",
-  "grave/x-win-03": "de5ae4e3f0",
-  "grave/x-win-04": "ab5b216572",
-  "grave/x-win-05": "b32edc1152",
-  "grave/x-win-06": "40cbcbfbdb",
+  "thalita/x-gwin-11": "25677cfe23",
+  "thalita/x-glose-01": "b555ee1880",
+  "thalita/x-glose-02": "48caa3ca41",
+  "thalita/x-glose-03": "cbdc900619",
+  "thalita/x-glose-04": "87d5a99471",
+  "thalita/x-glose-05": "fa1a2f6794",
+  "thalita/x-glose-06": "c63d7ea83a",
+  "thalita/x-glose-07": "376e90ffd0",
+  "thalita/x-glose-08": "eabea9286a",
+  "thalita/x-glose-09": "fbfd939ff4",
+  "thalita/x-glose-10": "c449252d01",
+  "thalita/x-nwin-01": "48688ec6a6",
+  "thalita/x-nwin-02": "ce9010fbe5",
+  "thalita/x-nwin-03": "eec3751b1f",
+  "thalita/x-nwin-04": "05e2d8c3d6",
+  "thalita/x-nwin-05": "214c2f2a6e",
+  "thalita/x-nwin-06": "0ac1c4a52f",
+  "thalita/x-nwin-07": "5bf70dc8fb",
+  "thalita/x-nwin-08": "510e7f5eec",
+  "thalita/x-fraca-01": "0ec50d1e96",
+  "thalita/x-fraca-02": "79933a494c",
+  "thalita/x-fraca-03": "bf2dd97b04",
+  "thalita/x-fraca-04": "b376b94c19",
+  "thalita/x-fraca-05": "4ddf425d44",
+  "thalita/x-fraca-06": "2ccc4c8b8c",
+  "thalita/x-fraca-07": "4ed403c369",
+  "thalita/x-fraca-08": "231c18d098",
+  "grave/x-win-01": "13eae92575",
+  "grave/x-win-02": "b820c389bd",
+  "grave/x-win-03": "363eb0ccfe",
+  "grave/x-win-04": "945b68c916",
+  "grave/x-win-05": "9714a5ad87",
+  "grave/x-win-06": "679a195cb5",
   "grave/x-win-07": "4aa89a7140",
-  "grave/x-win-08": "9a1e9f64d4",
-  "grave/x-win-09": "0dda15daa2",
-  "grave/x-win-10": "e4147d7e31",
-  "grave/x-win-11": "1c74dbb17b",
-  "grave/x-win-12": "4ea6a14ef6",
-  "grave/x-win-13": "0f85451f28",
-  "grave/x-win-14": "a10d655bf2",
-  "grave/x-lose-01": "85f7059cad",
-  "grave/x-lose-02": "a517cc12cd",
-  "grave/x-lose-03": "6fed14be94",
-  "grave/x-lose-04": "a80d60ab24",
-  "grave/x-lose-05": "840f6e0773",
-  "grave/x-lose-06": "ae7ff47183",
-  "grave/x-lose-07": "4bf156ba3a",
-  "grave/x-lose-08": "fb2af637d3",
-  "grave/x-lose-09": "378e0a0ff2",
-  "grave/x-lose-10": "b61faa4a6e",
-  "grave/x-lose-11": "65690b69f0",
-  "grave/x-lose-12": "fed83d2300",
-  "grave/x-lose-13": "c76b31b0e7",
-  "grave/x-lose-14": "6c67a89d59",
-  "grave/x-tie-01": "479fa4ea41",
-  "grave/x-tie-02": "a355bd5ee3",
-  "grave/x-tie-03": "ddcb4b4edc",
-  "grave/x-tie-04": "ebe928d03d",
-  "grave/x-tie-05": "4fdc27a3ce",
-  "grave/x-tie-06": "d0f9b790ac",
-  "grave/x-tie-07": "a8c652844a",
-  "grave/x-tie-08": "5048f7fd5d",
-  "grave/x-tie-09": "6782a205f7",
+  "grave/x-win-08": "a758888515",
+  "grave/x-win-09": "d6a7fd0a34",
+  "grave/x-win-10": "1618350107",
+  "grave/x-win-11": "057710acfa",
+  "grave/x-win-12": "af99396d01",
+  "grave/x-win-13": "05b019331f",
+  "grave/x-win-14": "c69add9fc4",
+  "grave/x-win-15": "f81959a47f",
+  "grave/x-win-16": "146910ccfe",
+  "grave/x-lose-01": "efa092276b",
+  "grave/x-lose-02": "7d9bb5c5a5",
+  "grave/x-lose-03": "a9e009504a",
+  "grave/x-lose-04": "31c0abd755",
+  "grave/x-lose-05": "38595022d6",
+  "grave/x-lose-06": "f60970047a",
+  "grave/x-lose-07": "df0ddccea3",
+  "grave/x-lose-08": "0293b77e6d",
+  "grave/x-lose-09": "93d6d99adb",
+  "grave/x-lose-10": "a24ffb4e74",
+  "grave/x-lose-11": "b51dd5f83c",
+  "grave/x-lose-12": "ae0bfcd0f9",
+  "grave/x-lose-13": "4974289029",
+  "grave/x-lose-14": "1e64abf3af",
+  "grave/x-lose-15": "1d9a93f6ea",
+  "grave/x-tie-01": "cd2b62e8fb",
+  "grave/x-tie-02": "7731f09ad5",
+  "grave/x-tie-03": "4b61524dde",
+  "grave/x-tie-04": "2b0f922eda",
+  "grave/x-tie-05": "238fa3e911",
+  "grave/x-tie-06": "f3f74f64ed",
+  "grave/x-tie-07": "5058d23b1c",
+  "grave/x-tie-08": "c5220c5cc6",
+  "grave/x-tie-09": "d5c9fcb942",
   "grave/x-tie-10": "8dc98dc743",
-  "grave/x-last-01": "aa119616f4",
-  "grave/x-last-02": "02f2ac5752",
-  "grave/x-last-03": "e9de3275ea",
-  "grave/x-last-04": "0b909f3fc4",
-  "grave/x-last-05": "11f5cb6548",
-  "grave/x-last-06": "7c7ffe04df",
-  "grave/x-last-07": "4f13af1111",
-  "grave/x-last-08": "b566ddea04",
-  "grave/x-last-09": "c2361c858b",
-  "grave/x-last-10": "53effcc7c8",
-  "grave/x-gwin-01": "f1fd94e1de",
-  "grave/x-gwin-02": "41d5dc62b2",
-  "grave/x-gwin-03": "c972196a13",
-  "grave/x-gwin-04": "4ede946bbe",
-  "grave/x-gwin-05": "bd44d2a703",
-  "grave/x-gwin-06": "2c23356e7e",
-  "grave/x-gwin-07": "9ed9bb168f",
-  "grave/x-gwin-08": "36c131062f",
-  "grave/x-gwin-09": "5c1f4cca1e",
+  "grave/x-last-01": "09ef7fb0c8",
+  "grave/x-last-02": "20f678590e",
+  "grave/x-last-03": "7761502029",
+  "grave/x-last-04": "2e0df813ec",
+  "grave/x-last-05": "0ec7f3267b",
+  "grave/x-last-06": "2bb8faf9d8",
+  "grave/x-last-07": "ca725f2547",
+  "grave/x-last-08": "c7e27f2d9c",
+  "grave/x-last-09": "596fae48d1",
+  "grave/x-last-10": "4eadde6ae3",
+  "grave/x-gwin-01": "cd606acded",
+  "grave/x-gwin-02": "f429045734",
+  "grave/x-gwin-03": "74759d8e3e",
+  "grave/x-gwin-04": "353406a230",
+  "grave/x-gwin-05": "532ed0a9c4",
+  "grave/x-gwin-06": "0d71b2487e",
+  "grave/x-gwin-07": "5504530a79",
+  "grave/x-gwin-08": "9f793995f9",
+  "grave/x-gwin-09": "13d1db29f0",
   "grave/x-gwin-10": "c70ba722fc",
-  "grave/x-glose-01": "567b5dc9e3",
-  "grave/x-glose-02": "0f7e9f5b53",
-  "grave/x-glose-03": "7c5512d6a3",
-  "grave/x-glose-04": "e0b75b5f4c",
-  "grave/x-glose-05": "8348fb00d7",
-  "grave/x-glose-06": "0c8622614f",
-  "grave/x-glose-07": "699bceb3f6",
-  "grave/x-glose-08": "1df70a4b33",
-  "grave/x-glose-09": "97d607e4ad",
-  "grave/x-glose-10": "d40297d45d",
-  "cida/x-win-01": "34313779c3",
-  "cida/x-win-02": "813063e01a",
-  "cida/x-win-03": "d78f5b85a2",
-  "cida/x-win-04": "15bef1844f",
-  "cida/x-win-05": "cfccf7627d",
-  "cida/x-win-06": "61cf46e1f0",
+  "grave/x-gwin-11": "25677cfe23",
+  "grave/x-glose-01": "b555ee1880",
+  "grave/x-glose-02": "48caa3ca41",
+  "grave/x-glose-03": "cbdc900619",
+  "grave/x-glose-04": "87d5a99471",
+  "grave/x-glose-05": "fa1a2f6794",
+  "grave/x-glose-06": "c63d7ea83a",
+  "grave/x-glose-07": "376e90ffd0",
+  "grave/x-glose-08": "eabea9286a",
+  "grave/x-glose-09": "fbfd939ff4",
+  "grave/x-glose-10": "c449252d01",
+  "grave/x-nwin-01": "48688ec6a6",
+  "grave/x-nwin-02": "ce9010fbe5",
+  "grave/x-nwin-03": "eec3751b1f",
+  "grave/x-nwin-04": "05e2d8c3d6",
+  "grave/x-nwin-05": "214c2f2a6e",
+  "grave/x-nwin-06": "0ac1c4a52f",
+  "grave/x-nwin-07": "5bf70dc8fb",
+  "grave/x-nwin-08": "510e7f5eec",
+  "grave/x-fraca-01": "0ec50d1e96",
+  "grave/x-fraca-02": "79933a494c",
+  "grave/x-fraca-03": "bf2dd97b04",
+  "grave/x-fraca-04": "b376b94c19",
+  "grave/x-fraca-05": "4ddf425d44",
+  "grave/x-fraca-06": "2ccc4c8b8c",
+  "grave/x-fraca-07": "4ed403c369",
+  "grave/x-fraca-08": "231c18d098",
+  "cida/x-win-01": "7fa215d479",
+  "cida/x-win-02": "a1de05aa64",
+  "cida/x-win-03": "eb5aaf6269",
+  "cida/x-win-04": "7855e55868",
+  "cida/x-win-05": "d41d1c0c78",
+  "cida/x-win-06": "27b9670353",
   "cida/x-win-07": "3c3b304b0c",
-  "cida/x-win-08": "a6cd4c9c64",
-  "cida/x-win-09": "f9c1da2ded",
-  "cida/x-win-10": "7788fe88e7",
-  "cida/x-win-11": "0ac4b9ab2d",
-  "cida/x-win-12": "9de5f1d8c4",
-  "cida/x-win-13": "ccf3313f49",
-  "cida/x-win-14": "9229c1804f",
-  "cida/x-lose-01": "33889bd462",
-  "cida/x-lose-02": "e3e60b6168",
-  "cida/x-lose-03": "e52c034a28",
-  "cida/x-lose-04": "988adab9d9",
-  "cida/x-lose-05": "9d5925bfe3",
-  "cida/x-lose-06": "1eb646b6db",
-  "cida/x-lose-07": "5a1d3e98bd",
-  "cida/x-lose-08": "26763c8311",
-  "cida/x-lose-09": "9ffd8b0516",
-  "cida/x-lose-10": "8757d7a3a9",
-  "cida/x-lose-11": "a88c3b7826",
-  "cida/x-lose-12": "529ba84194",
-  "cida/x-lose-13": "ac95ddb313",
-  "cida/x-lose-14": "911bdcfb31",
-  "cida/x-tie-01": "9e8f695179",
-  "cida/x-tie-02": "8b145c83f2",
-  "cida/x-tie-03": "017dea0aea",
-  "cida/x-tie-04": "d7aed4c1ca",
-  "cida/x-tie-05": "06e4cbf793",
-  "cida/x-tie-06": "2c0eaba5bb",
-  "cida/x-tie-07": "72ce379828",
-  "cida/x-tie-08": "15e676d7c1",
-  "cida/x-tie-09": "86643c129f",
+  "cida/x-win-08": "90f9fa79d2",
+  "cida/x-win-09": "0458705290",
+  "cida/x-win-10": "ec5845e6a3",
+  "cida/x-win-11": "ba0884d455",
+  "cida/x-win-12": "09b22c0785",
+  "cida/x-win-13": "9f64acebfb",
+  "cida/x-win-14": "195737f05f",
+  "cida/x-win-15": "75e470cf6a",
+  "cida/x-win-16": "b2c8dbedad",
+  "cida/x-lose-01": "dd0ae1ab98",
+  "cida/x-lose-02": "dbaa911235",
+  "cida/x-lose-03": "e938764ad8",
+  "cida/x-lose-04": "bb151b264e",
+  "cida/x-lose-05": "d1886ad3ec",
+  "cida/x-lose-06": "e388a39c4a",
+  "cida/x-lose-07": "fb3b5c43ab",
+  "cida/x-lose-08": "5dde49cb46",
+  "cida/x-lose-09": "b4060c1279",
+  "cida/x-lose-10": "d3a7915028",
+  "cida/x-lose-11": "149fc046cd",
+  "cida/x-lose-12": "39a2c00b94",
+  "cida/x-lose-13": "47cbcc3a7b",
+  "cida/x-lose-14": "94c4ebc0f8",
+  "cida/x-lose-15": "705591a10b",
+  "cida/x-tie-01": "b635a19ec8",
+  "cida/x-tie-02": "6dbc913aef",
+  "cida/x-tie-03": "c0a454ecae",
+  "cida/x-tie-04": "cdc8cb7087",
+  "cida/x-tie-05": "6351a65e49",
+  "cida/x-tie-06": "94f9d56c51",
+  "cida/x-tie-07": "f57d2f975e",
+  "cida/x-tie-08": "cc5e1b613e",
+  "cida/x-tie-09": "4e97d00498",
   "cida/x-tie-10": "978982cec6",
-  "cida/x-last-01": "523eb08dd1",
-  "cida/x-last-02": "df3f55ce1e",
-  "cida/x-last-03": "3b7874d2af",
-  "cida/x-last-04": "8167dc80c1",
-  "cida/x-last-05": "8467f19910",
-  "cida/x-last-06": "f05a1ca90b",
-  "cida/x-last-07": "f5fc632bfa",
-  "cida/x-last-08": "5560ab3a0f",
-  "cida/x-last-09": "4ce8d7e27d",
-  "cida/x-last-10": "1b2be6a85c",
-  "cida/x-gwin-01": "7f355367fb",
-  "cida/x-gwin-02": "a443e8d574",
-  "cida/x-gwin-03": "2af1a38cf9",
-  "cida/x-gwin-04": "672d15fa18",
-  "cida/x-gwin-05": "fb03b14c1f",
-  "cida/x-gwin-06": "7633dd606d",
-  "cida/x-gwin-07": "c4c0a6967b",
-  "cida/x-gwin-08": "ba67e70baf",
-  "cida/x-gwin-09": "0bce0b9005",
+  "cida/x-last-01": "dfd722c1f1",
+  "cida/x-last-02": "e941fb30b2",
+  "cida/x-last-03": "480465eef0",
+  "cida/x-last-04": "2189902b1c",
+  "cida/x-last-05": "1d51a838e2",
+  "cida/x-last-06": "9882b6f694",
+  "cida/x-last-07": "02c055af9a",
+  "cida/x-last-08": "cf745d5d34",
+  "cida/x-last-09": "2cd3961b2a",
+  "cida/x-last-10": "d82a2cc756",
+  "cida/x-gwin-01": "5f5002cab6",
+  "cida/x-gwin-02": "d82209fa58",
+  "cida/x-gwin-03": "79512fbe0b",
+  "cida/x-gwin-04": "d8746e336a",
+  "cida/x-gwin-05": "b9a8aeaeee",
+  "cida/x-gwin-06": "3420c5ba92",
+  "cida/x-gwin-07": "e4dcd452e6",
+  "cida/x-gwin-08": "6e41a41b47",
+  "cida/x-gwin-09": "a0d74804fa",
   "cida/x-gwin-10": "a23ebc9068",
-  "cida/x-glose-01": "4905f4fd89",
-  "cida/x-glose-02": "ce43080c81",
-  "cida/x-glose-03": "0d34be392b",
-  "cida/x-glose-04": "b4f3959aef",
-  "cida/x-glose-05": "02cceb0115",
-  "cida/x-glose-06": "bf5cc53deb",
-  "cida/x-glose-07": "8a66c4fbc3",
-  "cida/x-glose-08": "b797c82e8d",
-  "cida/x-glose-09": "1c03445c76",
-  "cida/x-glose-10": "3ec620f676",
-  "bento/x-win-01": "9702e0474a",
-  "bento/x-win-02": "6c18bab7ed",
-  "bento/x-win-03": "8a362b17cf",
-  "bento/x-win-04": "442da7576f",
-  "bento/x-win-05": "eba1ec5e39",
-  "bento/x-win-06": "de22c5167b",
+  "cida/x-gwin-11": "0841530b54",
+  "cida/x-glose-01": "caab488b94",
+  "cida/x-glose-02": "5df0e59976",
+  "cida/x-glose-03": "61a09b8dd1",
+  "cida/x-glose-04": "cfa73b2c1d",
+  "cida/x-glose-05": "20caabb60e",
+  "cida/x-glose-06": "0514ce721a",
+  "cida/x-glose-07": "b403da6bcb",
+  "cida/x-glose-08": "aa98bfc125",
+  "cida/x-glose-09": "ec4168efea",
+  "cida/x-glose-10": "b36239e501",
+  "cida/x-nwin-01": "48688ec6a6",
+  "cida/x-nwin-02": "ce9010fbe5",
+  "cida/x-nwin-03": "eec3751b1f",
+  "cida/x-nwin-04": "05e2d8c3d6",
+  "cida/x-nwin-05": "214c2f2a6e",
+  "cida/x-nwin-06": "0ac1c4a52f",
+  "cida/x-nwin-07": "5bf70dc8fb",
+  "cida/x-nwin-08": "510e7f5eec",
+  "cida/x-fraca-01": "0ec50d1e96",
+  "cida/x-fraca-02": "79933a494c",
+  "cida/x-fraca-03": "bf2dd97b04",
+  "cida/x-fraca-04": "b376b94c19",
+  "cida/x-fraca-05": "4ddf425d44",
+  "cida/x-fraca-06": "2ccc4c8b8c",
+  "cida/x-fraca-07": "4ed403c369",
+  "cida/x-fraca-08": "231c18d098",
+  "bento/x-win-01": "31b2010a22",
+  "bento/x-win-02": "ff3eea2399",
+  "bento/x-win-03": "c7059ea5ec",
+  "bento/x-win-04": "7132c8522d",
+  "bento/x-win-05": "7da85c85bc",
+  "bento/x-win-06": "bcdfbca407",
   "bento/x-win-07": "df7e1e3516",
-  "bento/x-win-08": "008586659b",
-  "bento/x-win-09": "20464134a1",
-  "bento/x-win-10": "35624f94e5",
-  "bento/x-win-11": "0e669829a9",
-  "bento/x-win-12": "7a286d10ef",
-  "bento/x-win-13": "f62b33f567",
-  "bento/x-win-14": "6835066473",
-  "bento/x-lose-01": "b5555d615b",
-  "bento/x-lose-02": "1db594c6e2",
-  "bento/x-lose-03": "36a1d5c373",
-  "bento/x-lose-04": "ae82222221",
-  "bento/x-lose-05": "1d4b50a436",
-  "bento/x-lose-06": "53abe0b3c3",
-  "bento/x-lose-07": "7a42592560",
-  "bento/x-lose-08": "a0960da855",
-  "bento/x-lose-09": "96794ff5fa",
-  "bento/x-lose-10": "44016b0bc9",
-  "bento/x-lose-11": "75e6f3e328",
-  "bento/x-lose-12": "4539d22df0",
-  "bento/x-lose-13": "18b374976f",
-  "bento/x-lose-14": "9a1f31aa3f",
-  "bento/x-tie-01": "98b571b0e6",
-  "bento/x-tie-02": "c458bbe702",
-  "bento/x-tie-03": "d116511d34",
-  "bento/x-tie-04": "a727e0d3e6",
-  "bento/x-tie-05": "4eb04542d3",
-  "bento/x-tie-06": "7e51b77346",
-  "bento/x-tie-07": "2d2b2f8b0a",
-  "bento/x-tie-08": "9c2219f65d",
-  "bento/x-tie-09": "cea6b130f6",
+  "bento/x-win-08": "33912d9626",
+  "bento/x-win-09": "5a75f0e49b",
+  "bento/x-win-10": "6de9842c7b",
+  "bento/x-win-11": "6c902a4213",
+  "bento/x-win-12": "ff0204910f",
+  "bento/x-win-13": "b2250ce9b3",
+  "bento/x-win-14": "d2f10af9ad",
+  "bento/x-win-15": "829cd92d9e",
+  "bento/x-win-16": "985be4407a",
+  "bento/x-lose-01": "0d0b37e9a8",
+  "bento/x-lose-02": "74c20f2f7c",
+  "bento/x-lose-03": "a00a651b82",
+  "bento/x-lose-04": "16e6bd8147",
+  "bento/x-lose-05": "e21818ba32",
+  "bento/x-lose-06": "412de699d4",
+  "bento/x-lose-07": "cde75d47ba",
+  "bento/x-lose-08": "e637608721",
+  "bento/x-lose-09": "5177bde0eb",
+  "bento/x-lose-10": "509ac25b45",
+  "bento/x-lose-11": "076a490379",
+  "bento/x-lose-12": "09bb2c570f",
+  "bento/x-lose-13": "c8e3b1dbba",
+  "bento/x-lose-14": "a202b30f32",
+  "bento/x-lose-15": "d4f5f71a9c",
+  "bento/x-tie-01": "63be1a8f96",
+  "bento/x-tie-02": "f4694348e5",
+  "bento/x-tie-03": "6644f4583e",
+  "bento/x-tie-04": "5fffd43b63",
+  "bento/x-tie-05": "bf48c2a9b3",
+  "bento/x-tie-06": "58804a8443",
+  "bento/x-tie-07": "47703df704",
+  "bento/x-tie-08": "0225588399",
+  "bento/x-tie-09": "72e6ecab12",
   "bento/x-tie-10": "18c16d9100",
-  "bento/x-last-01": "664ea8276f",
-  "bento/x-last-02": "918c7fbdff",
-  "bento/x-last-03": "18e30f690e",
-  "bento/x-last-04": "cceed90dd5",
-  "bento/x-last-05": "25bbf41c24",
-  "bento/x-last-06": "eb4bae460a",
-  "bento/x-last-07": "8e0da3a741",
-  "bento/x-last-08": "0aed626e3b",
-  "bento/x-last-09": "db77b9c615",
-  "bento/x-last-10": "f0179778ae",
-  "bento/x-gwin-01": "511b6d3ad3",
-  "bento/x-gwin-02": "0e00ea009d",
-  "bento/x-gwin-03": "fc9ea7244a",
-  "bento/x-gwin-04": "ec9af93519",
-  "bento/x-gwin-05": "b3f9ef47c8",
-  "bento/x-gwin-06": "832e3ac17f",
-  "bento/x-gwin-07": "a39f9d470f",
-  "bento/x-gwin-08": "00b55afb0f",
-  "bento/x-gwin-09": "d03f669f5b",
+  "bento/x-last-01": "c42a40327d",
+  "bento/x-last-02": "a725285004",
+  "bento/x-last-03": "d10f6b8ce7",
+  "bento/x-last-04": "52375d1dd4",
+  "bento/x-last-05": "88919b84b3",
+  "bento/x-last-06": "1c5e20b9cd",
+  "bento/x-last-07": "4785791669",
+  "bento/x-last-08": "1d8ef5362d",
+  "bento/x-last-09": "c47cfbf686",
+  "bento/x-last-10": "ebb0123df6",
+  "bento/x-gwin-01": "6cee611ff3",
+  "bento/x-gwin-02": "b52d8754a7",
+  "bento/x-gwin-03": "38ecc1f1e9",
+  "bento/x-gwin-04": "ab9551aae5",
+  "bento/x-gwin-05": "6ebc7c48d5",
+  "bento/x-gwin-06": "66ed1fa760",
+  "bento/x-gwin-07": "91e297a2c1",
+  "bento/x-gwin-08": "200575a14f",
+  "bento/x-gwin-09": "4300a35e41",
   "bento/x-gwin-10": "1222cae2c8",
-  "bento/x-glose-01": "7e76d2eb2b",
-  "bento/x-glose-02": "210578f810",
-  "bento/x-glose-03": "de6f0f721b",
-  "bento/x-glose-04": "2da5252380",
-  "bento/x-glose-05": "e1a9b9f8b6",
-  "bento/x-glose-06": "7c0a112a79",
-  "bento/x-glose-07": "937ed279d7",
-  "bento/x-glose-08": "92309a229a",
-  "bento/x-glose-09": "10fd9bf3ed",
-  "bento/x-glose-10": "4858313e45",
-  "iara/x-win-01": "9b770ec34f",
-  "iara/x-win-02": "92a735d361",
-  "iara/x-win-03": "23cdf86632",
-  "iara/x-win-04": "f2bb94265a",
-  "iara/x-win-05": "6646b2f279",
-  "iara/x-win-06": "23cecc1145",
+  "bento/x-gwin-11": "f2b194c53a",
+  "bento/x-glose-01": "38ce848f64",
+  "bento/x-glose-02": "e8bbc32e6d",
+  "bento/x-glose-03": "c21f500d2d",
+  "bento/x-glose-04": "af948b9dee",
+  "bento/x-glose-05": "d2deea39fa",
+  "bento/x-glose-06": "cd2c6cf1ee",
+  "bento/x-glose-07": "6fd5312bc1",
+  "bento/x-glose-08": "4c786ef145",
+  "bento/x-glose-09": "4cab96aa17",
+  "bento/x-glose-10": "d40648effe",
+  "bento/x-nwin-01": "48688ec6a6",
+  "bento/x-nwin-02": "ce9010fbe5",
+  "bento/x-nwin-03": "eec3751b1f",
+  "bento/x-nwin-04": "05e2d8c3d6",
+  "bento/x-nwin-05": "214c2f2a6e",
+  "bento/x-nwin-06": "0ac1c4a52f",
+  "bento/x-nwin-07": "5bf70dc8fb",
+  "bento/x-nwin-08": "510e7f5eec",
+  "bento/x-fraca-01": "0ec50d1e96",
+  "bento/x-fraca-02": "79933a494c",
+  "bento/x-fraca-03": "bf2dd97b04",
+  "bento/x-fraca-04": "b376b94c19",
+  "bento/x-fraca-05": "4ddf425d44",
+  "bento/x-fraca-06": "2ccc4c8b8c",
+  "bento/x-fraca-07": "4ed403c369",
+  "bento/x-fraca-08": "231c18d098",
+  "iara/x-win-01": "a6de76b584",
+  "iara/x-win-02": "ad48045156",
+  "iara/x-win-03": "0c0cd87d52",
+  "iara/x-win-04": "283322b50a",
+  "iara/x-win-05": "415864e71b",
+  "iara/x-win-06": "e48e13db80",
   "iara/x-win-07": "c55fe00b1c",
-  "iara/x-win-08": "82121b2a64",
-  "iara/x-win-09": "a95122d149",
-  "iara/x-win-10": "4e41529681",
-  "iara/x-win-11": "8407e8bb97",
-  "iara/x-win-12": "497ec0cca4",
-  "iara/x-win-13": "dcc985eb68",
-  "iara/x-win-14": "40190aa55a",
-  "iara/x-lose-01": "e85d3a5579",
-  "iara/x-lose-02": "38343d3d59",
-  "iara/x-lose-03": "6fbc5ef7b0",
-  "iara/x-lose-04": "a28c0a8e88",
-  "iara/x-lose-05": "c2221392b5",
-  "iara/x-lose-06": "c7d27b6891",
-  "iara/x-lose-07": "a87c1e0559",
-  "iara/x-lose-08": "0638c06a7a",
-  "iara/x-lose-09": "dad52c7dc9",
-  "iara/x-lose-10": "19a4400081",
-  "iara/x-lose-11": "5c9c1f3019",
-  "iara/x-lose-12": "31d261876f",
-  "iara/x-lose-13": "4db69647c8",
-  "iara/x-lose-14": "00bbd0fc9c",
-  "iara/x-tie-01": "3a5e422b60",
-  "iara/x-tie-02": "2cf62b92cf",
-  "iara/x-tie-03": "7bfb45cf1a",
-  "iara/x-tie-04": "a9de4a0782",
-  "iara/x-tie-05": "08403a2696",
-  "iara/x-tie-06": "fffa60b8a1",
-  "iara/x-tie-07": "3bae700c57",
-  "iara/x-tie-08": "9bd9fd4fed",
-  "iara/x-tie-09": "a74f556a09",
+  "iara/x-win-08": "8c40bf040c",
+  "iara/x-win-09": "eb7b82ea3c",
+  "iara/x-win-10": "d0592c4fa6",
+  "iara/x-win-11": "4cde0b219e",
+  "iara/x-win-12": "692687f52b",
+  "iara/x-win-13": "c2bc6e4100",
+  "iara/x-win-14": "76295ed4e3",
+  "iara/x-win-15": "1676a8a348",
+  "iara/x-win-16": "eaa417d929",
+  "iara/x-lose-01": "13956a14f2",
+  "iara/x-lose-02": "b2f9fa0775",
+  "iara/x-lose-03": "ea2e6a53dc",
+  "iara/x-lose-04": "47c6adb12c",
+  "iara/x-lose-05": "cbd773d1e4",
+  "iara/x-lose-06": "cd19e90914",
+  "iara/x-lose-07": "1cfb906ad3",
+  "iara/x-lose-08": "cd584eea3b",
+  "iara/x-lose-09": "34432479e5",
+  "iara/x-lose-10": "3ba32776cd",
+  "iara/x-lose-11": "55ccb316af",
+  "iara/x-lose-12": "c56f3ae315",
+  "iara/x-lose-13": "2bc0105776",
+  "iara/x-lose-14": "55cf27b553",
+  "iara/x-lose-15": "9090cae349",
+  "iara/x-tie-01": "5e1899297c",
+  "iara/x-tie-02": "1800488670",
+  "iara/x-tie-03": "39e3c5d728",
+  "iara/x-tie-04": "3e9b334f8f",
+  "iara/x-tie-05": "ac48e83070",
+  "iara/x-tie-06": "312fb0dbbb",
+  "iara/x-tie-07": "d927415bae",
+  "iara/x-tie-08": "903991c86d",
+  "iara/x-tie-09": "663e462280",
   "iara/x-tie-10": "f1d6eb8462",
-  "iara/x-last-01": "8b33537517",
-  "iara/x-last-02": "aa3b42dfa7",
-  "iara/x-last-03": "8bce5ead2d",
-  "iara/x-last-04": "e1bfca08ac",
-  "iara/x-last-05": "71a2ee62f2",
-  "iara/x-last-06": "00aa373c5a",
-  "iara/x-last-07": "6d063f44df",
-  "iara/x-last-08": "9e67eaa561",
-  "iara/x-last-09": "583d278530",
-  "iara/x-last-10": "1c6408dae6",
-  "iara/x-gwin-01": "d5cb5d43c4",
-  "iara/x-gwin-02": "78bf65b08c",
-  "iara/x-gwin-03": "86e57481db",
-  "iara/x-gwin-04": "231899e7ae",
-  "iara/x-gwin-05": "77bf2b0dc2",
-  "iara/x-gwin-06": "32910be34d",
-  "iara/x-gwin-07": "39cc90bd8d",
-  "iara/x-gwin-08": "52503be99d",
-  "iara/x-gwin-09": "09d97e6bc5",
+  "iara/x-last-01": "4b0de45905",
+  "iara/x-last-02": "d16e1b7fd9",
+  "iara/x-last-03": "b0661cdbbf",
+  "iara/x-last-04": "04ed4eff9b",
+  "iara/x-last-05": "38cafb5bec",
+  "iara/x-last-06": "515252de96",
+  "iara/x-last-07": "23ecd337b4",
+  "iara/x-last-08": "21574df1bc",
+  "iara/x-last-09": "87eebebe32",
+  "iara/x-last-10": "cf9aa64367",
+  "iara/x-gwin-01": "72b2d53f5d",
+  "iara/x-gwin-02": "699f524b69",
+  "iara/x-gwin-03": "926d9067a5",
+  "iara/x-gwin-04": "faab39bc45",
+  "iara/x-gwin-05": "e93177236e",
+  "iara/x-gwin-06": "c0c036e4c0",
+  "iara/x-gwin-07": "fbcbbf8ac6",
+  "iara/x-gwin-08": "4d6f78022c",
+  "iara/x-gwin-09": "2573b4a596",
   "iara/x-gwin-10": "fae49e26ef",
-  "iara/x-glose-01": "07b96f804a",
-  "iara/x-glose-02": "7d983ea53a",
-  "iara/x-glose-03": "f3b721e4f8",
-  "iara/x-glose-04": "568853e7e1",
-  "iara/x-glose-05": "7cb00bbad8",
-  "iara/x-glose-06": "c29c210342",
-  "iara/x-glose-07": "399cbdce71",
-  "iara/x-glose-08": "a8c10ffd7c",
-  "iara/x-glose-09": "e88c75761f",
-  "iara/x-glose-10": "3a958a42e7",
-  "ze/x-win-01": "de0eb739f3",
-  "ze/x-win-02": "01c298b74b",
-  "ze/x-win-03": "e030404fe3",
-  "ze/x-win-04": "c05e76c60e",
-  "ze/x-win-05": "c4421b61e0",
-  "ze/x-win-06": "8ce04870dc",
+  "iara/x-gwin-11": "65138fe91f",
+  "iara/x-glose-01": "2e21ebfe26",
+  "iara/x-glose-02": "764d00293f",
+  "iara/x-glose-03": "e206da2614",
+  "iara/x-glose-04": "53b50af7cf",
+  "iara/x-glose-05": "a4fdc9840e",
+  "iara/x-glose-06": "cd1a8e1462",
+  "iara/x-glose-07": "1726021c00",
+  "iara/x-glose-08": "3a3456777c",
+  "iara/x-glose-09": "d154e0c454",
+  "iara/x-glose-10": "86d26cb5c7",
+  "iara/x-nwin-01": "48688ec6a6",
+  "iara/x-nwin-02": "ce9010fbe5",
+  "iara/x-nwin-03": "eec3751b1f",
+  "iara/x-nwin-04": "05e2d8c3d6",
+  "iara/x-nwin-05": "214c2f2a6e",
+  "iara/x-nwin-06": "0ac1c4a52f",
+  "iara/x-nwin-07": "5bf70dc8fb",
+  "iara/x-nwin-08": "510e7f5eec",
+  "iara/x-fraca-01": "0ec50d1e96",
+  "iara/x-fraca-02": "79933a494c",
+  "iara/x-fraca-03": "bf2dd97b04",
+  "iara/x-fraca-04": "b376b94c19",
+  "iara/x-fraca-05": "4ddf425d44",
+  "iara/x-fraca-06": "2ccc4c8b8c",
+  "iara/x-fraca-07": "4ed403c369",
+  "iara/x-fraca-08": "231c18d098",
+  "ze/x-win-01": "320c4edf94",
+  "ze/x-win-02": "ff097ba3c8",
+  "ze/x-win-03": "67cf0f1e40",
+  "ze/x-win-04": "c30d85584c",
+  "ze/x-win-05": "f18be294d5",
+  "ze/x-win-06": "f939cdd8c7",
   "ze/x-win-07": "968b2f2f61",
-  "ze/x-win-08": "790d48744f",
-  "ze/x-win-09": "3affe2715e",
-  "ze/x-win-10": "9ce2983b10",
-  "ze/x-win-11": "c9d2c1c76a",
-  "ze/x-win-12": "e6e2feef4a",
-  "ze/x-win-13": "1b453ee8a5",
-  "ze/x-win-14": "43191a740e",
-  "ze/x-lose-01": "7d2082def6",
-  "ze/x-lose-02": "2f439e2d20",
-  "ze/x-lose-03": "ee9ffbd1c0",
-  "ze/x-lose-04": "a2e8b45958",
-  "ze/x-lose-05": "0765ac694c",
-  "ze/x-lose-06": "ed3cb05519",
-  "ze/x-lose-07": "6bfe1f78c6",
-  "ze/x-lose-08": "48dfc27277",
-  "ze/x-lose-09": "368f426358",
-  "ze/x-lose-10": "dfd5b2348b",
-  "ze/x-lose-11": "ee033babcd",
-  "ze/x-lose-12": "2bf646f9ff",
-  "ze/x-lose-13": "a3d16773e3",
-  "ze/x-lose-14": "64c0c88e37",
-  "ze/x-tie-01": "eecca0cead",
-  "ze/x-tie-02": "e525f536db",
-  "ze/x-tie-03": "1fb1430607",
-  "ze/x-tie-04": "134399b54a",
-  "ze/x-tie-05": "956af79252",
-  "ze/x-tie-06": "258cdf67c5",
-  "ze/x-tie-07": "025c549860",
-  "ze/x-tie-08": "2528f2befe",
-  "ze/x-tie-09": "9ee7c5cdb2",
+  "ze/x-win-08": "814c13d167",
+  "ze/x-win-09": "75ae5da165",
+  "ze/x-win-10": "4cd30afa2a",
+  "ze/x-win-11": "d3b6878fa3",
+  "ze/x-win-12": "93d6f1c3e2",
+  "ze/x-win-13": "decbfa10cf",
+  "ze/x-win-14": "8ae16d5533",
+  "ze/x-win-15": "325923d839",
+  "ze/x-win-16": "1f7b322a15",
+  "ze/x-lose-01": "3015f5e815",
+  "ze/x-lose-02": "e3fe693a59",
+  "ze/x-lose-03": "bf711e126f",
+  "ze/x-lose-04": "9911ad1b97",
+  "ze/x-lose-05": "fca71f2981",
+  "ze/x-lose-06": "db0373629d",
+  "ze/x-lose-07": "90a724dfea",
+  "ze/x-lose-08": "defd6ed23c",
+  "ze/x-lose-09": "dc842124bf",
+  "ze/x-lose-10": "33257843cd",
+  "ze/x-lose-11": "283caacbe2",
+  "ze/x-lose-12": "ee0bf1903b",
+  "ze/x-lose-13": "f699efa376",
+  "ze/x-lose-14": "d20bc3bdfa",
+  "ze/x-lose-15": "19ba1a644b",
+  "ze/x-tie-01": "9e0f1b35b1",
+  "ze/x-tie-02": "d22d9cd251",
+  "ze/x-tie-03": "2697585a42",
+  "ze/x-tie-04": "0a8f2f17b8",
+  "ze/x-tie-05": "34a49dfc3a",
+  "ze/x-tie-06": "0af40b754d",
+  "ze/x-tie-07": "c4f02f1dc5",
+  "ze/x-tie-08": "c7ae54f45a",
+  "ze/x-tie-09": "b23e53f93e",
   "ze/x-tie-10": "77270e6439",
-  "ze/x-last-01": "4ec79cebc0",
-  "ze/x-last-02": "812579f671",
-  "ze/x-last-03": "65e401e6f8",
-  "ze/x-last-04": "203cf48977",
-  "ze/x-last-05": "67132d1e6b",
-  "ze/x-last-06": "bc56db523e",
-  "ze/x-last-07": "143c3d369e",
-  "ze/x-last-08": "4ba0b245eb",
-  "ze/x-last-09": "d6f55990cb",
-  "ze/x-last-10": "e88cf30dca",
-  "ze/x-gwin-01": "fbd592bf72",
-  "ze/x-gwin-02": "12a4d1ba6e",
-  "ze/x-gwin-03": "59f221d291",
-  "ze/x-gwin-04": "38852de50d",
-  "ze/x-gwin-05": "3a776d6d83",
-  "ze/x-gwin-06": "cc554765f3",
-  "ze/x-gwin-07": "d30d7305de",
-  "ze/x-gwin-08": "b536d07dd9",
-  "ze/x-gwin-09": "419d0302dc",
+  "ze/x-last-01": "30a2792d8c",
+  "ze/x-last-02": "de14860513",
+  "ze/x-last-03": "8855fcb79b",
+  "ze/x-last-04": "dca578dcaf",
+  "ze/x-last-05": "2e679519ef",
+  "ze/x-last-06": "94a4ed428c",
+  "ze/x-last-07": "447912e777",
+  "ze/x-last-08": "99aa730535",
+  "ze/x-last-09": "784c9aa02d",
+  "ze/x-last-10": "b21f5d1a9e",
+  "ze/x-gwin-01": "7fd924e654",
+  "ze/x-gwin-02": "272eab5ac2",
+  "ze/x-gwin-03": "e1b52d65e7",
+  "ze/x-gwin-04": "bc2e5d3225",
+  "ze/x-gwin-05": "6f737ed116",
+  "ze/x-gwin-06": "c3f2a920eb",
+  "ze/x-gwin-07": "e2daa57058",
+  "ze/x-gwin-08": "ad9b2f80fe",
+  "ze/x-gwin-09": "2e70df097f",
   "ze/x-gwin-10": "3fd3c125ef",
-  "ze/x-glose-01": "a558f7946b",
-  "ze/x-glose-02": "d8fe8464e3",
-  "ze/x-glose-03": "74d2ba81b2",
-  "ze/x-glose-04": "1df9258db4",
-  "ze/x-glose-05": "39d29d5173",
-  "ze/x-glose-06": "848a66978e",
-  "ze/x-glose-07": "fe6076bb0d",
-  "ze/x-glose-08": "1b75131bf5",
-  "ze/x-glose-09": "d9da946c0f",
-  "ze/x-glose-10": "419e4c6b8e",
-  "luana/x-win-01": "2fe3542a18",
-  "luana/x-win-02": "1fe1dc5387",
-  "luana/x-win-03": "d4481f9235",
-  "luana/x-win-04": "b6a1995e56",
-  "luana/x-win-05": "77fd30198c",
-  "luana/x-win-06": "035becf626",
+  "ze/x-gwin-11": "bf4208041e",
+  "ze/x-glose-01": "fa487e43f8",
+  "ze/x-glose-02": "294502355f",
+  "ze/x-glose-03": "3434c18243",
+  "ze/x-glose-04": "3984a3c37a",
+  "ze/x-glose-05": "51e2fceb59",
+  "ze/x-glose-06": "52a5cbaeea",
+  "ze/x-glose-07": "d459d7b251",
+  "ze/x-glose-08": "4cf096cd08",
+  "ze/x-glose-09": "fcfa37547e",
+  "ze/x-glose-10": "e2e3ee088c",
+  "ze/x-nwin-01": "48688ec6a6",
+  "ze/x-nwin-02": "ce9010fbe5",
+  "ze/x-nwin-03": "eec3751b1f",
+  "ze/x-nwin-04": "05e2d8c3d6",
+  "ze/x-nwin-05": "214c2f2a6e",
+  "ze/x-nwin-06": "0ac1c4a52f",
+  "ze/x-nwin-07": "5bf70dc8fb",
+  "ze/x-nwin-08": "510e7f5eec",
+  "ze/x-fraca-01": "0ec50d1e96",
+  "ze/x-fraca-02": "79933a494c",
+  "ze/x-fraca-03": "bf2dd97b04",
+  "ze/x-fraca-04": "b376b94c19",
+  "ze/x-fraca-05": "4ddf425d44",
+  "ze/x-fraca-06": "2ccc4c8b8c",
+  "ze/x-fraca-07": "4ed403c369",
+  "ze/x-fraca-08": "231c18d098",
+  "luana/x-win-01": "550f5b8a2c",
+  "luana/x-win-02": "fc75622b36",
+  "luana/x-win-03": "a19aa15a8d",
+  "luana/x-win-04": "79d99149e1",
+  "luana/x-win-05": "cddef11f40",
+  "luana/x-win-06": "82f25dcefc",
   "luana/x-win-07": "3530ad649a",
-  "luana/x-win-08": "4f384ab76d",
-  "luana/x-win-09": "cecb876402",
-  "luana/x-win-10": "cf9f1c1a87",
-  "luana/x-win-11": "7b07f73f31",
-  "luana/x-win-12": "28468ad5f4",
-  "luana/x-win-13": "b0679801e6",
-  "luana/x-win-14": "48fdfbba91",
-  "luana/x-lose-01": "6a9e6031de",
-  "luana/x-lose-02": "71c365f004",
-  "luana/x-lose-03": "36a3670fd5",
-  "luana/x-lose-04": "783f02906a",
-  "luana/x-lose-05": "c1dd81c0bc",
-  "luana/x-lose-06": "0b91e59434",
-  "luana/x-lose-07": "c6cec9e503",
-  "luana/x-lose-08": "81e290bb02",
-  "luana/x-lose-09": "1f7f301389",
-  "luana/x-lose-10": "45810bd8bf",
-  "luana/x-lose-11": "87b23af486",
-  "luana/x-lose-12": "92ac5effb4",
-  "luana/x-lose-13": "e0c1d187ff",
-  "luana/x-lose-14": "d2645a5ed4",
-  "luana/x-tie-01": "5ffed0da3e",
-  "luana/x-tie-02": "9557e08819",
-  "luana/x-tie-03": "c41cb302de",
-  "luana/x-tie-04": "4cbef4de08",
-  "luana/x-tie-05": "2400d0a42d",
-  "luana/x-tie-06": "5f7edb3bd1",
-  "luana/x-tie-07": "6b69c68fc7",
-  "luana/x-tie-08": "16fc8250d6",
-  "luana/x-tie-09": "7cc6bf6092",
+  "luana/x-win-08": "985f7a6fab",
+  "luana/x-win-09": "0b0053622e",
+  "luana/x-win-10": "50a9a0393e",
+  "luana/x-win-11": "7a4aed5cba",
+  "luana/x-win-12": "5de26d6349",
+  "luana/x-win-13": "7418ce75f8",
+  "luana/x-win-14": "2d94d04304",
+  "luana/x-win-15": "af6f023d8d",
+  "luana/x-win-16": "d1cd1181bf",
+  "luana/x-lose-01": "cd1a9df35d",
+  "luana/x-lose-02": "0f64e1f980",
+  "luana/x-lose-03": "31af473e69",
+  "luana/x-lose-04": "d0db603fa2",
+  "luana/x-lose-05": "5570e9e632",
+  "luana/x-lose-06": "adfa33ff91",
+  "luana/x-lose-07": "61a55a3a90",
+  "luana/x-lose-08": "0397191b9b",
+  "luana/x-lose-09": "4628b8e6b1",
+  "luana/x-lose-10": "ac8c8c9b50",
+  "luana/x-lose-11": "bc094cab9b",
+  "luana/x-lose-12": "0499a95906",
+  "luana/x-lose-13": "716195ccbe",
+  "luana/x-lose-14": "2b3e14a733",
+  "luana/x-lose-15": "1572961903",
+  "luana/x-tie-01": "050a4850e8",
+  "luana/x-tie-02": "8792156221",
+  "luana/x-tie-03": "9c9331c33a",
+  "luana/x-tie-04": "052b571842",
+  "luana/x-tie-05": "8af3e42430",
+  "luana/x-tie-06": "99808001ea",
+  "luana/x-tie-07": "1793a4600b",
+  "luana/x-tie-08": "b1cba71774",
+  "luana/x-tie-09": "0a363fcfad",
   "luana/x-tie-10": "bbdd0d325e",
-  "luana/x-last-01": "d55ea7a0c6",
-  "luana/x-last-02": "d4a8fe26a4",
-  "luana/x-last-03": "4d875465e1",
-  "luana/x-last-04": "cb4905090a",
-  "luana/x-last-05": "e3b8e9a57c",
-  "luana/x-last-06": "9480c2b1f5",
-  "luana/x-last-07": "0abf27d251",
-  "luana/x-last-08": "f08a396a90",
-  "luana/x-last-09": "9abe685aa1",
-  "luana/x-last-10": "76a5a6dfa3",
-  "luana/x-gwin-01": "474f84bca9",
-  "luana/x-gwin-02": "3e73d62769",
-  "luana/x-gwin-03": "7ab4056abd",
-  "luana/x-gwin-04": "b7f7bd3e00",
-  "luana/x-gwin-05": "218928607a",
-  "luana/x-gwin-06": "552e4bcfa7",
-  "luana/x-gwin-07": "2880974607",
-  "luana/x-gwin-08": "98c1ea844a",
-  "luana/x-gwin-09": "12b70c058f",
+  "luana/x-last-01": "01b7a93ffa",
+  "luana/x-last-02": "29db421180",
+  "luana/x-last-03": "36dc866e2e",
+  "luana/x-last-04": "82f6613f49",
+  "luana/x-last-05": "fcaf4227b3",
+  "luana/x-last-06": "bc381eb98d",
+  "luana/x-last-07": "f1d1f1123d",
+  "luana/x-last-08": "2ad71f88e6",
+  "luana/x-last-09": "4b2a179f56",
+  "luana/x-last-10": "98e7aabea5",
+  "luana/x-gwin-01": "247dd3af3b",
+  "luana/x-gwin-02": "fc10b0411c",
+  "luana/x-gwin-03": "9d8a39a814",
+  "luana/x-gwin-04": "222c12b929",
+  "luana/x-gwin-05": "be2dcf6a3c",
+  "luana/x-gwin-06": "c5e5d5339a",
+  "luana/x-gwin-07": "b29e910cab",
+  "luana/x-gwin-08": "e0a4b80558",
+  "luana/x-gwin-09": "71b9dfbdc4",
   "luana/x-gwin-10": "5c3a5d74c2",
-  "luana/x-glose-01": "4687367c40",
-  "luana/x-glose-02": "f13e3da472",
-  "luana/x-glose-03": "b62d3f2d7b",
-  "luana/x-glose-04": "c5c7d24249",
-  "luana/x-glose-05": "a1d15f2f7f",
-  "luana/x-glose-06": "ef485df990",
-  "luana/x-glose-07": "4d425f22f1",
-  "luana/x-glose-08": "fd985ec43e",
-  "luana/x-glose-09": "7399603f69",
-  "luana/x-glose-10": "d70c03ca2a",
-  "rafa/x-win-01": "66d77cdafe",
-  "rafa/x-win-02": "f442999c01",
-  "rafa/x-win-03": "3f2224a2af",
-  "rafa/x-win-04": "5ae03b051b",
-  "rafa/x-win-05": "e63e37cd38",
-  "rafa/x-win-06": "c1dd1c70f0",
+  "luana/x-gwin-11": "5611bbed3d",
+  "luana/x-glose-01": "fc692ff167",
+  "luana/x-glose-02": "acd4ea571f",
+  "luana/x-glose-03": "d3ce38ebd8",
+  "luana/x-glose-04": "1078e294b5",
+  "luana/x-glose-05": "e52ea2ae43",
+  "luana/x-glose-06": "fcdcf0853a",
+  "luana/x-glose-07": "3891fb95c2",
+  "luana/x-glose-08": "17b7c01db9",
+  "luana/x-glose-09": "b98354cbcc",
+  "luana/x-glose-10": "7be669b967",
+  "luana/x-nwin-01": "48688ec6a6",
+  "luana/x-nwin-02": "ce9010fbe5",
+  "luana/x-nwin-03": "eec3751b1f",
+  "luana/x-nwin-04": "05e2d8c3d6",
+  "luana/x-nwin-05": "214c2f2a6e",
+  "luana/x-nwin-06": "0ac1c4a52f",
+  "luana/x-nwin-07": "5bf70dc8fb",
+  "luana/x-nwin-08": "510e7f5eec",
+  "luana/x-fraca-01": "0ec50d1e96",
+  "luana/x-fraca-02": "79933a494c",
+  "luana/x-fraca-03": "bf2dd97b04",
+  "luana/x-fraca-04": "b376b94c19",
+  "luana/x-fraca-05": "4ddf425d44",
+  "luana/x-fraca-06": "2ccc4c8b8c",
+  "luana/x-fraca-07": "4ed403c369",
+  "luana/x-fraca-08": "231c18d098",
+  "rafa/x-win-01": "161ba562c8",
+  "rafa/x-win-02": "96fae9d99b",
+  "rafa/x-win-03": "ceae052052",
+  "rafa/x-win-04": "1d2b9c312a",
+  "rafa/x-win-05": "5a9e565c86",
+  "rafa/x-win-06": "748d2f997d",
   "rafa/x-win-07": "3e8241a1f9",
-  "rafa/x-win-08": "bdafda33dc",
-  "rafa/x-win-09": "3e0b8cde29",
-  "rafa/x-win-10": "09fdd8c290",
-  "rafa/x-win-11": "4f8e80e33b",
-  "rafa/x-win-12": "4ae87bfc29",
-  "rafa/x-win-13": "b04e832d96",
-  "rafa/x-win-14": "01ecf6e231",
-  "rafa/x-lose-01": "a3a6c0d9c8",
-  "rafa/x-lose-02": "7593fbf166",
-  "rafa/x-lose-03": "18e9fd9c7c",
-  "rafa/x-lose-04": "140a47282f",
-  "rafa/x-lose-05": "4b45d7fe48",
-  "rafa/x-lose-06": "fc0a4b8001",
-  "rafa/x-lose-07": "a7b61f06f5",
-  "rafa/x-lose-08": "4ccf82ef2a",
-  "rafa/x-lose-09": "11244d2504",
-  "rafa/x-lose-10": "4e19a912e9",
-  "rafa/x-lose-11": "7f7d100ca3",
-  "rafa/x-lose-12": "0297238c29",
-  "rafa/x-lose-13": "073bf335e5",
-  "rafa/x-lose-14": "ce576bb358",
-  "rafa/x-tie-01": "adb3b75c41",
-  "rafa/x-tie-02": "20ae3de4df",
-  "rafa/x-tie-03": "5be9bc3705",
-  "rafa/x-tie-04": "47918b4d04",
-  "rafa/x-tie-05": "0c82e43508",
-  "rafa/x-tie-06": "5dc8ee394b",
-  "rafa/x-tie-07": "14f8bfc279",
-  "rafa/x-tie-08": "51ddf0bd3b",
-  "rafa/x-tie-09": "9c8108aa5b",
+  "rafa/x-win-08": "1bdcbe6d97",
+  "rafa/x-win-09": "595de8d9f2",
+  "rafa/x-win-10": "9476dfecc5",
+  "rafa/x-win-11": "b1bb8d6abb",
+  "rafa/x-win-12": "66f94b66ec",
+  "rafa/x-win-13": "e30883f6fd",
+  "rafa/x-win-14": "ab6b63722e",
+  "rafa/x-win-15": "8a7a4a05ba",
+  "rafa/x-win-16": "76f8076a53",
+  "rafa/x-lose-01": "551e3c1c26",
+  "rafa/x-lose-02": "fc06d6d0e6",
+  "rafa/x-lose-03": "1db148d61a",
+  "rafa/x-lose-04": "b6312f55f8",
+  "rafa/x-lose-05": "c260927a7d",
+  "rafa/x-lose-06": "7a6b972478",
+  "rafa/x-lose-07": "b4f5652df5",
+  "rafa/x-lose-08": "4760efb673",
+  "rafa/x-lose-09": "707db2d423",
+  "rafa/x-lose-10": "aa50cbe633",
+  "rafa/x-lose-11": "082e761f2f",
+  "rafa/x-lose-12": "35dbe75af1",
+  "rafa/x-lose-13": "beef7e832f",
+  "rafa/x-lose-14": "e0e61feada",
+  "rafa/x-lose-15": "29e47eb76c",
+  "rafa/x-tie-01": "2cb92d34b4",
+  "rafa/x-tie-02": "9567a0c269",
+  "rafa/x-tie-03": "7904a12869",
+  "rafa/x-tie-04": "b0cad3028e",
+  "rafa/x-tie-05": "b0883c5b54",
+  "rafa/x-tie-06": "8f684feb05",
+  "rafa/x-tie-07": "09a657c828",
+  "rafa/x-tie-08": "1d540c9385",
+  "rafa/x-tie-09": "41a77cb67b",
   "rafa/x-tie-10": "d11141e3e3",
-  "rafa/x-last-01": "8eed866289",
-  "rafa/x-last-02": "99483b0443",
-  "rafa/x-last-03": "fea86c2d0b",
-  "rafa/x-last-04": "bea3bd1c23",
-  "rafa/x-last-05": "f38d3fb9aa",
-  "rafa/x-last-06": "ce8227dfac",
-  "rafa/x-last-07": "5199abf7db",
-  "rafa/x-last-08": "99dad82e58",
-  "rafa/x-last-09": "1f2db3ea88",
-  "rafa/x-last-10": "db38aa9b0a",
-  "rafa/x-gwin-01": "5a250d7e32",
-  "rafa/x-gwin-02": "c6d33c57a7",
-  "rafa/x-gwin-03": "6c532c8fcb",
-  "rafa/x-gwin-04": "399315697b",
-  "rafa/x-gwin-05": "7a135e13fe",
-  "rafa/x-gwin-06": "60de73a487",
-  "rafa/x-gwin-07": "f202633bf1",
-  "rafa/x-gwin-08": "1b5e9c2e94",
-  "rafa/x-gwin-09": "e5fc36bd24",
+  "rafa/x-last-01": "4876d886b1",
+  "rafa/x-last-02": "21a006ac7e",
+  "rafa/x-last-03": "3d4e11da5d",
+  "rafa/x-last-04": "71d563b8bb",
+  "rafa/x-last-05": "ead8cf4021",
+  "rafa/x-last-06": "90edebbe5d",
+  "rafa/x-last-07": "4217e130e9",
+  "rafa/x-last-08": "d62437efad",
+  "rafa/x-last-09": "e5cc1ab982",
+  "rafa/x-last-10": "510f2fbedf",
+  "rafa/x-gwin-01": "dcfc6c1764",
+  "rafa/x-gwin-02": "edf76b755c",
+  "rafa/x-gwin-03": "ecb98ef384",
+  "rafa/x-gwin-04": "66cd45c971",
+  "rafa/x-gwin-05": "be02b3a0e9",
+  "rafa/x-gwin-06": "8f66272ca7",
+  "rafa/x-gwin-07": "342280c26a",
+  "rafa/x-gwin-08": "f774be7ec0",
+  "rafa/x-gwin-09": "d34ab9f747",
   "rafa/x-gwin-10": "98eee3f42e",
-  "rafa/x-glose-01": "b8c5b4928b",
-  "rafa/x-glose-02": "de7a5a0d01",
-  "rafa/x-glose-03": "06e36c3122",
-  "rafa/x-glose-04": "59ee6a40bb",
-  "rafa/x-glose-05": "7053186043",
-  "rafa/x-glose-06": "9cc72fe9c3",
-  "rafa/x-glose-07": "efd0502870",
-  "rafa/x-glose-08": "5fe631a2d9",
-  "rafa/x-glose-09": "eb644dc5f3",
-  "rafa/x-glose-10": "a7d234090c"
+  "rafa/x-gwin-11": "41f61bdccd",
+  "rafa/x-glose-01": "67c03f5e2e",
+  "rafa/x-glose-02": "4ffc81398d",
+  "rafa/x-glose-03": "855f078de2",
+  "rafa/x-glose-04": "496e9ed6d3",
+  "rafa/x-glose-05": "0668c5bf71",
+  "rafa/x-glose-06": "34d94d9074",
+  "rafa/x-glose-07": "c0bbbb25b5",
+  "rafa/x-glose-08": "91b30174ee",
+  "rafa/x-glose-09": "3325bb15ff",
+  "rafa/x-glose-10": "4a4da0f6ef",
+  "rafa/x-nwin-01": "48688ec6a6",
+  "rafa/x-nwin-02": "ce9010fbe5",
+  "rafa/x-nwin-03": "eec3751b1f",
+  "rafa/x-nwin-04": "05e2d8c3d6",
+  "rafa/x-nwin-05": "214c2f2a6e",
+  "rafa/x-nwin-06": "0ac1c4a52f",
+  "rafa/x-nwin-07": "5bf70dc8fb",
+  "rafa/x-nwin-08": "510e7f5eec",
+  "rafa/x-fraca-01": "0ec50d1e96",
+  "rafa/x-fraca-02": "79933a494c",
+  "rafa/x-fraca-03": "bf2dd97b04",
+  "rafa/x-fraca-04": "b376b94c19",
+  "rafa/x-fraca-05": "4ddf425d44",
+  "rafa/x-fraca-06": "2ccc4c8b8c",
+  "rafa/x-fraca-07": "4ed403c369",
+  "rafa/x-fraca-08": "231c18d098"
  },
  "spr": {
   "francisca": {
@@ -903,275 +1127,355 @@
    "m": {
     "win-01": [
      0.0,
-     2.712
+     2.832
     ],
     "win-02": [
-     2.962,
-     3.264
+     3.082,
+     3.456
     ],
     "win-03": [
-     6.476,
+     6.788,
      3.0
     ],
     "win-04": [
-     9.726,
-     2.352
+     10.038,
+     2.376
     ],
     "win-05": [
-     12.328,
-     2.424
+     12.664,
+     2.448
     ],
     "win-06": [
-     15.002,
-     2.688
+     15.362,
+     2.712
     ],
     "win-07": [
-     17.94,
+     18.324,
      2.304
     ],
     "win-08": [
-     20.494,
-     2.592
-    ],
-    "win-09": [
-     23.336,
-     3.48
-    ],
-    "win-10": [
-     27.066,
-     2.304
-    ],
-    "win-11": [
-     29.62,
-     2.016
-    ],
-    "win-12": [
-     31.886,
-     3.24
-    ],
-    "win-13": [
-     35.376,
-     3.048
-    ],
-    "win-14": [
-     38.674,
-     3.216
-    ],
-    "lose-01": [
-     42.14,
+     20.878,
      2.664
     ],
-    "lose-02": [
-     45.054,
-     2.52
+    "win-09": [
+     23.792,
+     3.552
     ],
-    "lose-03": [
-     47.824,
-     2.376
-    ],
-    "lose-04": [
-     50.45,
-     2.952
-    ],
-    "lose-05": [
-     53.652,
-     2.016
-    ],
-    "lose-06": [
-     55.918,
+    "win-10": [
+     27.594,
      2.352
     ],
+    "win-11": [
+     30.196,
+     2.088
+    ],
+    "win-12": [
+     32.534,
+     3.36
+    ],
+    "win-13": [
+     36.144,
+     3.12
+    ],
+    "win-14": [
+     39.514,
+     3.264
+    ],
+    "win-15": [
+     43.028,
+     2.832
+    ],
+    "win-16": [
+     46.11,
+     2.832
+    ],
+    "lose-01": [
+     49.192,
+     2.736
+    ],
+    "lose-02": [
+     52.178,
+     2.76
+    ],
+    "lose-03": [
+     55.188,
+     2.424
+    ],
+    "lose-04": [
+     57.862,
+     3.0
+    ],
+    "lose-05": [
+     61.112,
+     2.088
+    ],
+    "lose-06": [
+     63.45,
+     2.424
+    ],
     "lose-07": [
-     58.52,
+     66.124,
      2.304
     ],
     "lose-08": [
-     61.074,
-     2.688
-    ],
-    "lose-09": [
-     64.012,
-     2.568
-    ],
-    "lose-10": [
-     66.83,
-     2.472
-    ],
-    "lose-11": [
-     69.552,
-     3.192
-    ],
-    "lose-12": [
-     72.994,
-     3.048
-    ],
-    "lose-13": [
-     76.292,
-     2.928
-    ],
-    "lose-14": [
-     79.47,
+     68.678,
      2.904
     ],
+    "lose-09": [
+     71.832,
+     2.64
+    ],
+    "lose-10": [
+     74.722,
+     2.664
+    ],
+    "lose-11": [
+     77.636,
+     3.36
+    ],
+    "lose-12": [
+     81.246,
+     3.144
+    ],
+    "lose-13": [
+     84.64,
+     3.048
+    ],
+    "lose-14": [
+     87.938,
+     3.048
+    ],
+    "lose-15": [
+     91.236,
+     2.76
+    ],
     "tie-01": [
-     82.624,
-     3.552
+     94.246,
+     3.696
     ],
     "tie-02": [
-     86.426,
-     2.208
+     98.192,
+     2.328
     ],
     "tie-03": [
-     88.884,
+     100.77,
      2.712
     ],
     "tie-04": [
-     91.846,
-     2.256
+     103.732,
+     2.304
     ],
     "tie-05": [
-     94.352,
+     106.286,
      3.12
     ],
     "tie-06": [
-     97.722,
-     2.64
+     109.656,
+     2.712
     ],
     "tie-07": [
-     100.612,
-     2.856
+     112.618,
+     2.928
     ],
     "tie-08": [
-     103.718,
-     2.616
+     115.796,
+     2.64
     ],
     "tie-09": [
-     106.584,
-     2.88
+     118.686,
+     2.832
     ],
     "tie-10": [
-     109.714,
+     121.768,
      2.328
     ],
     "last-01": [
-     112.292,
+     124.346,
      3.408
     ],
     "last-02": [
-     115.95,
-     2.88
+     128.004,
+     3.0
     ],
     "last-03": [
-     119.08,
+     131.254,
      3.408
     ],
     "last-04": [
-     122.738,
-     2.568
+     134.912,
+     2.64
     ],
     "last-05": [
-     125.556,
-     4.848
+     137.802,
+     4.944
     ],
     "last-06": [
-     130.654,
-     3.192
+     142.996,
+     3.264
     ],
     "last-07": [
-     134.096,
-     2.976
+     146.51,
+     3.072
     ],
     "last-08": [
-     137.322,
+     149.832,
      2.832
     ],
     "last-09": [
-     140.404,
-     2.184
+     152.914,
+     2.304
     ],
     "last-10": [
-     142.838,
-     3.504
+     155.468,
+     3.744
     ],
     "gwin-01": [
-     146.592,
-     2.688
+     159.462,
+     2.76
     ],
     "gwin-02": [
-     149.53,
-     3.144
+     162.472,
+     3.24
     ],
     "gwin-03": [
-     152.924,
-     2.136
+     165.962,
+     2.4
     ],
     "gwin-04": [
-     155.31,
+     168.612,
      2.568
     ],
     "gwin-05": [
-     158.128,
+     171.43,
      2.952
     ],
     "gwin-06": [
-     161.33,
-     2.472
+     174.632,
+     2.496
     ],
     "gwin-07": [
-     164.052,
-     3.312
+     177.378,
+     3.384
     ],
     "gwin-08": [
-     167.614,
-     3.0
+     181.012,
+     3.096
     ],
     "gwin-09": [
-     170.864,
-     2.328
+     184.358,
+     2.376
     ],
     "gwin-10": [
-     173.442,
+     186.984,
      2.856
     ],
+    "gwin-11": [
+     190.09,
+     3.84
+    ],
     "glose-01": [
-     176.548,
-     2.304
+     194.18,
+     2.424
     ],
     "glose-02": [
-     179.102,
-     2.52
+     196.854,
+     2.664
     ],
     "glose-03": [
-     181.872,
+     199.768,
      2.424
     ],
     "glose-04": [
-     184.546,
-     2.424
+     202.442,
+     2.448
     ],
     "glose-05": [
-     187.22,
-     2.712
+     205.14,
+     2.784
     ],
     "glose-06": [
-     190.182,
-     2.904
+     208.174,
+     3.024
     ],
     "glose-07": [
-     193.336,
-     2.16
+     211.448,
+     2.256
     ],
     "glose-08": [
-     195.746,
-     2.832
+     213.954,
+     3.024
     ],
     "glose-09": [
-     198.828,
-     2.76
+     217.228,
+     2.832
     ],
     "glose-10": [
-     201.838,
+     220.31,
      3.0
+    ],
+    "nwin-01": [
+     223.56,
+     1.992
+    ],
+    "nwin-02": [
+     225.802,
+     2.256
+    ],
+    "nwin-03": [
+     228.308,
+     2.424
+    ],
+    "nwin-04": [
+     230.982,
+     2.136
+    ],
+    "nwin-05": [
+     233.368,
+     2.376
+    ],
+    "nwin-06": [
+     235.994,
+     2.208
+    ],
+    "nwin-07": [
+     238.452,
+     2.184
+    ],
+    "nwin-08": [
+     240.886,
+     2.856
+    ],
+    "fraca-01": [
+     243.992,
+     2.52
+    ],
+    "fraca-02": [
+     246.762,
+     2.472
+    ],
+    "fraca-03": [
+     249.484,
+     2.376
+    ],
+    "fraca-04": [
+     252.11,
+     2.208
+    ],
+    "fraca-05": [
+     254.568,
+     2.184
+    ],
+    "fraca-06": [
+     257.002,
+     2.688
+    ],
+    "fraca-07": [
+     259.94,
+     2.28
+    ],
+    "fraca-08": [
+     262.47,
+     2.88
     ]
    }
   },
@@ -1180,275 +1484,355 @@
    "m": {
     "win-01": [
      0.0,
-     3.821
+     4.013
     ],
     "win-02": [
-     4.071,
-     4.47
+     4.263,
+     4.589
     ],
     "win-03": [
-     8.791,
+     9.102,
      3.245
     ],
     "win-04": [
-     12.286,
-     2.477
+     12.597,
+     2.574
     ],
     "win-05": [
-     15.013,
+     15.421,
      2.766
     ],
     "win-06": [
-     18.029,
+     18.438,
      3.126
     ],
     "win-07": [
-     21.405,
+     21.814,
      2.477
     ],
     "win-08": [
-     24.133,
-     2.958
+     24.541,
+     3.102
     ],
     "win-09": [
-     27.341,
-     4.757
+     27.892,
+     4.854
     ],
     "win-10": [
-     32.348,
+     32.996,
      2.742
     ],
     "win-11": [
-     35.34,
-     2.285
+     35.988,
+     2.453
     ],
     "win-12": [
-     37.875,
-     3.726
+     38.691,
+     3.775
     ],
     "win-13": [
-     41.851,
-     3.583
+     42.716,
+     3.751
     ],
     "win-14": [
-     45.684,
-     4.421
+     46.717,
+     4.543
+    ],
+    "win-15": [
+     51.51,
+     3.845
+    ],
+    "win-16": [
+     55.605,
+     3.534
     ],
     "lose-01": [
-     50.355,
-     2.983
+     59.389,
+     3.175
     ],
     "lose-02": [
-     53.588,
-     2.885
+     62.814,
+     3.126
     ],
     "lose-03": [
-     56.723,
+     66.19,
      2.574
     ],
     "lose-04": [
-     59.547,
+     69.014,
      3.221
     ],
     "lose-05": [
-     63.018,
-     2.117
+     72.485,
+     2.093
     ],
     "lose-06": [
-     65.386,
-     2.742
+     74.828,
+     2.837
     ],
     "lose-07": [
-     68.378,
+     77.915,
      2.815
     ],
     "lose-08": [
-     71.442,
-     3.126
+     80.98,
+     3.342
     ],
     "lose-09": [
-     74.818,
-     2.934
+     84.572,
+     2.91
     ],
     "lose-10": [
-     78.002,
-     2.766
+     87.732,
+     3.007
     ],
     "lose-11": [
-     81.019,
-     3.894
+     90.988,
+     4.062
     ],
     "lose-12": [
-     85.163,
-     4.037
+     95.3,
+     4.11
     ],
     "lose-13": [
-     89.45,
-     3.245
+     99.66,
+     3.437
     ],
     "lose-14": [
-     92.945,
-     3.199
+     103.347,
+     3.318
+    ],
+    "lose-15": [
+     106.915,
+     3.629
     ],
     "tie-01": [
-     96.394,
-     4.854
+     110.795,
+     4.997
     ],
     "tie-02": [
-     101.498,
-     2.477
+     116.042,
+     2.645
     ],
     "tie-03": [
-     104.225,
-     3.199
+     118.937,
+     3.175
     ],
     "tie-04": [
-     107.674,
-     2.599
+     122.361,
+     2.645
     ],
     "tie-05": [
-     110.522,
+     125.256,
      4.11
     ],
     "tie-06": [
-     114.883,
-     2.885
+     129.616,
+     3.007
     ],
     "tie-07": [
-     118.018,
-     3.199
+     132.873,
+     3.318
     ],
     "tie-08": [
-     121.467,
-     2.983
+     136.441,
+     3.053
     ],
     "tie-09": [
-     124.7,
-     3.029
+     139.744,
+     3.077
     ],
     "tie-10": [
-     127.978,
+     143.072,
      2.718
     ],
     "last-01": [
-     130.946,
-     4.735
+     146.039,
+     4.878
     ],
     "last-02": [
-     135.931,
-     3.175
+     151.168,
+     3.342
     ],
     "last-03": [
-     139.356,
+     154.76,
      4.613
     ],
     "last-04": [
-     144.219,
-     2.742
+     159.623,
+     2.791
     ],
     "last-05": [
-     147.211,
-     5.07
+     162.664,
+     5.165
     ],
     "last-06": [
-     152.531,
-     4.421
+     168.079,
+     4.638
     ],
     "last-07": [
-     157.203,
-     3.918
+     172.967,
+     4.086
     ],
     "last-08": [
-     161.371,
-     3.102
+     177.303,
+     3.175
     ],
     "last-09": [
-     164.723,
-     2.983
+     180.727,
+     3.15
     ],
     "last-10": [
-     167.955,
-     4.589
+     184.128,
+     4.757
     ],
     "gwin-01": [
-     172.794,
-     3.678
+     189.134,
+     3.87
     ],
     "gwin-02": [
-     176.722,
-     4.181
+     193.254,
+     4.327
     ],
     "gwin-03": [
-     181.153,
-     2.382
+     197.831,
+     2.669
     ],
     "gwin-04": [
-     183.785,
+     200.75,
      2.861
     ],
     "gwin-05": [
-     186.896,
+     203.861,
      3.989
     ],
     "gwin-06": [
-     191.135,
-     2.791
+     208.1,
+     2.815
     ],
     "gwin-07": [
-     194.175,
-     3.918
+     211.165,
+     3.943
     ],
     "gwin-08": [
-     198.344,
-     3.989
+     215.357,
+     4.135
     ],
     "gwin-09": [
-     202.582,
-     2.693
+     219.742,
+     2.742
     ],
     "gwin-10": [
-     205.526,
+     222.734,
      3.077
     ],
+    "gwin-11": [
+     226.061,
+     5.717
+    ],
     "glose-01": [
-     208.853,
-     2.693
+     232.028,
+     2.742
     ],
     "glose-02": [
-     211.797,
-     2.885
-    ],
-    "glose-03": [
-     214.932,
-     2.718
-    ],
-    "glose-04": [
-     217.9,
-     2.885
-    ],
-    "glose-05": [
-     221.035,
+     235.02,
      2.983
     ],
-    "glose-06": [
-     224.268,
-     3.726
+    "glose-03": [
+     238.252,
+     2.742
     ],
-    "glose-07": [
-     228.244,
-     2.285
+    "glose-04": [
+     241.244,
+     2.861
     ],
-    "glose-08": [
-     230.779,
-     3.437
-    ],
-    "glose-09": [
-     234.466,
+    "glose-05": [
+     244.355,
      3.053
     ],
+    "glose-06": [
+     247.659,
+     3.797
+    ],
+    "glose-07": [
+     251.705,
+     2.407
+    ],
+    "glose-08": [
+     254.362,
+     3.559
+    ],
+    "glose-09": [
+     258.17,
+     3.221
+    ],
     "glose-10": [
-     237.769,
+     261.641,
      3.653
+    ],
+    "nwin-01": [
+     265.545,
+     2.645
+    ],
+    "nwin-02": [
+     268.439,
+     2.431
+    ],
+    "nwin-03": [
+     271.12,
+     2.574
+    ],
+    "nwin-04": [
+     273.945,
+     2.55
+    ],
+    "nwin-05": [
+     276.745,
+     2.623
+    ],
+    "nwin-06": [
+     279.617,
+     2.623
+    ],
+    "nwin-07": [
+     282.49,
+     2.334
+    ],
+    "nwin-08": [
+     285.074,
+     3.391
+    ],
+    "fraca-01": [
+     288.715,
+     2.718
+    ],
+    "fraca-02": [
+     291.682,
+     2.645
+    ],
+    "fraca-03": [
+     294.577,
+     2.669
+    ],
+    "fraca-04": [
+     297.496,
+     2.382
+    ],
+    "fraca-05": [
+     300.129,
+     2.645
+    ],
+    "fraca-06": [
+     303.023,
+     2.815
+    ],
+    "fraca-07": [
+     306.088,
+     2.501
+    ],
+    "fraca-08": [
+     308.84,
+     3.318
     ]
    }
   },
@@ -1457,275 +1841,355 @@
    "m": {
     "win-01": [
      0.0,
-     1.951
+     2.026
     ],
     "win-02": [
-     2.201,
-     2.101
+     2.276,
+     2.502
     ],
     "win-03": [
-     4.553,
-     2.426
+     5.027,
+     2.502
     ],
     "win-04": [
-     7.229,
-     1.652
+     7.779,
+     1.701
     ],
     "win-05": [
-     9.13,
-     1.927
+     9.73,
+     1.902
     ],
     "win-06": [
-     11.307,
+     11.882,
      2.151
     ],
     "win-07": [
-     13.708,
+     14.283,
      1.876
     ],
     "win-08": [
-     15.834,
-     2.101
+     16.409,
+     2.077
     ],
     "win-09": [
-     18.185,
-     2.378
+     18.736,
+     2.777
     ],
     "win-10": [
-     20.813,
-     1.701
-    ],
-    "win-11": [
-     22.764,
-     1.452
-    ],
-    "win-12": [
-     24.466,
-     2.378
-    ],
-    "win-13": [
-     27.094,
-     2.352
-    ],
-    "win-14": [
-     29.696,
-     2.126
-    ],
-    "lose-01": [
-     32.072,
-     2.176
-    ],
-    "lose-02": [
-     34.498,
-     1.927
-    ],
-    "lose-03": [
-     36.675,
+     21.762,
      1.802
     ],
-    "lose-04": [
-     38.727,
+    "win-11": [
+     23.814,
+     1.627
+    ],
+    "win-12": [
+     25.691,
+     2.426
+    ],
+    "win-13": [
+     28.367,
      2.402
     ],
-    "lose-05": [
-     41.379,
-     1.502
-    ],
-    "lose-06": [
-     43.13,
-     1.652
-    ],
-    "lose-07": [
-     45.032,
-     1.902
-    ],
-    "lose-08": [
-     47.184,
-     2.176
-    ],
-    "lose-09": [
-     49.609,
-     2.026
-    ],
-    "lose-10": [
-     51.885,
-     1.902
-    ],
-    "lose-11": [
-     54.037,
+    "win-14": [
+     31.019,
      2.251
     ],
-    "lose-12": [
-     56.538,
-     2.026
+    "win-15": [
+     33.521,
+     2.077
     ],
-    "lose-13": [
-     58.814,
-     2.126
+    "win-16": [
+     35.847,
+     2.176
     ],
-    "lose-14": [
-     61.19,
+    "lose-01": [
+     38.273,
      2.327
     ],
+    "lose-02": [
+     40.85,
+     2.052
+    ],
+    "lose-03": [
+     43.152,
+     1.851
+    ],
+    "lose-04": [
+     45.253,
+     2.451
+    ],
+    "lose-05": [
+     47.954,
+     1.627
+    ],
+    "lose-06": [
+     49.83,
+     1.802
+    ],
+    "lose-07": [
+     51.882,
+     2.126
+    ],
+    "lose-08": [
+     54.259,
+     2.327
+    ],
+    "lose-09": [
+     56.836,
+     2.202
+    ],
+    "lose-10": [
+     59.287,
+     2.001
+    ],
+    "lose-11": [
+     61.538,
+     2.352
+    ],
+    "lose-12": [
+     64.14,
+     2.402
+    ],
+    "lose-13": [
+     66.792,
+     2.227
+    ],
+    "lose-14": [
+     69.269,
+     2.327
+    ],
+    "lose-15": [
+     71.846,
+     2.227
+    ],
     "tie-01": [
-     63.767,
-     2.502
+     74.322,
+     2.652
     ],
     "tie-02": [
-     66.519,
-     1.576
+     77.224,
+     1.676
     ],
     "tie-03": [
-     68.345,
+     79.15,
      2.151
     ],
     "tie-04": [
-     70.746,
-     1.652
+     81.551,
+     1.802
     ],
     "tie-05": [
-     72.647,
-     2.052
+     83.603,
+     2.402
     ],
     "tie-06": [
-     74.949,
-     2.052
+     86.255,
+     2.101
     ],
     "tie-07": [
-     77.251,
-     2.202
+     88.607,
+     2.301
     ],
     "tie-08": [
-     79.703,
-     2.026
+     91.157,
+     2.227
     ],
     "tie-09": [
-     81.979,
-     2.176
+     93.634,
+     2.151
     ],
     "tie-10": [
-     84.404,
+     96.035,
      1.652
     ],
     "last-01": [
-     86.306,
-     2.551
+     97.936,
+     2.601
     ],
     "last-02": [
-     89.107,
-     2.202
-    ],
-    "last-03": [
-     91.559,
-     2.276
-    ],
-    "last-04": [
-     94.085,
-     1.951
-    ],
-    "last-05": [
-     96.287,
-     4.026
-    ],
-    "last-06": [
-     100.563,
+     100.787,
      2.227
     ],
-    "last-07": [
-     103.039,
-     2.126
+    "last-03": [
+     103.264,
+     2.451
     ],
-    "last-08": [
-     105.415,
-     2.176
-    ],
-    "last-09": [
-     107.841,
-     1.701
-    ],
-    "last-10": [
-     109.792,
-     2.502
-    ],
-    "gwin-01": [
-     112.544,
-     1.602
-    ],
-    "gwin-02": [
-     114.396,
-     2.126
-    ],
-    "gwin-03": [
-     116.772,
-     1.652
-    ],
-    "gwin-04": [
-     118.674,
+    "last-04": [
+     105.965,
      1.976
     ],
-    "gwin-05": [
-     120.9,
-     1.826
+    "last-05": [
+     108.191,
+     4.077
     ],
-    "gwin-06": [
-     122.976,
-     1.902
+    "last-06": [
+     112.518,
+     2.601
     ],
-    "gwin-07": [
-     125.128,
-     2.701
+    "last-07": [
+     115.369,
+     2.227
     ],
-    "gwin-08": [
-     128.079,
-     2.077
-    ],
-    "gwin-09": [
-     130.406,
-     1.951
-    ],
-    "gwin-10": [
-     132.607,
-     2.052
-    ],
-    "glose-01": [
-     134.909,
-     1.778
-    ],
-    "glose-02": [
-     136.937,
-     2.077
-    ],
-    "glose-03": [
-     139.264,
-     1.951
-    ],
-    "glose-04": [
-     141.465,
-     1.927
-    ],
-    "glose-05": [
-     143.642,
-     2.176
-    ],
-    "glose-06": [
-     146.068,
-     1.927
-    ],
-    "glose-07": [
-     148.244,
-     1.627
-    ],
-    "glose-08": [
-     150.121,
+    "last-08": [
+     117.845,
      2.251
     ],
-    "glose-09": [
-     152.622,
+    "last-09": [
+     120.347,
+     1.851
+    ],
+    "last-10": [
+     122.448,
+     2.627
+    ],
+    "gwin-01": [
+     125.325,
+     1.676
+    ],
+    "gwin-02": [
+     127.251,
      2.276
     ],
-    "glose-10": [
-     155.149,
+    "gwin-03": [
+     129.777,
+     1.826
+    ],
+    "gwin-04": [
+     131.853,
+     1.951
+    ],
+    "gwin-05": [
+     134.055,
+     2.151
+    ],
+    "gwin-06": [
+     136.456,
+     1.927
+    ],
+    "gwin-07": [
+     138.632,
+     2.777
+    ],
+    "gwin-08": [
+     141.659,
+     2.176
+    ],
+    "gwin-09": [
+     144.085,
+     2.001
+    ],
+    "gwin-10": [
+     146.336,
+     2.052
+    ],
+    "gwin-11": [
+     148.638,
      2.402
+    ],
+    "glose-01": [
+     151.29,
+     2.001
+    ],
+    "glose-02": [
+     153.541,
+     2.176
+    ],
+    "glose-03": [
+     155.966,
+     1.927
+    ],
+    "glose-04": [
+     158.143,
+     1.876
+    ],
+    "glose-05": [
+     160.269,
+     2.251
+    ],
+    "glose-06": [
+     162.77,
+     2.276
+    ],
+    "glose-07": [
+     165.296,
+     1.701
+    ],
+    "glose-08": [
+     167.247,
+     2.426
+    ],
+    "glose-09": [
+     169.923,
+     2.451
+    ],
+    "glose-10": [
+     172.624,
+     2.751
+    ],
+    "nwin-01": [
+     175.625,
+     1.576
+    ],
+    "nwin-02": [
+     177.451,
+     1.951
+    ],
+    "nwin-03": [
+     179.652,
+     1.851
+    ],
+    "nwin-04": [
+     181.753,
+     1.576
+    ],
+    "nwin-05": [
+     183.579,
+     1.726
+    ],
+    "nwin-06": [
+     185.555,
+     1.701
+    ],
+    "nwin-07": [
+     187.506,
+     1.502
+    ],
+    "nwin-08": [
+     189.257,
+     2.301
+    ],
+    "fraca-01": [
+     191.808,
+     2.026
+    ],
+    "fraca-02": [
+     194.084,
+     2.052
+    ],
+    "fraca-03": [
+     196.386,
+     1.778
+    ],
+    "fraca-04": [
+     198.414,
+     1.851
+    ],
+    "fraca-05": [
+     200.515,
+     1.676
+    ],
+    "fraca-06": [
+     202.441,
+     2.276
+    ],
+    "fraca-07": [
+     204.967,
+     1.826
+    ],
+    "fraca-08": [
+     207.044,
+     2.301
     ]
    }
   },
@@ -1734,275 +2198,355 @@
    "m": {
     "win-01": [
      0.0,
-     2.973
+     3.144
     ],
     "win-02": [
-     3.223,
-     3.581
+     3.394,
+     3.59
     ],
     "win-03": [
-     7.054,
-     2.344
+     7.234,
+     2.438
     ],
     "win-04": [
-     9.648,
-     2.19
+     9.921,
+     2.283
     ],
     "win-05": [
-     12.089,
-     2.408
+     12.455,
+     2.474
     ],
     "win-06": [
-     14.746,
-     2.618
+     15.178,
+     2.69
     ],
     "win-07": [
-     17.614,
+     18.118,
      2.21
     ],
     "win-08": [
-     20.074,
-     2.471
-    ],
-    "win-09": [
-     22.795,
-     3.89
-    ],
-    "win-10": [
-     26.935,
-     2.234
-    ],
-    "win-11": [
-     29.419,
-     1.718
-    ],
-    "win-12": [
-     31.388,
-     3.346
-    ],
-    "win-13": [
-     34.983,
-     3.364
-    ],
-    "win-14": [
-     38.597,
-     3.314
-    ],
-    "lose-01": [
-     42.161,
-     2.589
-    ],
-    "lose-02": [
-     45.0,
-     2.403
-    ],
-    "lose-03": [
-     47.653,
-     2.127
-    ],
-    "lose-04": [
-     50.031,
-     2.968
-    ],
-    "lose-05": [
-     53.248,
-     1.839
-    ],
-    "lose-06": [
-     55.337,
-     2.152
-    ],
-    "lose-07": [
-     57.739,
-     2.271
-    ],
-    "lose-08": [
-     60.26,
-     2.427
-    ],
-    "lose-09": [
-     62.937,
-     2.41
-    ],
-    "lose-10": [
-     65.597,
-     2.346
-    ],
-    "lose-11": [
-     68.193,
-     2.969
-    ],
-    "lose-12": [
-     71.412,
-     3.27
-    ],
-    "lose-13": [
-     74.932,
-     2.765
-    ],
-    "lose-14": [
-     77.947,
-     2.845
-    ],
-    "tie-01": [
-     81.042,
-     3.842
-    ],
-    "tie-02": [
-     85.134,
-     2.236
-    ],
-    "tie-03": [
-     87.62,
-     2.716
-    ],
-    "tie-04": [
-     90.586,
-     2.128
-    ],
-    "tie-05": [
-     92.964,
-     3.066
-    ],
-    "tie-06": [
-     96.28,
-     2.653
-    ],
-    "tie-07": [
-     99.183,
-     2.786
-    ],
-    "tie-08": [
-     102.219,
+     20.579,
      2.53
     ],
+    "win-09": [
+     23.358,
+     4.106
+    ],
+    "win-10": [
+     27.714,
+     2.282
+    ],
+    "win-11": [
+     30.246,
+     1.703
+    ],
+    "win-12": [
+     32.199,
+     3.415
+    ],
+    "win-13": [
+     35.864,
+     3.537
+    ],
+    "win-14": [
+     39.651,
+     3.403
+    ],
+    "win-15": [
+     43.304,
+     2.843
+    ],
+    "win-16": [
+     46.397,
+     3.031
+    ],
+    "lose-01": [
+     49.679,
+     2.73
+    ],
+    "lose-02": [
+     52.659,
+     2.422
+    ],
+    "lose-03": [
+     55.33,
+     2.129
+    ],
+    "lose-04": [
+     57.71,
+     2.962
+    ],
+    "lose-05": [
+     60.922,
+     1.97
+    ],
+    "lose-06": [
+     63.142,
+     2.145
+    ],
+    "lose-07": [
+     65.537,
+     2.321
+    ],
+    "lose-08": [
+     68.107,
+     2.45
+    ],
+    "lose-09": [
+     70.807,
+     2.53
+    ],
+    "lose-10": [
+     73.588,
+     2.607
+    ],
+    "lose-11": [
+     76.444,
+     3.171
+    ],
+    "lose-12": [
+     79.865,
+     3.414
+    ],
+    "lose-13": [
+     83.53,
+     2.789
+    ],
+    "lose-14": [
+     86.569,
+     2.848
+    ],
+    "lose-15": [
+     89.667,
+     2.965
+    ],
+    "tie-01": [
+     92.882,
+     3.89
+    ],
+    "tie-02": [
+     97.022,
+     2.269
+    ],
+    "tie-03": [
+     99.541,
+     2.738
+    ],
+    "tie-04": [
+     102.529,
+     2.119
+    ],
+    "tie-05": [
+     104.898,
+     3.081
+    ],
+    "tie-06": [
+     108.229,
+     2.668
+    ],
+    "tie-07": [
+     111.146,
+     2.762
+    ],
+    "tie-08": [
+     114.158,
+     2.567
+    ],
     "tie-09": [
-     104.999,
-     2.587
+     116.975,
+     2.512
     ],
     "tie-10": [
-     107.836,
+     119.737,
      2.299
     ],
     "last-01": [
-     110.385,
-     3.661
-    ],
-    "last-02": [
-     114.297,
-     2.702
-    ],
-    "last-03": [
-     117.249,
+     122.286,
      3.758
     ],
+    "last-02": [
+     126.294,
+     2.763
+    ],
+    "last-03": [
+     129.307,
+     3.847
+    ],
     "last-04": [
-     121.257,
-     2.348
+     133.404,
+     2.362
     ],
     "last-05": [
-     123.855,
-     4.464
+     136.016,
+     4.477
     ],
     "last-06": [
-     128.569,
-     3.629
+     140.743,
+     3.807
     ],
     "last-07": [
-     132.448,
-     2.981
+     144.8,
+     3.103
     ],
     "last-08": [
-     135.679,
-     2.43
+     148.153,
+     2.53
     ],
     "last-09": [
-     138.359,
-     2.282
+     150.932,
+     2.298
     ],
     "last-10": [
-     140.891,
-     3.823
+     153.48,
+     3.746
     ],
     "gwin-01": [
-     144.964,
-     2.773
+     157.476,
+     2.898
     ],
     "gwin-02": [
-     147.987,
-     3.272
+     160.625,
+     3.291
     ],
     "gwin-03": [
-     151.51,
-     1.838
+     164.166,
+     1.852
     ],
     "gwin-04": [
-     153.598,
-     2.48
+     166.269,
+     2.572
     ],
     "gwin-05": [
-     156.328,
-     2.963
+     169.091,
+     3.167
     ],
     "gwin-06": [
-     159.541,
-     2.09
+     172.508,
+     2.186
     ],
     "gwin-07": [
-     161.88,
-     3.253
+     174.944,
+     3.054
     ],
     "gwin-08": [
-     165.384,
-     2.998
+     178.248,
+     3.18
     ],
     "gwin-09": [
-     168.631,
-     2.21
+     181.678,
+     2.29
     ],
     "gwin-10": [
-     171.091,
+     184.218,
      2.698
     ],
+    "gwin-11": [
+     187.166,
+     4.102
+    ],
     "glose-01": [
-     174.039,
-     2.115
+     191.518,
+     2.276
     ],
     "glose-02": [
-     176.404,
-     2.474
+     194.044,
+     2.525
     ],
     "glose-03": [
-     179.129,
-     2.005
+     196.819,
+     2.186
     ],
     "glose-04": [
-     181.383,
-     2.275
+     199.255,
+     2.381
     ],
     "glose-05": [
-     183.908,
-     2.506
+     201.887,
+     2.444
     ],
     "glose-06": [
-     186.664,
-     2.832
+     204.581,
+     2.998
     ],
     "glose-07": [
-     189.746,
-     1.833
+     207.829,
+     1.856
     ],
     "glose-08": [
-     191.828,
-     2.491
+     209.935,
+     2.695
     ],
     "glose-09": [
-     194.569,
-     2.803
+     212.879,
+     2.958
     ],
     "glose-10": [
-     197.622,
-     2.879
+     216.088,
+     2.94
+    ],
+    "nwin-01": [
+     219.277,
+     2.033
+    ],
+    "nwin-02": [
+     221.56,
+     1.791
+    ],
+    "nwin-03": [
+     223.601,
+     2.121
+    ],
+    "nwin-04": [
+     225.972,
+     1.8
+    ],
+    "nwin-05": [
+     228.022,
+     2.22
+    ],
+    "nwin-06": [
+     230.493,
+     2.123
+    ],
+    "nwin-07": [
+     232.866,
+     1.572
+    ],
+    "nwin-08": [
+     234.688,
+     2.75
+    ],
+    "fraca-01": [
+     237.687,
+     2.175
+    ],
+    "fraca-02": [
+     240.112,
+     2.282
+    ],
+    "fraca-03": [
+     242.644,
+     2.293
+    ],
+    "fraca-04": [
+     245.187,
+     1.957
+    ],
+    "fraca-05": [
+     247.394,
+     2.057
+    ],
+    "fraca-06": [
+     249.701,
+     2.33
+    ],
+    "fraca-07": [
+     252.281,
+     1.986
+    ],
+    "fraca-08": [
+     254.517,
+     2.47
     ]
    }
   },
@@ -2011,275 +2555,355 @@
    "m": {
     "win-01": [
      0.0,
-     4.698
+     4.922
     ],
     "win-02": [
-     4.948,
-     5.672
+     5.172,
+     6.12
     ],
     "win-03": [
-     10.87,
-     4.592
+     11.542,
+     4.598
     ],
     "win-04": [
-     15.711,
-     4.223
+     16.389,
+     4.373
     ],
     "win-05": [
-     20.185,
-     4.473
+     21.012,
+     4.648
     ],
     "win-06": [
-     24.908,
-     4.747
+     25.91,
+     4.85
     ],
     "win-07": [
-     29.905,
+     31.01,
      4.248
     ],
     "win-08": [
-     34.403,
-     4.874
-    ],
-    "win-09": [
-     39.527,
-     6.197
-    ],
-    "win-10": [
-     45.973,
-     3.973
-    ],
-    "win-11": [
-     50.196,
-     3.147
-    ],
-    "win-12": [
-     53.594,
-     6.0
-    ],
-    "win-13": [
-     59.843,
-     5.696
-    ],
-    "win-14": [
-     65.79,
-     5.608
-    ],
-    "lose-01": [
-     71.648,
-     4.85
-    ],
-    "lose-02": [
-     76.748,
-     4.423
-    ],
-    "lose-03": [
-     81.421,
-     3.874
-    ],
-    "lose-04": [
-     85.545,
-     5.248
-    ],
-    "lose-05": [
-     91.043,
-     2.947
-    ],
-    "lose-06": [
-     94.24,
-     4.223
-    ],
-    "lose-07": [
-     98.712,
-     4.348
-    ],
-    "lose-08": [
-     103.31,
-     4.874
-    ],
-    "lose-09": [
-     108.434,
-     4.7
-    ],
-    "lose-10": [
-     113.384,
-     4.622
-    ],
-    "lose-11": [
-     118.256,
-     4.817
-    ],
-    "lose-12": [
-     123.324,
-     5.149
-    ],
-    "lose-13": [
-     128.722,
-     4.999
-    ],
-    "lose-14": [
-     133.971,
-     5.123
-    ],
-    "tie-01": [
-     139.345,
-     5.898
-    ],
-    "tie-02": [
-     145.493,
-     3.773
-    ],
-    "tie-03": [
-     149.516,
-     4.749
-    ],
-    "tie-04": [
-     154.514,
-     4.073
-    ],
-    "tie-05": [
-     158.837,
-     5.121
-    ],
-    "tie-06": [
-     164.208,
-     4.774
-    ],
-    "tie-07": [
-     169.233,
-     4.875
-    ],
-    "tie-08": [
-     174.357,
-     4.672
-    ],
-    "tie-09": [
-     179.28,
+     35.508,
      4.847
     ],
+    "win-09": [
+     40.605,
+     6.67
+    ],
+    "win-10": [
+     47.525,
+     4.298
+    ],
+    "win-11": [
+     52.073,
+     3.273
+    ],
+    "win-12": [
+     55.596,
+     6.074
+    ],
+    "win-13": [
+     61.919,
+     6.074
+    ],
+    "win-14": [
+     68.243,
+     5.847
+    ],
+    "win-15": [
+     74.341,
+     4.947
+    ],
+    "win-16": [
+     79.538,
+     5.723
+    ],
+    "lose-01": [
+     85.511,
+     5.323
+    ],
+    "lose-02": [
+     91.084,
+     4.85
+    ],
+    "lose-03": [
+     96.183,
+     3.95
+    ],
+    "lose-04": [
+     100.383,
+     5.397
+    ],
+    "lose-05": [
+     106.031,
+     3.173
+    ],
+    "lose-06": [
+     109.453,
+     4.348
+    ],
+    "lose-07": [
+     114.051,
+     4.548
+    ],
+    "lose-08": [
+     118.849,
+     5.323
+    ],
+    "lose-09": [
+     124.422,
+     4.973
+    ],
+    "lose-10": [
+     129.646,
+     5.023
+    ],
+    "lose-11": [
+     134.919,
+     5.148
+    ],
+    "lose-12": [
+     140.317,
+     5.822
+    ],
+    "lose-13": [
+     146.389,
+     5.272
+    ],
+    "lose-14": [
+     151.911,
+     5.297
+    ],
+    "lose-15": [
+     157.458,
+     5.498
+    ],
+    "tie-01": [
+     163.206,
+     6.395
+    ],
+    "tie-02": [
+     169.851,
+     3.999
+    ],
+    "tie-03": [
+     174.101,
+     4.874
+    ],
+    "tie-04": [
+     179.225,
+     4.4
+    ],
+    "tie-05": [
+     183.874,
+     5.45
+    ],
+    "tie-06": [
+     189.574,
+     4.922
+    ],
+    "tie-07": [
+     194.746,
+     5.049
+    ],
+    "tie-08": [
+     200.045,
+     4.999
+    ],
+    "tie-09": [
+     205.294,
+     4.949
+    ],
     "tie-10": [
-     184.377,
+     210.493,
      3.899
     ],
     "last-01": [
-     188.525,
-     5.848
+     214.641,
+     6.098
     ],
     "last-02": [
-     194.623,
-     4.847
+     220.989,
+     4.994
     ],
     "last-03": [
-     199.721,
-     5.646
+     226.233,
+     8.096
     ],
     "last-04": [
-     205.617,
-     4.499
+     234.58,
+     4.648
     ],
     "last-05": [
-     210.366,
-     8.298
+     239.478,
+     8.447
     ],
     "last-06": [
-     218.914,
-     5.474
+     248.175,
+     6.146
     ],
     "last-07": [
-     224.638,
-     4.895
+     254.571,
+     5.173
     ],
     "last-08": [
-     229.783,
-     5.15
+     259.994,
+     5.248
     ],
     "last-09": [
-     235.183,
-     4.374
+     265.493,
+     4.574
     ],
     "last-10": [
-     239.807,
-     5.773
+     270.317,
+     5.972
     ],
     "gwin-01": [
-     245.83,
-     4.498
+     276.539,
+     4.748
     ],
     "gwin-02": [
-     250.578,
-     5.121
-    ],
-    "gwin-03": [
-     255.95,
-     3.348
-    ],
-    "gwin-04": [
-     259.547,
-     4.425
-    ],
-    "gwin-05": [
-     264.222,
-     4.874
-    ],
-    "gwin-06": [
-     269.346,
-     4.398
-    ],
-    "gwin-07": [
-     273.993,
-     5.849
-    ],
-    "gwin-08": [
-     280.092,
-     4.947
-    ],
-    "gwin-09": [
-     285.289,
-     3.623
-    ],
-    "gwin-10": [
-     289.162,
-     4.8
-    ],
-    "glose-01": [
-     294.212,
-     4.199
-    ],
-    "glose-02": [
-     298.66,
-     4.674
-    ],
-    "glose-03": [
-     303.585,
-     4.549
-    ],
-    "glose-04": [
-     308.383,
-     4.425
-    ],
-    "glose-05": [
-     313.058,
-     4.85
-    ],
-    "glose-06": [
-     318.158,
-     4.346
-    ],
-    "glose-07": [
-     322.754,
-     3.247
-    ],
-    "glose-08": [
-     326.252,
+     281.537,
      5.198
     ],
+    "gwin-03": [
+     286.985,
+     3.647
+    ],
+    "gwin-04": [
+     290.882,
+     4.55
+    ],
+    "gwin-05": [
+     295.682,
+     5.147
+    ],
+    "gwin-06": [
+     301.079,
+     4.522
+    ],
+    "gwin-07": [
+     305.851,
+     5.898
+    ],
+    "gwin-08": [
+     311.999,
+     5.189
+    ],
+    "gwin-09": [
+     317.438,
+     3.699
+    ],
+    "gwin-10": [
+     321.387,
+     4.8
+    ],
+    "gwin-11": [
+     326.437,
+     6.425
+    ],
+    "glose-01": [
+     333.111,
+     4.599
+    ],
+    "glose-02": [
+     337.96,
+     4.822
+    ],
+    "glose-03": [
+     343.033,
+     4.499
+    ],
+    "glose-04": [
+     347.781,
+     4.573
+    ],
+    "glose-05": [
+     352.604,
+     4.949
+    ],
+    "glose-06": [
+     357.803,
+     4.996
+    ],
+    "glose-07": [
+     363.049,
+     3.449
+    ],
+    "glose-08": [
+     366.748,
+     5.498
+    ],
     "glose-09": [
-     331.7,
-     4.797
+     372.496,
+     5.373
     ],
     "glose-10": [
-     336.747,
-     5.873
+     378.119,
+     6.171
+    ],
+    "nwin-01": [
+     384.54,
+     2.796
+    ],
+    "nwin-02": [
+     387.586,
+     2.6
+    ],
+    "nwin-03": [
+     390.436,
+     3.023
+    ],
+    "nwin-04": [
+     393.709,
+     2.823
+    ],
+    "nwin-05": [
+     396.782,
+     3.273
+    ],
+    "nwin-06": [
+     400.305,
+     2.971
+    ],
+    "nwin-07": [
+     403.526,
+     2.173
+    ],
+    "nwin-08": [
+     405.948,
+     4.298
+    ],
+    "fraca-01": [
+     410.496,
+     3.123
+    ],
+    "fraca-02": [
+     413.87,
+     3.074
+    ],
+    "fraca-03": [
+     417.194,
+     3.348
+    ],
+    "fraca-04": [
+     420.792,
+     2.9
+    ],
+    "fraca-05": [
+     423.941,
+     3.047
+    ],
+    "fraca-06": [
+     427.239,
+     3.322
+    ],
+    "fraca-07": [
+     430.811,
+     2.7
+    ],
+    "fraca-08": [
+     433.762,
+     4.373
     ]
    }
   },
@@ -2288,275 +2912,355 @@
    "m": {
     "win-01": [
      0.0,
-     3.692
+     3.738
     ],
     "win-02": [
-     3.942,
-     4.087
+     3.988,
+     4.4
     ],
     "win-03": [
-     8.279,
-     3.554
+     8.639,
+     3.634
     ],
     "win-04": [
-     12.083,
-     2.961
+     12.523,
+     3.03
     ],
     "win-05": [
-     15.293,
-     3.111
+     15.803,
+     3.123
     ],
     "win-06": [
-     18.655,
-     3.471
+     19.176,
+     3.425
     ],
     "win-07": [
-     22.376,
+     22.851,
      3.123
     ],
     "win-08": [
-     25.749,
-     3.367
+     26.224,
+     3.448
     ],
     "win-09": [
-     29.366,
-     4.574
+     29.922,
+     4.621
     ],
     "win-10": [
-     34.191,
-     3.111
+     34.793,
+     3.077
     ],
     "win-11": [
-     37.552,
+     38.12,
      2.635
     ],
     "win-12": [
-     40.438,
-     4.052
+     41.005,
+     4.064
     ],
     "win-13": [
-     44.74,
-     3.646
+     45.319,
+     3.68
     ],
     "win-14": [
-     48.635,
-     4.133
+     49.249,
+     4.087
     ],
-    "lose-01": [
-     53.018,
+    "win-15": [
+     53.586,
      3.541
     ],
+    "win-16": [
+     57.377,
+     3.657
+    ],
+    "lose-01": [
+     61.284,
+     3.554
+    ],
     "lose-02": [
-     56.809,
-     3.204
+     65.088,
+     3.309
     ],
     "lose-03": [
-     60.264,
-     3.007
+     68.647,
+     3.03
     ],
     "lose-04": [
-     63.521,
-     3.634
+     71.927,
+     3.599
     ],
     "lose-05": [
-     67.405,
-     2.612
+     75.776,
+     2.752
     ],
     "lose-06": [
-     70.267,
-     2.972
+     78.778,
+     3.03
     ],
     "lose-07": [
-     73.489,
-     3.194
+     82.058,
+     3.355
     ],
     "lose-08": [
-     76.933,
-     3.402
+     85.663,
+     3.506
     ],
     "lose-09": [
-     80.585,
-     3.262
+     89.419,
+     3.379
     ],
     "lose-10": [
-     84.097,
-     3.1
+     93.048,
+     3.251
     ],
     "lose-11": [
-     87.447,
-     4.005
+     96.549,
+     3.971
     ],
     "lose-12": [
-     91.703,
-     3.75
+     100.769,
+     3.808
     ],
     "lose-13": [
-     95.703,
-     3.448
+     104.828,
+     3.518
     ],
     "lose-14": [
-     99.401,
-     3.46
+     108.595,
+     3.68
+    ],
+    "lose-15": [
+     112.526,
+     3.587
     ],
     "tie-01": [
-     103.111,
-     4.458
+     116.363,
+     4.516
     ],
     "tie-02": [
-     107.819,
-     2.926
+     121.13,
+     2.984
     ],
     "tie-03": [
-     110.994,
-     3.413
+     124.363,
+     3.506
     ],
     "tie-04": [
-     114.658,
-     2.891
+     128.12,
+     2.902
     ],
     "tie-05": [
-     117.799,
-     3.936
+     131.272,
+     4.04
     ],
     "tie-06": [
-     121.985,
-     3.425
+     135.562,
+     3.402
     ],
     "tie-07": [
-     125.659,
-     3.39
+     139.214,
+     3.46
     ],
     "tie-08": [
-     129.3,
-     3.17
+     142.924,
+     3.204
     ],
     "tie-09": [
-     132.72,
-     3.53
+     146.378,
+     3.448
     ],
     "tie-10": [
-     136.5,
+     150.076,
      2.926
     ],
     "last-01": [
-     139.675,
-     4.365
+     153.252,
+     4.447
     ],
     "last-02": [
-     144.291,
-     3.297
+     157.949,
+     3.437
     ],
     "last-03": [
-     147.838,
-     3.901
+     161.635,
+     4.04
     ],
     "last-04": [
-     151.989,
-     3.274
+     165.926,
+     3.309
     ],
     "last-05": [
-     155.513,
-     5.422
+     169.485,
+     5.457
     ],
     "last-06": [
-     161.185,
-     4.11
+     175.191,
+     4.25
     ],
     "last-07": [
-     165.545,
-     3.762
+     179.691,
+     3.914
     ],
     "last-08": [
-     169.556,
-     3.669
-    ],
-    "last-09": [
-     173.475,
-     2.879
-    ],
-    "last-10": [
-     176.604,
-     4.377
-    ],
-    "gwin-01": [
-     181.231,
-     3.53
-    ],
-    "gwin-02": [
-     185.011,
-     4.075
-    ],
-    "gwin-03": [
-     189.337,
-     2.717
-    ],
-    "gwin-04": [
-     192.303,
-     3.1
-    ],
-    "gwin-05": [
-     195.653,
-     3.785
-    ],
-    "gwin-06": [
-     199.688,
-     3.042
-    ],
-    "gwin-07": [
-     202.98,
-     4.156
-    ],
-    "gwin-08": [
-     207.386,
-     3.901
-    ],
-    "gwin-09": [
-     211.537,
-     2.949
-    ],
-    "gwin-10": [
-     214.736,
-     3.332
-    ],
-    "glose-01": [
-     218.318,
-     2.879
-    ],
-    "glose-02": [
-     221.448,
-     3.17
-    ],
-    "glose-03": [
-     224.868,
-     3.274
-    ],
-    "glose-04": [
-     228.392,
-     3.146
-    ],
-    "glose-05": [
-     231.788,
+     183.855,
      3.646
     ],
+    "last-09": [
+     187.751,
+     2.914
+    ],
+    "last-10": [
+     190.915,
+     4.551
+    ],
+    "gwin-01": [
+     195.716,
+     3.564
+    ],
+    "gwin-02": [
+     199.53,
+     4.25
+    ],
+    "gwin-03": [
+     204.03,
+     2.821
+    ],
+    "gwin-04": [
+     207.102,
+     3.077
+    ],
+    "gwin-05": [
+     210.428,
+     3.855
+    ],
+    "gwin-06": [
+     214.533,
+     3.1
+    ],
+    "gwin-07": [
+     217.883,
+     4.145
+    ],
+    "gwin-08": [
+     222.277,
+     3.866
+    ],
+    "gwin-09": [
+     226.394,
+     2.984
+    ],
+    "gwin-10": [
+     229.627,
+     3.332
+    ],
+    "gwin-11": [
+     233.209,
+     4.76
+    ],
+    "glose-01": [
+     238.22,
+     3.019
+    ],
+    "glose-02": [
+     241.488,
+     3.332
+    ],
+    "glose-03": [
+     245.07,
+     3.216
+    ],
+    "glose-04": [
+     248.536,
+     3.123
+    ],
+    "glose-05": [
+     251.909,
+     3.773
+    ],
     "glose-06": [
-     235.683,
-     3.611
+     255.933,
+     3.785
     ],
     "glose-07": [
-     239.544,
-     2.728
+     259.967,
+     2.74
     ],
     "glose-08": [
-     242.523,
-     3.402
+     262.957,
+     3.564
     ],
     "glose-09": [
-     246.174,
+     266.772,
      3.564
     ],
     "glose-10": [
-     249.989,
-     3.866
+     270.586,
+     4.005
+    ],
+    "nwin-01": [
+     274.841,
+     1.695
+    ],
+    "nwin-02": [
+     276.787,
+     1.73
+    ],
+    "nwin-03": [
+     278.767,
+     1.916
+    ],
+    "nwin-04": [
+     280.932,
+     1.707
+    ],
+    "nwin-05": [
+     282.889,
+     1.962
+    ],
+    "nwin-06": [
+     285.101,
+     1.754
+    ],
+    "nwin-07": [
+     287.105,
+     1.44
+    ],
+    "nwin-08": [
+     288.795,
+     2.45
+    ],
+    "fraca-01": [
+     291.495,
+     1.892
+    ],
+    "fraca-02": [
+     293.637,
+     1.823
+    ],
+    "fraca-03": [
+     295.71,
+     1.811
+    ],
+    "fraca-04": [
+     297.771,
+     1.707
+    ],
+    "fraca-05": [
+     299.728,
+     1.602
+    ],
+    "fraca-06": [
+     301.58,
+     2.125
+    ],
+    "fraca-07": [
+     303.955,
+     1.788
+    ],
+    "fraca-08": [
+     305.992,
+     2.392
     ]
    }
   },
@@ -2565,275 +3269,355 @@
    "m": {
     "win-01": [
      0.0,
-     2.406
+     2.48
     ],
     "win-02": [
-     2.656,
-     2.655
+     2.73,
+     2.955
     ],
     "win-03": [
-     5.561,
-     2.805
+     5.936,
+     2.831
     ],
     "win-04": [
-     8.616,
-     2.18
+     9.016,
+     2.23
     ],
     "win-05": [
-     11.046,
-     2.38
+     11.497,
+     2.406
     ],
     "win-06": [
-     13.677,
-     2.556
+     14.152,
+     2.581
     ],
     "win-07": [
-     16.483,
+     16.983,
      2.33
     ],
     "win-08": [
-     19.063,
+     19.563,
      2.531
     ],
     "win-09": [
-     21.843,
-     2.88
+     22.344,
+     3.205
     ],
     "win-10": [
-     24.973,
-     2.155
+     25.799,
+     2.205
     ],
     "win-11": [
-     27.378,
-     1.981
+     28.254,
+     2.08
     ],
     "win-12": [
-     29.609,
-     2.805
+     30.585,
+     2.88
     ],
     "win-13": [
-     32.664,
-     2.755
+     33.714,
+     2.78
     ],
     "win-14": [
-     35.669,
-     2.556
+     36.745,
+     2.63
+    ],
+    "win-15": [
+     39.625,
+     2.505
+    ],
+    "win-16": [
+     42.38,
+     2.581
     ],
     "lose-01": [
-     38.475,
-     2.681
+     45.211,
+     2.856
     ],
     "lose-02": [
-     41.405,
+     48.317,
      2.505
     ],
     "lose-03": [
-     44.161,
-     2.306
+     51.072,
+     2.33
     ],
     "lose-04": [
-     46.717,
-     2.706
-    ],
-    "lose-05": [
-     49.672,
-     2.03
-    ],
-    "lose-06": [
-     51.952,
-     2.205
-    ],
-    "lose-07": [
-     54.408,
-     2.306
-    ],
-    "lose-08": [
-     56.963,
-     2.681
-    ],
-    "lose-09": [
-     59.894,
-     2.431
-    ],
-    "lose-10": [
-     62.575,
-     2.355
-    ],
-    "lose-11": [
-     65.18,
+     53.652,
      2.78
     ],
-    "lose-12": [
-     68.21,
-     2.63
+    "lose-05": [
+     56.682,
+     2.055
     ],
-    "lose-13": [
-     71.09,
-     2.581
+    "lose-06": [
+     58.987,
+     2.256
     ],
-    "lose-14": [
-     73.921,
-     2.681
+    "lose-07": [
+     61.493,
+     2.605
     ],
-    "tie-01": [
-     76.852,
-     3.055
+    "lose-08": [
+     64.348,
+     2.88
     ],
-    "tie-02": [
-     80.157,
-     2.106
+    "lose-09": [
+     67.478,
+     2.605
     ],
-    "tie-03": [
-     82.513,
-     2.406
-    ],
-    "tie-04": [
-     85.168,
-     2.18
-    ],
-    "tie-05": [
-     87.598,
-     2.63
-    ],
-    "tie-06": [
-     90.478,
+    "lose-10": [
+     70.333,
      2.48
     ],
+    "lose-11": [
+     73.063,
+     2.906
+    ],
+    "lose-12": [
+     76.219,
+     2.955
+    ],
+    "lose-13": [
+     79.424,
+     2.706
+    ],
+    "lose-14": [
+     82.38,
+     2.78
+    ],
+    "lose-15": [
+     85.41,
+     2.581
+    ],
+    "tie-01": [
+     88.241,
+     3.205
+    ],
+    "tie-02": [
+     91.696,
+     2.205
+    ],
+    "tie-03": [
+     94.152,
+     2.431
+    ],
+    "tie-04": [
+     96.832,
+     2.282
+    ],
+    "tie-05": [
+     99.364,
+     2.88
+    ],
+    "tie-06": [
+     102.494,
+     2.605
+    ],
     "tie-07": [
-     93.208,
-     2.63
+     105.349,
+     2.706
     ],
     "tie-08": [
-     96.089,
-     2.556
-    ],
-    "tie-09": [
-     98.894,
+     108.305,
      2.655
     ],
+    "tie-09": [
+     111.21,
+     2.63
+    ],
     "tie-10": [
-     101.8,
+     114.09,
      2.155
     ],
     "last-01": [
-     104.205,
-     3.03
+     116.495,
+     3.055
     ],
     "last-02": [
-     107.484,
+     119.8,
      2.706
     ],
     "last-03": [
-     110.44,
-     2.78
+     122.756,
+     3.03
     ],
     "last-04": [
-     113.47,
-     2.33
+     126.036,
+     2.38
     ],
     "last-05": [
-     116.05,
-     4.456
+     128.666,
+     4.505
     ],
     "last-06": [
-     120.756,
-     2.831
+     133.422,
+     3.205
     ],
     "last-07": [
-     123.837,
-     2.605
+     136.877,
+     2.706
     ],
     "last-08": [
-     126.692,
-     2.681
+     139.832,
+     2.706
     ],
     "last-09": [
-     129.622,
-     2.256
+     142.788,
+     2.33
     ],
     "last-10": [
-     132.128,
-     2.906
+     145.368,
+     2.981
     ],
     "gwin-01": [
-     135.284,
-     2.131
+     148.599,
+     2.23
     ],
     "gwin-02": [
-     137.665,
-     2.581
+     151.079,
+     2.655
     ],
     "gwin-03": [
-     140.496,
-     2.08
+     153.985,
+     2.23
     ],
     "gwin-04": [
-     142.826,
+     156.465,
      2.505
     ],
     "gwin-05": [
-     145.581,
-     2.406
+     159.22,
+     2.706
     ],
     "gwin-06": [
-     148.237,
+     162.176,
      2.33
     ],
     "gwin-07": [
-     150.817,
-     3.131
+     164.756,
+     3.23
     ],
     "gwin-08": [
-     154.198,
-     2.63
+     168.237,
+     2.706
     ],
     "gwin-09": [
-     157.078,
-     2.306
+     171.192,
+     2.33
     ],
     "gwin-10": [
-     159.634,
+     173.772,
      2.531
     ],
+    "gwin-11": [
+     176.553,
+     2.88
+    ],
     "glose-01": [
-     162.414,
-     2.282
+     179.683,
+     2.431
     ],
     "glose-02": [
-     164.946,
-     2.581
+     182.364,
+     2.681
     ],
     "glose-03": [
-     167.777,
-     2.355
+     185.294,
+     2.406
     ],
     "glose-04": [
-     170.382,
+     187.95,
      2.306
     ],
     "glose-05": [
-     172.938,
-     2.655
-    ],
-    "glose-06": [
-     175.844,
-     2.48
-    ],
-    "glose-07": [
-     178.574,
-     2.131
-    ],
-    "glose-08": [
-     180.955,
-     2.655
-    ],
-    "glose-09": [
-     183.86,
+     190.506,
      2.706
     ],
-    "glose-10": [
-     186.816,
+    "glose-06": [
+     193.462,
      2.856
+    ],
+    "glose-07": [
+     196.567,
+     2.18
+    ],
+    "glose-08": [
+     198.997,
+     2.831
+    ],
+    "glose-09": [
+     202.078,
+     2.906
+    ],
+    "glose-10": [
+     205.234,
+     3.105
+    ],
+    "nwin-01": [
+     208.589,
+     1.806
+    ],
+    "nwin-02": [
+     210.645,
+     2.155
+    ],
+    "nwin-03": [
+     213.05,
+     2.106
+    ],
+    "nwin-04": [
+     215.405,
+     1.73
+    ],
+    "nwin-05": [
+     217.385,
+     1.981
+    ],
+    "nwin-06": [
+     219.616,
+     1.93
+    ],
+    "nwin-07": [
+     221.796,
+     1.78
+    ],
+    "nwin-08": [
+     223.827,
+     2.505
+    ],
+    "fraca-01": [
+     226.582,
+     2.306
+    ],
+    "fraca-02": [
+     229.138,
+     2.33
+    ],
+    "fraca-03": [
+     231.718,
+     1.981
+    ],
+    "fraca-04": [
+     233.949,
+     2.106
+    ],
+    "fraca-05": [
+     236.304,
+     1.93
+    ],
+    "fraca-06": [
+     238.485,
+     2.48
+    ],
+    "fraca-07": [
+     241.215,
+     2.08
+    ],
+    "fraca-08": [
+     243.545,
+     2.581
     ]
    }
   },
@@ -2842,275 +3626,355 @@
    "m": {
     "win-01": [
      0.0,
-     2.706
+     2.805
     ],
     "win-02": [
-     2.956,
-     2.981
+     3.055,
+     3.456
     ],
     "win-03": [
-     6.186,
-     3.156
+     6.761,
+     3.256
     ],
     "win-04": [
-     9.592,
-     2.48
+     10.267,
+     2.581
     ],
     "win-05": [
-     12.322,
-     2.681
+     13.098,
+     2.706
     ],
     "win-06": [
-     15.253,
-     2.88
+     16.053,
+     2.906
     ],
     "win-07": [
-     18.383,
+     19.209,
      2.706
     ],
     "win-08": [
-     21.339,
-     2.981
+     22.165,
+     2.955
     ],
     "win-09": [
-     24.569,
-     3.205
+     25.371,
+     3.506
     ],
     "win-10": [
-     28.024,
-     2.431
+     29.127,
+     2.48
     ],
     "win-11": [
-     30.705,
-     2.33
+     31.857,
+     2.455
     ],
     "win-12": [
-     33.285,
-     3.256
+     34.562,
+     3.38
     ],
     "win-13": [
-     36.791,
-     3.105
+     38.192,
+     3.131
     ],
     "win-14": [
-     40.146,
-     2.981
-    ],
-    "lose-01": [
-     43.377,
+     41.573,
      3.055
     ],
-    "lose-02": [
-     46.682,
-     2.78
+    "win-15": [
+     44.878,
+     2.856
     ],
-    "lose-03": [
-     49.712,
-     2.706
-    ],
-    "lose-04": [
-     52.668,
-     3.281
-    ],
-    "lose-05": [
-     56.198,
-     2.282
-    ],
-    "lose-06": [
-     58.73,
-     2.531
-    ],
-    "lose-07": [
-     61.511,
-     2.655
-    ],
-    "lose-08": [
-     64.416,
-     3.055
-    ],
-    "lose-09": [
-     67.721,
+    "win-16": [
+     47.983,
      2.88
     ],
-    "lose-10": [
-     70.851,
+    "lose-01": [
+     51.113,
+     3.256
+    ],
+    "lose-02": [
+     54.619,
+     2.955
+    ],
+    "lose-03": [
+     57.824,
      2.73
     ],
+    "lose-04": [
+     60.804,
+     3.306
+    ],
+    "lose-05": [
+     64.36,
+     2.355
+    ],
+    "lose-06": [
+     66.965,
+     2.63
+    ],
+    "lose-07": [
+     69.845,
+     3.006
+    ],
+    "lose-08": [
+     73.101,
+     3.256
+    ],
+    "lose-09": [
+     76.607,
+     3.03
+    ],
+    "lose-10": [
+     79.886,
+     2.78
+    ],
     "lose-11": [
-     73.831,
+     82.917,
      3.18
     ],
     "lose-12": [
-     77.261,
-     2.981
+     86.347,
+     3.281
     ],
     "lose-13": [
-     80.492,
-     3.055
-    ],
-    "lose-14": [
-     83.797,
+     89.877,
      3.18
     ],
-    "tie-01": [
-     87.227,
-     3.33
+    "lose-14": [
+     93.307,
+     3.355
     ],
-    "tie-02": [
-     90.807,
-     2.282
-    ],
-    "tie-03": [
-     93.339,
+    "lose-15": [
+     96.912,
      2.955
     ],
+    "tie-01": [
+     100.118,
+     3.53
+    ],
+    "tie-02": [
+     103.898,
+     2.431
+    ],
+    "tie-03": [
+     106.579,
+     2.981
+    ],
     "tie-04": [
-     96.544,
-     2.556
+     109.81,
+     2.681
     ],
     "tie-05": [
-     99.35,
-     2.906
+     112.74,
+     3.205
     ],
     "tie-06": [
-     102.506,
-     2.856
+     116.195,
+     3.03
     ],
     "tie-07": [
-     105.611,
-     3.006
+     119.475,
+     3.131
     ],
     "tie-08": [
-     108.867,
-     2.78
-    ],
-    "tie-09": [
-     111.897,
+     122.856,
      2.93
     ],
+    "tie-09": [
+     126.036,
+     2.981
+    ],
     "tie-10": [
-     115.078,
+     129.267,
      2.455
     ],
     "last-01": [
-     117.783,
-     3.431
+     131.972,
+     3.482
     ],
     "last-02": [
-     121.463,
-     3.08
+     135.704,
+     3.18
     ],
     "last-03": [
-     124.794,
-     3.08
+     139.134,
+     3.355
     ],
     "last-04": [
-     128.124,
-     2.681
+     142.739,
+     2.755
     ],
     "last-05": [
-     131.054,
-     5.031
+     145.744,
+     5.13
     ],
     "last-06": [
-     136.335,
-     3.281
+     151.124,
+     3.605
     ],
     "last-07": [
-     139.866,
-     2.88
+     154.979,
+     3.006
     ],
     "last-08": [
-     142.996,
-     3.055
+     158.235,
+     3.08
     ],
     "last-09": [
-     146.301,
-     2.505
+     161.565,
+     2.63
     ],
     "last-10": [
-     149.056,
-     3.456
+     164.445,
+     3.581
     ],
     "gwin-01": [
-     152.762,
+     168.276,
      2.455
     ],
     "gwin-02": [
-     155.467,
-     2.955
+     170.981,
+     3.131
     ],
     "gwin-03": [
-     158.672,
-     2.431
+     174.362,
+     2.581
     ],
     "gwin-04": [
-     161.353,
-     2.706
+     177.193,
+     2.73
     ],
     "gwin-05": [
-     164.309,
-     2.78
+     180.172,
+     3.055
     ],
     "gwin-06": [
-     167.339,
-     2.63
-    ],
-    "gwin-07": [
-     170.219,
-     3.63
-    ],
-    "gwin-08": [
-     174.099,
-     2.981
-    ],
-    "gwin-09": [
-     177.33,
-     2.706
-    ],
-    "gwin-10": [
-     180.286,
-     2.856
-    ],
-    "glose-01": [
-     183.392,
-     2.48
-    ],
-    "glose-02": [
-     186.122,
-     2.856
-    ],
-    "glose-03": [
-     189.227,
-     2.706
-    ],
-    "glose-04": [
-     192.183,
-     2.655
-    ],
-    "glose-05": [
-     195.089,
-     3.055
-    ],
-    "glose-06": [
-     198.394,
+     183.477,
      2.681
     ],
-    "glose-07": [
-     201.324,
-     2.431
+    "gwin-07": [
+     186.408,
+     3.581
     ],
-    "glose-08": [
-     204.005,
+    "gwin-08": [
+     190.239,
      3.08
     ],
+    "gwin-09": [
+     193.569,
+     2.78
+    ],
+    "gwin-10": [
+     196.599,
+     2.856
+    ],
+    "gwin-11": [
+     199.705,
+     3.38
+    ],
+    "glose-01": [
+     203.335,
+     2.63
+    ],
+    "glose-02": [
+     206.216,
+     2.955
+    ],
+    "glose-03": [
+     209.421,
+     2.805
+    ],
+    "glose-04": [
+     212.476,
+     2.681
+    ],
+    "glose-05": [
+     215.407,
+     3.08
+    ],
+    "glose-06": [
+     218.737,
+     3.105
+    ],
+    "glose-07": [
+     222.093,
+     2.455
+    ],
+    "glose-08": [
+     224.797,
+     3.306
+    ],
     "glose-09": [
-     207.335,
-     3.055
+     228.353,
+     3.256
     ],
     "glose-10": [
-     210.64,
-     3.355
+     231.859,
+     3.63
+    ],
+    "nwin-01": [
+     235.739,
+     1.831
+    ],
+    "nwin-02": [
+     237.82,
+     2.205
+    ],
+    "nwin-03": [
+     240.275,
+     2.131
+    ],
+    "nwin-04": [
+     242.656,
+     1.755
+    ],
+    "nwin-05": [
+     244.661,
+     1.981
+    ],
+    "nwin-06": [
+     246.891,
+     2.03
+    ],
+    "nwin-07": [
+     249.171,
+     1.831
+    ],
+    "nwin-08": [
+     251.252,
+     2.63
+    ],
+    "fraca-01": [
+     254.132,
+     2.431
+    ],
+    "fraca-02": [
+     256.813,
+     2.406
+    ],
+    "fraca-03": [
+     259.469,
+     2.005
+    ],
+    "fraca-04": [
+     261.724,
+     2.18
+    ],
+    "fraca-05": [
+     264.154,
+     1.93
+    ],
+    "fraca-06": [
+     266.334,
+     2.556
+    ],
+    "fraca-07": [
+     269.14,
+     2.23
+    ],
+    "fraca-08": [
+     271.62,
+     2.531
     ]
    }
   },
@@ -3119,275 +3983,355 @@
    "m": {
     "win-01": [
      0.0,
-     2.775
+     2.875
     ],
     "win-02": [
-     3.025,
-     3.0
+     3.125,
+     3.575
     ],
     "win-03": [
-     6.275,
+     6.95,
      3.2
     ],
     "win-04": [
-     9.725,
+     10.4,
      2.575
     ],
     "win-05": [
-     12.55,
+     13.225,
      2.575
     ],
     "win-06": [
-     15.375,
-     2.9
+     16.05,
+     2.95
     ],
     "win-07": [
-     18.525,
+     19.25,
      2.55
     ],
     "win-08": [
-     21.325,
+     22.05,
      2.875
     ],
     "win-09": [
-     24.45,
-     3.15
+     25.175,
+     3.7
     ],
     "win-10": [
-     27.85,
+     29.125,
      2.525
     ],
     "win-11": [
-     30.625,
-     2.3
+     31.9,
+     2.4
     ],
     "win-12": [
-     33.175,
-     3.2
+     34.55,
+     3.225
     ],
     "win-13": [
-     36.625,
-     3.1
+     38.025,
+     3.2
     ],
     "win-14": [
-     39.975,
-     3.026
+     41.475,
+     3.1
+    ],
+    "win-15": [
+     44.825,
+     2.975
+    ],
+    "win-16": [
+     48.05,
+     2.95
     ],
     "lose-01": [
-     43.251,
-     3.15
+     51.25,
+     3.375
     ],
     "lose-02": [
-     46.651,
-     2.7
+     54.875,
+     2.925
     ],
     "lose-03": [
-     49.601,
-     2.675
+     58.05,
+     2.725
     ],
     "lose-04": [
-     52.526,
+     61.025,
      3.15
     ],
     "lose-05": [
-     55.926,
-     2.275
+     64.425,
+     2.375
     ],
     "lose-06": [
-     58.451,
-     2.575
-    ],
-    "lose-07": [
-     61.276,
-     2.55
-    ],
-    "lose-08": [
-     64.076,
-     3.075
-    ],
-    "lose-09": [
-     67.401,
-     2.75
-    ],
-    "lose-10": [
-     70.401,
+     67.05,
      2.65
     ],
-    "lose-11": [
-     73.301,
+    "lose-07": [
+     69.95,
+     2.8
+    ],
+    "lose-08": [
+     73.0,
      3.25
     ],
+    "lose-09": [
+     76.5,
+     2.875
+    ],
+    "lose-10": [
+     79.625,
+     2.8
+    ],
+    "lose-11": [
+     82.675,
+     3.425
+    ],
     "lose-12": [
-     76.801,
-     3.05
+     86.35,
+     3.475
     ],
     "lose-13": [
-     80.101,
-     2.975
+     90.075,
+     3.125
     ],
     "lose-14": [
-     83.326,
-     3.175
+     93.45,
+     3.375
+    ],
+    "lose-15": [
+     97.075,
+     2.825
     ],
     "tie-01": [
-     86.751,
-     3.55
+     100.15,
+     3.8
     ],
     "tie-02": [
-     90.551,
-     2.325
+     104.2,
+     2.475
     ],
     "tie-03": [
-     93.126,
-     2.8
+     106.925,
+     2.825
     ],
     "tie-04": [
-     96.176,
-     2.426
+     110.0,
+     2.5
     ],
     "tie-05": [
-     98.852,
-     3.026
+     112.75,
+     3.325
     ],
     "tie-06": [
-     102.128,
-     2.8
+     116.325,
+     2.925
     ],
     "tie-07": [
-     105.178,
-     2.975
+     119.5,
+     3.026
     ],
     "tie-08": [
-     108.403,
-     2.75
-    ],
-    "tie-09": [
-     111.403,
+     122.776,
      2.975
     ],
+    "tie-09": [
+     126.001,
+     3.0
+    ],
     "tie-10": [
-     114.628,
+     129.251,
      2.45
     ],
     "last-01": [
-     117.328,
-     3.626
+     131.951,
+     3.7
     ],
     "last-02": [
-     121.204,
-     3.125
+     135.901,
+     3.175
     ],
     "last-03": [
-     124.579,
-     3.275
+     139.326,
+     3.475
     ],
     "last-04": [
-     128.104,
-     2.6
+     143.051,
+     2.65
     ],
     "last-05": [
-     130.954,
-     5.1
+     145.951,
+     5.075
     ],
     "last-06": [
-     136.304,
-     3.325
+     151.276,
+     3.775
     ],
     "last-07": [
-     139.879,
-     2.925
+     155.301,
+     3.075
     ],
     "last-08": [
-     143.054,
-     3.026
+     158.626,
+     3.075
     ],
     "last-09": [
-     146.33,
-     2.45
+     161.951,
+     2.5
     ],
     "last-10": [
-     149.03,
-     3.525
+     164.701,
+     3.65
     ],
     "gwin-01": [
-     152.805,
-     2.45
+     168.601,
+     2.55
     ],
     "gwin-02": [
-     155.505,
-     2.975
+     171.401,
+     3.2
     ],
     "gwin-03": [
-     158.73,
-     2.325
+     174.851,
+     2.55
     ],
     "gwin-04": [
-     161.305,
-     2.775
+     177.651,
+     2.8
     ],
     "gwin-05": [
-     164.33,
-     2.875
+     180.701,
+     3.026
     ],
     "gwin-06": [
-     167.455,
-     2.625
+     183.977,
+     2.65
     ],
     "gwin-07": [
-     170.33,
-     3.5
+     186.877,
+     3.525
     ],
     "gwin-08": [
-     174.08,
-     2.925
-    ],
-    "gwin-09": [
-     177.255,
-     2.675
-    ],
-    "gwin-10": [
-     180.18,
-     2.85
-    ],
-    "glose-01": [
-     183.28,
-     2.575
-    ],
-    "glose-02": [
-     186.105,
+     190.652,
      2.975
     ],
+    "gwin-09": [
+     193.877,
+     2.65
+    ],
+    "gwin-10": [
+     196.777,
+     2.85
+    ],
+    "gwin-11": [
+     199.877,
+     3.375
+    ],
+    "glose-01": [
+     203.502,
+     2.725
+    ],
+    "glose-02": [
+     206.477,
+     3.026
+    ],
     "glose-03": [
-     189.33,
-     2.675
+     209.753,
+     2.775
     ],
     "glose-04": [
-     192.255,
-     2.475
+     212.778,
+     2.525
     ],
     "glose-05": [
-     194.98,
-     2.925
+     215.553,
+     3.0
     ],
     "glose-06": [
-     198.155,
-     2.875
+     218.803,
+     3.3
     ],
     "glose-07": [
-     201.28,
-     2.35
+     222.353,
+     2.375
     ],
     "glose-08": [
-     203.88,
-     3.026
+     224.978,
+     3.175
     ],
     "glose-09": [
-     207.156,
-     3.026
+     228.403,
+     3.225
     ],
     "glose-10": [
-     210.432,
-     3.225
+     231.878,
+     3.55
+    ],
+    "nwin-01": [
+     235.678,
+     1.85
+    ],
+    "nwin-02": [
+     237.778,
+     2.15
+    ],
+    "nwin-03": [
+     240.178,
+     2.2
+    ],
+    "nwin-04": [
+     242.628,
+     1.8
+    ],
+    "nwin-05": [
+     244.678,
+     2.0
+    ],
+    "nwin-06": [
+     246.928,
+     1.85
+    ],
+    "nwin-07": [
+     249.028,
+     1.775
+    ],
+    "nwin-08": [
+     251.053,
+     2.525
+    ],
+    "fraca-01": [
+     253.828,
+     2.275
+    ],
+    "fraca-02": [
+     256.353,
+     2.25
+    ],
+    "fraca-03": [
+     258.853,
+     1.925
+    ],
+    "fraca-04": [
+     261.028,
+     2.25
+    ],
+    "fraca-05": [
+     263.528,
+     1.95
+    ],
+    "fraca-06": [
+     265.728,
+     2.4
+    ],
+    "fraca-07": [
+     268.378,
+     2.125
+    ],
+    "fraca-08": [
+     270.753,
+     2.575
     ]
    }
   },
@@ -3396,275 +4340,355 @@
    "m": {
     "win-01": [
      0.0,
-     2.203
+     2.277
     ],
     "win-02": [
-     2.453,
-     2.378
+     2.527,
+     2.653
     ],
     "win-03": [
-     5.081,
-     2.552
+     5.43,
+     2.628
     ],
     "win-04": [
-     7.883,
-     1.903
+     8.308,
+     1.928
     ],
     "win-05": [
-     10.036,
+     10.485,
      2.102
     ],
     "win-06": [
-     12.388,
+     12.838,
      2.277
     ],
     "win-07": [
-     14.916,
+     15.365,
      2.178
     ],
     "win-08": [
-     17.343,
+     17.793,
      2.302
     ],
     "win-09": [
-     19.895,
-     2.577
+     20.345,
+     2.978
     ],
     "win-10": [
-     22.723,
-     1.903
+     23.573,
+     1.977
     ],
     "win-11": [
-     24.875,
-     1.754
+     25.8,
+     1.903
     ],
     "win-12": [
-     26.879,
-     2.528
+     27.953,
+     2.678
     ],
     "win-13": [
-     29.657,
-     2.552
+     30.88,
+     2.577
     ],
     "win-14": [
-     32.459,
-     2.354
+     33.708,
+     2.478
     ],
-    "lose-01": [
-     35.063,
+    "win-15": [
+     36.435,
+     2.302
+    ],
+    "win-16": [
+     38.987,
      2.378
     ],
+    "lose-01": [
+     41.615,
+     2.577
+    ],
     "lose-02": [
-     37.691,
-     2.102
+     44.443,
+     2.328
     ],
     "lose-03": [
-     40.044,
-     2.078
+     47.02,
+     2.102
     ],
     "lose-04": [
-     42.371,
+     49.373,
      2.602
     ],
     "lose-05": [
-     45.223,
-     1.802
+     52.225,
+     1.877
     ],
     "lose-06": [
-     47.276,
-     2.002
-    ],
-    "lose-07": [
-     49.528,
+     54.352,
      2.053
     ],
+    "lose-07": [
+     56.655,
+     2.378
+    ],
     "lose-08": [
-     51.831,
-     2.427
+     59.283,
+     2.678
     ],
     "lose-09": [
-     54.508,
-     2.302
+     62.21,
+     2.378
     ],
     "lose-10": [
-     57.06,
-     2.178
+     64.838,
+     2.354
     ],
     "lose-11": [
-     59.488,
-     2.503
+     67.442,
+     2.552
     ],
     "lose-12": [
-     62.241,
-     2.354
+     70.245,
+     2.702
     ],
     "lose-13": [
-     64.845,
-     2.302
+     73.197,
+     2.427
     ],
     "lose-14": [
-     67.397,
-     2.478
+     75.874,
+     2.602
+    ],
+    "lose-15": [
+     78.726,
+     2.402
     ],
     "tie-01": [
-     70.125,
-     2.803
+     81.379,
+     2.954
     ],
     "tie-02": [
-     73.177,
-     1.802
+     84.583,
+     1.928
     ],
     "tie-03": [
-     75.23,
-     2.354
+     86.76,
+     2.328
     ],
     "tie-04": [
-     77.834,
-     1.952
+     89.338,
+     2.053
     ],
     "tie-05": [
-     80.036,
-     2.354
+     91.641,
+     2.602
     ],
     "tie-06": [
-     82.64,
-     2.252
-    ],
-    "tie-07": [
-     85.142,
-     2.378
-    ],
-    "tie-08": [
-     87.77,
+     94.493,
      2.302
     ],
+    "tie-07": [
+     97.045,
+     2.528
+    ],
+    "tie-08": [
+     99.823,
+     2.427
+    ],
     "tie-09": [
-     90.323,
-     2.378
+     102.5,
+     2.427
     ],
     "tie-10": [
-     92.951,
+     105.177,
      1.952
     ],
     "last-01": [
-     95.153,
-     2.702
+     107.379,
+     2.727
     ],
     "last-02": [
-     98.105,
-     2.452
-    ],
-    "last-03": [
-     100.807,
-     2.503
-    ],
-    "last-04": [
-     103.56,
-     2.102
-    ],
-    "last-05": [
-     105.913,
-     4.278
-    ],
-    "last-06": [
-     110.44,
+     110.357,
      2.552
     ],
+    "last-03": [
+     113.159,
+     2.702
+    ],
+    "last-04": [
+     116.111,
+     2.152
+    ],
+    "last-05": [
+     118.514,
+     4.327
+    ],
+    "last-06": [
+     123.091,
+     2.903
+    ],
     "last-07": [
-     113.243,
-     2.378
+     126.244,
+     2.503
     ],
     "last-08": [
-     115.871,
-     2.402
-    ],
-    "last-09": [
-     118.523,
-     2.002
-    ],
-    "last-10": [
-     120.775,
-     2.753
-    ],
-    "gwin-01": [
-     123.778,
-     1.852
-    ],
-    "gwin-02": [
-     125.88,
-     2.478
-    ],
-    "gwin-03": [
-     128.608,
-     1.877
-    ],
-    "gwin-04": [
-     130.735,
-     2.127
-    ],
-    "gwin-05": [
-     133.112,
-     2.152
-    ],
-    "gwin-06": [
-     135.515,
-     2.152
-    ],
-    "gwin-07": [
-     137.917,
-     2.852
-    ],
-    "gwin-08": [
-     141.019,
-     2.277
-    ],
-    "gwin-09": [
-     143.546,
-     2.028
-    ],
-    "gwin-10": [
-     145.824,
-     2.302
-    ],
-    "glose-01": [
-     148.376,
-     1.977
-    ],
-    "glose-02": [
-     150.604,
-     2.252
-    ],
-    "glose-03": [
-     153.106,
-     2.127
-    ],
-    "glose-04": [
-     155.483,
-     2.127
-    ],
-    "glose-05": [
-     157.861,
-     2.402
-    ],
-    "glose-06": [
-     160.513,
-     2.203
-    ],
-    "glose-07": [
-     162.966,
-     1.852
-    ],
-    "glose-08": [
-     165.068,
+     128.996,
      2.427
     ],
-    "glose-09": [
-     167.745,
+    "last-09": [
+     131.674,
+     2.102
+    ],
+    "last-10": [
+     134.026,
+     2.877
+    ],
+    "gwin-01": [
+     137.153,
+     1.928
+    ],
+    "gwin-02": [
+     139.331,
+     2.528
+    ],
+    "gwin-03": [
+     142.109,
+     2.053
+    ],
+    "gwin-04": [
+     144.411,
+     2.178
+    ],
+    "gwin-05": [
+     146.839,
      2.452
     ],
-    "glose-10": [
-     170.447,
+    "gwin-06": [
+     149.541,
+     2.203
+    ],
+    "gwin-07": [
+     151.994,
+     2.903
+    ],
+    "gwin-08": [
+     155.147,
+     2.354
+    ],
+    "gwin-09": [
+     157.751,
+     2.127
+    ],
+    "gwin-10": [
+     160.128,
+     2.302
+    ],
+    "gwin-11": [
+     162.68,
+     2.702
+    ],
+    "glose-01": [
+     165.633,
+     2.152
+    ],
+    "glose-02": [
+     168.035,
+     2.427
+    ],
+    "glose-03": [
+     170.712,
+     2.178
+    ],
+    "glose-04": [
+     173.14,
+     2.203
+    ],
+    "glose-05": [
+     175.592,
+     2.427
+    ],
+    "glose-06": [
+     178.27,
+     2.552
+    ],
+    "glose-07": [
+     181.072,
+     1.877
+    ],
+    "glose-08": [
+     183.199,
+     2.577
+    ],
+    "glose-09": [
+     186.026,
      2.653
+    ],
+    "glose-10": [
+     188.929,
+     2.954
+    ],
+    "nwin-01": [
+     192.133,
+     1.527
+    ],
+    "nwin-02": [
+     193.91,
+     1.928
+    ],
+    "nwin-03": [
+     196.088,
+     1.852
+    ],
+    "nwin-04": [
+     198.19,
+     1.577
+    ],
+    "nwin-05": [
+     200.017,
+     1.677
+    ],
+    "nwin-06": [
+     201.945,
+     1.702
+    ],
+    "nwin-07": [
+     203.897,
+     1.503
+    ],
+    "nwin-08": [
+     205.649,
+     2.252
+    ],
+    "fraca-01": [
+     208.152,
+     2.002
+    ],
+    "fraca-02": [
+     210.404,
+     2.078
+    ],
+    "fraca-03": [
+     212.732,
+     1.754
+    ],
+    "fraca-04": [
+     214.736,
+     1.827
+    ],
+    "fraca-05": [
+     216.813,
+     1.677
+    ],
+    "fraca-06": [
+     218.74,
+     2.252
+    ],
+    "fraca-07": [
+     221.243,
+     1.903
+    ],
+    "fraca-08": [
+     223.395,
+     2.328
     ]
    }
   }
