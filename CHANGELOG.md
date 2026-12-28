@@ -2,6 +2,16 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.28.3
+
+**Batalha com som: beat hip-hop, efeitos de carta, falas com voz e volumes no #admin**
+- **Beat hip-hop de fundo** durante a partida: boom bap a 90 bpm gerado no próprio aparelho (Web Audio), sem arquivo de áudio. É montado uma vez (4 compassos) e toca em loop suave. Começa depois do primeiro toque na tela e para ao sair da mesa, trocar de tela, minimizar o app ou silenciar.
+- **Efeitos de carta:** zunido + estalo ao lançar a carta na mesa (a sua e as dos adversários quando caem) e um som curto de carta folheando ao deslizar o dedo ou passar o mouse, com intervalo mínimo de 90 ms.
+- **Falas de resenha** (6 tipos, 20 a 22 frases cada: venceu a rodada, perdeu, empate, última rodada, venceu e perdeu a partida). Aparecem num balão perto da placa de quem fala e saem com a voz do aparelho (pt-BR), com tom e velocidade diferentes para cada lugar da mesa. Todas passam por **uma fila única**, com pausa curta entre elas, então uma fala nunca corta a outra (no máximo 3 esperando).
+- **🔊 na mesa:** silencia a Batalha neste aparelho (guardado no aparelho). "Som da torcida: Desligado" no Meu jogador desliga tudo.
+- **Painel #admin › 🔊 Configurações de som:** volume geral, beat, efeitos de carta, falas e torcida, com ▶️ Testar e "Salvar como padrão do app" (grava em `picks/<admin>.somCfg`, que todos os aparelhos leem; vale o mais recente).
+- Regras da Batalha, dicas da tela e Ajuda atualizadas. Progressão e economia sem mudança.
+
 ## 2026.12.28.2
 
 **Batalha: apostas com fichas, últimas 3 batalhas e revanche**

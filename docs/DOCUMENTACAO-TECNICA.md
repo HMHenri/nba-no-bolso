@@ -513,3 +513,10 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 - Revanche: `btRev(rid)` cria sala privada com `room.rv` e `room.inv` (convidados) e fica pronto. `btInvs()`/`btInvCheck()` (chamado em `btData`, a cada atualização do Firestore) mostram o aviso `.btInvD`; Aceitar → `btJoin` + pronto automático (`BT.autoRd`); Recusar → `bt.dec = rid`. Robôs: `tbTick` responde a `room.inv` (85% aceitam) e aposta.
 - Emblemas `btaposta` (soma de `bw`) e `btrevanche` (`rv` com 1º lugar). `UPREW` 2026.12.28.2: 100 moedas.
 
+### Ajustes de 2026.12.28.3 — som da Batalha
+- Motor junto da torcida: `SND_DEF={g:1,beat:.35,sfx:.8,voz:1,torc:1}`, `sndCfg()` (o `picks/*.somCfg` com `by:'admin'` mais recente; `SNDA` = prévia do admin), `sndV(k)` (0 sem `som`; `btMute`/`nba-btmute` zera beat, efeitos e falas). A torcida (`cheer`) multiplica por `sndV('torc')`.
+- Beat: `beatBuild()` renderiza 4 compassos (90 bpm, 22 kHz mono, bumbo/caixa/chimbal com swing/baixo/acordes Am7–Fmaj7–Cmaj7–G7) em `OfflineAudioContext`; `beatOn/beatOff/beatVol`, `btAudio(on)` chamado em `btRender` e `btTick` (liga só com a mesa aberta, `body.btPlay`). Para em `hashchange` fora de #batalha e em `visibilitychange`.
+- Efeitos: `sfx('throw')` (em `btPlay` e quando a carta de um adversário cai) e `sfx('flick')` (em `btHov` e `mouseover` das cartas, 90 ms de intervalo).
+- Falas: `BT_FALAS` (win, lose, tie, last, gwin, glose), `btSay(u,tipo)` → fila `SAYQ` (máx. 3) → `sayNext()` (balão `.btSay` perto de `.btPlate[data-u]` + `SpeechSynthesisUtterance` pt-BR, perfil `BT_VZ` por lugar; espera o fim da fala + 320 ms; 6 s de segurança). Gatilhos: `btSayRound` (depois da revelação: um vencedor 80%, um perdedor 50–75%; empate 60%; começo da última rodada 75%) e `btSayEnd` (vencedor e um perdedor).
+- #admin: `adSnd()` (sliders, Testar, Salvar → `writePick({somCfg})`).
+
