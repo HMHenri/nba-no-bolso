@@ -27,8 +27,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Instalar o edge-tts
-        run: pip install edge-tts
+      - name: Instalar o edge-tts e o ffmpeg
+        run: |
+          pip install edge-tts
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - name: Gerar as falas
         run: python tools/gerar_vozes.py
       - name: Gravar no repositório (só se mudou)

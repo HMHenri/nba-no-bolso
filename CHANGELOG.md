@@ -2,6 +2,17 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.28.4
+
+**4 vozes naturais na Batalha + escolha da voz pelo jogador**
+- As falas de resenha agora usam **4 vozes neurais gratuitas** (Microsoft, via edge-tts), pré-gravadas em MP3 leves (24 kHz, mono) em `audio/vozes/`: **Francisca** (feminina, pt-BR), **Antônio** (masculina, pt-BR), **Ava** (feminina) e **Andrew** (masculina, grave). Ava e Andrew são vozes neurais multilíngues falando português, porque o serviço gratuito só tem 2 vozes pt-BR. São 124 falas × 4 vozes, sem API em tempo real: sem limite de uso, sem atraso e sem CORS.
+- Os arquivos são gerados pelo workflow **Gerar vozes da Batalha** (`tools/gerar_vozes.py`), que roda sozinho quando o banco de falas muda. Ele só regrava as falas novas, e o que falhar fica listado no manifesto.
+- No link do Claude (que não tem os 496 arquivos) o app usa um arquivo único por voz (`spr-<voz>.mp3`) com o trecho de cada fala. Sem rede ou sem arquivo, fala a voz do sistema (reserva).
+- **Meu jogador › Voz do seu jogador na Batalha:** 4 opções com ▶️ para ouvir antes. Fica salva no aparelho, na conta (`prefs.voz`) e em `players/<id>.voz`, então os outros na sala ouvem a sua voz. Também tem a opção "Silenciar a Batalha neste aparelho".
+- **Sem vozes repetidas automáticas:** quem escolheu fica com a sua; quem não escolheu (e os robôs do Modo Teste) recebe uma voz que ninguém na mesa está usando.
+- Nova primeira vez "Escolher a voz do seu jogador na Batalha" (+5 XP). O nível máximo do Explorador ficou fixo em 68, para ninguém perder o nível.
+- Regras da Batalha, dicas da tela e Ajuda atualizadas. Progressão: só a primeira vez nova.
+
 ## 2026.12.28.3
 
 **Batalha com som: beat hip-hop, efeitos de carta, falas com voz e volumes no #admin**

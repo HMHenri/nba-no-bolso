@@ -92,10 +92,43 @@ async def main():
 
     await asyncio.gather(*[uma(v, k, i, t) for v in vozes for k, L in F.items() for i, t in enumerate(L)])
     man = {'v': 1, 'vozes': vozes, 'falas': F, 'falta': sorted(falta)}
+    if old.get('spr') and not feitos:
+        man['spr'] = old['spr']  # nada mudou: mantém os arquivos únicos de cada voz
     json.dump(man, open(os.path.join(OUT, 'vozes.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f'gerados: {feitos} · falhas: {falhas}', ('(rode de novo para completar: ' + ', '.join(falta) + ')') if falta else '')
     # falhas não travam: o app usa a voz do sistema só nas falas que faltarem (lista 'falta' no manifesto)
+    return feitos
+
+
+def sprites():
+    """Junta as falas de cada voz num arquivo só (audio/vozes/spr-<voz>.mp3), com o início e a duração de cada fala no manifesto.
+    Usado onde não dá para servir centenas de arquivos (o link do Claude). Precisa do ffmpeg."""
+    import subprocess, wave, tempfile
+    man = json.load(open(os.path.join(OUT, 'vozes.json'), encoding='utf-8'))
+    SR, GAP = 24000, 0.25
+    man['spr'] = {}
+    for v in man['vozes']:
+        pcm, pos, mp = b'', 0.0, {}
+        for kind, L in man['falas'].items():
+            for i in range(len(L)):
+                f = f"{kind}-{i + 1:02d}"
+                fn = os.path.join(OUT, v['id'], f + '.mp3')
+                if not os.path.exists(fn):
+                    continue
+                raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', fn, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
+                d = len(raw) / 2 / SR
+                mp[f] = [round(pos, 3), round(d, 3)]
+                pcm += raw + b'\x00\x00' * int(GAP * SR)
+                pos += d + GAP
+        out = os.path.join(OUT, f"spr-{v['id']}.mp3")
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ac', '1', '-ar', str(SR), '-i', '-', '-c:a', 'libmp3lame', '-b:a', '40k', out], input=pcm, check=True)
+        man['spr'][v['id']] = {'f': f"audio/vozes/spr-{v['id']}.mp3", 'm': mp}
+    json.dump(man, open(os.path.join(OUT, 'vozes.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('sprites:', {k: len(x['m']) for k, x in man['spr'].items()})
 
 
 if __name__ == '__main__':
-    asyncio.run(main())
+    novos = 0 if '--sprites' in sys.argv else asyncio.run(main())
+    faltam = not all(os.path.exists(os.path.join(OUT, f'spr-{v}.mp3')) for v in ('francisca', 'antonio', 'thalita', 'grave'))
+    if '--sprites' in sys.argv or novos or faltam:
+        sprites()
