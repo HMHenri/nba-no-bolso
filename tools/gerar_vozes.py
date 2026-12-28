@@ -1,38 +1,49 @@
 #!/usr/bin/env python3
-"""Gera as falas da Batalha de Cartas com 10 vozes neurais gratuitas em pt-BR (edge-tts): 5 femininas e 5 masculinas.
+"""Gera as falas da Batalha de Cartas com 10 vozes gratuitas em pt-BR: 5 femininas e 5 masculinas, de timbres diferentes.
 
 Roda no GitHub Actions (workflow "Gerar vozes da Batalha") ou no PC:
-    pip install edge-tts
+    pip install edge-tts gTTS piper-tts kokoro soundfile numpy   (+ torch CPU, espeak-ng e ffmpeg)
     python tools/gerar_vozes.py
 
-Lê o banco de falas BT_FALAS direto do index.html (fonte única), grava um MP3 leve
-(24 kHz, mono) por fala e por voz em audio/vozes/<voz>/<tipo>-NN.mp3 e o manifesto
-audio/vozes/vozes.json, que o app usa para saber qual arquivo toca cada frase.
-Arquivos que já existem com o mesmo texto não são gerados de novo.
+Desde 2026.12.28.7 cada voz vem de um MOTOR diferente (antes eram só 2 vozes do edge-tts com tom e ritmo mudados, e soavam parecidas):
+  - edge   : vozes neurais da Microsoft (edge-tts): Francisca e Antônio;
+  - gtts   : voz do Google Tradutor em português do Brasil (feminina);
+  - kokoro : modelo aberto Kokoro-82M (Apache 2.0), roda no próprio computador; vozes pt-BR pf_dora, pm_alex e pm_santa,
+             e misturas da pf_dora com outras vozes femininas para timbres novos (a pronúncia continua a do português do Brasil);
+  - piper  : modelos abertos Piper (rhasspy/piper-voices, MIT) pt_BR, masculinos.
+Tudo é pré-gravado em MP3 (24 kHz, mono, volume igualado); o app não chama nenhuma API em tempo real.
+
+Lê o banco de falas BT_FALAS direto do index.html (fonte única), grava audio/vozes/<voz>/<tipo>-NN.mp3, o manifesto
+audio/vozes/vozes.json e o arquivo único de cada voz (spr-<voz>.mp3, usado no link do Claude).
+Só gera de novo o que mudou (texto ou configuração da voz). Se um motor falhar por inteiro, a voz mantém os arquivos antigos.
 """
-import asyncio, json, os, re, sys
+import asyncio, json, os, re, sys, subprocess, tempfile, wave, hashlib, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'audio', 'vozes')
+CACHE = os.path.join(tempfile.gettempdir(), 'vozes-modelos')
 
-# 10 vozes, nesta ordem (o app usa o índice 0 a 9). SÓ vozes pt-BR (28/12/2026: as multilíngues Ava/Andrew às vezes liam em inglês).
-# O serviço gratuito tem 2 vozes pt-BR (Francisca e Antônio); as outras duas são as mesmas vozes com tom e ritmo bem diferentes.
+# 10 vozes, nesta ordem (o app usa o índice 0 a 9; os ids ficam iguais para não perder a escolha de ninguém).
+# 'pre' = expressão típica falada antes da frase (jeito regional). 'tempo' = ritmo final (ffmpeg atempo).
 VOZES = [
-    {'id': 'francisca', 'opts': [{'voice': 'pt-BR-FranciscaNeural', 'nm': 'Francisca', 'sx': 'f', 'lbl': 'Feminina, animada', 'rate': '+4%', 'pitch': '+0Hz'}]},
-    {'id': 'antonio', 'opts': [{'voice': 'pt-BR-AntonioNeural', 'nm': 'Antônio', 'sx': 'm', 'lbl': 'Masculina, empolgado', 'rate': '+4%', 'pitch': '+0Hz'}]},
-    {'id': 'thalita', 'opts': [{'voice': 'pt-BR-ThalitaNeural', 'nm': 'Thalita', 'sx': 'f', 'lbl': 'Feminina, jovem', 'rate': '+6%', 'pitch': '+0Hz'},
-                               {'voice': 'pt-BR-FranciscaNeural', 'nm': 'Bia', 'sx': 'f', 'lbl': 'Feminina, aguda e rápida', 'rate': '+12%', 'pitch': '+22Hz'}]},
-    {'id': 'grave', 'opts': [{'voice': 'pt-BR-MacerioNeural', 'nm': 'Macério', 'sx': 'm', 'lbl': 'Masculina, grave', 'rate': '+0%', 'pitch': '+0Hz'},
-                             {'voice': 'pt-BR-AntonioNeural', 'nm': 'Tião', 'sx': 'm', 'lbl': 'Masculina, grave e calma', 'rate': '-8%', 'pitch': '-22Hz'}]},
-    # 28/12/2026 (2026.12.28.6): mais 6 vozes, cada uma com personalidade e um jeito regional de falar. O serviço gratuito só tem 2 vozes
-    # neurais pt-BR, então o "sotaque" vem do ritmo, do tom e de uma expressão típica antes de cada fala ('pre', que o app também mostra no balão).
-    {'id': 'cida', 'opts': [{'voice': 'pt-BR-FranciscaNeural', 'nm': 'Cida', 'sx': 'f', 'lbl': 'Feminina, mineira tranquila', 'rate': '-12%', 'pitch': '-10Hz', 'pre': 'Uai!'}]},
-    {'id': 'bento', 'opts': [{'voice': 'pt-BR-AntonioNeural', 'nm': 'Bento', 'sx': 'm', 'lbl': 'Masculino, gaúcho firme', 'rate': '+0%', 'pitch': '-10Hz', 'pre': 'Bah, tchê!'}]},
-    {'id': 'iara', 'opts': [{'voice': 'pt-BR-FranciscaNeural', 'nm': 'Iara', 'sx': 'f', 'lbl': 'Feminina, nordestina arretada', 'rate': '+8%', 'pitch': '+12Hz', 'pre': 'Oxe!'}]},
-    {'id': 'ze', 'opts': [{'voice': 'pt-BR-AntonioNeural', 'nm': 'Zé', 'sx': 'm', 'lbl': 'Masculino, baiano sem pressa', 'rate': '-16%', 'pitch': '-4Hz', 'pre': 'Ô, meu rei!'}]},
-    {'id': 'luana', 'opts': [{'voice': 'pt-BR-FranciscaNeural', 'nm': 'Luana', 'sx': 'f', 'lbl': 'Feminina, carioca debochada', 'rate': '+16%', 'pitch': '+5Hz', 'pre': 'Caraca!'}]},
-    {'id': 'rafa', 'opts': [{'voice': 'pt-BR-AntonioNeural', 'nm': 'Rafa', 'sx': 'm', 'lbl': 'Masculino, paulista narrador', 'rate': '+14%', 'pitch': '+10Hz', 'pre': 'Mano!'}]},
+    {'id': 'francisca', 'nm': 'Francisca', 'sx': 'f', 'lbl': 'Feminina, animada', 'eng': 'edge', 'voice': 'pt-BR-FranciscaNeural', 'rate': '+4%', 'pitch': '+0Hz'},
+    {'id': 'antonio', 'nm': 'Antônio', 'sx': 'm', 'lbl': 'Masculino, empolgado', 'eng': 'edge', 'voice': 'pt-BR-AntonioNeural', 'rate': '+4%', 'pitch': '+0Hz'},
+    {'id': 'thalita', 'nm': 'Bia', 'sx': 'f', 'lbl': 'Feminina, jovem e rápida', 'eng': 'kokoro', 'mix': [['pf_dora', 1]], 'speed': 1.08},
+    {'id': 'grave', 'nm': 'Tião', 'sx': 'm', 'lbl': 'Masculino, grave e calmo', 'eng': 'piper', 'model': 'pt_BR-edresson-low', 'tempo': 0.95},
+    {'id': 'cida', 'nm': 'Cida', 'sx': 'f', 'lbl': 'Feminina, mineira tranquila', 'eng': 'gtts', 'tempo': 0.96, 'pre': 'Uai!'},
+    {'id': 'bento', 'nm': 'Bento', 'sx': 'm', 'lbl': 'Masculino, gaúcho firme', 'eng': 'piper', 'model': 'pt_BR-faber-medium', 'tempo': 1.0, 'pre': 'Bah, tchê!'},
+    {'id': 'iara', 'nm': 'Iara', 'sx': 'f', 'lbl': 'Feminina, nordestina arretada', 'eng': 'kokoro', 'mix': [['pf_dora', 0.4], ['af_heart', 0.6]], 'speed': 1.06, 'pre': 'Oxe!'},
+    {'id': 'ze', 'nm': 'Zé', 'sx': 'm', 'lbl': 'Masculino, baiano sem pressa', 'eng': 'kokoro', 'mix': [['pm_santa', 1]], 'speed': 0.9, 'pre': 'Ô, meu rei!'},
+    {'id': 'luana', 'nm': 'Luana', 'sx': 'f', 'lbl': 'Feminina, carioca debochada', 'eng': 'kokoro', 'mix': [['pf_dora', 0.35], ['af_bella', 0.65]], 'speed': 1.1, 'pre': 'Caraca!'},
+    {'id': 'rafa', 'nm': 'Rafa', 'sx': 'm', 'lbl': 'Masculino, paulista narrador', 'eng': 'kokoro', 'mix': [['pm_alex', 1]], 'speed': 1.1, 'pre': 'Mano!'},
 ]
+SR = 24000
+
+
+def sig(v):
+    """Assinatura da configuração: se mudar, a voz é gerada de novo."""
+    k = {x: v.get(x) for x in ('eng', 'voice', 'rate', 'pitch', 'mix', 'speed', 'model', 'tempo', 'pre') if v.get(x) is not None}
+    return hashlib.sha1(json.dumps(k, sort_keys=True).encode()).hexdigest()[:12]
 
 
 def falas():
@@ -43,76 +54,187 @@ def falas():
     return json.loads(m.group(1))
 
 
-async def main():
+def to_mp3(src, dst, tempo=1.0):
+    """Converte para MP3 24 kHz mono com volume igualado entre os motores (loudnorm) e o ritmo final."""
+    af = []
+    if tempo and abs(tempo - 1) > 0.001:
+        af.append(f'atempo={tempo}')
+    af.append('loudnorm=I=-16:TP=-1.5:LRA=11')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-af', ','.join(af), '-ac', '1', '-ar', str(SR), '-c:a', 'libmp3lame', '-b:a', '48k', dst], check=True)
+
+
+def write_wav(path, pcm16, sr):
+    with wave.open(path, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm16)
+
+
+# ---------------- motores ----------------
+class Kokoro:
+    def __init__(self):
+        from kokoro import KPipeline
+        import torch
+        self.torch = torch
+        self.p = KPipeline(lang_code='p')  # 'p' = português do Brasil
+        self.cache = {}
+
+    def voice(self, mix):
+        key = json.dumps(mix)
+        if key not in self.cache:
+            t = None
+            for name, w in mix:
+                x = self.p.load_voice(name) * float(w)
+                t = x if t is None else t + x
+            self.cache[key] = t
+        return self.cache[key]
+
+    def say(self, text, v, wav):
+        import numpy as np
+        parts = [a for _, _, a in self.p(text, voice=self.voice(v['mix']), speed=v.get('speed', 1)) if a is not None]
+        if not parts:
+            raise RuntimeError('kokoro sem áudio')
+        a = np.concatenate([p.detach().cpu().numpy() if hasattr(p, 'detach') else np.asarray(p) for p in parts])
+        write_wav(wav, (np.clip(a, -1, 1) * 32767).astype('<i2').tobytes(), 24000)
+
+
+class Piper:
+    def __init__(self):
+        from piper import PiperVoice
+        self.PV = PiperVoice
+        self.models = {}
+
+    def model(self, name):
+        if name not in self.models:
+            lang, who, q = name.split('-')
+            base = f'https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/{lang}/{who}/{q}/{name}'
+            os.makedirs(CACHE, exist_ok=True)
+            for ext in ('.onnx', '.onnx.json'):
+                fn = os.path.join(CACHE, name + ext)
+                if not os.path.exists(fn):
+                    urllib.request.urlretrieve(base + ext, fn)
+            self.models[name] = self.PV.load(os.path.join(CACHE, name + '.onnx'))
+        return self.models[name]
+
+    def say(self, text, v, wav):
+        m = self.model(v['model'])
+        with wave.open(wav, 'wb') as w:
+            if hasattr(m, 'synthesize_wav'):  # piper-tts 1.3+
+                m.synthesize_wav(text, w)
+            else:  # piper-tts 1.2
+                m.synthesize(text, w)
+
+
+def gtts_say(text, v, mp3):
+    from gtts import gTTS
+    gTTS(text, lang='pt', tld='com.br').save(mp3)
+
+
+async def edge_say(text, v, mp3):
     import edge_tts
+    await edge_tts.Communicate(text, v['voice'], rate=v['rate'], pitch=v['pitch']).save(mp3)
+
+
+def legacy_same(ov, v):
+    """Manifestos antigos (sem 'sig'): as vozes do edge com a mesma configuração não são regravadas."""
+    return ov and not ov.get('sig') and v['eng'] == 'edge' and ov.get('voice') == v['voice'] and ov.get('rate') == v['rate'] \
+        and ov.get('pitch') == v['pitch'] and (ov.get('pre') or '') == (v.get('pre') or '')
+
+
+async def main():
     F = falas()
-    try:
-        LV = await edge_tts.list_voices()
-        disp = {v['ShortName'] for v in LV}
-        print('vozes pt e multilíngues disponíveis:', sorted((v['ShortName'], v.get('Gender')) for v in LV if v['ShortName'].startswith('pt-') or 'Multilingual' in v['ShortName']))
-    except Exception as e:  # sem a lista, tenta as vozes principais
-        print('aviso: não deu para listar as vozes:', e)
-        disp = set()
     old = {}
     try:
         old = json.load(open(os.path.join(OUT, 'vozes.json'), encoding='utf-8'))
     except Exception:
         pass
-    vozes = []
-    for V in VOZES:
-        o = next((x for x in V['opts'] if x['voice'].startswith('pt-BR-') and (not disp or x['voice'] in disp)), V['opts'][-1])
-        assert o['voice'].startswith('pt-BR-'), 'só vozes pt-BR'
-        vozes.append({'id': V['id'], 'nm': o['nm'], 'sx': o['sx'], 'lbl': o['lbl'], 'voice': o['voice'], 'rate': o['rate'], 'pitch': o['pitch'], 'pre': o.get('pre', '')})
-    print('vozes:', [(v['id'], v['voice'], v['rate'], v['pitch']) for v in vozes])
+    motores, erro_motor = {}, {}
 
+    def motor(eng):
+        if eng in motores or eng in erro_motor:
+            return motores.get(eng)
+        try:
+            motores[eng] = Kokoro() if eng == 'kokoro' else Piper() if eng == 'piper' else True
+        except Exception as e:
+            erro_motor[eng] = repr(e)
+            print('ERRO ao carregar o motor', eng, e)
+        return motores.get(eng)
+
+    vozes, feitos, falta = [], 0, []
     sem = asyncio.Semaphore(2)
-    feitos = falhas = 0
-    falta = []
-
-    async def uma(v, kind, i, txt):
-        nonlocal feitos, falhas
+    for v in VOZES:
+        ov = next((x for x in old.get('vozes', []) if x.get('id') == v['id']), None)
+        S = sig(v)
+        ent = {'id': v['id'], 'nm': v['nm'], 'sx': v['sx'], 'lbl': v['lbl'], 'eng': v['eng'], 'lang': 'pt-BR', 'sig': S, 'pre': v.get('pre', ''),
+               'voice': v.get('voice') or ('pt-BR-' + v['eng'] + '-' + (v.get('model') or '+'.join(x[0] for x in v.get('mix', [])) or 'google')),
+               'rate': v.get('rate', ''), 'pitch': v.get('pitch', '')}
+        same_cfg = (ov and ov.get('sig') == S) or legacy_same(ov, v)
         d = os.path.join(OUT, v['id'])
         os.makedirs(d, exist_ok=True)
-        fn = os.path.join(d, f'{kind}-{i + 1:02d}.mp3')
-        ov = next((x for x in old.get('vozes', []) if x.get('id') == v['id']), None)
-        same = ov and ov.get('voice') == v['voice'] and ov.get('rate') == v['rate'] and ov.get('pitch') == v['pitch'] and (ov.get('pre') or '') == v['pre'] \
-            and (old.get('falas', {}).get(kind) or [None] * 99)[i:i + 1] == [txt]
-        if same and os.path.exists(fn) and os.path.getsize(fn) > 500:
-            return
-        async with sem:
-            for t in range(8):
+        todo = []
+        for kind, L in F.items():
+            for i, txt in enumerate(L):
+                fn = os.path.join(d, f'{kind}-{i + 1:02d}.mp3')
+                same_txt = (old.get('falas', {}).get(kind) or [None] * 99)[i:i + 1] == [txt]
+                if same_cfg and same_txt and os.path.exists(fn) and os.path.getsize(fn) > 500:
+                    continue
+                todo.append((kind, i, txt, fn))
+        if not todo:
+            vozes.append(ent); continue
+        m = motor(v['eng'])
+        if v['eng'] in ('kokoro', 'piper') and not m:
+            print(f"  {v['id']}: motor {v['eng']} indisponível; mantenho os arquivos antigos")
+            vozes.append(ov or ent); continue
+        print(f"  {v['id']} ({v['eng']}): {len(todo)} falas")
+        ok_v, fail_v = 0, []
+
+        async def one(kind, i, txt, fn):
+            nonlocal ok_v
+            text = (v['pre'] + ' ' + txt) if v.get('pre') else txt
+            for t in range(6):
                 try:
-                    c = edge_tts.Communicate((v['pre'] + ' ' + txt) if v['pre'] else txt, v['voice'], rate=v['rate'], pitch=v['pitch'])
-                    await c.save(fn)
+                    with tempfile.TemporaryDirectory() as td:
+                        raw = os.path.join(td, 'a.wav' if v['eng'] in ('kokoro', 'piper') else 'a.mp3')
+                        if v['eng'] == 'edge':
+                            async with sem:
+                                await edge_say(text, v, raw)
+                        elif v['eng'] == 'gtts':
+                            async with sem:
+                                await asyncio.to_thread(gtts_say, text, v, raw)
+                        else:
+                            m.say(text, v, raw)
+                        to_mp3(raw, fn, v.get('tempo', 1.0))
                     if os.path.getsize(fn) > 500:
-                        feitos += 1
+                        ok_v += 1
                         return
                 except Exception as e:
-                    print('  tentativa', t + 1, v['id'], kind, i + 1, e)
-                await asyncio.sleep(2 * (t + 1))
-            falhas += 1
-            falta.append(f"{v['id']}/{kind}-{i + 1:02d}")
-            try:
-                os.remove(fn)
-            except OSError:
-                pass
+                    print('    tentativa', t + 1, v['id'], kind, i + 1, repr(e)[:200])
+                await asyncio.sleep(1.5 * (t + 1))
+            fail_v.append(f"{v['id']}/{kind}-{i + 1:02d}")
 
-    await asyncio.gather(*[uma(v, k, i, t) for v in vozes for k, L in F.items() for i, t in enumerate(L)])
-    man = {'v': 1, 'vozes': vozes, 'falas': F, 'falta': sorted(falta)}
+        if v['eng'] in ('kokoro', 'piper'):
+            for x in todo:
+                await one(*x)
+        else:
+            await asyncio.gather(*[one(*x) for x in todo])
+        if not ok_v and ov:  # o motor não gerou nada: fica a voz antiga inteira
+            print(f"  {v['id']}: nada gerado; mantenho a voz antiga")
+            vozes.append(ov); continue
+        feitos += ok_v
+        falta += fail_v
+        vozes.append(ent)
+    man = {'v': 2, 'vozes': vozes, 'falas': F, 'falta': sorted(falta)}
     if old.get('spr') and not feitos:
-        man['spr'] = old['spr']  # nada mudou: mantém os arquivos únicos de cada voz
+        man['spr'] = old['spr']
     json.dump(man, open(os.path.join(OUT, 'vozes.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print(f'gerados: {feitos} · falhas: {falhas}', ('(rode de novo para completar: ' + ', '.join(falta) + ')') if falta else '')
-    # falhas não travam: o app usa a voz do sistema só nas falas que faltarem (lista 'falta' no manifesto)
+    print(f'gerados: {feitos} · faltando: {len(falta)}', ', '.join(falta[:30]))
+    if erro_motor:
+        print('motores com erro:', erro_motor)
     return feitos
 
 
 def sprites():
-    """Junta as falas de cada voz num arquivo só (audio/vozes/spr-<voz>.mp3), com o início e a duração de cada fala no manifesto.
-    Usado onde não dá para servir centenas de arquivos (o link do Claude). Precisa do ffmpeg."""
-    import subprocess, wave, tempfile
+    """Junta as falas de cada voz num arquivo só (audio/vozes/spr-<voz>.mp3), com início e duração de cada fala no manifesto."""
     man = json.load(open(os.path.join(OUT, 'vozes.json'), encoding='utf-8'))
-    SR, GAP = 24000, 0.25
+    GAP = 0.25
     man['spr'] = {}
     for v in man['vozes']:
         pcm, pos, mp = b'', 0.0, {}
@@ -136,6 +258,6 @@ def sprites():
 
 if __name__ == '__main__':
     novos = 0 if '--sprites' in sys.argv else asyncio.run(main())
-    faltam = not all(os.path.exists(os.path.join(OUT, f'spr-{v}.mp3')) for v in ('francisca', 'antonio', 'thalita', 'grave'))
+    faltam = not all(os.path.exists(os.path.join(OUT, f"spr-{v['id']}.mp3")) for v in VOZES)
     if '--sprites' in sys.argv or novos or faltam:
         sprites()
