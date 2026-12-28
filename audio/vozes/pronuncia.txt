@@ -2,14 +2,14 @@ Conferência de pronúncia (Whisper small) · alertas: 0
 
 ## Francisca (edge) — expressão: -
   [apelido ana] esperado: Ana
-      ouvido:   Ana?
+      ouvido:   ANA
   [win-10] esperado: Isso aqui é NBA!
-      ouvido:   Isso aqui é NBA!
+      ouvido:   isso aqui é NBA
   [gwin-02] esperado: Ganhei! Quem é o MVP?
       ouvido:   Ganhei! Quem é o MVP?
   [gwin-26] esperado: Partida de MVP!
-      ouvido:   Partida de MVT.
-  [win-07] esperado: É do jogo, parceiro!
+      ouvido:   A partida de MVT.
+  [win-07] esperado: É do jogo, {parceiro|parceira}!
       ouvido:   É do jogo parceiro.
   [win-01] esperado: Toma essa!
       ouvido:   Toma essa.
@@ -17,68 +17,68 @@ Conferência de pronúncia (Whisper small) · alertas: 0
       ouvido:   Ha, ha, ha! Toma essa!
   [x-win-01] esperado: Toma, porra! Essa foi minha!
       ouvido:   Toma porra! Essa foi minha!
-  [x-win-02] esperado: Caralho, que carta! Chora, cuzão!
-      ouvido:   Caralho, que carta! Chora, cozão!
+  [x-win-03] esperado: Vai tomar no olho do centro do seu cu!
+      ouvido:   vai tomar no olho do centro do seu cu.
 
 ## Antônio (edge) — expressão: -
   [apelido ana] esperado: Ana
-      ouvido:   Ona.
+      ouvido:   BUNA!
   [win-10] esperado: Isso aqui é NBA!
       ouvido:   Isso aqui é NBA!
   [gwin-02] esperado: Ganhei! Quem é o MVP?
-      ouvido:   Ganhei! Quem é o MZP?
+      ouvido:   Ganhei! Quem é o MVP?
   [gwin-26] esperado: Partida de MVP!
       ouvido:   Partida de MVP
-  [win-07] esperado: É do jogo, parceiro!
+  [win-07] esperado: É do jogo, {parceiro|parceira}!
       ouvido:   É do jogo, parceiro.
   [win-01] esperado: Toma essa!
-      ouvido:   Toma o almoço!
+      ouvido:   Toma, Yasu!
   [win-35] esperado: Hahaha! Toma essa!
-      ouvido:   Ha, ha, ha! Toma isso!
+      ouvido:   Ha ha ha! Toma essa!
   [x-win-01] esperado: Toma, porra! Essa foi minha!
-      ouvido:   Toma, porra! Essa foi minha!
-  [x-win-02] esperado: Caralho, que carta! Chora, cuzão!
-      ouvido:   Caralho! Que carta! Chora! Cusão!
+      ouvido:   Toma! Porra! Essa foi minha!
+  [x-win-03] esperado: Vai tomar no olho do centro do seu cu!
+      ouvido:   vai tomar no olho do centro do seu cu.
 
 ## Bia (kokoro) — expressão: -
   [apelido ana] esperado: Ana
-      ouvido:   Ah, não é...
+      ouvido:   Não é?
   [win-10] esperado: Isso aqui é NBA!
-      ouvido:   Iswaki MNBA
+      ouvido:   Iiswaki MNEBA
   [gwin-02] esperado: Ganhei! Quem é o MVP?
-      ouvido:   Ganha e canha o Mvps!
+      ouvido:   ganha e quem eu ame o peço
   [gwin-26] esperado: Partida de MVP!
-      ouvido:   Partida de MVP.
-  [win-07] esperado: É do jogo, parceiro!
+      ouvido:   partida de MVP.
+  [win-07] esperado: É do jogo, {parceiro|parceira}!
       ouvido:   É do jogo parceiro.
   [win-01] esperado: Toma essa!
       ouvido:   Toma essa!
   [win-35] esperado: Hahaha! Toma essa!
-      ouvido:   Kha-ha-ha! Toma essa!
+      ouvido:   Ha-ha-ha, toma essa.
   [x-win-01] esperado: Toma, porra! Essa foi minha!
-      ouvido:   Toma porra essa foiminha!
-  [x-win-02] esperado: Caralho, que carta! Chora, cuzão!
-      ouvido:   Caralho que carta chora a cozão.
+      ouvido:   Toma porra essa foi minha.
+  [x-win-03] esperado: Vai tomar no olho do centro do seu cu!
+      ouvido:   vai tomar no olho do centro do seu cool.
 
 ## Tião (piper) — expressão: -
   [apelido ana] esperado: Ana
       ouvido:   Vem lá.
   [win-10] esperado: Isso aqui é NBA!
-      ouvido:   Isso aqui é NBA!
+      ouvido:   Isso aqui é MBA!
   [gwin-02] esperado: Ganhei! Quem é o MVP?
-      ouvido:   E aí, quem é o MVP?
+      ouvido:   Ganhei! Quem é o MVP?
   [gwin-26] esperado: Partida de MVP!
-      ouvido:   Partida de MVP.
-  [win-07] esperado: É do jogo, parceiro!
-      ouvido:   É do jogo parceiro.
+      ouvido:   Com a etida de MVP.
+  [win-07] esperado: É do jogo, {parceiro|parceira}!
+      ouvido:   É do jogo, parceiro.
   [win-01] esperado: Toma essa!
-      ouvido:   Toma essa!
+      ouvido:   Toma essa.
   [win-35] esperado: Hahaha! Toma essa!
-      ouvido:   Ha, ha, ha. Toma essa.
+      ouvido:   Toma essa!
   [x-win-01] esperado: Toma, porra! Essa foi minha!
-      ouvido:   Toma. Porra. Essa foi minha.
-  [x-win-02] esperado: Caralho, que carta! Chora, cuzão!
-      ouvido:   Caralho! Que carta! Jora! Cozão!
+      ouvido:   Toma, porra, essa foi minha.
+  [x-win-03] esperado: Vai tomar no olho do centro do seu cu!
+      ouvido:   Vai tomar no olho do centro do seu cu.
 
 ## Cida (gtts) — expressão: Uai!
   [apelido ana] esperado: Ana
@@ -86,110 +86,110 @@ Conferência de pronúncia (Whisper small) · alertas: 0
   [win-10] esperado: Uai! Isso aqui é NBA!
       ouvido:   Uai! Isso aqui é NBA!
   [gwin-02] esperado: Uai! Ganhei! Quem é o MVP?
-      ouvido:   Uai, ganhei! Quem é o MVP?
+      ouvido:   Uai! Ganhei! Quem é o MVP?
   [gwin-26] esperado: Uai! Partida de MVP!
       ouvido:   UI, partida de MVP.
-  [win-07] esperado: Uai! É do jogo, parceiro!
-      ouvido:   UI é do jogo parceiro
+  [win-07] esperado: Uai! É do jogo, {parceiro|parceira}!
+      ouvido:   UI, é do jogo, parceiro.
   [win-01] esperado: Uai! Toma essa!
       ouvido:   Uai! Toma essa!
   [win-35] esperado: Uai! Hahaha! Toma essa!
       ouvido:   Uai! Ha-ha-ha! Toma essa!
   [x-win-01] esperado: Uai! Toma, porra! Essa foi minha!
       ouvido:   Uai! Toma! Porra! Essa foi minha!
-  [x-win-02] esperado: Uai! Caralho, que carta! Chora, cuzão!
-      ouvido:   Uai! Caralho! Que carta! Chora! Cusão!
+  [x-win-03] esperado: Uai! Vai tomar no olho do centro do seu cu!
+      ouvido:   Vai tomar no olho do centro do seu cu
 
 ## Bento (piper) — expressão: Bah, tchê!
   [apelido ana] esperado: Ana
       ouvido:   Ana.
   [win-10] esperado: Bah, tchê! Isso aqui é NBA!
-      ouvido:   Pache. Isso aqui é NB.
+      ouvido:   Isso aqui é NBE.
   [gwin-02] esperado: Bah, tchê! Ganhei! Quem é o MVP?
-      ouvido:   Pat, tem aí. Quem é o MVP?
+      ouvido:   Tem aí. Quem é o MVP?
   [gwin-26] esperado: Bah, tchê! Partida de MVP!
-      ouvido:   Pate. Partida de MVP.
-  [win-07] esperado: Bah, tchê! É do jogo, parceiro!
-      ouvido:   Pate. É do jogo parceiro.
+      ouvido:   Partida de MVP.
+  [win-07] esperado: Bah, tchê! É do jogo, {parceiro|parceira}!
+      ouvido:   É do jogo parceiro.
   [win-01] esperado: Bah, tchê! Toma essa!
       ouvido:   Pate. Toma essa.
   [win-35] esperado: Bah, tchê! Hahaha! Toma essa!
-      ouvido:   Pate. Ahaha. Toma essa.
+      ouvido:   Ah! Toma essa!
   [x-win-01] esperado: Bah, tchê! Toma, porra! Essa foi minha!
-      ouvido:   Pati, toma boa. Essa foi minha.
-  [x-win-02] esperado: Bah, tchê! Caralho, que carta! Chora, cuzão!
-      ouvido:   Pate. Caralho, que carta. Chora, cozão.
+      ouvido:   Toma, boa. Essa foi minha.
+  [x-win-03] esperado: Bah, tchê! Vai tomar no olho do centro do seu cu!
+      ouvido:   vai tomar no olho do centro do seu cu.
 
 ## Iara (kokoro) — expressão: Oxe!
   [apelido ana] esperado: Ana
-      ouvido:   Glynet!
+      ouvido:   e se inscreva no canal.
   [win-10] esperado: Oxe! Isso aqui é NBA!
-      ouvido:   OSHI e Suakieni B.A.
+      ouvido:   Osso e Suakiani B.A.
   [gwin-02] esperado: Oxe! Ganhei! Quem é o MVP?
-      ouvido:   Oxiga-ne e canha-a-me-vê-pê.
+      ouvido:   Oxiga-ne e canha-me vp!
   [gwin-26] esperado: Oxe! Partida de MVP!
-      ouvido:   Oche partida de MVP.
-  [win-07] esperado: Oxe! É do jogo, parceiro!
-      ouvido:   Oxy é do jogo parceiro.
+      ouvido:   Osci partida de MVP.
+  [win-07] esperado: Oxe! É do jogo, {parceiro|parceira}!
+      ouvido:   Hoje é do jogo parceiro.
   [win-01] esperado: Oxe! Toma essa!
       ouvido:   Oxe, toma essa.
   [win-35] esperado: Oxe! Hahaha! Toma essa!
       ouvido:   O Chiharrará toma essa.
   [x-win-01] esperado: Oxe! Toma, porra! Essa foi minha!
-      ouvido:   Oxe, toma porra, essa foi minha.
-  [x-win-02] esperado: Oxe! Caralho, que carta! Chora, cuzão!
-      ouvido:   Oxe Caralho que Carta Chora Cusão!
+      ouvido:   Oxe, toma porra, essa foi minha!
+  [x-win-03] esperado: Oxe! Vai tomar no olho do centro do seu cu!
+      ouvido:   Oche vai tomar no olho do centro do seu cú.
 
 ## Zé (kokoro) — expressão: Ô, meu rei!
   [apelido ana] esperado: Ana
-      ouvido:   Zolana, menina.
+      ouvido:   É só um minuto.
   [win-10] esperado: Ô, meu rei! Isso aqui é NBA!
-      ouvido:   Ô meu rei, isso aqui é anibias.
+      ouvido:   Ô meu rei, isso aqui é anibias!
   [gwin-02] esperado: Ô, meu rei! Ganhei! Quem é o MVP?
-      ouvido:   O meu rei ganhei, quem é o Mvps?
+      ouvido:   Ô meu rei, ganhei quem eu amizapes.
   [gwin-26] esperado: Ô, meu rei! Partida de MVP!
       ouvido:   O meu rei partida de MVPs.
-  [win-07] esperado: Ô, meu rei! É do jogo, parceiro!
+  [win-07] esperado: Ô, meu rei! É do jogo, {parceiro|parceira}!
       ouvido:   O meu rei é do jogo parceiro.
   [win-01] esperado: Ô, meu rei! Toma essa!
       ouvido:   O meu rei toma essa.
   [win-35] esperado: Ô, meu rei! Hahaha! Toma essa!
-      ouvido:   O meu rei, ha-ha-ha, toma essa.
+      ouvido:   O meu rei, ha ha ha, toma essa!
   [x-win-01] esperado: Ô, meu rei! Toma, porra! Essa foi minha!
-      ouvido:   O meu rei toma porra, essa foi minha.
-  [x-win-02] esperado: Ô, meu rei! Caralho, que carta! Chora, cuzão!
-      ouvido:   O meu rei caralho que carta chora cozão.
+      ouvido:   O meu rei, toma porra, essa foi minha.
+  [x-win-03] esperado: Ô, meu rei! Vai tomar no olho do centro do seu cu!
+      ouvido:   O meu rei vai tomar no olho do centro do seu cu.
 
 ## Luana (kokoro) — expressão: Caraca!
   [apelido ana] esperado: Ana
-      ouvido:   Ana
+      ouvido:   
   [win-10] esperado: Caraca! Isso aqui é NBA!
-      ouvido:   Caraca e Sua Keane B.A.
+      ouvido:   Caraca, Içoaciana, B.A.
   [gwin-02] esperado: Caraca! Ganhei! Quem é o MVP?
-      ouvido:   Caraca, ganhei. Quem é o MVP?
+      ouvido:   Caraca ganhei, quem é o MVP?
   [gwin-26] esperado: Caraca! Partida de MVP!
-      ouvido:   Caraca! Partida de MVP.
-  [win-07] esperado: Caraca! É do jogo, parceiro!
+      ouvido:   Caraca! Partida de MVP!
+  [win-07] esperado: Caraca! É do jogo, {parceiro|parceira}!
       ouvido:   Caraca é do jogo parceiro.
   [win-01] esperado: Caraca! Toma essa!
       ouvido:   Caraca, toma essa!
   [win-35] esperado: Caraca! Hahaha! Toma essa!
-      ouvido:   Caraca, ha, ha, ha, toma essa!
+      ouvido:   Caraca, ha ha ha, toma essa!
   [x-win-01] esperado: Caraca! Toma, porra! Essa foi minha!
-      ouvido:   Caraca, toma porra, essa foi minha.
-  [x-win-02] esperado: Caraca! Caralho, que carta! Chora, cuzão!
-      ouvido:   Caraca, Caralho, que carta! Chora a cozão!
+      ouvido:   Caraca, toma porra, essa foi minha!
+  [x-win-03] esperado: Caraca! Vai tomar no olho do centro do seu cu!
+      ouvido:   Caraca, vai tomar no olho do centro do seu cú.
 
 ## Rafa (kokoro) — expressão: Mano!
   [apelido ana] esperado: Ana
-      ouvido:   Ah, não é isso.
+      ouvido:   Uau, não é?
   [win-10] esperado: Mano! Isso aqui é NBA!
       ouvido:   Mano, isso aqui é NBR.
   [gwin-02] esperado: Mano! Ganhei! Quem é o MVP?
       ouvido:   Mano, ganhei quem é o MZP.
   [gwin-26] esperado: Mano! Partida de MVP!
-      ouvido:   Mano Partida de MVP.
-  [win-07] esperado: Mano! É do jogo, parceiro!
+      ouvido:   Mano Partida de MVP
+  [win-07] esperado: Mano! É do jogo, {parceiro|parceira}!
       ouvido:   Mano é do jogo parceiro.
   [win-01] esperado: Mano! Toma essa!
       ouvido:   Mano, toma essa.
@@ -197,5 +197,5 @@ Conferência de pronúncia (Whisper small) · alertas: 0
       ouvido:   Mano, jajajé, toma essa.
   [x-win-01] esperado: Mano! Toma, porra! Essa foi minha!
       ouvido:   Mano, toma porra, essa foi minha.
-  [x-win-02] esperado: Mano! Caralho, que carta! Chora, cuzão!
-      ouvido:   Mano caralho que carta chora a cozão.
+  [x-win-03] esperado: Mano! Vai tomar no olho do centro do seu cu!
+      ouvido:   O humano vai tomar no olho do centro do seu cu.
