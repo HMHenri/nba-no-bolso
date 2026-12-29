@@ -414,7 +414,8 @@ header.top.tbar.v2 .tstats,header.top.tbar.v2 .tstats b,header.top.tbar.v2 .prog
       <p><b>Meu jogador</b> · nome, número (joinha), cor do cabelo (olha para cima), rosto com 10 expressões (cada uma com a sua reação), pele (dois joinhas), 👟 30 tênis e 🏀 14 bolas (arraste ou use as setas ‹ ›, que pulam para o próximo modelo liberado; 🎲 Aleatório diário troca todo dia sem repetir), Frente/Costas/Lado, sexo, 🎲 Aleatório, penteado e som da torcida. Vitória e derrota usam o seu visual, o tênis e a bola.</p>
       <p><b>Basketball Friends</b> · grupos e convites, palpites antes do jogo, Ficha de Ouro e bônus contra a estatística, ranking por dia, semana (domingo a sábado) e temporada, com coroas de ouro, prata e bronze para o 1º, 2º e 3º do período escolhido.</p>
       <p><b>Conta</b> · Visual (Automático, Claro, Escuro e efeitos de datas comemorativas), 🔊 Som (volume geral e de cada som, silenciar, a voz do seu jogador na Batalha, entre 10 vozes, e 🔞 Falas +18 / Trash talk: palavrão e zoeira só para quem liga, desligado por padrão e só depois de confirmar 18 anos ou mais; a data de nascimento é conferida no aparelho e apagada na hora), 👥 Amigos (quem está online agora; tocar num amigo abre o perfil completo, com boneco, nível, emblemas, palpites, Batalha e cartas, e Chamar para jogar), Avisos, 🏅 Emblemas, ⭐ Níveis e itens, 🧭 Ajuda, 🔒 Privacidade (política, termos, licenças, uso de IA, suas escolhas e botões para baixar ou apagar os seus dados) e Instalar app.</p>
-      <p><b>Voltar</b> · o botão Voltar do celular, do navegador ou o ‹ Voltar do perfil leva para a tela anterior, na mesma parte em que você estava (Conta › Amigos, Cartas › Loja e Missões, Batalha › Salas…); a carta ampliada e o menu do jogador também fecham no Voltar. Só cai em Jogos quando não há tela anterior. No meio de uma partida da Batalha, o Voltar não tira você da partida: para sair, só tocando em ⏏ Sair.</p>
+      <p><b>↑ Voltar ao topo</b> · nas telas longas (Tabela, Cartas, Rodadas, Recordes, Guia, Líderes, Comparar e Lances), um botão redondo aparece no canto de baixo depois que você rola: toque para subir. No computador, os botões principais são "magnéticos", os cartões brilham onde o mouse passa e um anel acompanha o ponteiro; com "reduzir movimento" ligado no aparelho, nada disso se mexe.</p>
+       <p><b>Voltar</b> · o botão Voltar do celular, do navegador ou o ‹ Voltar do perfil leva para a tela anterior, na mesma parte em que você estava (Conta › Amigos, Cartas › Loja e Missões, Batalha › Salas…); a carta ampliada e o menu do jogador também fecham no Voltar. Só cai em Jogos quando não há tela anterior. No meio de uma partida da Batalha, o Voltar não tira você da partida: para sair, só tocando em ⏏ Sair.</p>
       <p><b>Emblemas</b> · cada um sobe de nível conforme você completa: Bronze, Prata, Ouro, Platina, Diamante, Rubi, Esmeralda e Lenda (os de dias seguidos vão até 365 dias). Entre eles 👟 Colecionador de tênis, 🏀 Dono da bola, 🔎 Olheiro (jogadores comparados), 🃏 Colecionador de cartas, 💎 Lapidador (cartas Diamante completas), 🏆 Velha Guarda (cartas Vintage completas) e 🎖️ Colecionador de emblemas. Cada nível de emblema também vale 50 moedas na tela Cartas, que soma os níveis de todos.</p>
       <p><b>Rodapé</b> · hora da última atualização da ESPN; todos os horários são de Brasília.</p>
       </details><div id="expBox"></div></section>
@@ -1714,6 +1715,63 @@ select+select{margin-top:var(--sp-2)}
 .privDel{background:#c92a2a!important;color:#fff!important;border-color:#c92a2a!important}
 #privW{margin-top:var(--sp-1);-webkit-user-select:text;user-select:text;text-transform:uppercase}
 @media (prefers-reduced-motion:reduce){.privD>summary::after{transition:none}}
+
+/* ===== 2026.12.29.4 · Movimento e micro-interações =====
+   Regras: só transform/opacity/translate/scale (GPU), nada dentro da mesa da Batalha (#btArena),
+   tudo some com "reduzir movimento" (fica só o retorno de toque por opacidade). Tempos: --mx-1 120 · --mx-2 200 · --mx-3 320 ms. */
+:root{--ease-spring:cubic-bezier(.34,1.56,.64,1);--ease-out:cubic-bezier(.2,.8,.2,1);--mx-1:120ms;--mx-2:200ms;--mx-3:320ms;
+  --spotC:light-dark(rgb(232 116 12/.11),rgb(255 160 70/.12));--scrim:rgb(10 8 6/.55)}
+/* Lei dos 400 ms: todo toque responde na hora (classe .mxTap no pointerdown + :active de reserva) */
+:where(button,a.bfbtn,[role=button],summary,.card.g,.tcard,nav.tabs a):not(:where(#btArena *)){transition:scale var(--mx-1) var(--ease-out),translate var(--mx-2) var(--ease-spring),box-shadow var(--mx-2) var(--ease-out),border-color var(--mx-2),background-color var(--mx-2)}
+.mxTap:not(:where(#btArena *)),:where(button,a.bfbtn,[role=button]):active:not(:where(#btArena *)){scale:.96}
+/* Lei de Fitts: alvos de toque confortáveis no celular */
+/* alvos pequenos de propósito (setas das roletas, rostos): a área de toque cresce por fora, sem mudar o desenho */
+@media (pointer:coarse){#tabMe .arw:not(.arwh),#faces button{position:relative}#tabMe .arw::after,#faces button::after,.hwW .arw::after{content:'';position:absolute;inset:-8px -4px}#faces button::after{inset:-2px}#tabBF summary{min-height:44px}}
+@media (pointer:coarse){.gidx button,.chip,.pgBar button,.ctNav button,.cats button,.bfbtn,.privD>summary,.sndLink,.tvb{min-height:44px}.pgBar button{min-width:44px}}
+/* fundo escurecido e desfocado atrás de menus, perfis, regras e confirmações */
+.sheet,.btCf,.idlg,.frPf{background:var(--scrim)!important;-webkit-backdrop-filter:blur(3px) saturate(.9);backdrop-filter:blur(3px) saturate(.9)}
+@media (prefers-reduced-motion:no-preference){
+  .sheet:not([hidden]),.btCf,.idlg:not([hidden]){animation:mxFade var(--mx-2) var(--ease-out)}
+  .sheetIn{animation:mxSheet .38s var(--ease-spring)}
+  .btCfB,.idlg .card{animation:mxPop .38s var(--ease-spring)}
+  .fxt:not(.shk):not(.out){animation:mxToast .42s var(--ease-spring)}
+  /* botão escolhido "assenta" com um pequeno elástico */
+  :where(.seg,.seg2,.seg3,.cats,.ctNav,.mtabs,.vsel,.scope,.stmode,.cmpMode) [aria-pressed="true"]{animation:mxSel .34s var(--ease-spring)}
+  /* revelar com máscara: título da seção da Conta e títulos que entram ao rolar */
+  #tabCt section.ctS:not([hidden])>h4{animation:mxMask .42s var(--ease-out)}
+  .rv{opacity:0;translate:0 16px}
+  .rv.rvIn{opacity:1;translate:0 0;transition:opacity .45s var(--ease-out),translate .5s var(--ease-spring)}
+  .h2.rv{opacity:1;translate:none;clip-path:inset(0 100% 0 0)}
+  .h2.rv.rvIn{clip-path:inset(0 0 0 0);transition:clip-path .5s var(--ease-out)}
+}
+@keyframes mxFade{from{opacity:0}}
+@keyframes mxSheet{from{transform:translateY(48px);opacity:.3}}
+@keyframes mxPop{from{opacity:0;transform:scale(.92)}}
+@keyframes mxToast{from{opacity:0;transform:translate(-50%,-14px) scale(.9)}}
+@keyframes mxSel{from{scale:.92}}
+@keyframes mxMask{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+/* hover (só com mouse) */
+@media (hover:hover) and (pointer:fine){
+  :where(.bfbtn,.gbtn,.cats button,.ctNav button,.gidx button,.pgBar button):not(:where(#btArena *)):hover{translate:0 -1px;box-shadow:0 4px 12px -6px rgb(0 0 0/.35)}
+  :where(.card.g,.cdBox,.privC,.bfrk>div,.vid):not(:where(#btArena *)):hover{translate:0 -2px;box-shadow:0 10px 24px -14px rgb(0 0 0/.45)}
+  :where(#v-cartas,.btTabP) .tcard:not(:where(#btArena *)):hover{translate:0 -3px}
+  #st tr.r:hover td{background:color-mix(in srgb,var(--org) 7%,transparent)}
+  nav.tabs a:hover{color:var(--ink)}
+  /* brilho que segue o ponteiro (spotlight) */
+  .mxSpot{background-image:radial-gradient(280px circle at var(--mxx,50%) var(--mxy,50%),var(--spotC),transparent 70%)}
+  /* cursor: anel sutil que segue o ponteiro (o cursor do sistema continua) */
+  #mxCur{position:fixed;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid color-mix(in srgb,var(--org) 70%,transparent);border-radius:50%;pointer-events:none;z-index:9990;opacity:0;transition:opacity .2s,scale .2s var(--ease-spring),background-color .2s;will-change:transform}
+  #mxCur.on{opacity:.85}#mxCur.big{scale:1.6;background:color-mix(in srgb,var(--org) 10%,transparent)}#mxCur.hide{opacity:0}
+}
+/* voltar ao topo */
+#mxTop{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:var(--mxTopB,84px);z-index:39;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:var(--elev);font:800 20px/1 Barlow,sans-serif;display:grid;place-items:center;cursor:pointer;opacity:0;translate:0 12px;pointer-events:none;transition:opacity var(--mx-2),translate var(--mx-3) var(--ease-spring)}
+#mxTop.on{opacity:1;translate:0 0;pointer-events:auto}
+#mxTop:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  .mxTap,:where(button,a.bfbtn,[role=button]):active{scale:none!important;opacity:.75}
+  #mxTop{transition:opacity .1s;translate:none}
+  .sheet,.btCf,.idlg{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
 </style>
 
 <script>
@@ -3612,6 +3670,45 @@ function privUI(){const r=$('#ctPriv');if(!r)return;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(!b)return;const a=b.dataset.pv;
   if(a==='ok'){consSet('priv');consSet('privv',APP_VER);privUI();toast('✅ Obrigado por ler','#2e7d32')}
   else if(a==='exp')privExport();else if(a==='del')privWipe()});
+
+// ===== 2026.12.29.4 · Movimento e micro-interações (fora da mesa da Batalha; nada disso roda com "reduzir movimento") =====
+const MX={fine:matchMedia('(hover:hover) and (pointer:fine)').matches,rm:RM,SEL_MAG:'.bfbtn.pri,.mgn',SEL_SPOT:'.card.g,.cdBox,.privC,#adRoot>.card,.card.cest,.card.lead,.gex,.gidx',TOPV:['tabela','cartas','rodadas','recordes','guia','lideres','comp','lances']};
+const mxOut=el=>!el||!!el.closest('#btArena,.btTable,#btDado');
+// retorno de toque imediato (lei dos 400 ms): marca o elemento no pointerdown, mesmo que a tela seja redesenhada logo depois
+document.addEventListener('pointerdown',e=>{const el=e.target.closest('button,a.bfbtn,[role=button],summary,.card.g,.tcard,nav.tabs a');if(!el||mxOut(el))return;el.classList.add('mxTap');const off=()=>{el.classList.remove('mxTap')};setTimeout(off,220);el.addEventListener('pointerup',()=>setTimeout(off,60),{once:true});el.addEventListener('pointercancel',off,{once:true})},{passive:true});
+// botão magnético + brilho que segue o ponteiro + cursor (só mouse, sem reduzir movimento)
+if(MX.fine&&!MX.rm){
+  let raf=0,ev=null,mag=null,spot=null;const cur=document.createElement('div');cur.id='mxCur';cur.setAttribute('aria-hidden','true');document.body.appendChild(cur);
+  let cx=-99,cy=-99,tx=-99,ty=-99,run=0;
+  const step=()=>{cx+=(tx-cx)*.35;cy+=(ty-cy)*.35;cur.style.transform='translate3d('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px,0)';if(Math.abs(tx-cx)+Math.abs(ty-cy)>.3)run=requestAnimationFrame(step);else run=0};
+  const magOff=()=>{if(mag){mag.style.translate='';mag=null}};
+  const spotOff=()=>{if(spot){spot.classList.remove('mxSpot');spot=null}};
+  const frame=()=>{raf=0;const e=ev;if(!e)return;const t=e.target instanceof Element?e.target:null;
+    tx=e.clientX;ty=e.clientY;if(!run)run=requestAnimationFrame(step);
+    const noCur=!t||mxOut(t)||t.closest('input,textarea,select,[contenteditable],.btCode,.bfcode,.selOk,#adList,.dlTa,code');
+    cur.classList.toggle('on',!noCur);cur.classList.toggle('big',!noCur&&!!t.closest('a,button,[role=button],summary,label,.card.g,.tcard,[data-k]'));
+    const m=t&&!mxOut(t)&&t.closest(MX.SEL_MAG);if(m!==mag)magOff();
+    if(m){const r=m.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),k=v=>Math.max(-6,Math.min(6,v));m.style.translate=k(dx*.18).toFixed(1)+'px '+k(dy*.3).toFixed(1)+'px';mag=m}
+    const sp=t&&!mxOut(t)&&t.closest(MX.SEL_SPOT);if(sp!==spot)spotOff();
+    if(sp){if(sp.dataset.sp==null)sp.dataset.sp=getComputedStyle(sp).backgroundImage==='none'?'1':'0';if(sp.dataset.sp==='1'){const r=sp.getBoundingClientRect();sp.style.setProperty('--mxx',(e.clientX-r.left)+'px');sp.style.setProperty('--mxy',(e.clientY-r.top)+'px');sp.classList.add('mxSpot');spot=sp}}};
+  document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;ev=e;if(!raf)raf=requestAnimationFrame(frame)},{passive:true});
+  document.addEventListener('pointerleave',()=>{cur.classList.remove('on');magOff();spotOff()});
+  document.documentElement.addEventListener('mouseleave',()=>{cur.classList.remove('on');magOff();spotOff()});
+}
+// entrada suave ao rolar (scroll reveal): só o que está abaixo da dobra ao abrir a tela; nada fica escondido se o observador falhar
+const MXIO=('IntersectionObserver' in window)&&!MX.rm?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const el=x.target;el.classList.add('rvIn');MXIO.unobserve(el);setTimeout(()=>el.classList.remove('rv','rvIn'),700)}}),{rootMargin:'0px 0px -6% 0px'}):null;
+function mxReveal(){if(!MXIO)return;const v=document.querySelector('section.view.on');if(!v||v.id==='v-batalha')return;const H=innerHeight;
+  v.querySelectorAll(':scope>.card,:scope>.h2,:scope>div>.card,:scope .cdBox,:scope .card.g,:scope .gsec').forEach(el=>{if(el.dataset.rv||mxOut(el))return;el.dataset.rv='1';const r=el.getBoundingClientRect();if(r.top>H*.9&&r.height<H*2){el.classList.add('rv');MXIO.observe(el)}});
+  setTimeout(()=>document.querySelectorAll('.rv:not(.rvIn)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('rvIn')}),1800)}
+// voltar ao topo (telas longas), acima da barra de abas do celular
+const mxTop=document.createElement('button');mxTop.type='button';mxTop.id='mxTop';mxTop.setAttribute('aria-label','Voltar ao topo');mxTop.title='Voltar ao topo';mxTop.textContent='↑';document.body.appendChild(mxTop);
+mxTop.addEventListener('click',()=>{window.scrollTo({top:0,behavior:MX.rm?'auto':'smooth'});try{mxTop.blur()}catch(e){}});
+function mxTopUI(){const v=(document.querySelector('section.view.on')||{}).id||'',ok=MX.TOPV.includes(v.replace('v-',''))&&scrollY>700&&!document.querySelector('.sheet:not([hidden])');
+  if(ok){const n=document.querySelector('nav.tabs'),r=n&&n.getBoundingClientRect();const atB=r&&r.height&&r.top>innerHeight*.6&&getComputedStyle(n).display!=='none'&&r.top<innerHeight;let B=atB?Math.round(innerHeight-r.top+14):18;const tb=document.getElementById('testBar'),q=tb&&tb.getBoundingClientRect();if(q&&q.height&&q.right>innerWidth-90&&q.top>innerHeight*.6)B=Math.max(B,Math.round(innerHeight-q.top+12));document.documentElement.style.setProperty('--mxTopB',B+'px')}
+  mxTop.classList.toggle('on',ok)}
+let mxST=0;addEventListener('scroll',()=>{if(!mxST)mxST=requestAnimationFrame(()=>{mxST=0;mxTopUI()})},{passive:true});addEventListener('resize',mxTopUI);
+// rolagem suave em âncoras internas (não mexe nas rotas #jogos, #cartas… nem no deslizar entre telas)
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!id)return;const t=document.getElementById(id);if(!t||t.classList.contains('view'))return;e.preventDefault();t.scrollIntoView({behavior:MX.rm?'auto':'smooth',block:'start'})});
 // ===== Instalar como app (só no site): manifesto, ícones e service worker ficam no repositório =====
 let instEvt=null;
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -5344,7 +5441,7 @@ function route(){
   const nv=ok==='copa'?'rodadas':ok;
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
   document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  window.scrollTo(0,0);
+  window.scrollTo(0,0);try{setTimeout(mxReveal,80);setTimeout(mxTopUI,120)}catch(e){}
   if(ok==='rodadas')chart();
   if(ok==='admin'&&!$('#adEm'))adPanel();if(ok==='admin')setTimeout(()=>{try{adNickUI()}catch(e){}try{adLogUI()}catch(e){}},300);
   if(ok==='comp'){cmpInit();rostLoad();histLoad()}
@@ -5608,7 +5705,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.29.3';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.29.4';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // Versão nova: limpa caches antigos sozinho (sem sair da conta nem apagar dados) e, ao voltar para o app, confere se há versão publicada mais nova.
 async function cacheClear(){try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
   try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}}catch(e){}}

@@ -15,7 +15,7 @@ Checklist de entrega (sempre):
 6. Item novo (tênis, bola, carta)? Recalcular raridades, limites dos emblemas e o sorteio das caixas.
 7. QA passou (sem erros no console, capturas de 390 px).
 
-Agentes: front-end, design-ux, dados-firestore, qa, **seguranca** (HTML com dados, logs, regras, arquivos públicos) e **jogos** (Batalha, Cartas, Dado, sons, equilíbrio).
+Agentes: front-end, design-ux, dados-firestore, qa, **seguranca** (HTML com dados, logs, regras, arquivos públicos), **jogos** (Batalha, Cartas, Dado, sons, equilíbrio) e **motion** (animações, micro-interações, retorno de toque, modais, voltar ao topo).
 
 Divida o trabalho, aponte riscos e diga o que falta no checklist.
 

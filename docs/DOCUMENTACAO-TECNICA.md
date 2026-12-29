@@ -366,6 +366,18 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
 - **Rate limit (2026.12.29.3):** `rlOk(chave, ms, máximo por minuto)` no começo de `btCall`, `btRev`, `btNew`, `btJoin`, `joinCode`, `createGroup` e `adAdd`; registra `limite` no `dlog`.
 - **Backup manual (2026.12.29.3):** `adBackup()`/`adBkUI()` no #admin (`#adBk`) baixam players, picks, groups e `ADL`.
 - **Conformidade:** quadro dos 40 requisitos, resposta a incidentes e pendências do dono em `docs/CONFORMIDADE-SEGURANCA.md`. Regras revisadas em `firestore.rules` (publicar no console).
+- **Movimento e micro-interações (2026.12.29.4):**
+  - Tokens no fim do último `<style>`: `--ease-spring`, `--ease-out`, `--mx-1/2/3`, `--spotC`, `--scrim`.
+  - No script, o bloco `MX`:
+    - `mxOut(el)` exclui a mesa;
+    - `.mxTap` no `pointerdown`;
+    - magnético, spotlight (`.mxSpot`, `--mxx/--mxy`) e `#mxCur` só com `(hover:hover) and (pointer:fine)` e sem `RM`;
+    - `mxReveal()` (IntersectionObserver `MXIO`, `.rv`/`.rvIn`), chamado pelo `route()`;
+    - `#mxTop` com `mxTopUI()` (`--mxTopB` acima da barra de abas e do `#testBar`);
+    - rolagem suave em `a[href^="#"]` que apontam para ids que não são telas.
+  - Alvos `pointer:coarse` ≥ 44 px; setas das roletas e rostos com área de toque por `::after`.
+  - Padrão e checklist no agente `.claude/agents/motion.md`.
+- **Licenças das referências de desenvolvimento:** agentes `seguranca`, `jogos` e `motion` adaptados de VoltAgent/awesome-claude-code-subagents (MIT, © 2025 VoltAgent). Princípios públicos usados: lei de Fitts e limite de 400 ms (Doherty). Nenhum código de terceiros foi copiado para o `index.html`.
 ---
 
 ## 5. Tarefas do Claude (opcionais)

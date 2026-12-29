@@ -2,6 +2,27 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.29.4
+
+**✨ Movimento e micro-interações no app inteiro (fora da mesa da Batalha)**
+- **Retorno de toque em menos de 400 ms:** todo botão, aba, carta, cartão de jogo e item da barra de abas "afunda" no toque (`.mxTap` no `pointerdown` + `:active`), mesmo quando a tela é redesenhada logo depois. Medido: marcado em 30 ms.
+- **Só no computador (mouse):**
+  - hover curto com elevação e sombra em botões, abas, cartões, cartas do álbum e linhas da Tabela;
+  - **botão magnético** nos botões principais (até 6 px);
+  - **brilho que segue o ponteiro** (spotlight) nos cartões de jogo, loja de Cartas, Privacidade, #admin, Cestinhas, Líderes e Guia;
+  - **anel de cursor** sutil na cor do app. O cursor do sistema continua; o anel some em campos, códigos copiáveis, no dado e na mesa.
+- **Entrada ao rolar** (scroll reveal) dos cartões que estão abaixo da dobra ao abrir a tela, com os títulos entrando por máscara. Se o observador falhar, tudo aparece em 1,8 s (teste: 0 elementos invisíveis depois de rolar a Guia inteira).
+- **↑ Voltar ao topo** em Tabela, Cartas, Rodadas, Recordes, Guia, Líderes, Comparar e Lances, depois de 700 px de rolagem. Fica acima da barra de abas do celular e da barra do Modo Teste no PC, e sobe com rolagem suave.
+- **Princípios de UX:**
+  - efeito elástico na abertura do menu do jogador, das confirmações, das janelas e dos avisos, e no botão escolhido dos filtros;
+  - máscara no título de cada seção da Conta;
+  - fundo escurecido e desfocado atrás de menus, perfis, regras e confirmações;
+  - lei de Fitts: alvos de toque com pelo menos 44 px no celular. As setas das roletas, os rostos e as setas de tênis e bola ganharam área de toque maior por fora, sem mudar o desenho. Na auditoria de 390 px, nenhum botão das telas ficou abaixo de 40 px.
+- **Desempenho e acessibilidade:** só `transform`/`translate`/`scale`/`opacity` (`clip-path` só em títulos). Nada disso entra na mesa da Batalha (`#btArena`, `#btDado`). Com "reduzir movimento", não há cursor, magnético, brilho, entrada ao rolar nem elástico; o toque responde por opacidade. Rolagem suave só em âncoras internas e no voltar ao topo, sem mexer no deslizar entre telas.
+- **Agente novo** `.claude/agents/motion.md` (adaptado de `motion-director` e `ui-ux-tester` de VoltAgent/awesome-claude-code-subagents, licença MIT). `design-ux`, `jogos` e `tech-lead` passam a apontar para ele.
+- Testado em 390 px (toque), 844 × 390 (partida e revanche com 2 contas) e 1280 px (hover, magnético, brilho, cursor e voltar ao topo), com e sem "reduzir movimento": 0 erros.
+- Sem `UPREW` (polimento visual). **Progressão:** sem mudança.
+
 ## 2026.12.29.3
 
 **🔒 Segurança e conformidade: 40 requisitos auditados, Privacidade em Conta, baixar e apagar os seus dados**

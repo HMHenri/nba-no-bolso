@@ -11,6 +11,7 @@ Regras do dono do app:
 - Celular primeiro (390 px), depois 640 px e 1000 px ou mais.
 - Respeitar "reduzir movimento".
 - Espaçamento só pela escala de tokens (2026.12.29.2): `--sp-1` 4 · `--sp-2` 8 · `--sp-3` 12 · `--sp-4` 16 · `--sp-5` 24 · `--sp-6` 32 px, `--lh-txt` 1,45, `--gap-btn` 8 px. Título → texto 8 px; texto → botão 12 px; botões empilhados 8 px; cartões com 16 px de respiro. Nada de valor solto novo.
+- Movimento e micro-interações: siga o agente `motion` (tokens `--ease-spring`, `--mx-1…3`, só transform/opacity, nada na mesa, reduzir movimento).
 - Rode a auditoria automática de espaçamento (`audit.py` da versão, que procura textos e botões colados) em 390 px e 1280 px.
 
 Olhe as capturas de tela e diga o que quebra, corta, sobrepõe ou fica ilegível, com a correção de CSS sugerida.
