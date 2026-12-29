@@ -667,3 +667,21 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
   - `acUnlock` fala um enunciado vazio, para liberar a voz no iOS.
   - `nwin` 0,55 e `fraca` 0,5.
   - `adNickUI()` no #admin.
+
+### Ajustes de 2026.12.28.20 — sincronia, partida fantasma, logs e mesma voz
+- Logs: `DLOG` (localStorage `nba-dlog`, até `DLOG_N` = 200), `dlog(evento, sala, payload)`, `dlogTxt`, `dlogCopy`/`dlogShow` e cliques em `[data-dlog=copy|clear]`.
+  - `bfErr` registra `erro_firestore`.
+  - #admin › `adLogUI()`; Ajuda: botão Copiar logs.
+  - Os ids são cortados em 6 caracteres (`dlU`).
+- Convites:
+  - `btInvCheck` fecha o aviso também se `!btAliveL(host)` e registra o motivo uma vez (`data-gone`).
+  - O aceite confere se a sala está viva (`convite_expirado`).
+  - `btInvCancel(u)` tira `u` de `room.inv` (botão `.btInvX [data-bt=invx]`, ouvido em captura).
+- Na mesa:
+  - `btTick` grava `bt.vw` a cada 15 s no lobby, com a Batalha visível.
+  - `btVwRcv()` guarda em `BT.vwr[u]` a hora de chegada.
+  - `btOnTable(u)` = < 45 s (você e robôs sempre).
+  - `btStart` recusa quem estiver fora (`largada_bloqueada`); o assento mostra `.btOff` 📵.
+- Ausência em `btSim`: `DOUT`/`ARUN`/`OWNM`. Depois de cada passo resolvido, para cada humano: `byA` (jogada vinda de `au`) soma; jogada própria zera e marca `OWNM`. Com `ARUN >= (OWNM ? 3 : 2)`, `DOUT[u] = i + 1`. `isOut`/`outsOf` consideram `DOUT`, e `st.dout` lista quem saiu (vai para o log de fim).
+- Voz: `nmP` usa só `vozNome` (clipe da mesma voz). Sem clipe, toca só a frase. O log `[voz]` também vai para o `dlog`. `vozNomeTTS`/`btVoiceNm` ficam sem uso.
+- UPREW `2026.12.28.20` (250 + 1).

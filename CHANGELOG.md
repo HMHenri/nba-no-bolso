@@ -2,6 +2,26 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.28.20
+
+**🐞 Batalha: convites que somem na hora, largada só com todos na mesa, nada de vitória fantasma, logs de diagnóstico e nome na mesma voz**
+- **Convites:**
+  - O aviso ⚔️ Bora jogar? / 🔁 Revanche! chega em qualquer tela. No teste com 2 contas, chegou em 0,2 s com o amigo na Tabela.
+  - O anfitrião pode **cancelar** um convite pelo ✕ ao lado de "📨 aguardando".
+  - O aviso some na hora na tela do amigo quando o convite é cancelado, quando o anfitrião sai da sala, quando a partida começa sem ele ou quando o convite expira (10 min sem sinal do anfitrião).
+  - Aceitar uma sala que já fechou mostra "⌛ Esse convite não vale mais".
+- **Largada:** a partida só começa quando todos os jogadores de verdade estão com a **tela da Batalha aberta**. Cada um grava "estou na mesa" a cada 15 s, com a hora de chegada medida no aparelho de quem lê. Na sala, quem está fora aparece com 📵, e o Jogar avisa quem falta.
+- **Partida fantasma:** quem nunca jogou uma carta e teve 2 rodadas seguidas jogadas pelo tempo (ou 3 seguidas depois de já ter jogado) **sai da partida e nunca vence**. A regra é calculada igual em todos os aparelhos e não vale para robôs. No teste, o convidado fechou o app logo no começo, tinha mais pontos, ficou em último, e quem estava jogando venceu.
+- **🧾 Logs de diagnóstico:** guardam os últimos 200 eventos no aparelho.
+  - Convite enviado, exibido (com a tela), aceito, recusado, cancelado, expirado e sumido (com o motivo).
+  - Entrar e sair da sala, pronto, "na mesa", largada bloqueada (quem estava fora), partida começou, fora da partida e abandono.
+  - Fim da partida (ordem, pontos, motivo, ausentes), voz e erros do banco.
+  - Ficam em #admin › 🧾 Logs de diagnóstico (ver, copiar, apagar) e em Conta › Ajuda › 📋 Copiar logs de diagnóstico. Não guardam e-mails, senhas nem tokens, só ids encurtados.
+- **🗣️ Nome na mesma voz:** o apelido só é falado com o clipe gravado na **mesma voz** da frase (mesmo motor, timbre e equalização; os clipes de `data/apelidos.json` já saem para as 10 vozes). Sem clipe, toca só a frase, e não se mistura mais a voz do aparelho. O log `[voz]` mostra o apelido que faltou, e #admin mostra quais faltam.
+- Guia, Regras da Batalha e Conta › Ajuda atualizados.
+- **Recompensa de atualização:** 250 moedas + 1 caixa diária extra, como compensação pelos bugs de sincronia e pelas vitórias fantasmas.
+- **Progressão:** sem mudança. Os níveis e emblemas são iguais, e nenhuma partida antiga é recalculada (as encerradas usam o resultado gravado).
+
 ## 2026.12.28.19
 
 **↩️ Voltar com histórico de verdade, 👤 perfil completo dos amigos e 🗣️ nomes falados na Batalha**
