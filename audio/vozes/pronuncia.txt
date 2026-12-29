@@ -74,7 +74,7 @@ Conferência de pronúncia (Whisper small) · alertas: 0
 
 ## Bia (kokoro) — expressão: -
   [apelido ana] esperado: Ana
-      ouvido:   Pelo menos...
+      ouvido:   Ficou uma nesta...
   [win-10] esperado: Isso aqui é NBA!
       ouvido:   Iiswaki MNEBA
   [gwin-02] esperado: Ganhei! Quem é o MVP?
@@ -270,7 +270,7 @@ Conferência de pronúncia (Whisper small) · alertas: 0
 
 ## Zé (kokoro) — expressão: Ô, meu rei!
   [apelido ana] esperado: Ana
-      ouvido:   Não, não, não, não, não!
+      ouvido:   Onde é que é?
   [win-10] esperado: Ô, meu rei! Isso aqui é NBA!
       ouvido:   Ô meu rei, isso aqui é anibias!
   [gwin-02] esperado: Ô, meu rei! Ganhei! Quem é o MVP?
@@ -310,7 +310,7 @@ Conferência de pronúncia (Whisper small) · alertas: 0
 
 ## Rafa (kokoro) — expressão: Mano!
   [apelido ana] esperado: Ana
-      ouvido:   Ah, não é isso.
+      ouvido:   Ah, não, não, não.
   [win-10] esperado: Mano! Isso aqui é NBA!
       ouvido:   Mano, isso aqui é NBR.
   [gwin-02] esperado: Mano! Ganhei! Quem é o MVP?
