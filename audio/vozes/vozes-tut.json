@@ -1,0 +1,1062 @@
+{
+ "v": 2,
+ "vozes": [
+  {
+   "id": "francisca",
+   "nm": "Francisca",
+   "sx": "f",
+   "lbl": "Feminina, animada",
+   "eng": "edge",
+   "lang": "pt-BR",
+   "sig": "fb8ab33757a1",
+   "pre": "",
+   "voice": "pt-BR-FranciscaNeural",
+   "rate": "+4%",
+   "pitch": "+0Hz"
+  },
+  {
+   "id": "antonio",
+   "nm": "Antônio",
+   "sx": "m",
+   "lbl": "Masculino, empolgado",
+   "eng": "edge",
+   "lang": "pt-BR",
+   "sig": "288312082500",
+   "pre": "",
+   "voice": "pt-BR-AntonioNeural",
+   "rate": "+2%",
+   "pitch": "-14Hz"
+  },
+  {
+   "id": "thalita",
+   "nm": "Bia",
+   "sx": "f",
+   "lbl": "Feminina, jovem e rápida",
+   "eng": "kokoro",
+   "lang": "pt-BR",
+   "sig": "68d6d67cd022",
+   "pre": "",
+   "voice": "pt-BR-kokoro-pf_dora",
+   "rate": "",
+   "pitch": ""
+  },
+  {
+   "id": "grave",
+   "nm": "Tião",
+   "sx": "m",
+   "lbl": "Masculino, grave e calmo",
+   "eng": "piper",
+   "lang": "pt-BR",
+   "sig": "d098be9325ed",
+   "pre": "",
+   "voice": "pt-BR-piper-pt_BR-cadu-medium",
+   "rate": "",
+   "pitch": ""
+  },
+  {
+   "id": "cida",
+   "nm": "Cida",
+   "sx": "f",
+   "lbl": "Feminina, mineira tranquila",
+   "eng": "gtts",
+   "lang": "pt-BR",
+   "sig": "13d46219a16f",
+   "pre": "Uai!",
+   "voice": "pt-BR-gtts-google",
+   "rate": "",
+   "pitch": ""
+  },
+  {
+   "id": "bento",
+   "nm": "Bento",
+   "sx": "m",
+   "lbl": "Masculino, gaúcho firme",
+   "eng": "piper",
+   "lang": "pt-BR",
+   "sig": "769e810c713e",
+   "pre": "Bah, tchê!",
+   "voice": "pt-BR-piper-pt_BR-faber-medium",
+   "rate": "",
+   "pitch": ""
+  },
+  {
+   "id": "iara",
+   "nm": "Iara",
+   "sx": "f",
+   "lbl": "Feminina, nordestina arretada",
+   "eng": "kokoro",
+   "lang": "pt-BR",
+   "sig": "d2947f441061",
+   "pre": "Oxe!",
+   "voice": "pt-BR-kokoro-pf_dora+if_sara",
+   "rate": "",
+   "pitch": ""
+  },
+  {
+   "id": "ze",
+   "nm": "Zé",
+   "sx": "m",
+   "lbl": "Masculino, baiano sem pressa",
+   "eng": "kokoro",
+   "lang": "pt-BR",
+   "sig": "109d5079edc3",
+   "pre": "Ô, meu rei!",
+   "voice": "pt-BR-kokoro-pm_santa",
+   "rate": "",
+   "pitch": ""
+  },
+  {
+   "id": "luana",
+   "nm": "Luana",
+   "sx": "f",
+   "lbl": "Feminina, carioca debochada",
+   "eng": "kokoro",
+   "lang": "pt-BR",
+   "sig": "afed69c7f660",
+   "pre": "Caraca!",
+   "voice": "pt-BR-kokoro-pf_dora+af_bella",
+   "rate": "",
+   "pitch": ""
+  },
+  {
+   "id": "rafa",
+   "nm": "Rafa",
+   "sx": "m",
+   "lbl": "Masculino, paulista narrador",
+   "eng": "kokoro",
+   "lang": "pt-BR",
+   "sig": "2cc1a204e143",
+   "pre": "Mano!",
+   "voice": "pt-BR-kokoro-pm_alex",
+   "rate": "",
+   "pitch": ""
+  }
+ ],
+ "falas": {
+  "tut": [
+   "Bem-vindo ao tutorial da Batalha de Cartas! Você vai jogar uma partida de treino contra os robôs Ana e Beto. Nada aqui conta para o ranking, as moedas ou o histórico. Toque em Próximo quando quiser.",
+   "Na Batalha, cada jogador leva de 5 a 14 cartas completas. Com 14, são 1 Diamante, 2 Lendárias, 3 Épicas, 4 Raras e 4 Comuns. Se faltar alguma, o app empresta uma, marcada com setinhas. Neste treino, você joga com 5.",
+   "A carta Diamante usa os totais da carreira e entra no máximo uma por baralho. A Vintage, de jogadores aposentados, ocupa a vaga de Lendária com a média da carreira. Numa sala só de Vintage, todas comparam os totais.",
+   "Na aba Salas, você cria uma sala pública ou privada, chama amigos ou completa com robôs. Só com amigos, as moedas valem cem por cento. Com robôs, setenta e cinco, cinquenta ou vinte e cinco por cento. Todos dão Pronto e o anfitrião toca em Jogar.",
+   "Cada rodada sorteia um atributo: pontos, rebotes ou assistências. Você tem 15 segundos para escolher. Se o tempo acabar, sai uma carta aleatória. Toque numa carta para destacar e toque de novo para jogar. Escolha agora uma carta com muitos pontos.",
+   "Você começa com 5 fichas e pode apostar de zero a três por rodada. Se vencer, ganha o ponto da rodada mais a aposta e fica com as fichas. Se perder, perde as fichas apostadas. Escolha a aposta e toque em Revelar.",
+   "As cartas são reveladas no sentido horário. Quem tem o maior valor no atributo vence a rodada. Se houver empate no maior valor, todos os empatados vencem. Veja o resultado.",
+   "Agora o atributo é rebotes. Suas cartas se reorganizam sozinhas, do menor para o maior valor. Escolha a carta, aposte e revele.",
+   "A última rodada compara os três atributos, em melhor de três, e vale 2 pontos. Antes de escolher a carta, cada jogador rola o Dado de Poderes, com nove segundos a mais.",
+   "No celular, chacoalhe. No computador, arraste o dado com o mouse. Ou toque em Rolar. Se ninguém rolar, ele rola sozinho. Role o seu dado agora.",
+   "Troca de Garrafão troca o atributo mais fraco pelo melhor da carta. Bloqueio corta pela metade o adversário que está na frente. Mais dois soma dois. Enterrada soma quatro e é imune a Bloqueio. Dobra de Fichas dobra o peso das fichas. Bola de Três multiplica por um e meio.",
+   "Escolha sua última carta e a aposta. O poder do seu dado já está valendo.",
+   "Na última rodada e na morte súbita, o empate se decide pelo valor com o poder, depois pelas fichas apostadas, pelas fichas que sobraram e pela soma dos outros atributos. Se ainda empatar, o dado rola de novo sozinho.",
+   "No fim aparece o placar. Cada adversário que ficou atrás de você vale dez pontos de batalha, mais cinco por jogar. As moedas são esses pontos vezes o multiplicador da sala. Os pontos sobem o seu rank e contam no Top 10 da semana.",
+   "Durante a partida, as vozes comentam as jogadas e falam o apelido de quem venceu, sempre na mesma voz. O seu jogador reage a cada rodada. As falas mais pesadas só tocam para quem liga essa opção em Conta, Som.",
+   "O único jeito de sair de uma partida é tocar em Sair, na mesa. Quem sai no meio fica em último, sem pontos, e espera três minutos para jogar de novo. No fim, você pode pedir revanche.",
+   "Pronto! Você já sabe jogar. Toque em Jogar de verdade para ir às salas, ou reveja este tutorial quando quiser, na Batalha ou em Conta, Ajuda."
+  ]
+ },
+ "falta": [],
+ "h": {
+  "francisca/t-tut-01": "40d631b641",
+  "francisca/t-tut-02": "ae9324984c",
+  "francisca/t-tut-03": "79787de92f",
+  "francisca/t-tut-04": "220de14132",
+  "francisca/t-tut-05": "d94e854cf2",
+  "francisca/t-tut-06": "78dc7a3765",
+  "francisca/t-tut-07": "cc60358815",
+  "francisca/t-tut-08": "7cdd1f2e1e",
+  "francisca/t-tut-09": "302a8672bc",
+  "francisca/t-tut-10": "2d32933c7a",
+  "francisca/t-tut-11": "a0ab269adf",
+  "francisca/t-tut-12": "3784f11a3b",
+  "francisca/t-tut-13": "0955772f30",
+  "francisca/t-tut-14": "4ca9dc1fa9",
+  "francisca/t-tut-15": "75783c99b2",
+  "francisca/t-tut-16": "ce4198594e",
+  "francisca/t-tut-17": "07081f9130",
+  "antonio/t-tut-01": "40d631b641",
+  "antonio/t-tut-02": "ae9324984c",
+  "antonio/t-tut-03": "79787de92f",
+  "antonio/t-tut-04": "220de14132",
+  "antonio/t-tut-05": "d94e854cf2",
+  "antonio/t-tut-06": "78dc7a3765",
+  "antonio/t-tut-07": "cc60358815",
+  "antonio/t-tut-08": "7cdd1f2e1e",
+  "antonio/t-tut-09": "302a8672bc",
+  "antonio/t-tut-10": "2d32933c7a",
+  "antonio/t-tut-11": "a0ab269adf",
+  "antonio/t-tut-12": "3784f11a3b",
+  "antonio/t-tut-13": "0955772f30",
+  "antonio/t-tut-14": "4ca9dc1fa9",
+  "antonio/t-tut-15": "75783c99b2",
+  "antonio/t-tut-16": "ce4198594e",
+  "antonio/t-tut-17": "07081f9130",
+  "thalita/t-tut-01": "40d631b641",
+  "thalita/t-tut-02": "ae9324984c",
+  "thalita/t-tut-03": "79787de92f",
+  "thalita/t-tut-04": "220de14132",
+  "thalita/t-tut-05": "d94e854cf2",
+  "thalita/t-tut-06": "78dc7a3765",
+  "thalita/t-tut-07": "cc60358815",
+  "thalita/t-tut-08": "7cdd1f2e1e",
+  "thalita/t-tut-09": "302a8672bc",
+  "thalita/t-tut-10": "2d32933c7a",
+  "thalita/t-tut-11": "a0ab269adf",
+  "thalita/t-tut-12": "3784f11a3b",
+  "thalita/t-tut-13": "0955772f30",
+  "thalita/t-tut-14": "4ca9dc1fa9",
+  "thalita/t-tut-15": "75783c99b2",
+  "thalita/t-tut-16": "ce4198594e",
+  "thalita/t-tut-17": "07081f9130",
+  "grave/t-tut-01": "40d631b641",
+  "grave/t-tut-02": "ae9324984c",
+  "grave/t-tut-03": "79787de92f",
+  "grave/t-tut-04": "220de14132",
+  "grave/t-tut-05": "d94e854cf2",
+  "grave/t-tut-06": "78dc7a3765",
+  "grave/t-tut-07": "cc60358815",
+  "grave/t-tut-08": "7cdd1f2e1e",
+  "grave/t-tut-09": "302a8672bc",
+  "grave/t-tut-10": "2d32933c7a",
+  "grave/t-tut-11": "a0ab269adf",
+  "grave/t-tut-12": "3784f11a3b",
+  "grave/t-tut-13": "0955772f30",
+  "grave/t-tut-14": "4ca9dc1fa9",
+  "grave/t-tut-15": "75783c99b2",
+  "grave/t-tut-16": "ce4198594e",
+  "grave/t-tut-17": "07081f9130",
+  "cida/t-tut-01": "40d631b641",
+  "cida/t-tut-02": "ae9324984c",
+  "cida/t-tut-03": "79787de92f",
+  "cida/t-tut-04": "220de14132",
+  "cida/t-tut-05": "d94e854cf2",
+  "cida/t-tut-06": "78dc7a3765",
+  "cida/t-tut-07": "cc60358815",
+  "cida/t-tut-08": "7cdd1f2e1e",
+  "cida/t-tut-09": "302a8672bc",
+  "cida/t-tut-10": "2d32933c7a",
+  "cida/t-tut-11": "a0ab269adf",
+  "cida/t-tut-12": "3784f11a3b",
+  "cida/t-tut-13": "0955772f30",
+  "cida/t-tut-14": "4ca9dc1fa9",
+  "cida/t-tut-15": "75783c99b2",
+  "cida/t-tut-16": "ce4198594e",
+  "cida/t-tut-17": "07081f9130",
+  "bento/t-tut-01": "40d631b641",
+  "bento/t-tut-02": "ae9324984c",
+  "bento/t-tut-03": "79787de92f",
+  "bento/t-tut-04": "220de14132",
+  "bento/t-tut-05": "d94e854cf2",
+  "bento/t-tut-06": "78dc7a3765",
+  "bento/t-tut-07": "cc60358815",
+  "bento/t-tut-08": "7cdd1f2e1e",
+  "bento/t-tut-09": "302a8672bc",
+  "bento/t-tut-10": "2d32933c7a",
+  "bento/t-tut-11": "a0ab269adf",
+  "bento/t-tut-12": "3784f11a3b",
+  "bento/t-tut-13": "0955772f30",
+  "bento/t-tut-14": "4ca9dc1fa9",
+  "bento/t-tut-15": "75783c99b2",
+  "bento/t-tut-16": "ce4198594e",
+  "bento/t-tut-17": "07081f9130",
+  "iara/t-tut-01": "40d631b641",
+  "iara/t-tut-02": "ae9324984c",
+  "iara/t-tut-03": "79787de92f",
+  "iara/t-tut-04": "220de14132",
+  "iara/t-tut-05": "d94e854cf2",
+  "iara/t-tut-06": "78dc7a3765",
+  "iara/t-tut-07": "cc60358815",
+  "iara/t-tut-08": "7cdd1f2e1e",
+  "iara/t-tut-09": "302a8672bc",
+  "iara/t-tut-10": "2d32933c7a",
+  "iara/t-tut-11": "a0ab269adf",
+  "iara/t-tut-12": "3784f11a3b",
+  "iara/t-tut-13": "0955772f30",
+  "iara/t-tut-14": "4ca9dc1fa9",
+  "iara/t-tut-15": "75783c99b2",
+  "iara/t-tut-16": "ce4198594e",
+  "iara/t-tut-17": "07081f9130",
+  "ze/t-tut-01": "40d631b641",
+  "ze/t-tut-02": "ae9324984c",
+  "ze/t-tut-03": "79787de92f",
+  "ze/t-tut-04": "220de14132",
+  "ze/t-tut-05": "d94e854cf2",
+  "ze/t-tut-06": "78dc7a3765",
+  "ze/t-tut-07": "cc60358815",
+  "ze/t-tut-08": "7cdd1f2e1e",
+  "ze/t-tut-09": "302a8672bc",
+  "ze/t-tut-10": "2d32933c7a",
+  "ze/t-tut-11": "a0ab269adf",
+  "ze/t-tut-12": "3784f11a3b",
+  "ze/t-tut-13": "0955772f30",
+  "ze/t-tut-14": "4ca9dc1fa9",
+  "ze/t-tut-15": "75783c99b2",
+  "ze/t-tut-16": "ce4198594e",
+  "ze/t-tut-17": "07081f9130",
+  "luana/t-tut-01": "40d631b641",
+  "luana/t-tut-02": "ae9324984c",
+  "luana/t-tut-03": "79787de92f",
+  "luana/t-tut-04": "220de14132",
+  "luana/t-tut-05": "d94e854cf2",
+  "luana/t-tut-06": "78dc7a3765",
+  "luana/t-tut-07": "cc60358815",
+  "luana/t-tut-08": "7cdd1f2e1e",
+  "luana/t-tut-09": "302a8672bc",
+  "luana/t-tut-10": "2d32933c7a",
+  "luana/t-tut-11": "a0ab269adf",
+  "luana/t-tut-12": "3784f11a3b",
+  "luana/t-tut-13": "0955772f30",
+  "luana/t-tut-14": "4ca9dc1fa9",
+  "luana/t-tut-15": "75783c99b2",
+  "luana/t-tut-16": "ce4198594e",
+  "luana/t-tut-17": "07081f9130",
+  "rafa/t-tut-01": "40d631b641",
+  "rafa/t-tut-02": "ae9324984c",
+  "rafa/t-tut-03": "79787de92f",
+  "rafa/t-tut-04": "220de14132",
+  "rafa/t-tut-05": "d94e854cf2",
+  "rafa/t-tut-06": "78dc7a3765",
+  "rafa/t-tut-07": "cc60358815",
+  "rafa/t-tut-08": "7cdd1f2e1e",
+  "rafa/t-tut-09": "302a8672bc",
+  "rafa/t-tut-10": "2d32933c7a",
+  "rafa/t-tut-11": "a0ab269adf",
+  "rafa/t-tut-12": "3784f11a3b",
+  "rafa/t-tut-13": "0955772f30",
+  "rafa/t-tut-14": "4ca9dc1fa9",
+  "rafa/t-tut-15": "75783c99b2",
+  "rafa/t-tut-16": "ce4198594e",
+  "rafa/t-tut-17": "07081f9130"
+ },
+ "trim": 1,
+ "spr": {
+  "francisca": {
+   "f": "audio/vozes/sprt-francisca.mp3",
+   "m": {
+    "tut-01": [
+     0.0,
+     11.404
+    ],
+    "tut-02": [
+     11.654,
+     15.634
+    ],
+    "tut-03": [
+     27.538,
+     12.978
+    ],
+    "tut-04": [
+     40.766,
+     15.142
+    ],
+    "tut-05": [
+     56.158,
+     15.203
+    ],
+    "tut-06": [
+     71.611,
+     13.412
+    ],
+    "tut-07": [
+     85.274,
+     10.763
+    ],
+    "tut-08": [
+     96.287,
+     8.39
+    ],
+    "tut-09": [
+     104.927,
+     10.223
+    ],
+    "tut-10": [
+     115.4,
+     9.17
+    ],
+    "tut-11": [
+     124.821,
+     16.747
+    ],
+    "tut-12": [
+     141.818,
+     4.621
+    ],
+    "tut-13": [
+     146.689,
+     13.239
+    ],
+    "tut-14": [
+     160.178,
+     13.781
+    ],
+    "tut-15": [
+     174.209,
+     12.473
+    ],
+    "tut-16": [
+     186.932,
+     11.1
+    ],
+    "tut-17": [
+     198.282,
+     8.874
+    ]
+   }
+  },
+  "antonio": {
+   "f": "audio/vozes/sprt-antonio.mp3",
+   "m": {
+    "tut-01": [
+     0.0,
+     11.651
+    ],
+    "tut-02": [
+     11.901,
+     17.061
+    ],
+    "tut-03": [
+     29.212,
+     13.168
+    ],
+    "tut-04": [
+     42.63,
+     15.884
+    ],
+    "tut-05": [
+     58.765,
+     16.043
+    ],
+    "tut-06": [
+     75.058,
+     13.754
+    ],
+    "tut-07": [
+     89.062,
+     11.002
+    ],
+    "tut-08": [
+     100.313,
+     8.834
+    ],
+    "tut-09": [
+     109.397,
+     10.906
+    ],
+    "tut-10": [
+     120.553,
+     10.343
+    ],
+    "tut-11": [
+     131.146,
+     17.274
+    ],
+    "tut-12": [
+     148.669,
+     4.852
+    ],
+    "tut-13": [
+     153.771,
+     13.679
+    ],
+    "tut-14": [
+     167.701,
+     14.054
+    ],
+    "tut-15": [
+     182.005,
+     13.466
+    ],
+    "tut-16": [
+     195.721,
+     11.835
+    ],
+    "tut-17": [
+     207.806,
+     9.162
+    ]
+   }
+  },
+  "thalita": {
+   "f": "audio/vozes/sprt-thalita.mp3",
+   "m": {
+    "tut-01": [
+     0.0,
+     10.878
+    ],
+    "tut-02": [
+     11.128,
+     13.922
+    ],
+    "tut-03": [
+     25.3,
+     11.842
+    ],
+    "tut-04": [
+     37.392,
+     13.672
+    ],
+    "tut-05": [
+     51.313,
+     13.658
+    ],
+    "tut-06": [
+     65.221,
+     12.023
+    ],
+    "tut-07": [
+     77.494,
+     9.611
+    ],
+    "tut-08": [
+     87.355,
+     7.037
+    ],
+    "tut-09": [
+     94.642,
+     9.346
+    ],
+    "tut-10": [
+     104.238,
+     7.536
+    ],
+    "tut-11": [
+     112.024,
+     14.787
+    ],
+    "tut-12": [
+     127.061,
+     4.362
+    ],
+    "tut-13": [
+     131.673,
+     11.997
+    ],
+    "tut-14": [
+     143.919,
+     12.767
+    ],
+    "tut-15": [
+     156.937,
+     11.894
+    ],
+    "tut-16": [
+     169.08,
+     9.957
+    ],
+    "tut-17": [
+     179.287,
+     7.484
+    ]
+   }
+  },
+  "grave": {
+   "f": "audio/vozes/sprt-grave.mp3",
+   "m": {
+    "tut-01": [
+     0.0,
+     12.196
+    ],
+    "tut-02": [
+     12.446,
+     18.65
+    ],
+    "tut-03": [
+     31.346,
+     13.911
+    ],
+    "tut-04": [
+     45.507,
+     17.006
+    ],
+    "tut-05": [
+     62.763,
+     16.712
+    ],
+    "tut-06": [
+     79.725,
+     13.698
+    ],
+    "tut-07": [
+     93.672,
+     11.398
+    ],
+    "tut-08": [
+     105.32,
+     8.813
+    ],
+    "tut-09": [
+     114.384,
+     11.563
+    ],
+    "tut-10": [
+     126.197,
+     10.843
+    ],
+    "tut-11": [
+     137.29,
+     17.693
+    ],
+    "tut-12": [
+     155.233,
+     4.778
+    ],
+    "tut-13": [
+     160.261,
+     13.388
+    ],
+    "tut-14": [
+     173.899,
+     14.66
+    ],
+    "tut-15": [
+     188.809,
+     13.495
+    ],
+    "tut-16": [
+     202.553,
+     12.315
+    ],
+    "tut-17": [
+     215.119,
+     9.554
+    ]
+   }
+  },
+  "cida": {
+   "f": "audio/vozes/sprt-cida.mp3",
+   "m": {
+    "tut-01": [
+     0.0,
+     18.137
+    ],
+    "tut-02": [
+     18.387,
+     27.53
+    ],
+    "tut-03": [
+     46.168,
+     20.872
+    ],
+    "tut-04": [
+     67.289,
+     25.491
+    ],
+    "tut-05": [
+     93.031,
+     24.999
+    ],
+    "tut-06": [
+     118.279,
+     21.117
+    ],
+    "tut-07": [
+     139.646,
+     16.63
+    ],
+    "tut-08": [
+     156.526,
+     13.373
+    ],
+    "tut-09": [
+     170.149,
+     17.435
+    ],
+    "tut-10": [
+     187.833,
+     15.575
+    ],
+    "tut-11": [
+     203.658,
+     25.482
+    ],
+    "tut-12": [
+     229.391,
+     7.304
+    ],
+    "tut-13": [
+     236.945,
+     21.359
+    ],
+    "tut-14": [
+     258.554,
+     21.982
+    ],
+    "tut-15": [
+     280.786,
+     20.577
+    ],
+    "tut-16": [
+     301.613,
+     18.746
+    ],
+    "tut-17": [
+     320.609,
+     14.558
+    ]
+   }
+  },
+  "bento": {
+   "f": "audio/vozes/sprt-bento.mp3",
+   "m": {
+    "tut-01": [
+     0.0,
+     10.634
+    ],
+    "tut-02": [
+     10.884,
+     15.234
+    ],
+    "tut-03": [
+     26.368,
+     11.59
+    ],
+    "tut-04": [
+     38.207,
+     15.17
+    ],
+    "tut-05": [
+     53.627,
+     14.071
+    ],
+    "tut-06": [
+     67.948,
+     12.712
+    ],
+    "tut-07": [
+     80.91,
+     9.68
+    ],
+    "tut-08": [
+     90.841,
+     7.394
+    ],
+    "tut-09": [
+     98.485,
+     9.748
+    ],
+    "tut-10": [
+     108.483,
+     8.47
+    ],
+    "tut-11": [
+     117.203,
+     14.97
+    ],
+    "tut-12": [
+     132.423,
+     4.37
+    ],
+    "tut-13": [
+     137.043,
+     12.248
+    ],
+    "tut-14": [
+     149.541,
+     13.03
+    ],
+    "tut-15": [
+     162.821,
+     11.38
+    ],
+    "tut-16": [
+     174.451,
+     10.477
+    ],
+    "tut-17": [
+     185.178,
+     8.148
+    ]
+   }
+  },
+  "iara": {
+   "f": "audio/vozes/sprt-iara.mp3",
+   "m": {
+    "tut-01": [
+     0.0,
+     11.009
+    ],
+    "tut-02": [
+     11.259,
+     13.772
+    ],
+    "tut-03": [
+     25.281,
+     11.769
+    ],
+    "tut-04": [
+     37.301,
+     13.706
+    ],
+    "tut-05": [
+     51.257,
+     13.766
+    ],
+    "tut-06": [
+     65.273,
+     11.959
+    ],
+    "tut-07": [
+     77.481,
+     9.65
+    ],
+    "tut-08": [
+     87.381,
+     7.261
+    ],
+    "tut-09": [
+     94.892,
+     9.415
+    ],
+    "tut-10": [
+     104.557,
+     7.549
+    ],
+    "tut-11": [
+     112.356,
+     14.338
+    ],
+    "tut-12": [
+     126.945,
+     4.534
+    ],
+    "tut-13": [
+     131.729,
+     12.071
+    ],
+    "tut-14": [
+     144.05,
+     12.468
+    ],
+    "tut-15": [
+     156.768,
+     11.491
+    ],
+    "tut-16": [
+     168.509,
+     10.025
+    ],
+    "tut-17": [
+     178.784,
+     7.601
+    ]
+   }
+  },
+  "ze": {
+   "f": "audio/vozes/sprt-ze.mp3",
+   "m": {
+    "tut-01": [
+     0.0,
+     11.955
+    ],
+    "tut-02": [
+     12.205,
+     15.44
+    ],
+    "tut-03": [
+     27.895,
+     13.592
+    ],
+    "tut-04": [
+     41.737,
+     15.431
+    ],
+    "tut-05": [
+     57.418,
+     15.269
+    ],
+    "tut-06": [
+     72.937,
+     13.515
+    ],
+    "tut-07": [
+     86.702,
+     10.786
+    ],
+    "tut-08": [
+     97.737,
+     7.989
+    ],
+    "tut-09": [
+     105.976,
+     10.802
+    ],
+    "tut-10": [
+     117.028,
+     8.364
+    ],
+    "tut-11": [
+     125.642,
+     16.658
+    ],
+    "tut-12": [
+     142.55,
+     4.94
+    ],
+    "tut-13": [
+     147.74,
+     13.662
+    ],
+    "tut-14": [
+     161.652,
+     14.559
+    ],
+    "tut-15": [
+     176.461,
+     13.334
+    ],
+    "tut-16": [
+     190.045,
+     11.373
+    ],
+    "tut-17": [
+     201.668,
+     8.625
+    ]
+   }
+  },
+  "luana": {
+   "f": "audio/vozes/sprt-luana.mp3",
+   "m": {
+    "tut-01": [
+     0.0,
+     11.865
+    ],
+    "tut-02": [
+     12.115,
+     15.259
+    ],
+    "tut-03": [
+     27.623,
+     13.064
+    ],
+    "tut-04": [
+     40.938,
+     15.17
+    ],
+    "tut-05": [
+     56.358,
+     15.138
+    ],
+    "tut-06": [
+     71.746,
+     13.25
+    ],
+    "tut-07": [
+     85.246,
+     10.488
+    ],
+    "tut-08": [
+     95.984,
+     7.857
+    ],
+    "tut-09": [
+     104.092,
+     10.504
+    ],
+    "tut-10": [
+     114.846,
+     8.777
+    ],
+    "tut-11": [
+     123.873,
+     16.219
+    ],
+    "tut-12": [
+     140.342,
+     4.682
+    ],
+    "tut-13": [
+     145.274,
+     13.466
+    ],
+    "tut-14": [
+     158.99,
+     13.926
+    ],
+    "tut-15": [
+     173.166,
+     13.24
+    ],
+    "tut-16": [
+     186.656,
+     11.264
+    ],
+    "tut-17": [
+     198.169,
+     8.546
+    ]
+   }
+  },
+  "rafa": {
+   "f": "audio/vozes/sprt-rafa.mp3",
+   "m": {
+    "tut-01": [
+     0.0,
+     10.826
+    ],
+    "tut-02": [
+     11.076,
+     13.917
+    ],
+    "tut-03": [
+     25.243,
+     11.772
+    ],
+    "tut-04": [
+     37.266,
+     13.639
+    ],
+    "tut-05": [
+     51.154,
+     13.663
+    ],
+    "tut-06": [
+     65.068,
+     11.834
+    ],
+    "tut-07": [
+     77.152,
+     9.437
+    ],
+    "tut-08": [
+     86.839,
+     7.011
+    ],
+    "tut-09": [
+     94.099,
+     9.403
+    ],
+    "tut-10": [
+     103.752,
+     7.386
+    ],
+    "tut-11": [
+     111.389,
+     14.638
+    ],
+    "tut-12": [
+     126.277,
+     4.311
+    ],
+    "tut-13": [
+     130.838,
+     12.103
+    ],
+    "tut-14": [
+     143.191,
+     12.71
+    ],
+    "tut-15": [
+     156.151,
+     11.68
+    ],
+    "tut-16": [
+     168.081,
+     9.914
+    ],
+    "tut-17": [
+     178.245,
+     7.555
+    ]
+   }
+  }
+ }
+}
