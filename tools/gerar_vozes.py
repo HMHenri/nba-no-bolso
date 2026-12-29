@@ -119,9 +119,20 @@ def falas18():
     return {k: L for k, L in (j.get('falas') or {}).items() if isinstance(L, list)}
 
 
-# conjuntos gravados: o padrão (todos ouvem) e o +18 (só quem liga em Conta › Som)
+def tutorial():
+    """Narração do 🎓 tutorial da Batalha (2026.12.29.5): fonte única em TUT_BT no index.html ([título, texto, ação] por passo).
+    Gravada em todas as vozes, sem a expressão regional ('pre'): audio/vozes/<voz>/t-tut-NN.mp3 e sprt-<voz>.mp3, manifesto vozes-tut.json."""
+    s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    m = re.search(r'const TUT_BT=(\[.*?\]);\n', s)
+    if not m:
+        return {}
+    return {'tut': [x[1] for x in json.loads(m.group(1))]}
+
+
+# conjuntos gravados: o padrão (todos ouvem), o +18 (só quem liga em Conta › Som) e a narração do tutorial
 SETS = [{'nm': 'padrão', 'px': '', 'man': 'vozes.json', 'spr': 'spr-', 'src': falas, 'nomes': True},
-        {'nm': '+18', 'px': 'x-', 'man': 'vozes18.json', 'spr': 'spr18-', 'src': falas18, 'enf': True}]
+        {'nm': '+18', 'px': 'x-', 'man': 'vozes18.json', 'spr': 'spr18-', 'src': falas18, 'enf': True},
+        {'nm': 'tutorial', 'px': 't-', 'man': 'vozes-tut.json', 'spr': 'sprt-', 'src': tutorial, 'nopre': True}]
 
 
 def slug(nome):
@@ -341,7 +352,7 @@ async def main(SET):
                 txt = genero(txt0, g)
                 key = f"{v['id']}/{PX}{kind}-{i + 1:02d}" + ('-f' if g == 'f' else '')
                 fn = os.path.join(OUT, key + '.mp3')
-                spoken = falado(v, txt, SET.get('enf'))
+                spoken = norm_tts(txt, v['eng']) if SET.get('nopre') else falado(v, txt, SET.get('enf'))
                 H[key] = h10(spoken)
                 oh = (old.get('h') or {}).get(key)
                 if oh is None and g == 'm' and not GV.search(txt0):  # manifesto antigo (sem hash): o texto falado era o texto cru
