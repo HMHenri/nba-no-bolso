@@ -49,7 +49,7 @@
    "lang": "pt-BR",
    "sig": "d098be9325ed",
    "pre": "",
-   "voice": "pt-BR-piper-piper",
+   "voice": "pt-BR-piper-pt_BR-cadu-medium",
    "rate": "",
    "pitch": ""
   },
@@ -75,7 +75,7 @@
    "lang": "pt-BR",
    "sig": "769e810c713e",
    "pre": "Bah, tchê!",
-   "voice": "pt-BR-piper-piper",
+   "voice": "pt-BR-piper-pt_BR-faber-medium",
    "rate": "",
    "pitch": ""
   },
@@ -647,6 +647,7 @@
   "francisca/n-duda": "db367bf15d",
   "francisca/n-edu": "003d6d31b4",
   "francisca/n-testador": "ebbd2d0db1",
+  "francisca/n-henrique": "d5d086d624",
   "antonio/win-01": "c98ce0fd81",
   "antonio/win-02": "ca5bbeb0dd",
   "antonio/win-03": "c85be32be9",
@@ -900,6 +901,7 @@
   "antonio/n-duda": "db367bf15d",
   "antonio/n-edu": "003d6d31b4",
   "antonio/n-testador": "ebbd2d0db1",
+  "antonio/n-henrique": "d5d086d624",
   "thalita/win-01": "c98ce0fd81",
   "thalita/win-02": "ca5bbeb0dd",
   "thalita/win-03": "c85be32be9",
@@ -1153,6 +1155,7 @@
   "thalita/n-duda": "db367bf15d",
   "thalita/n-edu": "003d6d31b4",
   "thalita/n-testador": "ebbd2d0db1",
+  "thalita/n-henrique": "d5d086d624",
   "grave/win-01": "c98ce0fd81",
   "grave/win-02": "ca5bbeb0dd",
   "grave/win-03": "c85be32be9",
@@ -1406,6 +1409,7 @@
   "grave/n-duda": "db367bf15d",
   "grave/n-edu": "003d6d31b4",
   "grave/n-testador": "ebbd2d0db1",
+  "grave/n-henrique": "d5d086d624",
   "cida/win-01": "e0ee79e3e6",
   "cida/win-02": "a615b8dbfa",
   "cida/win-03": "dfb315a5c4",
@@ -1659,6 +1663,7 @@
   "cida/n-duda": "db367bf15d",
   "cida/n-edu": "003d6d31b4",
   "cida/n-testador": "ebbd2d0db1",
+  "cida/n-henrique": "d5d086d624",
   "bento/win-01": "132f41f516",
   "bento/win-02": "45510c55d6",
   "bento/win-03": "7d2dbb864c",
@@ -1912,6 +1917,7 @@
   "bento/n-duda": "db367bf15d",
   "bento/n-edu": "003d6d31b4",
   "bento/n-testador": "ebbd2d0db1",
+  "bento/n-henrique": "d5d086d624",
   "iara/win-01": "53ac54cc70",
   "iara/win-02": "bfa1f9a1b4",
   "iara/win-03": "03fd3d5335",
@@ -2165,6 +2171,7 @@
   "iara/n-duda": "db367bf15d",
   "iara/n-edu": "003d6d31b4",
   "iara/n-testador": "ebbd2d0db1",
+  "iara/n-henrique": "d5d086d624",
   "ze/win-01": "924b3f8b1b",
   "ze/win-02": "95c195f21a",
   "ze/win-03": "54dbd4c670",
@@ -2418,6 +2425,7 @@
   "ze/n-duda": "db367bf15d",
   "ze/n-edu": "003d6d31b4",
   "ze/n-testador": "ebbd2d0db1",
+  "ze/n-henrique": "d5d086d624",
   "luana/win-01": "a1bb5c1940",
   "luana/win-02": "b54f2e249a",
   "luana/win-03": "f345f2c331",
@@ -2671,6 +2679,7 @@
   "luana/n-duda": "db367bf15d",
   "luana/n-edu": "003d6d31b4",
   "luana/n-testador": "ebbd2d0db1",
+  "luana/n-henrique": "d5d086d624",
   "rafa/win-01": "8f0437a073",
   "rafa/win-02": "13386e3459",
   "rafa/win-03": "ca8188d77a",
@@ -2923,7 +2932,8 @@
   "rafa/n-caio": "e6f172e239",
   "rafa/n-duda": "db367bf15d",
   "rafa/n-edu": "003d6d31b4",
-  "rafa/n-testador": "ebbd2d0db1"
+  "rafa/n-testador": "ebbd2d0db1",
+  "rafa/n-henrique": "d5d086d624"
  },
  "trim": 1,
  "nomes": {
@@ -2932,7 +2942,8 @@
   "caio": "Caio",
   "duda": "Duda",
   "edu": "Edu",
-  "testador": "Testador"
+  "testador": "Testador",
+  "henrique": "Henrique"
  },
  "spr": {
   "francisca": {
@@ -3949,6 +3960,10 @@
     "n-testador": [
      454.912,
      0.946
+    ],
+    "n-henrique": [
+     456.108,
+     0.895
     ]
    }
   },
@@ -4966,6 +4981,10 @@
     "n-testador": [
      497.082,
      0.962
+    ],
+    "n-henrique": [
+     498.294,
+     0.941
     ]
    }
   },
@@ -5983,6 +6002,10 @@
     "n-testador": [
      427.583,
      0.825
+    ],
+    "n-henrique": [
+     428.658,
+     0.712
     ]
    }
   },
@@ -7000,6 +7023,10 @@
     "n-testador": [
      461.63,
      0.981
+    ],
+    "n-henrique": [
+     462.861,
+     0.927
     ]
    }
   },
@@ -8017,6 +8044,10 @@
     "n-testador": [
      862.336,
      1.227
+    ],
+    "n-henrique": [
+     863.813,
+     1.194
     ]
    }
   },
@@ -9034,6 +9065,10 @@
     "n-testador": [
      621.52,
      0.76
+    ],
+    "n-henrique": [
+     622.53,
+     0.809
     ]
    }
   },
@@ -10051,6 +10086,10 @@
     "n-testador": [
      530.854,
      1.07
+    ],
+    "n-henrique": [
+     532.175,
+     0.997
     ]
    }
   },
@@ -11068,6 +11107,10 @@
     "n-testador": [
      611.991,
      1.064
+    ],
+    "n-henrique": [
+     613.304,
+     1.013
     ]
    }
   },
@@ -12085,6 +12128,10 @@
     "n-testador": [
      555.859,
      1.01
+    ],
+    "n-henrique": [
+     557.119,
+     0.959
     ]
    }
   },
@@ -13102,6 +13149,10 @@
     "n-testador": [
      481.772,
      0.825
+    ],
+    "n-henrique": [
+     482.847,
+     0.737
     ]
    }
   }
