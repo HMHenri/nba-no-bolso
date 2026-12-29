@@ -13,6 +13,7 @@ Base que já existe (2026.12.29.4, fim do último `<style>` + bloco "Movimento e
 - Scroll reveal: `mxReveal()` marca só o que está abaixo da dobra ao abrir a tela (`.rv` → `.rvIn`). Títulos `.h2` entram com máscara (`clip-path`). Reserva de 1,8 s para nada ficar invisível.
 - Modais: `.sheetIn`, `.btCfB`, `.idlg .card` e `.fxt` com entrada elástica; `.sheet`/`.btCf`/`.idlg` com fundo escurecido e desfoque de 3 px.
 - `#mxTop` (voltar ao topo) em Tabela, Cartas, Rodadas, Recordes, Guia, Líderes, Comparar e Lances, acima da barra de abas (`--mxTopB`) e da barra do Modo Teste.
+- Barra de abas (2026.12.29.5): pílula `.navPill` que desliza com `--ease-spring` (`navPill()` no `route()`, resize e giro) e o ícone da aba ativa com `navPop`. Carta ampliada: inclinação pelo giroscópio, desligável no #admin (`appCfg().tilt`).
 - Alvos de toque ≥ 44 px no celular (`pointer:coarse`); setas das roletas e rostos ganham área de toque por fora (`::after`), sem mudar o desenho.
 
 Checklist (sempre):

@@ -13,6 +13,7 @@ Checklist:
 4. **Áudio:** fila única (`SAYQ`), sem falas sobrepostas; beat só com a mesa aberta; mesma voz para frase e apelido; Falas +18 misturadas (média ~30%, mais nos picos, no máximo 2 seguidas) e só para quem ligou.
 5. **Estado multiplayer:** resultado igual em todos os aparelhos (`btSim` pela semente); só ⏏ Sair tira alguém da partida; sala nova só depois de sair da antiga; teste sempre com 2 contas (banco falso compartilhado do `t2.py`).
 6. **Equilíbrio:** moedas por partida (`btMult`), caixas e raridades sem inflar a economia; toda mudança de regra/economia ganha `UPREW` (docs/ROTINAS.md). Nunca tirar o que já foi conquistado.
-7. **Desempenho:** sem travar em celular simples: poucas camadas animadas ao mesmo tempo, imagens em WebP, nada pesado no `requestAnimationFrame`.
+7. **Tutorial (2026.12.29.5):** regra ou face nova da Batalha entra também em `TUT_BT` (texto narrado; o pipeline de vozes regrava sozinho) e, se mudar a conta, em `tutResolve`/`tutPow`. O tutorial nunca grava no banco.
+8. **Desempenho:** sem travar em celular simples: poucas camadas animadas ao mesmo tempo, imagens em WebP, nada pesado no `requestAnimationFrame`.
 
 Responda com o que melhora a sensação de jogo, o que está confuso para um iniciante e a correção mínima, por prioridade. Não edite arquivos.
