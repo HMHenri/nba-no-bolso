@@ -646,3 +646,24 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
   - Em sala mista, a Vintage segue com a média na vaga de Lendária (`btSlot`).
 - Álbum, "Mais fortes": a Vintage soma os totais (`vinTot`); a bloqueada usa `x.p.tp+tr+ta`.
 - UPREW `2026.12.28.18` (250 moedas + 1 caixa). Sem EXPF nem emblema novos.
+
+### Ajustes de 2026.12.28.19 — histórico do Voltar, perfil do amigo e nomes falados
+- `NAV = {cur, lock, pf, after, mdc}`. O estado de cada entrada é `{nv, v, sh, cs, ct, bt, pf, md, shd}`.
+  - `navPush()` é chamado ao abrir o menu (`#skinBtn`), trocar de aba (`#tb*`) ou de seção (`data-csec`), mudar de parte de Cartas (`cdTab`) ou da Batalha (`BT.tab`) e abrir um perfil.
+  - `navRep()` roda no fim de `route()`.
+  - `navModal(id, fn)` e `navModalClose(id)` cuidam da carta ampliada (`z`).
+  - `sheetX()` esconde o menu e faz `history.go(-shd)`.
+  - `popstate` chama `navApply(state)` com `NAV.lock`: fecha janelas, abre ou fecha o menu e a seção, a parte de Cartas e da Batalha e o perfil.
+  - `btHashClear` preserva `history.state`.
+  - Entrada direta: `replaceState('#jogos')` + `pushState(hash)` antes do primeiro `route()`.
+- Batalha: `route()` vê `NAV.cur === 'batalha'` + `btBusy()` → faz `pushState('#batalha')`, guarda `NAV.after` e abre `btAskLeave`. "Sair mesmo assim" vai para `NAV.after`.
+- Perfil: `frProfile(u, nv)` em tela cheia (`.frPF`, z 90) e `frProfClose`.
+  - `frFig(cv,u)` desenha com `drawFig`, trocando por instantes `skin/hair/hcol/pface/fav/jnum/jname/bfLv`. O tênis vai por `P.si` (novo parâmetro do `drawFig`) e a bola por `P.ball.idx`.
+  - Os dados vêm de `career`, `badges`, `rankRows(g, META.dia, 's')`, `btStats/btWeek/btHist`, `king(g)` e `players.{cc, ccd, ccv, ct, cb, shoe, ball}`, gravados pelo `bfSync` (cartas só depois de `CDB`; `cardsSave` agenda `bfSync` em 4 s).
+  - `badges(u)` usa esses campos para os outros jogadores.
+- Nomes:
+  - `btVoiceNm(u, vi)`: pt-BR, mesmo gênero → gênero desconhecido → qualquer uma. `vozNomeTTS` passa a usá-la.
+  - Log `console.info('[voz]', ...)`.
+  - `acUnlock` fala um enunciado vazio, para liberar a voz no iOS.
+  - `nwin` 0,55 e `fraca` 0,5.
+  - `adNickUI()` no #admin.

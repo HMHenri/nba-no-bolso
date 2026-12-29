@@ -2,6 +2,36 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.28.19
+
+**↩️ Voltar com histórico de verdade, 👤 perfil completo dos amigos e 🗣️ nomes falados na Batalha**
+- **Voltar:** o Voltar do celular, do navegador e o ‹ Voltar do perfil levam para a tela anterior, e não mais para Jogos.
+  - Entram no histórico: as telas, as partes de Cartas e da Batalha (Regras, Loja e Missões, Cartas / Guia, Salas, Cartas, Últimas, Tabela), o menu do jogador (abas e seções da Conta), o perfil de um amigo e a carta ampliada.
+  - O ✕ do menu fecha tudo de uma vez.
+  - Quem abre o app direto numa tela (link ou atalho) volta para Jogos. Fora isso, só cai em Jogos quando não há tela anterior.
+  - **Batalha:** no meio de uma partida, o Voltar pede a mesma confirmação do ⏏ Sair, com as mesmas regras de abandono. Em "Continuar jogando", você fica na mesa; em "Sair mesmo assim", a saída é gravada e o app vai para a tela que você pediu.
+- **Perfil completo:** tocar num amigo em Conta › 👥 Amigos abre uma tela com:
+  - o boneco dele (Meu time, cabelo, rosto, tênis e bola do dia, 👑 se venceu o último dia no grupo), status online e voz;
+  - nível com barra de XP, 🔥 dias seguidos com palpite e 📺 jogos assistidos;
+  - os emblemas conquistados, com o nível;
+  - Basketball Friends na temporada, em cada grupo em comum (posição, pontos e % de acertos);
+  - Batalha (rank, vitórias e derrotas, semana, recordes de rodada e de partida);
+  - cartas completas, 💎, 🏆, tênis e bolas;
+  - o botão ⚔️ Chamar para jogar.
+  - Quando falta algum dado, aparece um aviso no lugar.
+  - Para isso, cada app passa a gravar no próprio `players/<id>` o tênis e a bola de hoje e as contagens de cartas.
+  - Novo item em Primeiras vezes: "Ver o perfil completo de um amigo" (+5 XP; o topo do Explorador continua fixo).
+- **Nomes que não eram falados, diagnóstico:**
+  1. Só os robôs e o Testador tinham o apelido gravado. O apelido "Henrique" entrou em `data/apelidos.json`, e o #admin mostra a lista 🗣️ "Apelidos com voz gravada", com os que faltam, um botão para copiar e o link para editar no GitHub.
+  2. A chave do apelido é igual no app e no gerador (sem emoji, acento e "Robô"). Isso foi conferido.
+  3. As falas com o nome eram sorteadas pouco (30% e 35%) e agora saem em 55% e 50%.
+  4. A emenda do apelido com a frase funcionava.
+  5. A **reserva pela voz do aparelho ficava muda** quando não existia voz pt-BR do mesmo gênero, o que é o caso das vozes masculinas no Chrome do PC e do Android. Agora ela usa outra voz pt-BR e só tenta o mesmo gênero primeiro. No iPhone, a voz do aparelho é liberada no primeiro toque.
+  - O console mostra `[voz]` com o tipo da fala, o apelido, a chave, a fonte (mp3 gravado / voz do aparelho / sem voz) e o sexo.
+- Guia, Conta › Ajuda, CHANGELOG e documentação atualizados.
+- **Recompensa de atualização:** não tem (navegação, tela nova e correção, sem mudança de regra ou de economia).
+- **Progressão:** os níveis não mudam. Os emblemas de cartas e de tênis e bolas dos amigos passam a aparecer certos no perfil deles. +1 primeira vez.
+
 ## 2026.12.28.18
 
 **🏆 Cartas Vintage com os totais da carreira inteira**
