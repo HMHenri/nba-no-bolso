@@ -2,6 +2,26 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.29
+
+**🔎 Causa real do "a partida acabou sozinha" (achada pelos logs) + partidas anuladas + compensação + apelidos Souza e Donatelo**
+- **O que os logs mostraram:**
+  - Na sala GP6WQ5, assim que a partida começou, o aparelho do convidado gravou "fim da partida 17 × 11", que era o placar da partida anterior (BB5WS6). Ele saiu de uma partida que já parecia terminada, e o outro jogador venceu com 0 × 0.
+  - Na sala 57MTVG, a partida acabou na hora no aparelho da Souza, e o anfitrião ficou na mesa.
+  - Nas salas novas, ainda em espera, o status já mostrava `resultado: normal`.
+- **Causa:** a sala fica dentro de `picks/<id>.bt`, e o site grava com "mesclar" (`set` com `merge`). Ao criar uma sala nova (revanche, chamar ou criar) sem sair da anterior, o banco juntava a sala nova com a velha. O resultado (`room.res`), a lista de quem saiu (`room.out`) e a raridade (`room.rar`) da partida passada continuavam na sala nova, e a partida nova nascia "terminada" no aparelho de quem lia do banco. Reproduzido aqui antes da correção.
+- **Correção:**
+  1. No site, a gravação do `bt` agora **troca o campo inteiro** (update de verdade do Firestore).
+  2. A sala é sempre gravada com todos os campos (o que falta vai como vazio/nulo) e o Jogar zera resultado e saídas.
+  3. Resultado e saídas levam o **código da sala**: o que vier de outra sala é ignorado, inclusive nas salas já gravadas antes desta versão (log `resultado_antigo_ignorado`).
+  4. O banco de teste passou a se comportar como o Firestore (update troca o campo), para os testes pegarem esse tipo de erro.
+- Testado com 2 contas: partida, revanche direto da sala terminada (a sala nova sai limpa) e revanche até o fim com o mesmo resultado nos dois aparelhos. Também testado um resultado antigo injetado no meio de uma partida: os dois aparelhos ignoram.
+- **Partidas anuladas:** 57MTVG, 8P34H8 e GP6WQ5 (todas afetadas pelo erro) deixam de contar vitória, derrota, pontos e moedas para quem jogou. Cada aparelho anula o próprio resultado uma vez e avisa.
+- **Compensação para a conta prejudicada** (pedido do usuário): 1.000 moedas + 5 caixas diárias extras, só para ela (recompensa de atualização com `u`, o começo do id da conta). Fica somada aos 500 + 3 da 2026.12.28.21, que valem para todos.
+- **Apelidos com voz:** "Souza" e "Donatelo" entraram em `data/apelidos.json` e serão gravados nas 10 vozes, para o nome ser falado na mesma voz da frase.
+- Logs: as falas (voz) não ocupam mais o espaço dos logs enviados ao banco e não se repetem.
+- **Progressão:** os níveis não mudam. As 3 partidas anuladas saem do rank e do Top 10 de quem jogou.
+
 ## 2026.12.28.21
 
 **🚨 Batalha: só sai quem toca em ⏏ Sair, nada de sala nova por cima da antiga, logs no banco e missão do "Assisti" em todos os aparelhos**

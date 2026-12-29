@@ -700,3 +700,15 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
   - `adLogUI` mostra 120 eventos com apelido; `[data-dlog=all]` copia todos.
 - Missões: `dayAct` grava `CARDS.da = {d, a}`; `cardsMerge` junta e atualiza o `DAY` do dia. `visibilitychange` relê `data/users/<id>/cartas`. Log `assisti_marcado`.
 - UPREW `2026.12.28.21` (500 + 3).
+
+### Ajustes de 2026.12.29 — sala nova mesclada com a antiga (causa achada pelos logs)
+- Firebase: `update` do adaptador = `set(o, {merge: true})` (mescla mapas a fundo). `put` = `update` de verdade (troca o campo de cima).
+  - `btSave` grava `{bt}` com `put` quando existe (artifact: `update`).
+  - Banco de teste: `update` troca o campo de cima (igual ao Firestore).
+- `btSave` normaliza `room`: completa `pub/st/seats/seed/t/dk/n/rar/rv/inv`; `bots/out/res` vazios viram `null`; carimba `res.rid` e `orid` (= `rid`).
+  - Quem grava `res`/`out` passa `rid`/`orid`.
+  - `btStart` zera `res`, `out` e `orid`.
+- `btCtx` usa `btRoomClean(room, rid)`: tira `res` com `rid` diferente (log `resultado_antigo_ignorado`) e zera `out` com `orid` diferente.
+- `BT_ANUL` + `btAnul()` (chamado no 1º `btData`): `bh[rid] = null` nas 3 salas afetadas (leitores já pulam `null`).
+- `UPREW` aceita `u` (começo do uid). Sem `BF.uid`, espera (`upRewCheck` de novo em 12 s e 40 s); com outra conta, marca 0.
+- `dlogUp` não envia `voz`; o log de voz não repete a mesma chave/voz/fonte na sessão.

@@ -3119,7 +3119,7 @@ function sayNext(){if(sayBusy||!SAYQ.length)return;const it=SAYQ.shift();sayBusy
   const go=(rt)=>{const a=actx();if(!a){speak();return}if(a.state!=='running'){if(rt){speak();return}let d=0;const tm=setTimeout(()=>{if(!d){d=1;speak()}},800);a.resume().then(()=>{clearTimeout(tm);if(d)return;d=1;if(a.state==='running')go(1);else speak()}).catch(()=>{clearTimeout(tm);if(!d){d=1;speak()}});return}const m=(it.x?VOZ18.man:VOZ.man)||{},vo=m.vozes&&m.vozes[it.v],ix=m.falas&&m.falas[it.kind]?m.falas[it.kind].indexOf(it.txt):-1,key=ix<0?null:it.kind+'-'+String(ix+1).padStart(2,'0')+(it.fe&&gvTem(it.txt)?'-f':''),
       url=VOZ.noLine?null:vozFile(it.v,it.kind,it.txt,it.x,it.fe),sp=vo&&m.spr&&m.spr[vo.id],seg=sp&&key&&sp.m[key];
     if(!url&&!seg){speak();return}let ok=false;const fail=()=>{if(!ok){ok=true;clearTimeout(to);speak()}},to=setTimeout(fail,it.prev?9000:3500);/* prévia espera a gravação certa (não troca pela voz do aparelho) */
-    const nmP=it.nm!=null&&it.txt.includes('{n}')?Promise.race([vozNome(it.v,it.nm),new Promise(r=>setTimeout(()=>r(null),1500))]).catch(()=>null).then(nb=>{const L={tipo:it.kind+(it.x?' (+18)':''),apelido:nmClean(btNick(it.nm)),chave:nmSlug(btNick(it.nm)),voz:(VOZ_DEF[it.v]||{}).nm||it.v,fonte:nb?'mp3 gravado na mesma voz':'sem clipe: toca só a frase (nada de outra voz)',sexo:it.fe?'f':'m'};try{console.info('[voz]',L);dlog('voz','',L)}catch(e){}return nb}):Promise.resolve(null);
+    const nmP=it.nm!=null&&it.txt.includes('{n}')?Promise.race([vozNome(it.v,it.nm),new Promise(r=>setTimeout(()=>r(null),1500))]).catch(()=>null).then(nb=>{const L={tipo:it.kind+(it.x?' (+18)':''),apelido:nmClean(btNick(it.nm)),chave:nmSlug(btNick(it.nm)),voz:(VOZ_DEF[it.v]||{}).nm||it.v,fonte:nb?'mp3 gravado na mesma voz':'sem clipe: toca só a frase (nada de outra voz)',sexo:it.fe?'f':'m'};try{console.info('[voz]',L);VOZ.lg=VOZ.lg||{};const lk=L.chave+'|'+L.voz+'|'+(nb?1:0);if(!VOZ.lg[lk]){VOZ.lg[lk]=1;dlog('voz','',L)}}catch(e){}return nb}):Promise.resolve(null);
     const play=(buf,off,dur)=>{if(ok)return;ok=true;clearTimeout(to);show();nmP.then(nb=>{const gv=Math.min(1.5,v*1.15),t0=a.currentTime+.02;let t1=t0;
       if(nb&&nb.tts){nb.tts(v).then(()=>{const s=a.createBufferSource(),g=a.createGain();s.buffer=buf;g.gain.value=gv;s.connect(g);g.connect(a.destination);s.onended=end;sayCur=s;const t2=a.currentTime+.015;if(dur)s.start(t2,off,dur);else s.start(t2);setTimeout(end,((dur||buf.duration)+1.6)*1000)});return}
       if(nb){const s0=a.createBufferSource(),g0=a.createGain();s0.buffer=nb.b;g0.gain.value=gv;s0.connect(g0);g0.connect(a.destination);if(nb.d)s0.start(t0,nb.o,nb.d);else s0.start(t0);t1=t0+(nb.d||nb.b.duration)+.015}
@@ -3426,7 +3426,7 @@ function fbStart(){
 async function useAcct(){
   if(!WEB){if(!window.claude||!claude.use)return null;const db=await claude.use('db'),u=await claude.use('user');return db&&u?{db,user:u}:null}
   const f=await fbStart();if(!f||!FBU||!FBOK)return null;const uid=FBU.uid;
-  return {db:{doc:p=>{const r=f.fs.doc(p);return {get:()=>r.get(),set:o=>r.set(o),update:o=>r.set(o,{merge:true}),onSnapshot:(cb,er)=>r.onSnapshot(cb,er||(()=>{}))}},collection:n=>f.fs.collection(n)},user:{id:async()=>uid,can:async()=>true}};
+  return {db:{doc:p=>{const r=f.fs.doc(p);return {get:()=>r.get(),set:o=>r.set(o),update:o=>r.set(o,{merge:true}),put:o=>r.update(o),onSnapshot:(cb,er)=>r.onSnapshot(cb,er||(()=>{}))}},collection:n=>f.fs.collection(n)},user:{id:async()=>uid,can:async()=>true}};
 }
 async function login(){
   const f=await fbStart();if(!f)return;
@@ -4631,6 +4631,7 @@ const UPREW=[{id:'2026.12.22.10',c:500,x:3,t:'Cartas Vintage e Diamante, Caixas 
   {id:'2026.12.28.11',c:100,x:0,t:'Dado de Poderes e desempate na rodada final da Batalha'},
   {id:'2026.12.28.16',c:250,x:1,t:'moedas em cada partida da Batalha e robôs na sala (com multiplicador)'},
   {id:'2026.12.28.18',c:250,x:1,t:'as cartas 🏆 Vintage agora mostram os totais da carreira e jogam com eles nas salas Só Vintage'},
+  {id:'2026.12.29',c:1000,x:5,u:'vTb1jl',t:'compensação pelas partidas da Batalha estragadas pelo erro de sincronia (as 3 partidas afetadas foram anuladas)'},
   {id:'2026.12.28.21',c:500,x:3,t:'compensação pela partida encerrada sozinha na Batalha (agora só sai quem toca em ⏏ Sair, e ninguém cria outra sala sem sair da antiga)'},
   {id:'2026.12.28.20',c:250,x:1,t:'desculpa pelos convites que não chegavam e pelas vitórias fantasmas na Batalha (agora a partida só começa com todos na mesa e quem não joga não vence)'}];
 // dyn:'gasto' (28/12/2026): o app não guardava quantas caixas de cada tipo a conta abriu, então a recompensa é em moedas = tudo o que já tinha gasto em caixas da loja (CARDS.spent), fixado uma vez em CARDS.rwc[id]. Daqui em diante CARDS.ob conta as caixas por tipo.
@@ -4828,6 +4829,7 @@ function cardsMerge(d){
   CARDS.spent=Math.max(CARDS.spent||0,d.spent||0);CARDS.bonus=Math.max(CARDS.bonus||0,d.bonus||0);CARDS.opened=Math.max(CARDS.opened||0,d.opened||0);CARDS.xg=Math.max(CARDS.xg||0,d.xg||0);['fw','bw','dd'].forEach(f=>{CARDS[f]=Object.assign({},d[f]||{},CARDS[f]||{})});['fwb','ddb'].forEach(f=>{if(d[f]&&!CARDS[f])CARDS[f]=d[f]});if(d.fwt&&!CARDS.fwt){CARDS.fwt=d.fwt;CARDS.fws=d.fws}CARDS.xu=Math.max(CARDS.xu||0,d.xu||0);CARDS.rw=CARDS.rw||{};Object.keys(d.rw||{}).forEach(k=>{CARDS.rw[k]=Math.max(+CARDS.rw[k]||0,+d.rw[k]||0)});['rwc','ob'].forEach(f=>{CARDS[f]=CARDS[f]||{};Object.keys(d[f]||{}).forEach(k=>{CARDS[f][k]=Math.max(+CARDS[f][k]||0,+d[f][k]||0)})});
   if((d.daily||'')>(CARDS.daily||''))CARDS.daily=d.daily;if(d.da&&d.da.d){if(!CARDS.da||d.da.d>CARDS.da.d)CARDS.da={d:d.da.d,a:Object.assign({},d.da.a)};else if(d.da.d===CARDS.da.d)CARDS.da.a=Object.assign({},d.da.a,CARDS.da.a)}try{const td=todayBR();if(CARDS.da&&CARDS.da.d===td){if(DAY.d!==td)DAY={d:td,a:{}};Object.assign(DAY.a,CARDS.da.a);localStorage.setItem('nba-dayact',JSON.stringify(DAY))}}catch(e){}if(d.dn&&d.dn.d){if(!CARDS.dn||d.dn.d>CARDS.dn.d)CARDS.dn={d:d.dn.d,n:+d.dn.n||0};else if(d.dn.d===CARDS.dn.d)CARDS.dn.n=Math.max(+CARDS.dn.n||0,+d.dn.n||0)}Object.assign(CARDS.mc,d.mc||{});if(d.deck&&d.deck.k&&!(CARDS.deck&&CARDS.deck.k&&CARDS.deck.k.length))CARDS.deck=d.deck;
 }
+setTimeout(()=>{try{upRewCheck()}catch(e){}},12000);setTimeout(()=>{try{upRewCheck()}catch(e){}},40000);/* 2026.12.29: recompensa de uma conta só espera o login */
 async function cardsInit(){
   try{const A=await useAcct();if(!A)return;const id=await A.user.id();if(!id)return;const ref=A.db.doc('data/users/'+id+'/cartas');
     const sn=await ref.get();CDB=ref;if(sn.exists)cardsMerge(sn.data());cardsSave();document.addEventListener('visibilitychange',()=>{if(document.hidden||!CDB)return;CDB.get().then(x=>{if(x&&x.exists){cardsMerge(x.data());if($('#v-cartas')&&$('#v-cartas').classList.contains('on'))cardsUI()}}).catch(()=>{})});if($('#v-cartas').classList.contains('on'))cardsUI()}catch(e){}
@@ -4839,7 +4841,7 @@ function upRewShow(c,x,t){document.querySelectorAll('.upRew').forEach(e=>e.remov
   document.body.appendChild(o);const close=()=>o.remove();o.addEventListener('click',e=>{const b=e.target.closest('[data-ur]');if(e.target===o||b){close();if(b&&b.dataset.ur==='go')location.hash='#cartas'}});o.addEventListener('keydown',e=>{if(e.key==='Escape')close()});setTimeout(()=>{const b=o.querySelector('[data-ur=ok]');b&&b.focus()},60)}
 // dá a recompensa de cada versão nova uma vez (depois de juntar o que está na conta, para não repetir em outro aparelho)
 function upRewCheck(){try{CARDS.rw=CARDS.rw||{};const vet=(CARDS.opened||0)>0||Object.keys(CARDS.f||{}).length>0||expCount(EXP)>=8||!!(BF.uid&&BF.players&&BF.players[BF.uid]);let c=0,x=0,t=[],ch=0;
-  UPREW.forEach(R=>{if(CARDS.rw[R.id]!=null)return;ch=1;CARDS.rw[R.id]=vet?1:0;if(!vet)return;if(R.dyn==='gasto'){const a=Math.max(0,Math.floor(+CARDS.spent||0));CARDS.rwc=CARDS.rwc||{};CARDS.rwc[R.id]=a;if(a){c+=a;t.push(R.t+': como as caixas que você já comprou não tinham essa garantia, as '+a.toLocaleString('pt-BR')+' moedas que você gastou nelas voltam para você')}return}c+=R.c;x+=R.x;t.push(R.t);CARDS.xg=(CARDS.xg||0)+R.x});
+  UPREW.forEach(R=>{if(CARDS.rw[R.id]!=null)return;if(R.u){if(!BF.uid)return;if(!String(BF.uid).startsWith(R.u)){CARDS.rw[R.id]=0;ch=1;return}}ch=1;CARDS.rw[R.id]=vet?1:0;if(!vet)return;if(R.dyn==='gasto'){const a=Math.max(0,Math.floor(+CARDS.spent||0));CARDS.rwc=CARDS.rwc||{};CARDS.rwc[R.id]=a;if(a){c+=a;t.push(R.t+': como as caixas que você já comprou não tinham essa garantia, as '+a.toLocaleString('pt-BR')+' moedas que você gastou nelas voltam para você')}return}c+=R.c;x+=R.x;t.push(R.t);CARDS.xg=(CARDS.xg||0)+R.x});
   if(!ch)return;cardsSave();if(!c&&!x)return;
   try{const v=localStorage.getItem('nba-coinseen');if(v!=null)localStorage.setItem('nba-coinseen',String((+v||0)+c))}catch(e){}bfMemo={};
   upRewShow(c,x,t);
@@ -5454,7 +5456,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.28.21';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.29';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // Versão nova: limpa caches antigos sozinho (sem sair da conta nem apagar dados) e, ao voltar para o app, confere se há versão publicada mais nova.
 async function cacheClear(){try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
   try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}}catch(e){}}
@@ -5497,8 +5499,8 @@ let bfLv=1,bfCrown=false,bfMemo={},bustN=0;
 const DLOG_K='nba-dlog',DLOG_N=200;let DLOG=[];try{DLOG=JSON.parse(localStorage.getItem(DLOG_K)||'[]');if(!Array.isArray(DLOG))DLOG=[]}catch(e){DLOG=[]}
 const dlU=u=>String(u||'').slice(0,6);let dlogT=0;
 // 2026.12.28.21: os últimos 60 eventos também vão para picks/<id>.dl (o administrador vê os de todos em #admin). Sobe 3 s depois de um evento importante e no máximo a cada 20 s nos outros.
-const DLOG_UP=/^(convite|revanche|partida|largada|fim_da|abandono|saiu|entrou|pronto|fora_da|confirmou|pergunta|continuou|voltar|sala_status|nova_sala|erro|sair_)/;let dlogUpT=0,dlogUpAt=0;
-function dlogUp(now){try{if(!BF.ok||!BF.uid||BF.ro||!bfReady())return;dlogUpAt=Date.now();const L=DLOG.slice(-60).map(x=>({t:x.t,v:x.v,r:x.r||'',e:x.e,p:JSON.stringify(x.p||{}).slice(0,220)}));const r=writePick(null,{dl:L});if(r&&r.catch)r.catch(()=>{})}catch(e){}}
+const DLOG_UP=/^(convite|revanche|partida|largada|fim_da|abandono|saiu|entrou|pronto|fora_da|confirmou|pergunta|continuou|voltar|sala_status|nova_sala|erro|sair_|resultado_antigo)/;let dlogUpT=0,dlogUpAt=0;
+function dlogUp(now){try{if(!BF.ok||!BF.uid||BF.ro||!bfReady())return;dlogUpAt=Date.now();const L=DLOG.filter(x=>x.e!=='voz').slice(-60).map(x=>({t:x.t,v:x.v,r:x.r||'',e:x.e,p:JSON.stringify(x.p||{}).slice(0,220)}));const r=writePick(null,{dl:L});if(r&&r.catch)r.catch(()=>{})}catch(e){}}
 function dlog(e,r,p){try{if(DLOG_UP.test(e)){clearTimeout(dlogUpT);dlogUpT=setTimeout(dlogUp,3000)}else if(Date.now()-dlogUpAt>20000){clearTimeout(dlogUpT);dlogUpT=setTimeout(dlogUp,8000)}}catch(er){}try{DLOG.push({t:Date.now(),v:APP_VER,u:dlU(BF.uid),r:r||'',e,p:p||{}});if(DLOG.length>DLOG_N)DLOG.splice(0,DLOG.length-DLOG_N);clearTimeout(dlogT);dlogT=setTimeout(()=>{try{localStorage.setItem(DLOG_K,JSON.stringify(DLOG))}catch(er){}},300)}catch(er){}}
 function dlogTxt(){return 'Basquete no bolso · logs de diagnóstico · '+new Date().toLocaleString('pt-BR')+' · v'+APP_VER+'\n'+DLOG.map(x=>new Date(x.t).toLocaleString('pt-BR')+' · v'+x.v+' · '+(x.u||'-')+(x.r?' · sala '+x.r:'')+' · '+x.e+(x.p&&Object.keys(x.p).length?' · '+JSON.stringify(x.p):'')).join('\n')}
 function dlogCopy(){const t=dlogTxt();const ok=()=>toast('📋 Logs copiados ('+DLOG.length+' eventos). Cole na conversa com o administrador.','#2e7d32',{ms:3200});try{navigator.clipboard.writeText(t).then(ok,()=>dlogShow(t))}catch(e){dlogShow(t)}}
@@ -6195,8 +6197,11 @@ const btCdLeft=()=>Math.max(0,((btMe()||{}).cd||0)-Date.now());
 const btCdTxt=ms=>{const t=Math.ceil((ms==null?btCdMs():ms)/1000);return t>=60?Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+' min':t+' s'};
 function btCdChk(){const l=btCdLeft();if(l>0){toast('⏳ Você saiu de uma partida no meio. Espere '+btCdTxt(l)+' para jogar de novo.','#e8590c',{ms:3200});return true}return false}
 function btHashClear(){try{if(location.hash.startsWith('#batalha='))history.replaceState(history.state,'','#batalha')}catch(e){}}
-function btSave(o,quiet){if(!bfReady()||BF.ro)return;{const pv=BT.me||{};if(o.cd==null&&(pv.cd||0)>Date.now())o.cd=pv.cd;if(o.dec==null&&pv.dec)o.dec=pv.dec}o=Object.assign({rid:'',j:0,rd:0,dk:[],mv:[],be:[],au:[],room:null,gone:0},o);o.v=Date.now();o.ts=o.v;BT.me=o;
-  try{const r=writePick(null,{bt:JSON.parse(JSON.stringify(o))});if(r&&r.catch)r.catch(()=>{})}catch(e){}if(!quiet)btRender(true)}
+function btSave(o,quiet){if(!bfReady()||BF.ro)return;{const pv=BT.me||{};if(o.cd==null&&(pv.cd||0)>Date.now())o.cd=pv.cd;if(o.dec==null&&pv.dec)o.dec=pv.dec}o=Object.assign({rid:'',j:0,rd:0,dk:[],mv:[],be:[],au:[],room:null,gone:0},o);o.v=Date.now();o.ts=o.v;
+  // 2026.12.29: sala sempre gravada com todos os campos (mapas vazios = null). Com o merge do banco, campo que faltava ficava com o valor da sala anterior.
+  if(o.room&&typeof o.room==='object'){const R=o.room=Object.assign({pub:0,st:'lobby',seats:[],seed:0,t:0,dk:[],n:0,rar:-1,rv:'',inv:[]},o.room);['bots','out','res'].forEach(k=>{const v=R[k];if(v==null||(typeof v==='object'&&!Array.isArray(v)&&!Object.keys(v).length))R[k]=null});if(R.res&&!R.res.rid)R.res=Object.assign({},R.res,{rid:o.rid});if(R.out&&!R.orid)R.orid=o.rid;if(!R.out)R.orid=null}
+  BT.me=o;
+  try{const body={bt:JSON.parse(JSON.stringify(o))},u=BF.uid,ref=BF.db.doc('picks/'+u);const r=bfW(()=>{const ex=BF.picks[u]||BF.hasK;BF.hasK=true;return ex?(ref.put?ref.put(body):ref.update(body)):ref.set(body)});if(r&&r.catch)r.catch(()=>{})}catch(e){}if(!quiet)btRender(true)}
 const btUp=(p,quiet)=>btSave(Object.assign({},btMe()||{},p),quiet);
 // 🤖 Robôs da casa (2026.12.28.16): ids rb1–rb3. Não têm documento próprio (as regras do Firestore só deixam cada um gravar o seu): ficam dentro da sala do
 // anfitrião (room.bots[id] = {j, rd, dk, rr, mv, be}) e o aparelho do anfitrião joga por eles. No Modo Teste continuam os robôs bot1–bot5.
@@ -6211,11 +6216,17 @@ const btMult=(h,b)=>!b?1:h<=1?.25:h===2?.5:.75;
 const btMultTxt=(h,b)=>'🪙 '+Math.round(btMult(h,b)*100)+'% '+(b?'('+(h<=1?'só você':h+' humanos')+' + '+b+' robô'+(b>1?'s':'')+')':'(só amigos)');
 const btMesa=S=>{const h=S.filter(u=>!isBotU(u)).length;return {h,b:S.length-h}};
 const btPtsM=(p,n,mx)=>mx==null||mx>=1?btPts(p,n):Math.max(1,Math.round(btPts(p,n)*mx));/* pontos de batalha que contam, com o multiplicador da mesa */
+// 2026.12.29: resultado (res.rid) e lista de quem saiu (orid) carimbados com o código da sala; o que vier de outra sala é ignorado
+function btRoomClean(r,rid){if(!r||typeof r!=='object')return r;let x=r;if(x.res&&x.res.rid!==rid){x=Object.assign({},x);delete x.res;if(!BT.staleLog||BT.staleLog!==rid){BT.staleLog=rid;dlog('resultado_antigo_ignorado',rid,{})}}if(x.out&&Object.keys(x.out).length&&x.orid!==rid){if(x===r)x=Object.assign({},x);x.out={}}return x}
+// 2026.12.29: partidas estragadas pelo resultado grudado (logs do usuário): 57MTVG, 8P34H8 e GP6WQ5. Cada aparelho anula o próprio resultado delas (bh = null) uma vez.
+const BT_ANUL=['57MTVG','8P34H8','GP6WQ5'];
+function btAnul(){try{if(!BF.ok||!BF.uid||BF.ro||!bfReady())return;const bh=((BF.picks||{})[BF.uid]||{}).bh||{},L=BT_ANUL.filter(r=>bh[r]);if(!L.length)return;const o={};L.forEach(r=>o[r]=null);const w=writePick(null,{bh:o});if(w&&w.catch)w.catch(()=>{});
+  const P=BF.picks[BF.uid]||{};BF.picks[BF.uid]=Object.assign({},P,{bh:Object.assign({},P.bh,o)});btHM=null;bfMemo={};L.forEach(r=>dlog('partida_anulada',r,{motivo:'resultado da sala anterior grudado'}));toast('♻️ '+L.length+(L.length>1?' partidas da Batalha afetadas pelo erro foram anuladas':' partida da Batalha afetada pelo erro foi anulada')+' (não contam vitória, derrota nem pontos).','#1971c2',{ms:5000})}catch(e){}}
 function btCtx(){
   const me=btMe();if(!me||!me.rid)return null;const P=BF.picks||{},now=Date.now();let host=null;
   if(me.room)host=BF.uid;else for(const u in P){const b=P[u]&&P[u].bt;if(u!==BF.uid&&b&&b.room&&b.rid===me.rid){host=u;break}}
   if(!host)return {rid:me.rid,gone:1};
-  const room=btB(host).room,hb=btB(host);
+  const room=btRoomClean(btB(host).room,me.rid),hb=btB(host);
   if(room.st==='lobby'&&host!==BF.uid&&!btAliveL(host,now))return {rid:me.rid,gone:1};
   let seats,dk={};
   if(room.st==='lobby'){const ids=new Set(Object.keys(P).concat([BF.uid]));seats=[...ids].filter(u=>u!==host&&!isRB(u)&&btB(u).rid===me.rid&&btAlive(u,now)).sort((a,b)=>(btB(a).j||0)-(btB(b).j||0));const RB=Object.keys(room.bots||{}).filter(isRB).sort((a,b)=>(room.bots[a].j||0)-(room.bots[b].j||0));seats=[host].concat(seats,RB)}
@@ -6319,7 +6330,7 @@ function btAbandon(rid){const c=btCtx();if(!c||c.gone||c.rid!==rid||!c.seats.inc
   if(bfReady()&&!BF.ro){try{const r=writePick(null,{bh:{[rid]:e}});if(r&&r.catch)r.catch(()=>{})}catch(er){}const P=BF.picks[BF.uid]||{};BF.picks[BF.uid]=Object.assign({},P,{bh:Object.assign({},P.bh,{[rid]:e})});btHM=null}
   const o={gone:1,ab:rid,cd:now+btCdMs()};
   if(c.isHost){const O=c.room.out||{},sc=g.score||{},rest=c.seats.filter(u=>u!==BF.uid&&O[u]==null).sort((a,b)=>(sc[b]||0)-(sc[a]||0)||btHash(c.room.seed+a)-btHash(c.room.seed+b)),outs=c.seats.filter(u=>u!==BF.uid&&O[u]!=null),ord=rest.concat(outs,[BF.uid]);
-    o.room=Object.assign({},c.room,{res:{o:ord,s:ord.map(u=>sc[u]||0),end:'host'}})}
+    o.room=Object.assign({},c.room,{res:{o:ord,s:ord.map(u=>sc[u]||0),end:'host',rid:c.rid}})}
   btUp(o,true);btHashClear();document.body.classList.remove('btPlay');btFullExit();BT.sig='';btRender(true);
   toast('🚪 Você saiu da partida'+(c.isHost?' e ela acabou para todos':'')+'.<small style="display:block;font-size:14px">Derrota no ranking, 0 pontos de batalha e '+btCdTxt()+' de espera.</small>','#c92a2a',{ms:4500})}
 function btReady(){const me=btMe()||{};if(me.rd){btUp({rd:0,dk:[]});return}if(btOwn().length<5){toast('Você precisa de pelo menos 5 cartas completas.','#c92a2a');return}
@@ -6336,7 +6347,7 @@ function btStart(){const c=btCtx();if(!c||!c.isHost||c.room.st!=='lobby')return;
   if(N<RN)toast('⚔️ Partida com '+N+' cartas por jogador (o máximo que todos conseguiram montar).','#1971c2',{ms:3500});
   if(S.some(isRB))expHit('a_btbot');
   dlog('partida_comecou',c.rid,{jogadores:S.map(dlU),cartas:N,raridade:RR==null?'todas':RR});
-  btUp({mv:[],be:[],au:[],room:Object.assign({},c.room,{st:'play',seats:S,seed:Math.floor(Math.random()*2147483647)+1,t:Date.now(),n:N,dk:DK})})}
+  btUp({mv:[],be:[],au:[],room:Object.assign({},c.room,{st:'play',seats:S,seed:Math.floor(Math.random()*2147483647)+1,t:Date.now(),n:N,dk:DK,res:null,out:null,orid:null})})}
 function btPlay(idx,force){const c=btCtx();if(!c||c.gone||(btMe()||{}).gone)return;const g=btGame(c),s=g.cur;if(!s||!s.miss.includes(BF.uid))return;
   if((s.kind==='last'||s.kind==='tie')&&!(BT.dz=BT.dz||{})[c.rid+':'+s.i]){if(!force){toast('🎲 Role o Dado de Poderes antes de jogar a carta','#3a3a3c',{ms:1600});try{btDadoUI()}catch(e){}return}BT.dz[c.rid+':'+s.i]=btFace(c.room.seed,s.i,BF.uid,0);const o=$('#btDado');if(o)btDdClose(o)}
   try{sfx('throw')}catch(e){}const me=btMe(),mv=(me.mv||[]).slice(),be=(me.be||[]).slice();while(mv.length<s.i)mv.push(-1);while(be.length<s.i)be.push(0);mv[s.i]=idx;
@@ -6358,7 +6369,7 @@ function btTick(){
   try{rbTick(c)}catch(e){}
   try{btAudio(document.body.classList.contains('btPlay'))}catch(e){}
   if(c&&!c.gone&&c.isHost&&c.room.st==='play'&&!c.room.res&&!(me&&me.gone)){try{const g0=btGame(c);if(!g0.done){const O=Object.assign({},c.room.out||{});let ch=0;
-    c.seats.forEach(u=>{if(u===BF.uid||O[u]!=null)return;const b=btB(u);if(b.ab===c.rid||(b.gone&&b.rid===c.rid)){O[u]=g0.cur?g0.cur.i:g0.steps.length;ch=1;dlog('fora_da_partida',c.rid,{quem:dlU(u),passo:O[u],motivo:b.ab===c.rid?'abandonou':'saiu'})}});if(ch)btUp({room:Object.assign({},c.room,{out:O})},true)}}catch(e){}}
+    c.seats.forEach(u=>{if(u===BF.uid||O[u]!=null)return;const b=btB(u);if(b.ab===c.rid||(b.gone&&b.rid===c.rid)){O[u]=g0.cur?g0.cur.i:g0.steps.length;ch=1;dlog('fora_da_partida',c.rid,{quem:dlU(u),passo:O[u],motivo:b.ab===c.rid?'abandonou':'saiu'})}});if(ch)btUp({room:Object.assign({},c.room,{out:O,orid:c.rid})},true)}}catch(e){}}
   if(c&&!c.gone&&c.room.st==='play'&&c.seats.includes(BF.uid)&&!(me&&me.gone)){try{const g=btGame(c),s=g.cur;
     if(s){const key=c.rid+':'+s.i,now=Date.now();if(!BT.seen[key])BT.seen[key]=now+(s.i>0?BT_REV:0);const TT=BT_T+(s.kind==='last'||s.kind==='tie'?BT_DT:0),dl=BT.seen[key]+TT,left=Math.max(0,Math.ceil((dl-now)/1000));
       const tm=$('#btTimer');if(tm){tm.textContent=now<BT.seen[key]?'':left;tm.style.setProperty('--p',now<BT.seen[key]?1:Math.max(0,(dl-now)/TT));tm.classList.toggle('hot',left<=7&&now>=BT.seen[key])}
@@ -6368,7 +6379,7 @@ function btTick(){
     if(g.done&&btDisp(c,g).end)btRecord(c,g)}catch(e){}}
   btRender();try{btDadoUI()}catch(e){}}
 function btRecord(c,g){if(BT.rec[c.rid]||!bfReady()||BF.ro)return;BT.rec[c.rid]=1;const pos=g.order.indexOf(BF.uid)+1;try{const aus=[];(g.steps||[]).forEach(x=>(x.dout||[]).forEach(u=>aus.push(dlU(u))));dlog('fim_da_partida',c.rid,{ordem:(g.order||[]).map(dlU),pontos:(g.order||[]).map(u=>g.score[u]||0),fim:(c.room.res&&c.room.res.end)||'normal',fora:Object.keys(c.room.out||{}).map(dlU),ausentes:aus,minha_posicao:pos})}catch(e){}if(!pos)return;
-  BT.last={c,g,at:Date.now()};if(c.isHost&&!c.room.res)btUp({room:Object.assign({},c.room,{res:{o:g.order,s:g.order.map(u=>g.score[u]||0)}})},true);const P=BF.picks[BF.uid]||{};if(P.bh&&P.bh[c.rid])return;
+  BT.last={c,g,at:Date.now()};if(c.isHost&&!c.room.res)btUp({room:Object.assign({},c.room,{res:{o:g.order,s:g.order.map(u=>g.score[u]||0),rid:c.rid}})},true);const P=BF.picks[BF.uid]||{};if(P.bh&&P.bh[c.rid])return;
   const d0=new Date(c.room.t||Date.now()).toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'}),e={d:/^\d{4}-\d\d-\d\d$/.test(d0)?d0:todayBR(),p:pos,n:c.seats.length,s:g.score[BF.uid]||0,tw:g.steps.filter(x=>x.kind==='tie'&&x.win&&x.win.length===1&&x.win[0]===BF.uid).length,bw:g.steps.filter(x=>x.bet&&x.bet[BF.uid]>0&&x.win&&x.win.includes(BF.uid)).length,t:Date.now(),k:btRoomN(c)};{const M=btMesa(c.seats);e.hu=M.h;e.bo=M.b;e.mx=btMult(M.h,M.b);e.mc=Math.max(1,Math.round(btPts(pos,c.seats.length)*e.mx))}const mr=u=>Math.max(0,...g.steps.map(x=>(x.gain&&x.gain[u])||0));e.r=mr(BF.uid);if(c.room.rv)e.rv=1;dayAct('btjogo');if(c.isHost)e.all=g.order.map((u,i)=>({u,p:i+1,s:g.score[u]||0,r:mr(u)}));
   try{const r=writePick(null,{bh:{[c.rid]:e}});if(r&&r.catch)r.catch(()=>{})}catch(er){}
   BF.picks[BF.uid]=Object.assign({},P,{bh:Object.assign({},P.bh,{[c.rid]:e})});btHM=null;expHit('a_btjogo');
@@ -6389,7 +6400,7 @@ BT.vw0=BT.vw0||{};BT.vwr=BT.vwr||{};
 // 2026.12.28.20: "estou na mesa" (bt.vw, gravado a cada 15 s com a tela da Batalha aberta e visível); hora de chegada medida neste aparelho (relógios diferentes não atrapalham)
 function btVwRcv(){const P=BF.picks||{},now=Date.now();Object.keys(P).forEach(u=>{const b=P[u]&&P[u].bt;if(!b||!b.vw)return;if(BT.vw0[u]===undefined){BT.vw0[u]=b.vw;BT.vwr[u]=Math.min(now,b.vw)}else if(b.vw!==BT.vw0[u]){BT.vw0[u]=b.vw;BT.vwr[u]=now}})}
 const btOnTable=(u,now)=>u===BF.uid||isBotU(u)||(now||Date.now())-(BT.vwr[u]||0)<45000;
-function btData(){btMe();btRcv();btVwRcv();btHM=null;btGoPlay();btRender();btInvCheck();try{btAutoRd()}catch(e){}}
+function btData(){btMe();btRcv();btVwRcv();if(!BT.anulOk){BT.anulOk=1;setTimeout(btAnul,4000)}btHM=null;btGoPlay();btRender();btInvCheck();try{btAutoRd()}catch(e){}}
 // 2026.12.28.17: quem aceitou um convite fica pronto assim que a sala aparece (em qualquer tela)
 function btAutoRd(c){if(!BT.autoRd)return;c=c||btCtx();if(c&&!c.gone&&c.rid===BT.autoRd&&c.room.st==='lobby'&&c.seats.includes(BF.uid)){const m=btMe()||{};if(!m.rd&&btOwn().length>=5)btReady();BT.autoRd=''}}
 // sinal de vida da sala e convites em qualquer tela (antes só com a Batalha aberta: quem ia para Jogos/Cartas ou trocava de app sumia da sala)
@@ -6770,7 +6781,7 @@ function testFirebase(){
   const sD=p=>({id:p.split('/').pop(),exists:D.docs[p]!=null,data:()=>clone(D.docs[p]),metadata:{fromCache:false,hasPendingWrites:false}});
   const sC=n=>({docs:Object.keys(D.docs).filter(p=>par(p)===n).map(p=>({id:p.split('/').pop(),data:()=>clone(D.docs[p])})),metadata:{fromCache:false,hasPendingWrites:false}});
   let ft=0;const fire=()=>{clearTimeout(ft);ft=setTimeout(()=>subs.forEach(s=>{try{s.c!=null?s.cb(sC(s.c)):s.cb(sD(s.d))}catch(e){}}),25)};
-  const doc=p=>({get:async()=>sD(p),set:async(o,opt)=>{D.docs[p]=opt&&opt.merge?merge(D.docs[p],clone(o)):clone(o);save();fire()},update:async o=>{D.docs[p]=merge(D.docs[p],clone(o));save();fire()},delete:async()=>{delete D.docs[p];save();fire()},onSnapshot:cb=>{subs.push({d:p,cb});setTimeout(()=>cb(sD(p)),10);return()=>{}}});
+  const doc=p=>({get:async()=>sD(p),set:async(o,opt)=>{D.docs[p]=opt&&opt.merge?merge(D.docs[p],clone(o)):clone(o);save();fire()},update:async o=>{/* igual ao Firestore: update troca cada campo de cima inteiro (o merge fundo fica no set com merge) */const x=Object.assign({},D.docs[p]||{});Object.keys(o).forEach(k=>{x[k]=clone(o[k])});D.docs[p]=x;save();fire()},delete:async()=>{delete D.docs[p];save();fire()},onSnapshot:cb=>{subs.push({d:p,cb});setTimeout(()=>cb(sD(p)),10);return()=>{}}});
   const col=n=>({onSnapshot:cb=>{subs.push({c:n,cb});setTimeout(()=>cb(sC(n)),10);return()=>{}},doc:id=>doc(n+'/'+id)});
   const fs={doc,collection:col},auth={currentUser:U,setPersistence:async()=>{},onAuthStateChanged:cb=>{setTimeout(()=>cb(U),0);return()=>{}},signOut:async()=>testExit(),signInWithPopup:async()=>({user:U})};
   return {apps:[],initializeApp(){this.apps.push(1)},auth:Object.assign(()=>auth,{GoogleAuthProvider:function(){this.setCustomParameters=()=>{}},Auth:{Persistence:{LOCAL:'local'}}}),firestore:()=>fs}}
