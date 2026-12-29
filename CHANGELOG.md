@@ -2,6 +2,29 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.29.2
+
+**🔞 Falas +18 dosadas, espaçamentos padronizados e auditoria de segurança**
+- **Falas +18:** antes, com o modo ligado, quase toda fala vinha do banco +18. Agora cada momento sorteia (pela semente da sala) qual banco fala:
+  - chance média de ~30%: vitória de rodada 20%, empate 20%, derrota 25% (45% se foi bloqueio), vitória sobre adversário único 30%, última rodada 30%;
+  - picos mais altos: carta mais fraca 50%, derrota da partida 45%, vitória da partida 50%;
+  - nunca mais de 2 falas +18 seguidas (com 1 seguida, a chance cai para 60%);
+  - cada banco tem a própria ordem sem repetição; concordância `{m|f}`, mesma voz nos apelidos e o desligado por padrão continuam iguais. Quem deixa desligado nunca baixa nem ouve `falas18.json`.
+  - Teste com 2 contas: 11 falas na partida de quem ligou, 4 delas +18, no máximo 2 seguidas; 0 +18 para quem deixou desligado.
+- **Espaçamento:** escala de tokens globais (`--sp-1` 4 a `--sp-6` 32 px, `--lh-txt` 1,45, `--gap-btn` 8 px) no fim do último `<style>`:
+  - título → texto 8 px, texto → botão 12 px, botões empilhados 8 px, linha de botões → nota 12 px, lista/cartão → nota 12 px;
+  - #admin: os cartões Modo Teste, Configurações de som, Apelidos e Logs estavam sem respiro interno e colados uns nos outros (agora 16 px dentro e entre eles); Conta › Administração com o texto e o botão "Abrir painel administrativo" separados;
+  - loja de Cartas, Meu jogador, Basketball Friends, Comparar e notas de Cestinhas/Líderes/Recordes ajustados.
+  - Auditoria automática (procura textos e botões colados e cartões sem respiro) em todas as telas e sub-abas em 390 px e 1280 px: sobraram só as listas que têm o respiro nas linhas, de propósito. Mesa da Batalha conferida em 844 × 390 e 1280 × 800.
+- **Segurança:**
+  - links externos com `rel="noopener noreferrer"`;
+  - links que vêm de dados (vídeos e "Ver na ESPN") só entram se forem `https://` (`safeUrl`);
+  - logs de diagnóstico passam por `dlogSafe()` antes de gravar e subir (e-mail vira `[e-mail]`, código de convite vira `…`, texto longo é cortado);
+  - no site, política de segurança `object-src 'none'; base-uri 'self'`.
+  - Revisado sem mudança: `esc()` em apelidos, grupos, códigos e avisos; códigos do endereço validados; `firestore.rules` (cada um grava só o próprio documento, inclusive `bt`/`bh`/`dl`); nada de e-mail, token ou data de nascimento no aparelho, nos logs ou no repositório.
+- **Agentes novos** em `.claude/agents/`: `seguranca.md` (AppSec/Web/Firebase) e `jogos.md` (game feel, HUD, áudio, estado multiplayer e equilíbrio), com estrutura adaptada de VoltAgent/awesome-claude-code-subagents (MIT). `design-ux.md` ganhou a escala de espaçamento, `qa.md` a regra do `bt` gravado inteiro e `tech-lead.md` os dois agentes novos.
+- Sem `UPREW` (ajuste visual, de som e de segurança, sem mudar regras nem economia). **Progressão:** sem mudança.
+
 ## 2026.12.29
 
 **🔎 Causa real do "a partida acabou sozinha" (achada pelos logs) + partidas anuladas + compensação + apelidos Souza e Donatelo**

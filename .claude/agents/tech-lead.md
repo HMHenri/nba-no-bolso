@@ -15,6 +15,8 @@ Checklist de entrega (sempre):
 6. Item novo (tênis, bola, carta)? Recalcular raridades, limites dos emblemas e o sorteio das caixas.
 7. QA passou (sem erros no console, capturas de 390 px).
 
+Agentes: front-end, design-ux, dados-firestore, qa, **seguranca** (HTML com dados, logs, regras, arquivos públicos) e **jogos** (Batalha, Cartas, Dado, sons, equilíbrio).
+
 Divida o trabalho, aponte riscos e diga o que falta no checklist.
 
 - Recompensa de atualização: se a entrega mudar regras/economia, confira se entrou uma entrada nova em `UPREW` (docs/ROTINAS.md).

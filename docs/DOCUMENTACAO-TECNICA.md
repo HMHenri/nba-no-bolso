@@ -359,6 +359,9 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
 - Alertas (`toast(html, cor, {shake, ms})`): o aviso "Limite de 3 telas simultâneas" treme e fica 3,6 s.
 - Logos giram como moeda ao abrir e ao rolar (`coinSpin`).
 
+- **Falas +18 misturadas (2026.12.29.2):** `btLine(c,kind,pos,pico)` devolve `{ix, x18}`. `btX18(chave,kind,pico)` decide pela semente da sala com `X18P` (chance por tipo de fala; +20% no pico) e `X18S` (seguidas: com 2, a próxima é normal; com 1, chance × 0,6). `btFalas(kind,x)` escolhe o banco; cada banco tem a própria ordem sem repetição (`btPerm(semente:tipo[:x])`). `btSay` aceita `o.x18`; chamadas sem ele (prévias) usam `X18P` ao acaso.
+- **Escala de espaçamento (2026.12.29.2):** tokens `--sp-1`…`--sp-6` (4/8/12/16/24/32 px), `--lh-txt`, `--lh-tit`, `--gap-btn` no fim do último `<style>`, com as regras de respiro entre título, texto, botões, cartões e notas, e o #admin (`#adRoot>.card`). Valores novos só pela escala.
+- **Segurança (2026.12.29.2):** `safeUrl(u)` (só `https://` sem aspas/`<>`) nos `href` vindos de dados; `dlogSafe(v)` mascara e-mail e código de convite e corta textos longos antes de gravar os logs; `pwaInit()` insere a meta CSP `object-src 'none'; base-uri 'self'` no site; todo `target="_blank"` com `rel="noopener noreferrer"`. Checklist completo no agente `.claude/agents/seguranca.md`.
 ---
 
 ## 5. Tarefas do Claude (opcionais)
