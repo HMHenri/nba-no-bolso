@@ -49,7 +49,7 @@
    "lang": "pt-BR",
    "sig": "d098be9325ed",
    "pre": "",
-   "voice": "pt-BR-piper-piper",
+   "voice": "pt-BR-piper-pt_BR-cadu-medium",
    "rate": "",
    "pitch": ""
   },
@@ -75,7 +75,7 @@
    "lang": "pt-BR",
    "sig": "769e810c713e",
    "pre": "Bah, tchê!",
-   "voice": "pt-BR-piper-piper",
+   "voice": "pt-BR-piper-pt_BR-faber-medium",
    "rate": "",
    "pitch": ""
   },
@@ -648,6 +648,8 @@
   "francisca/n-edu": "003d6d31b4",
   "francisca/n-testador": "ebbd2d0db1",
   "francisca/n-henrique": "d5d086d624",
+  "francisca/n-souza": "1473384e91",
+  "francisca/n-donatelo": "6f5e0d110b",
   "antonio/win-01": "c98ce0fd81",
   "antonio/win-02": "ca5bbeb0dd",
   "antonio/win-03": "c85be32be9",
@@ -902,6 +904,8 @@
   "antonio/n-edu": "003d6d31b4",
   "antonio/n-testador": "ebbd2d0db1",
   "antonio/n-henrique": "d5d086d624",
+  "antonio/n-souza": "1473384e91",
+  "antonio/n-donatelo": "6f5e0d110b",
   "thalita/win-01": "c98ce0fd81",
   "thalita/win-02": "ca5bbeb0dd",
   "thalita/win-03": "c85be32be9",
@@ -1156,6 +1160,8 @@
   "thalita/n-edu": "003d6d31b4",
   "thalita/n-testador": "ebbd2d0db1",
   "thalita/n-henrique": "d5d086d624",
+  "thalita/n-souza": "1473384e91",
+  "thalita/n-donatelo": "6f5e0d110b",
   "grave/win-01": "c98ce0fd81",
   "grave/win-02": "ca5bbeb0dd",
   "grave/win-03": "c85be32be9",
@@ -1410,6 +1416,8 @@
   "grave/n-edu": "003d6d31b4",
   "grave/n-testador": "ebbd2d0db1",
   "grave/n-henrique": "d5d086d624",
+  "grave/n-souza": "1473384e91",
+  "grave/n-donatelo": "6f5e0d110b",
   "cida/win-01": "e0ee79e3e6",
   "cida/win-02": "a615b8dbfa",
   "cida/win-03": "dfb315a5c4",
@@ -1664,6 +1672,8 @@
   "cida/n-edu": "003d6d31b4",
   "cida/n-testador": "ebbd2d0db1",
   "cida/n-henrique": "d5d086d624",
+  "cida/n-souza": "1473384e91",
+  "cida/n-donatelo": "6f5e0d110b",
   "bento/win-01": "132f41f516",
   "bento/win-02": "45510c55d6",
   "bento/win-03": "7d2dbb864c",
@@ -1918,6 +1928,8 @@
   "bento/n-edu": "003d6d31b4",
   "bento/n-testador": "ebbd2d0db1",
   "bento/n-henrique": "d5d086d624",
+  "bento/n-souza": "1473384e91",
+  "bento/n-donatelo": "6f5e0d110b",
   "iara/win-01": "53ac54cc70",
   "iara/win-02": "bfa1f9a1b4",
   "iara/win-03": "03fd3d5335",
@@ -2172,6 +2184,8 @@
   "iara/n-edu": "003d6d31b4",
   "iara/n-testador": "ebbd2d0db1",
   "iara/n-henrique": "d5d086d624",
+  "iara/n-souza": "1473384e91",
+  "iara/n-donatelo": "6f5e0d110b",
   "ze/win-01": "924b3f8b1b",
   "ze/win-02": "95c195f21a",
   "ze/win-03": "54dbd4c670",
@@ -2426,6 +2440,8 @@
   "ze/n-edu": "003d6d31b4",
   "ze/n-testador": "ebbd2d0db1",
   "ze/n-henrique": "d5d086d624",
+  "ze/n-souza": "1473384e91",
+  "ze/n-donatelo": "6f5e0d110b",
   "luana/win-01": "a1bb5c1940",
   "luana/win-02": "b54f2e249a",
   "luana/win-03": "f345f2c331",
@@ -2680,6 +2696,8 @@
   "luana/n-edu": "003d6d31b4",
   "luana/n-testador": "ebbd2d0db1",
   "luana/n-henrique": "d5d086d624",
+  "luana/n-souza": "1473384e91",
+  "luana/n-donatelo": "6f5e0d110b",
   "rafa/win-01": "8f0437a073",
   "rafa/win-02": "13386e3459",
   "rafa/win-03": "ca8188d77a",
@@ -2933,7 +2951,9 @@
   "rafa/n-duda": "db367bf15d",
   "rafa/n-edu": "003d6d31b4",
   "rafa/n-testador": "ebbd2d0db1",
-  "rafa/n-henrique": "d5d086d624"
+  "rafa/n-henrique": "d5d086d624",
+  "rafa/n-souza": "1473384e91",
+  "rafa/n-donatelo": "6f5e0d110b"
  },
  "trim": 1,
  "nomes": {
@@ -2943,7 +2963,9 @@
   "duda": "Duda",
   "edu": "Edu",
   "testador": "Testador",
-  "henrique": "Henrique"
+  "henrique": "Henrique",
+  "souza": "Souza",
+  "donatelo": "Donatelo"
  },
  "spr": {
   "francisca": {
@@ -3964,6 +3986,14 @@
     "n-henrique": [
      456.108,
      0.895
+    ],
+    "n-souza": [
+     457.253,
+     0.91
+    ],
+    "n-donatelo": [
+     458.413,
+     1.036
     ]
    }
   },
@@ -4985,6 +5015,14 @@
     "n-henrique": [
      498.294,
      0.941
+    ],
+    "n-souza": [
+     499.485,
+     0.844
+    ],
+    "n-donatelo": [
+     500.579,
+     1.047
     ]
    }
   },
@@ -6006,6 +6044,14 @@
     "n-henrique": [
      428.658,
      0.712
+    ],
+    "n-souza": [
+     429.621,
+     0.658
+    ],
+    "n-donatelo": [
+     430.528,
+     0.86
     ]
    }
   },
@@ -7027,6 +7073,14 @@
     "n-henrique": [
      462.861,
      0.927
+    ],
+    "n-souza": [
+     464.038,
+     0.861
+    ],
+    "n-donatelo": [
+     465.149,
+     0.994
     ]
    }
   },
@@ -8048,6 +8102,14 @@
     "n-henrique": [
      863.813,
      1.194
+    ],
+    "n-souza": [
+     865.257,
+     1.1
+    ],
+    "n-donatelo": [
+     866.607,
+     1.37
     ]
    }
   },
@@ -9069,6 +9131,14 @@
     "n-henrique": [
      622.53,
      0.809
+    ],
+    "n-souza": [
+     623.589,
+     0.736
+    ],
+    "n-donatelo": [
+     624.575,
+     0.781
     ]
    }
   },
@@ -10090,6 +10160,14 @@
     "n-henrique": [
      532.175,
      0.997
+    ],
+    "n-souza": [
+     533.422,
+     0.941
+    ],
+    "n-donatelo": [
+     534.613,
+     1.092
     ]
    }
   },
@@ -11111,6 +11189,14 @@
     "n-henrique": [
      613.304,
      1.013
+    ],
+    "n-souza": [
+     614.567,
+     0.953
+    ],
+    "n-donatelo": [
+     615.77,
+     0.982
     ]
    }
   },
@@ -12132,6 +12218,14 @@
     "n-henrique": [
      557.119,
      0.959
+    ],
+    "n-souza": [
+     558.328,
+     0.902
+    ],
+    "n-donatelo": [
+     559.48,
+     0.948
     ]
    }
   },
@@ -13153,6 +13247,14 @@
     "n-henrique": [
      482.847,
      0.737
+    ],
+    "n-souza": [
+     483.834,
+     0.684
+    ],
+    "n-donatelo": [
+     484.768,
+     0.827
     ]
    }
   }
