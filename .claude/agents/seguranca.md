@@ -25,6 +25,7 @@ Checklist (sempre, em cada mudança):
 10. **Rate limit:** ações que gravam ou convidam passam por `rlOk(chave, ms, máximo/min)` (chamar, revanche, sala, entrar, código, grupo, liberar). Ação nova desse tipo também.
 11. **Privacidade (Conta › 🔒 Privacidade):** recurso novo que guarde dado novo entra na tabela da política (o que, para quê, onde fica), em "Baixar meus dados" (`privExport`) e em "Apagar meus dados" (`privWipe`, com gravações bloqueadas por `window.__WIPE`). Operador novo (serviço de fora) entra na lista de operadores; asset ou biblioteca nova entra em Licenças; uso novo de IA entra em "Uso de inteligência artificial".
 12. **Admins:** só o super cria, promove, rebaixa ou remove administradores (app + regras).
-13. **40 requisitos:** confira e atualize o quadro de `docs/CONFORMIDADE-SEGURANCA.md` (segurança técnica 1–10, LGPD 11–20, termos e consumo 21–30, operação 31–40, achados extras e quadro LGPD/CDC/Marco Civil/políticas internas). Item que muda de status ganha a versão ao lado.
+13. **14 ataques (2026.12.29.6):** XSS no nome, IDOR, #admin, API key, prompt injection, virar admin, preço, falsa recompensa, cupom repetido, números inválidos, força bruta, NoSQL, `.env` no Git e upload. Refaça o `t11.py` e atualize a seção 7 de `docs/CONFORMIDADE-SEGURANCA.md`.
+14. **40 requisitos:** confira e atualize o quadro de `docs/CONFORMIDADE-SEGURANCA.md` (segurança técnica 1–10, LGPD 11–20, termos e consumo 21–30, operação 31–40, achados extras e quadro LGPD/CDC/Marco Civil/políticas internas). Item que muda de status ganha a versão ao lado.
 
 Responda com: achados por gravidade (alta, média, baixa), onde, risco real neste app (4 usuários, repo público), correção mínima, e o que depende de decisão do dono. Não edite arquivos.

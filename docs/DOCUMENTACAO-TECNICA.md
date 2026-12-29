@@ -384,6 +384,7 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
   - **Carta ampliada:** `cardZoom` usa `TILT` (admin + RM); `deviceorientation` relativo à posição de quando abriu; classe `.notilt`.
   - **Tutorial:** `TUT_BT` ([título, texto, ação]), `tutOpen/tutGo/tutRender/tutClick/tutClose`, partida local `tutDeal/tutBotPlay/tutResolve/tutPow` (sem `btSave`, sem `bh`), dado `tutRoll/tutDiceIn`, narração `tutMan/tutSay/tutStop` (vozes-tut.json; arquivo individual no site, sprite no artifact), entradas `tutCardHTML()` e `[data-tutbt]`. O gerador `tools/gerar_vozes.py` ganhou o conjunto `tutorial` (`nopre`, `t-`, `sprt-`).
   - **Barra de abas:** `navPill()` (pílula `.navPill` absoluta dentro de `nav.tabs .in`, chamada no `route()`, no resize, no orientationchange e no `#navTog`), animação `navPop` no svg da aba ativa.
+- **2026.12.29.6:** `img/dado.webp?v=2` limpo por `tools/dado_cantos.py` (original em `assets/dado-original.webp`); `openMany` recusa quantidade inválida; `firestore.rules`: `appCfg`/`somCfg` só por admin; bateria de 14 ataques em `docs/CONFORMIDADE-SEGURANCA.md` §7 (teste `t11.py`).
 ---
 
 ## 5. Tarefas do Claude (opcionais)

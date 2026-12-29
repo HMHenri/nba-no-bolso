@@ -1578,7 +1578,7 @@ header.top{border-radius:0 0 20px 20px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
 .btRrL{border-left:3px solid var(--org);padding-left:8px}
 
 /* 🎲 Dado de Poderes (2026.12.28.11) */
-.btDz{display:inline-block;width:1.35em;height:1.35em;flex:0 0 auto;background:url(img/dado.webp) calc(var(--f)*20%) 0/600% 100% no-repeat;vertical-align:-.3em;margin-right:.25em}
+.btDz{display:inline-block;width:1.35em;height:1.35em;flex:0 0 auto;background:url(img/dado.webp?v=2) calc(var(--f)*20%) 0/600% 100% no-repeat;vertical-align:-.3em;margin-right:.25em}
 .btPw{display:flex;align-items:center;gap:.15em;margin-top:.25cqw;font:800 max(7.5px,.95cqw)/1.15 system-ui;font-style:normal;color:#fff;background:#0b1220;border:.12cqw solid #e8740c;border-radius:.6cqw;padding:.1cqw .5cqw .1cqw .2cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .btPw.q{color:#ffd43b;border-style:dashed;justify-content:center}
 .btPw.rv{animation:btPwIn .45s cubic-bezier(.2,1.4,.4,1) both}
@@ -1601,7 +1601,7 @@ header.top{border-radius:0 0 20px 20px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
 .btDdA{--s:min(26vmin,150px);width:calc(var(--s)*1.6);height:calc(var(--s)*1.35);display:grid;place-items:center;perspective:640px;touch-action:none;cursor:grab;border-radius:14px;background:radial-gradient(closest-side,rgba(232,116,12,.22),transparent)}
 .btDdA.grab{cursor:grabbing}
 .btDdC{position:relative;width:var(--s);height:var(--s);transform-style:preserve-3d;will-change:transform}
-.btDdF{position:absolute;inset:0;background:#b4561a url(img/dado.webp) calc(var(--f)*20%) 0/600% 100% no-repeat;border-radius:16%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.btDdF{position:absolute;inset:0;background:#b4561a url(img/dado.webp?v=2) calc(var(--f)*20%) 0/600% 100% no-repeat;border-radius:16%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .btDdF.k1{transform:translateZ(calc(var(--s)/2))}.btDdF.k2{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}.btDdF.k3{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
 .btDdF.k4{transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}.btDdF.k5{transform:rotateX(90deg) translateZ(calc(var(--s)/2))}.btDdF.k6{transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
 .btDdA.land .btDdC{animation:btDdB .45s ease-out}
@@ -5315,7 +5315,7 @@ function boxRoll(t){
 function openMany(t,n){
   const B=BOXES[t];if(!B)return;if(B.vin&&!vinPool().length){vinLoad();toast('🏆 Cartas Vintage carregando, tente de novo em instantes','#3a3a3c',{ms:2400});return}
   if(!cardPool().length){toast('Cartas ainda carregando, tente de novo','#3a3a3c');return}
-  n=Math.min(Math.max(1,Math.floor(+n||0)),boxMax(t));if(!n){toast(t==='diaria'?'🎁 As caixas diárias voltam amanhã':'🪙 Moedas insuficientes','#3a3a3c',{ms:2400});return}
+  n=Math.floor(+n);if(!isFinite(n)||n<1){toast('Quantidade inválida: use um número inteiro de 1 a '+BOX_LOT+'.','#c92a2a',{ms:2400});return}n=Math.min(n,boxMax(t));if(!n){toast(t==='diaria'?'🎁 As caixas diárias voltam amanhã':'🪙 Moedas insuficientes','#3a3a3c',{ms:2400});return}
   if(n===1){openBox(t);return}
   const all=[],free={d:0,x:0};const d0=dLeft();for(let i=0;i<n;i++){if(t==='diaria'){if(dLeft()>0)free.d++;else free.x++}all.push(...boxRoll(t))}
   cardsSave();expHit('a_caixa');bfMemo={};boxSummary(B,t,n,all,free,d0);
@@ -5883,7 +5883,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.29.5';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.29.6';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // Versão nova: limpa caches antigos sozinho (sem sair da conta nem apagar dados) e, ao voltar para o app, confere se há versão publicada mais nova.
 async function cacheClear(){try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
   try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}}catch(e){}}

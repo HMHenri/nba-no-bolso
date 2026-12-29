@@ -2,6 +2,18 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.29.6
+
+**🎲 Face Dobra de Fichas sem cantos brancos + 🔐 bateria de 14 ataques de segurança**
+- **Dado:** a arte da face 🪙 Dobra de Fichas tinha um contorno branco e cantos brancos. `tools/dado_cantos.py` recorta as 6 faces num retângulo arredondado (raio de 18%), deixa transparente o que fica fora e troca o contorno claro da borda pela cor escura da borda. O original ficou em `assets/dado-original.webp`. Conferi as outras 5 faces (só a 🛡️ tinha 4 pixels claros). A imagem agora é `img/dado.webp?v=2`, para o navegador não usar a antiga. Testado em repouso e girando, em 390 px, paisagem e PC.
+- **14 ataques testados** (detalhes e evidências em `docs/CONFORMIDADE-SEGURANCA.md`, seção 7):
+  - **Passou:** XSS no nome, grupo e log; IDOR pela URL; #admin; resgate repetido de recompensa (5× em paralelo = 1); força bruta em códigos (19 de 20 bloqueados); NoSQL/caminhos (`../` recusado); `.env`/segredos no histórico do Git (nenhum).
+  - **Corrigido:** quantidade de caixas negativa, zero, NaN, Infinity ou texto agora é recusada (antes virava 1 caixa); regra nova no `firestore.rules`: `appCfg`/`somCfg` em `picks` só por administrador (antes qualquer liberado poderia mudar o som ou as cartas ampliadas de todos).
+  - **N/A justificado:** prompt injection (o app não usa IA), upload (não existe campo de arquivo), pagamento e preço (sem dinheiro real; a economia é por pessoa, e mudar o próprio documento só engana o próprio placar).
+  - **Pendente dono:** publicar o `firestore.rules`, restringir a `apiKey`, ligar os alertas do Dependabot.
+- `.gitignore` cobre `.env*`, chaves, service accounts e as cópias do banco e dos dados pessoais. O agente `seguranca` passa a refazer os 14 ataques.
+- Sem `UPREW`. **Progressão:** sem mudança.
+
 ## 2026.12.29.5
 
 **🎓 Tutorial da Batalha, dado sem frestas, movimento no dado e nas cartas, pílula flutuante nas abas**

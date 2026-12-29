@@ -1,6 +1,6 @@
 # Basquete no bolso — Segurança e conformidade (40 requisitos)
 
-Versão de referência: **2026.12.29.3** (29/12/2026). Auditoria feita pelo agente `.claude/agents/seguranca.md` sobre a 2026.12.29.2, com as correções desta versão.
+Versão de referência: **2026.12.29.6** (29/12/2026); quadro dos 40 itens feito na 2026.12.29.3. Auditoria feita pelo agente `.claude/agents/seguranca.md` sobre a 2026.12.29.2, com as correções desta versão.
 
 Este documento é técnico e informativo. **Não é um parecer jurídico.**
 
@@ -136,3 +136,30 @@ Pela LGPD (art. 4º, I), o tratamento feito por pessoa natural para fins exclusi
 6. Repositório privado + Firebase Hosting (deixaria `data/falas18.json` e `data/apelidos.json` fora do público). Hoje esses arquivos não têm dado pessoal.
 7. Tirar `localhost` dos domínios autorizados do Firebase Auth, se não usar.
 8. Reconectar o PC para a cópia de segurança (pendente desde a 2026.12.28.17).
+
+## 7. Bateria de 14 ataques (2026.12.29.6)
+
+Executada com o agente `seguranca` (checklist) e testes no Playwright (`t11.py`, banco simulado com 2 contas). Cada linha traz o resultado, a evidência e a proteção.
+Status: **Passou** · **Corrigido** (corrigido nesta versão e testado de novo) · **Pendente dono** (depende de configuração que só o dono faz) · **N/A justificado**.
+
+| # | Ataque | Status | Evidência | Proteção |
+|---|---|---|---|---|
+| 1 | Script no nome (XSS armazenado/refletido) | **Passou** | Apelido, nome de grupo e log com `<img src=x onerror>` e `<script>`, abertos em Basketball Friends, Amigos, #admin, Batalha e Tabela: nada executou (`window.__xss` = 0). | `esc()` em tudo que vem de outra pessoa, da ESPN ou de `data/*.json`; `safeUrl()` nos links; CSP `object-src 'none'; base-uri 'self'; form-action 'self'`. Não existe "nome de sala" livre (só código de 6 caracteres). |
+| 2 | Trocar o ID na URL (IDOR) | **Passou** | O endereço só aceita `#convite=<8>` e `#batalha=<6>` (A–Z/0–9). Trocar o código só abre o que a pessoa já poderia ver como convidada. `localStorage` mexe só no próprio aparelho. | Regras: `data/users/{uid}` só o dono lê e grava; `players`/`picks`/`groups` são lidos por todos os liberados (é o jogo entre amigos), mas só o dono grava o próprio. |
+| 3 | Abrir `#admin` | **Passou** (interface) / **Pendente dono** (regras novas) | Sem `IS_ADMIN`, o `route()` manda para Jogos. Forçar `IS_ADMIN` pelo console mostra a tela, mas gravar em `allowed/` é recusado pelas regras. | `isAdmin()`/`isSuper()` nas regras. A gestão de administradores só pelo super está no `firestore.rules` de 2026.12.29.3, que ainda precisa ser publicado. |
+| 4 | API key no navegador | **Passou** / **Pendente dono** | Varredura de todo o histórico do Git: a única chave é a `apiKey` web do Firebase (`AIza…`), que é pública por natureza. Nenhuma chave privada, service account, token do GitHub, AWS ou Slack. O secret scanning com push protection do GitHub está ligado. | Pendente: restringir a `apiKey` ao domínio `hmhenri.github.io` no Google Cloud Console e, se quiser, ligar o App Check. |
+| 5 | Prompt injection na IA | **N/A justificado** | O app não chama nenhuma IA/LLM: nada do que a pessoa digita vai para um modelo. As vozes são pré-gravadas. | Se um dia houver IA, aplicar entrada tratada como dado, limite de tamanho e o plugin omniout (seção 10 do documento do projeto). |
+| 6 | Virar admin no cadastro (mass assignment) | **Corrigido** (regra) / **Pendente dono** (publicar) | Privilégio vem só de `allowed/{email}.role`, que só admin grava; campos como `admin:true` em `players`/`picks` são ignorados pelo app. **Achado:** qualquer liberado podia gravar `picks/<si>.appCfg` ou `.somCfg` com `by:'admin'` e mudar o som ou as cartas ampliadas de todos. | `firestore.rules` 2026.12.29.6: `appCfg` e `somCfg` em `picks` só podem ser criados ou mudados por administrador. Falta publicar. |
+| 7 | Editar o preço (manipular custo no cliente) | **N/A dinheiro** / risco aceito | Não há dinheiro real. Preços e multiplicador (`btMult`) são constantes do app. Quem muda pelo DevTools altera só as próprias moedas ou cartas (no aparelho ou no próprio `data/users/<uid>/cartas`), nunca as dos outros. | Regras impedem gravar no documento de outra pessoa. Para travar a economia no servidor seria preciso um backend (Cloud Functions, fora do plano Spark). Com 4 amigos e sem prêmio, o risco é aceito. |
+| 8 | Fingir pagamento / recompensa | **N/A dinheiro** / **Passou** (regras do app) | Diárias: 8 tentativas seguidas abriram só as 4 do dia (`[4 → 0]`). `UPREW` só uma vez por id. Vitória e fichas da Batalha são recalculadas por todos pela semente (`btSim`), e as apostas são limitadas a 0–3 e ao estoque. | `DAILY_N`, `CARDS.rw[id]`, `btSim` com limites. Como em 7, quem forjar o próprio documento só engana o próprio placar (sem prêmio real). |
+| 9 | Cupom usado 100 vezes (resgate repetido/corrida) | **Passou** | `upRewCheck()` chamado 5× em paralelo: moedas iguais antes e depois (`CARDS.rw` marca antes de somar). | Idempotência por id, `rlOk` nas ações que gravam, diária por dia (`CARDS.dn`). |
+| 10 | Pedir −1 item (negativo, zero, NaN, Infinity) | **Corrigido** | Antes, `openMany('comum',-1)` virava 1 caixa. Agora −1, 0, NaN, Infinity e texto são recusados ("Quantidade inválida") e números enormes ficam no máximo de 50. Apostas: `btSim` usa `max(0, min(3, estoque, floor(x)))`. Sliders do #admin limitados a 0–100%. | Validação de inteiro positivo em `openMany`; limites já existentes em apostas e volumes. |
+| 11 | Chutar código (força bruta/enumeração) | **Passou** | Login só pelo Google (Firebase Auth tem a própria proteção). 20 códigos de sala seguidos: 19 bloqueados pelo limite (`rlOk('entrar', 1 s, 12/min)`). Código de sala: 32⁶ ≈ 1 bilhão de combinações. Código de grupo: 8 caracteres e também limitado (`rlOk('codigo')`). | `rlOk` + códigos longos + entrar em sala não dá acesso a dados privados. |
+| 12 | SQL/NoSQL injection | **N/A para SQL** / **Passou** (Firestore) | Não há SQL. `#batalha=../../ab` não abre sala nenhuma: os códigos são limpos para A–Z/0–9 antes de virar caminho ou chave. E-mail com `/` é recusado em `adAdd`. O `bt` da Batalha é gravado inteiro (`put`), sem mesclar campos de outra sala. | Regex nos códigos, ids de grupo gerados pelo app, `btSave` com `put` e `btRoomClean`. |
+| 13 | `.env` no Git | **Passou** | Histórico inteiro (207 commits): nenhum `.env`, chave privada ou token. E-mails: só o do super admin (aceito) e o exemplo `amigo@gmail.com`. Nenhuma data de nascimento de usuário (só a dos jogadores da NBA, dado público). | `.gitignore` agora cobre `.env*`, `*.pem`, `*.key`, service accounts e as cópias do banco e dos dados pessoais. Secret scanning + push protection ligados no GitHub. |
+| 14 | Upload que não é foto | **N/A justificado** | O app não tem nenhum campo de upload (`input type=file`) nem leitura de arquivos (`FileReader`). As imagens vêm do próprio repositório. "Baixar meus dados" e "Baixar cópia do banco" só exportam. | Se um dia houver upload: conferir extensão, tipo MIME, tamanho e assinatura do arquivo, recusar SVG/HTML e redimensionar no navegador. |
+
+**Pendências do dono (atualizadas):**
+1. Publicar o `firestore.rules` (versão 2026.12.29.6: administradores, apelido/grupo e agora `appCfg`/`somCfg` só por admin).
+2. Restringir a `apiKey` e, se quiser, ligar o App Check.
+3. Ligar Dependabot alerts e security updates no GitHub.

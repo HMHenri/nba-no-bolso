@@ -1,1 +1,13 @@
 __pycache__/
+
+# 2026.12.29.6 · nada sensível no repositório público (teste 13)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+service-account*.json
+*firebase-adminsdk*.json
+backups-banco/
+basquete-no-bolso-banco-*.json
+basquete-no-bolso-meus-dados-*.json

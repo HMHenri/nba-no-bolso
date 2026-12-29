@@ -52,7 +52,12 @@ service cloud.firestore {
     }
     match /picks/{uid} {
       allow read: if allowed();
-      allow write: if allowed() && request.auth.uid == uid;
+      // 2026.12.29.6 (teste 6): configurações que valem para todos (som e cartas ampliadas) só podem ser gravadas por administrador;
+      // os outros podem gravar o próprio documento, desde que não criem nem mudem appCfg/somCfg
+      allow write: if allowed() && request.auth.uid == uid
+        && (request.resource == null || isAdmin() || (
+             (!('appCfg' in request.resource.data) || (resource != null && request.resource.data.appCfg == resource.data.get('appCfg', null)))
+          && (!('somCfg' in request.resource.data) || (resource != null && request.resource.data.somCfg == resource.data.get('somCfg', null)))));
     }
     // Grupos: o dono cria e administra; os outros só acrescentam o próprio código de convite
     match /groups/{gid} {
