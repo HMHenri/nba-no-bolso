@@ -378,6 +378,12 @@ Endpoints da ESPN usados (públicos, sem chave, não oficiais; podem mudar sem a
   - Alvos `pointer:coarse` ≥ 44 px; setas das roletas e rostos com área de toque por `::after`.
   - Padrão e checklist no agente `.claude/agents/motion.md`.
 - **Licenças das referências de desenvolvimento:** agentes `seguranca`, `jogos` e `motion` adaptados de VoltAgent/awesome-claude-code-subagents (MIT, © 2025 VoltAgent). Princípios públicos usados: lei de Fitts e limite de 400 ms (Doherty). Nenhum código de terceiros foi copiado para o `index.html`.
+- **2026.12.29.5:**
+  - **Dado:** `.btDdK` (núcleo do cubo) + faces com raio de 18% e fundo `#2a2320`. `DMOV`/`dmovSet()` (`nba-dmov`, Conta › Visual `#dmvSeg`) liga os handlers de arrastar e chacoalhar no `btDdOpen`; no iOS, `requestPermission` no primeiro `pointerdown` do painel.
+  - **Config do app pelo admin:** `appCfg()` lê `picks/<u>.appCfg` com `by:'admin'` (a mais recente vale); padrão `APP_DEF={tilt:1}`; `adCfgUI()` no #admin.
+  - **Carta ampliada:** `cardZoom` usa `TILT` (admin + RM); `deviceorientation` relativo à posição de quando abriu; classe `.notilt`.
+  - **Tutorial:** `TUT_BT` ([título, texto, ação]), `tutOpen/tutGo/tutRender/tutClick/tutClose`, partida local `tutDeal/tutBotPlay/tutResolve/tutPow` (sem `btSave`, sem `bh`), dado `tutRoll/tutDiceIn`, narração `tutMan/tutSay/tutStop` (vozes-tut.json; arquivo individual no site, sprite no artifact), entradas `tutCardHTML()` e `[data-tutbt]`. O gerador `tools/gerar_vozes.py` ganhou o conjunto `tutorial` (`nopre`, `t-`, `sprt-`).
+  - **Barra de abas:** `navPill()` (pílula `.navPill` absoluta dentro de `nav.tabs .in`, chamada no `route()`, no resize, no orientationchange e no `#navTog`), animação `navPop` no svg da aba ativa.
 ---
 
 ## 5. Tarefas do Claude (opcionais)

@@ -2,6 +2,25 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.29.5
+
+**🎓 Tutorial da Batalha, dado sem frestas, movimento no dado e nas cartas, pílula flutuante nas abas**
+- **Cantos do dado:** as faces ficaram com o mesmo canto arredondado da arte (18%) e o fundo na cor da borda, e entrou um núcleo escuro 6% menor dentro do cubo. As quinas não "vazam" mais ao girar (conferido em repouso e inclinado, em 390 px, paisagem e PC). Em telas baixas (paisagem), o dado fica um pouco menor.
+- **Dado com movimento ligado por padrão:** chacoalhar o celular e arrastar com o dedo ou o mouse. A opção em Conta › Visual › 🎲 Dado de Poderes troca para "Só o botão Rolar" (`nba-dmov`). No iPhone, a permissão do sensor é pedida no primeiro toque no painel do dado, e o botão "Ativar chacoalhar" continua como reserva.
+- **Cartas ampliadas com giroscópio:** a carta inclina com o movimento do celular (a posição de quando abriu é o centro) e continua acompanhando o mouse no PC. No iPhone, a permissão vem do mesmo toque que abre a carta. **#admin › 🃏 Cartas ampliadas** liga ou desliga o efeito para todos (`picks/<admin>.appCfg.tilt`, a mais recente vale). Com "reduzir movimento", a carta fica parada.
+- **🎓 Tutorial interativo da Batalha** (17 passos), na Batalha (Guia e Salas, até a primeira vez) e em Conta › Ajuda:
+  - partida de treino **100% local** contra os robôs Ana e Beto: sem sala, sem gravação no banco, sem moedas, ranking ou histórico, e não mexe na partida de verdade;
+  - ensina baralho e raridades (Diamante, Vintage, emprestadas), sala e multiplicador de robôs, rodadas com atributo e 15 s, fichas de aposta, revelação, última rodada em melhor de 3, o 🎲 Dado de Poderes (rolar de verdade: chacoalhar, arrastar ou botão) e as 6 faces, desempates, fim de jogo (pontos de batalha e moedas calculados como no jogo), falas e reações e o ⏏ Sair;
+  - **◀ Voltar, ⏸ Pausar, Pular e rever** quando quiser; conclusão em `nba-tutbt` e primeira vez `a_tutbt`;
+  - **📖 Só ler ou 🔊 ler e ouvir:** a narração é pré-gravada pelo pipeline de vozes (Edge, Kokoro, Piper e gTTS) nas 10 vozes, sem a expressão regional, e toca na voz escolhida em Conta › Som, com o volume das falas. Sem chave nem servidor: arquivos `audio/vozes/<voz>/t-tut-NN.mp3`, `sprt-<voz>.mp3` e `vozes-tut.json`, gerados de `TUT_BT` no `index.html`. Sem gravação, fica só o texto (nunca mistura com a voz do aparelho).
+- **Barra de abas com pílula flutuante:** a pílula da aba ativa desliza com elástico (0,4 s) até a aba nova, acompanhando a posição e o tamanho, a rolagem da faixa, o giro da tela e o redimensionamento. O ícone da aba escolhida dá um "pulo" curto. Mesmas cores de antes (laranja sobre o tom claro do laranja). Com "reduzir movimento", troca na hora. O ↑ Voltar ao topo continua acima da barra.
+- **Testes:**
+  - tutorial completo em 390 px e PC, e em paisagem, sem gravar nada (histórico `bh` igual);
+  - pílula certinha depois de trocar rápido entre 7 abas e de usar o Voltar;
+  - dado com e sem movimento; carta ampliada com o efeito ligado e desligado pelo admin;
+  - partida e revanche com 2 contas; 0 erros.
+- Sem `UPREW` (nada muda em regras nem economia). **Progressão:** só a primeira vez `a_tutbt` nova.
+
 ## 2026.12.29.4
 
 **✨ Movimento e micro-interações no app inteiro (fora da mesa da Batalha)**
