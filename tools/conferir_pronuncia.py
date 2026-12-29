@@ -42,6 +42,13 @@ def main():
     except Exception:
         pass
     nm = sorted((man.get('nomes') or {}).items())[:1]
+    # falas mais novas (2026.12.28.17): a última de cada tipo, nas duas listas, numa voz de cada motor
+    novas = [('', k, len(L) - 1, L[-1]) for k, L in F.items() if L]
+    try:
+        novas += [('x-', k, len(L) - 1, L[-1]) for k, L in F18.items() if L]
+    except Exception:
+        pass
+    eng_vistos = set()
     linhas, alertas = [], 0
     for v in man['vozes']:
         linhas.append(f"\n## {v['nm']} ({v['eng']}) — expressão: {v.get('pre') or '-'}")
@@ -50,7 +57,10 @@ def main():
             if os.path.exists(fn):
                 segs, _ = m.transcribe(pcm(fn), language='pt', beam_size=5)
                 linhas.append(f"  [apelido {sl}] esperado: {nome}\n      ouvido:   {' '.join(x.text.strip() for x in segs)}")
-        for px, kind, i, t in alvo:
+        extra = []
+        if v['eng'] not in eng_vistos:
+            eng_vistos.add(v['eng']); extra = [x for x in novas if x not in alvo]
+        for px, kind, i, t in alvo + extra:
             fn = os.path.join(OUT, v['id'], f'{px}{kind}-{i + 1:02d}.mp3')
             if not os.path.exists(fn):
                 linhas.append(f'  [{px}{kind}-{i + 1:02d}] sem arquivo'); continue
