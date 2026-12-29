@@ -78,7 +78,7 @@ Conferência de pronúncia (Whisper small) · alertas: 0
   [win-10] esperado: Isso aqui é NBA!
       ouvido:   Iiswaki MNEBA
   [gwin-02] esperado: Ganhei! Quem é o MVP?
-      ouvido:   e ganha e quem é o MZP?
+      ouvido:   ganha e canha o MZP
   [gwin-26] esperado: Partida de MVP!
       ouvido:   partida de MVP.
   [win-07] esperado: É do jogo, {parceiro|parceira}!
@@ -310,7 +310,7 @@ Conferência de pronúncia (Whisper small) · alertas: 0
 
 ## Rafa (kokoro) — expressão: Mano!
   [apelido ana] esperado: Ana
-      ouvido:   Lohan, não é?
+      ouvido:   Ah, não, não, não, não.
   [win-10] esperado: Mano! Isso aqui é NBA!
       ouvido:   Mano, isso aqui é NBR.
   [gwin-02] esperado: Mano! Ganhei! Quem é o MVP?
