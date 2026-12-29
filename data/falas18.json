@@ -17,7 +17,9 @@
    "Sai daí, {seu|sua} bosta, a quadra é minha!",
    "Isso aqui é aula, porra! Anota aí!",
    "Hahaha! Chora, cuz{ão|ona}!",
-   "Kkkk, toma no cu, otári{o|a}!"
+   "Kkkk, toma no cu, otári{o|a}!",
+   "Essa carta é tão boa que devia pagar imposto, porra!",
+   "Toco tão grande que você vai sentir amanhã, caralho!"
   ],
   "lose": [
    "Porra, não acredito nessa merda!",
@@ -34,7 +36,9 @@
    "Merda! Pode rir agora, cuz{ão|ona}!",
    "Porra, essa doeu no fundo da alma!",
    "Caralho, tô jogando com o cu hoje!",
-   "Hahaha, essa doeu, caralho!"
+   "Hahaha, essa doeu, caralho!",
+   "Minha carta foi no banheiro e não voltou, porra!",
+   "Caralho, minha sorte tá igual meu Wi-Fi: uma merda!"
   ],
   "tie": [
    "Empatou, porra! Ninguém ganha nessa merda!",
@@ -46,7 +50,8 @@
    "Empate do caralho, ninguém leva!",
    "Puta merda, dividiu a bola!",
    "Igualzinho, seus filhos da puta!",
-   "Empate, seus merdas!"
+   "Empate, seus merdas!",
+   "Empatou de novo, porra! Parece reunião de condomínio, ninguém resolve nada!"
   ],
   "last": [
    "Última rodada, porra! Agora é na raça!",
@@ -58,7 +63,8 @@
    "Bora, caralho! Último quarto!",
    "É agora ou nunca, filhos da puta!",
    "Rola esse dado aí, porra!",
-   "Decisão, caralho! Sem chorar depois!"
+   "Decisão, caralho! Sem chorar depois!",
+   "Última rodada, porra! Quem perder lava a louça!"
   ],
   "gwin": [
    "Campeão, porra! Chupa!",
@@ -71,7 +77,9 @@
    "É campeão, porra! Pode chorar!",
    "Ninguém segura essa porra!",
    "Ganhei de lavada, seus merdas!",
-   "Hahaha! Campeão, porra! Vão chorar!"
+   "Hahaha! Campeão, porra! Vão chorar!",
+   "Campeão, caralho! Hoje a cerveja é por conta de quem perdeu!",
+   "Ganhei, porra! Vou emoldurar essa vitória!"
   ],
   "glose": [
    "Porra, perdi essa merda!",
@@ -83,7 +91,9 @@
    "Que bosta de partida!",
    "Desgraça, perdi pra {esse otário|essa otária}!",
    "Porra, essas cartas são uma merda!",
-   "Tá bom, cuz{ão|ona}, dessa vez você ganhou!"
+   "Tá bom, cuz{ão|ona}, dessa vez você ganhou!",
+   "Caralho, apanhei mais que tapete velho!",
+   "Perdi, porra! A culpa é do Wi-Fi e dessa sorte de merda!"
   ],
   "nwin": [
    "{n}, levou essa, porra!",
@@ -93,7 +103,8 @@
    "{n}, vai se foder, que carta!",
    "{n} tá impossível, porra!",
    "{n}, sorte do caralho!",
-   "{n} meteu essa sem dó, puta que pariu!"
+   "{n} meteu essa sem dó, puta que pariu!",
+   "{n}, tá jogando com cola, {seu safado|sua safada}!"
   ],
   "fraca": [
    "{n} mandou essa merda de carta!",
@@ -103,7 +114,9 @@
    "{n}, joga direito, porra!",
    "{n} tá de sacanagem com essa carta!",
    "{n}, enfia essa carta no cu!",
-   "{n}, até a minha vó joga mais, caralho!"
+   "{n}, até a minha vó joga mais, caralho!",
+   "{n}, essa carta é mais fraca que café de rodoviária, porra!",
+   "{n}, essa carta tá pedindo aposentadoria, caralho!"
   ]
  }
 }

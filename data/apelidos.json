@@ -1,5 +1,5 @@
 {
- "_leia": "Apelidos com clipe próprio nas 10 vozes da Batalha (falas com o nome de quem venceu a rodada ou jogou a carta mais fraca). Coloque aqui os apelidos dos jogadores como aparecem no app; o workflow 'Gerar vozes da Batalha' grava os clipes sozinho. Apelido sem clipe: o balão mostra o nome e a voz fala só a frase.",
+ "_leia": "Apelidos com clipe próprio nas 10 vozes da Batalha (falas {n}: quem venceu a rodada ou jogou a carta mais fraca). COMO ATUALIZAR: 1) escreva o apelido exatamente como aparece no app (emoji e acento podem ficar; 'Robô ' no começo é ignorado); 2) salve/commite este arquivo no GitHub (branch main); 3) o workflow 'Gerar vozes da Batalha' (.github/workflows/vozes.yml) grava os clipes n-<apelido> sozinho em uns 10 min e confere a pronúncia (audio/vozes/pronuncia.txt); 4) no artifact do Claude, peça para atualizar as vozes (vozes.json e spr-*.mp3). Apelido sem clipe (2026.12.28.17): a voz pt-BR do aparelho, do mesmo gênero, fala o nome e a frase gravada vem logo depois; se o navegador bloquear, aparece um aviso e toca só a frase. Atenção: este repositório é público, então coloque só apelidos, nunca nome completo.",
  "nomes": [
   "Robô Ana",
   "Robô Beto",

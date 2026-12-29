@@ -2,6 +2,30 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.28.17
+
+**🔁 Convites e revanche que chegam de verdade, mãos que não atrapalham as cartas, nomes falados e piadinhas**
+- **Convite / Revanche (bug crítico):** a causa era o "sinal de vida" da sala, que só era enviado com a tela da Batalha aberta. Quem criava a sala e ia ao WhatsApp chamar o amigo (ou trocava de tela) parecia "fora" em 2 minutos. Aí o convite sumia e quem aceitava não entrava na sala. Um relógio de celular adiantado causava o mesmo problema.
+  - O sinal de vida da sala e o aviso de convite agora funcionam em qualquer tela do app, e de novo na hora em que você volta ao app.
+  - A sala espera até 10 minutos por quem saiu para chamar o amigo. Quem entrou vê "⏳ Esperando … voltar para o app".
+  - O aviso ⚔️ Bora jogar? / 🔁 Revanche! aparece em qualquer tela e volta depois de recarregar. Ele só some quando a sala fecha ou começa sem você (ou depois de 45 s sem sinal).
+  - Ao **Aceitar**, você entra na sala na hora, fica pronto sozinho e a sala se atualiza para todos.
+  - Recusar continua valendo depois de entrar em outra sala.
+  - A revanche traz os robôs da casa da partida anterior; revanche só contra robôs também funciona.
+  - Testado com 2 contas ao mesmo tempo: chamar amigo, revanche, recarregar no meio do convite, relógio 4 min adiantado e anfitrião 2,5 min fora da tela.
+- **Mãos na mesa:**
+  - O polegar fica na borda da carta (não cobre mais PTS/REB/AST), com a base esfumada e translúcido.
+  - As mãos estão um pouco transparentes.
+  - Com 1 ou 2 cartas, as mãos não se cruzam (separação mínima) e ficam sem polegar.
+  - Conferido em paisagem e no PC, junto com o busto.
+- **Nomes falados:** quando o apelido ainda não tem gravação, a voz pt-BR do aparelho, do mesmo gênero da voz da fala, diz o nome, e a frase gravada vem 15 ms depois. Se o navegador bloquear, aparece um aviso uma vez e toca só a frase.
+  - Como gravar os apelidos reais: veja `data/apelidos.json` (campo `_leia`).
+- **Piadinhas:** 22 falas leves novas nas falas normais e 13 nas Falas +18 (palavrão liberado, zero preconceito). Elas entram no fim das listas, então as gravações antigas continuam valendo, e o workflow grava e confere com o Whisper.
+- Contraste: o título "📱 Vire o celular na horizontal" estava escuro sobre o fundo escuro e ficou branco.
+- Guia, Regras da Batalha e Conta › Ajuda foram atualizados.
+- **Recompensa de atualização:** não tem (correção de erro e falas novas, sem mudança de regra ou de economia).
+- **Progressão:** sem mudança (níveis, emblemas e moedas iguais).
+
 ## 2026.12.28.16
 
 **🤖 Robôs na Batalha normal e 🪙 moedas em cada partida, com multiplicador pela mesa**

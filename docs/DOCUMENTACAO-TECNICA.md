@@ -612,3 +612,22 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 - Moedas: `btMult(h,b)` (1; 0,75; 0,5; 0,25), `btMultTxt`, `btMesa(S)`, `btPtsM(p,n,mx)`. `btRecord` grava `hu`, `bo`, `mx`, `mc = max(1, round(btPts × mx))`. `btHist` leva `mx` e `hu` (também nos `all[]`). `btStats` soma `btPtsM` e conta `wd` (vitórias com `hu ≥ 2` ou antigas), e `btWins = wd`. `btWeekly`, `btTop10HTML` e `btRecHTML` ignoram robôs. COINR `btjogo` = soma de `mc` do próprio `bh`.
 - EXPF `a_btbot`; UPREW `2026.12.28.16` (250 moedas + 1 caixa).
 
+### Ajustes de 2026.12.28.17 — sincronia de convites/revanche, mãos, nomes e piadinhas
+- Presença: `btTick` só roda com `#v-batalha` aberta (e `route()` para o intervalo `BT.tk` ao sair). Por isso o heartbeat da sala (`btUp({},true)` a cada `BT_HB`) parava quando o anfitrião trocava de tela ou de app. Com isso, `btCtx` (convidado) e `btInvs` descartavam a sala por `btAlive` (120 s), e o relógio adiantado também derrubava (`btRcv` usa `min(now, ts)` na primeira leitura).
+  - Novo `btBeat(force)`: `setInterval` de 5 s, `visibilitychange` e `pageshow`. Faz o heartbeat no lobby (anfitrião ou sentado), chama `btInvCheck()` e chama `btAutoRd()`.
+  - `btAliveL` (`BT_INVL` = 10 min) é usado em `btInvs` e no corte de sala do convidado em `btCtx`. As cadeiras de pessoas continuam com `btAlive` (120 s).
+  - Aviso `.btWaitH` no `btRoomHTML` quando o anfitrião está sem sinal.
+- Convite (`btInvCheck`): `.btInvD` guarda `data-host`. Ele só sai na hora se a sala do anfitrião fechou, mudou de `rid`, saiu do lobby, tirou você do `inv`, se você recusou ou se já entrou. Fora isso, espera 45 s.
+  - Aceitar: `btJoin(rid)` direto + `btAutoRd()` + hash `#batalha=RID` + novos renders em 0,4/1,5/4 s. `btAutoRd(c)` também roda no `btTick` e no `btData`.
+- `btSave` preserva `dec` (como já fazia com `cd`).
+- `btRev`: filtra `isRB` das pessoas e recria os robôs `rb*` da partida (`room.bots`, `tbDeck(n,null)`). Revanche só com robôs não usa `inv`.
+- Mãos (`btRender`): `fwH = max(fw, 2,25·cw)` e `thb = fw ≥ 2,25·cw`.
+  - Com polegar, `hx` usa `−0,96·cw` (ponta do polegar na borda da 1ª e da última carta) e `bottom + 0,2·cw`.
+  - Sem polegar (1–2 cartas), `+0,12·cw` e os polegares não são desenhados.
+  - CSS: `.bhdL/.bhdR` com opacidade 0,9; `.bhdLf/.bhdRf` com opacidade 0,62 e `mask-image` radial na ponta do polegar (base esfumada).
+- Nomes: `nmP` cai em `vozNomeTTS(it)` quando `vozNome` não acha o clipe.
+  - `vozNomeTTS` usa `btVoice(it.u,it.v)` (pt, mesmo gênero) e devolve `{tts(vol)}`. `play()` fala o nome e começa a frase em `currentTime + 0,015`.
+  - Com erro `not-allowed`/`audio-busy`, um toast uma vez (`VOZ.nmWarn`). O tempo máximo do nome é `500 + 140·letras` ms (até 2,6 s).
+- Falas: 22 novas no `BT_FALAS` e 13 no `data/falas18.json`, sempre no fim das listas (as chaves `<tipo>-NN` antigas não mudam).
+- `.btRot b{color:#fff}`.
+- Sem UPREW nem EXPF novos.
