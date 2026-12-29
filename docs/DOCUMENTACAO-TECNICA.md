@@ -631,3 +631,18 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 - Falas: 22 novas no `BT_FALAS` e 13 no `data/falas18.json`, sempre no fim das listas (as chaves `<tipo>-NN` antigas não mudam).
 - `.btRot b{color:#fff}`.
 - Sem UPREW nem EXPF novos.
+
+### Ajustes de 2026.12.28.18 — Vintage com totais da carreira
+- `vinPool` guarda `tp/tr/ta`: totais de `JOG.p[id][7..9]` (reserva `TODOS.p[id][8..10]`); `ppg/rpg/apg` continuam sendo as médias.
+- `vinTot(c)` lê o catálogo por `c.key` (`btPool`). Sem catálogo, calcula média guardada × `gp`. Devolve `tt:1` e `rx` = `y0 < VIN_REB0` (1951), que marca rebotes incompletos.
+- `fmtK` (inteiro pt-BR) e `fmtF` (até 1 casa).
+- `tcard`: para `r === 5` (sem `fix`), usa `vinTot`, formata com `fmtK`, põe `<sup>*</sup>` nos rebotes e `.tcsL` (fonte de 7,4cqw) quando algum valor tem ≥ 6 caracteres.
+  - Com `fix` (mesa), formata pelo `s.tt`.
+  - `cardZoom` passa a `key` e mostra período, jogos e a nota do *.
+- Batalha:
+  - `btCard(key, bor, tt)`: `tt` só para Vintage na sala Só Vintage → totais + `o.tt = 1`. É usado em `btSnap` (ramo `rr`), `tbDeck(n,rr)`, Meu baralho (`RRL === 5`) e "auto" de sala de uma raridade.
+  - `prep2` do `btStart` refaz os valores pelo catálogo com a mesma regra e tira o `tt` fora da Só Vintage (nunca grava `undefined` no Firestore).
+  - `btMini` passa `s.tt` e o título do 🏆 diz qual valor vale.
+  - Em sala mista, a Vintage segue com a média na vaga de Lendária (`btSlot`).
+- Álbum, "Mais fortes": a Vintage soma os totais (`vinTot`); a bloqueada usa `x.p.tp+tr+ta`.
+- UPREW `2026.12.28.18` (250 moedas + 1 caixa). Sem EXPF nem emblema novos.

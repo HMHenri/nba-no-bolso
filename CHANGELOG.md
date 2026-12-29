@@ -2,6 +2,24 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.28.18
+
+**🏆 Cartas Vintage com os totais da carreira inteira**
+- As cartas Vintage (`v_`) agora mostram os **totais da carreira** (pontos, rebotes e assistências), como a 💎 Diamante. Os números vêm de `data/jogadores.json` (reserva: `todos-jogadores.json`), com separador de milhar (ex.: Kareem Abdul-Jabbar **38.387 · 17.440 · 5.660**).
+  - Quem começou antes de 1950-51 tem **\*** nos rebotes, porque a NBA ainda não contava. A carta ampliada explica.
+  - A carta ampliada mostra também o período e o número de jogos.
+- Números grandes cabem na carta: a fonte diminui um pouco quando o valor tem 5 dígitos ou mais (vale também para a Diamante). Conferido no álbum (390 px), na carta ampliada, na mesa da Batalha em paisagem e no PC.
+- O Comparar já mostrava os totais com separador de milhar e não mudou.
+- **Equilíbrio na Batalha (critério adotado):**
+  - **Sala Só Vintage:** todas as cartas jogam com os totais da carreira, as suas e as emprestadas, e os robôs também.
+  - **Sala com todas as raridades:** a Vintage continua na vaga de Lendária, mas joga com a **média por jogo da carreira**. Assim ela não vence sempre as cartas da temporada. Na mesa, a carta mostra a média, e o 🏆 avisa qual valor está valendo.
+  - A Diamante continua como antes: no máximo 1 por baralho, com os totais.
+  - "⚡ Montar com as mais fortes", a força 💪 e a ordem do Meu baralho seguem o valor que vale na sala. O álbum ordena as Vintage pelos totais que aparecem na carta.
+  - Os recordes de rodada usam pontos da partida, então não mudam.
+- Cartas › Regras, Guia, Batalha › Regras e a nota de força foram atualizados.
+- **Recompensa de atualização:** 250 moedas + 1 caixa diária extra (mudança média de regra em cartas que muita gente já tem).
+- **Progressão:** sem mudança. Nada já conquistado muda: as cartas Vintage completas continuam completas e o emblema 🏆 Velha Guarda conta igual.
+
 ## 2026.12.28.17
 
 **🔁 Convites e revanche que chegam de verdade, mãos que não atrapalham as cartas, nomes falados e piadinhas**
