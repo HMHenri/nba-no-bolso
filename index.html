@@ -394,7 +394,7 @@ header.top.tbar.v2 .tstats,header.top.tbar.v2 .tstats b,header.top.tbar.v2 .prog
   <div class="sheetIn card">
     <div class="shHead"><div class="mtabs three" role="tablist" aria-label="Menu do jogador"><button type="button" role="tab" id="tbCt" aria-selected="true" aria-controls="tabCt">⚙️ Conta</button><button type="button" role="tab" id="tbMe" aria-selected="false" aria-controls="tabMe">Meu jogador</button><button type="button" role="tab" id="tbBF" aria-selected="false" aria-controls="tabBF">Basketball Friends</button><button type="button" role="tab" id="tbAd" aria-selected="false" aria-controls="tabAd" hidden>🔑 Acessos</button></div><button type="button" class="shX" id="sheetClose" aria-label="Fechar">✕</button></div>
     <div id="tabCt" role="tabpanel" aria-labelledby="tbCt" hidden>
-      <div class="cats ctNav" id="ctNav" role="group" aria-label="Seções da conta"><button type="button" data-csec="conta">👤 Conta</button><button type="button" data-csec="visual">🎨 Visual</button><button type="button" data-csec="som">🔊 Som</button><button type="button" data-csec="amigos">👥 Amigos<i id="frN"></i></button><button type="button" data-csec="avisos">🔔 Avisos<i id="bellN"></i></button><button type="button" data-csec="emblemas">🏅 Emblemas</button><button type="button" data-csec="niveis">⭐ Níveis e itens</button><button type="button" data-csec="ajuda">🧭 Ajuda</button><button type="button" data-csec="app" id="ctNavApp" hidden>📲 Instalar app</button><button type="button" data-csec="admin" id="ctNavAdm" hidden>🔑 Administração</button></div>
+      <div class="cats ctNav" id="ctNav" role="group" aria-label="Seções da conta"><button type="button" data-csec="conta">👤 Conta</button><button type="button" data-csec="visual">🎨 Visual</button><button type="button" data-csec="som">🔊 Som</button><button type="button" data-csec="amigos">👥 Amigos<i id="frN"></i></button><button type="button" data-csec="avisos">🔔 Avisos<i id="bellN"></i></button><button type="button" data-csec="emblemas">🏅 Emblemas</button><button type="button" data-csec="niveis">⭐ Níveis e itens</button><button type="button" data-csec="ajuda">🧭 Ajuda</button><button type="button" data-csec="priv">🔒 Privacidade</button><button type="button" data-csec="app" id="ctNavApp" hidden>📲 Instalar app</button><button type="button" data-csec="admin" id="ctNavAdm" hidden>🔑 Administração</button></div>
       <section class="ctS" data-sec="conta"><h4>👤 Conta</h4><div id="ctAcc"></div><div class="bfbtns"><button type="button" class="bfbtn" id="acct" hidden></button></div><div class="bfbtns"><button type="button" class="bfbtn" id="appRef" title="Baixa a versão mais nova do app e limpa os arquivos guardados no aparelho. Sua conta e seus dados continuam salvos.">🔄 Atualizar app / limpar cache</button></div><p class="note">O app já se atualiza sozinho quando sai versão nova. Use o botão só se algo parecer desatualizado: sua conta e seus dados continuam salvos.</p><p class="note appver">Basquete no bolso · versão <b id="appVer"></b> · <a href="https://github.com/HMHenri/nba-no-bolso/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">o que mudou</a></p></section>
       <section class="ctS" data-sec="visual" hidden><h4>🎨 Visual</h4><div class="seg3" id="thSeg" role="group" aria-label="Visual do app"><button type="button" data-th="auto">🌓 Automático</button><button type="button" data-th="light">☀️ Claro</button><button type="button" data-th="dark">🌙 Escuro</button></div><p class="note">Automático segue o modo claro ou escuro do seu celular ou computador e, com o Meu time escolhido, pinta a barra do topo com as cores do time. Com a conta Google, a escolha vale em todos os seus aparelhos ao mesmo tempo.</p><label class="vozMute fxTg"><input type="checkbox" id="fxCk"> ✨ Efeitos de datas comemorativas</label><p class="note" id="fxNote"></p></section>
       <section class="ctS" data-sec="amigos" hidden><h4>👥 Amigos</h4><div id="ctFr"></div></section>
@@ -402,6 +402,7 @@ header.top.tbar.v2 .tstats,header.top.tbar.v2 .tstats b,header.top.tbar.v2 .prog
       <section class="ctS" data-sec="avisos" hidden><h4>🔔 Avisos</h4><div id="ntfPerm"></div><div id="ntfList"></div></section>
       <section class="ctS" data-sec="emblemas" hidden><div id="ctBdg"></div></section>
       <section class="ctS" data-sec="niveis" hidden><div id="ctLvl"></div></section>
+      <section class="ctS" data-sec="priv" hidden><h4>🔒 Privacidade, termos e licenças</h4><div id="ctPriv"></div></section>
       <section class="ctS" data-sec="ajuda" hidden><h4>🧭 Ajuda</h4><div class="swl">Dicas em cada tela</div><div class="seg3 two" id="hlpSeg" role="group" aria-label="Dicas em cada tela"><button type="button" data-hl="1">✅ Ligadas</button><button type="button" data-hl="0">Desligadas</button></div><p class="note">Ligadas: toda vez que você abrir uma tela (Jogos, Tabela, Meu jogador…), aparece um guia rápido mostrando o que dá para fazer nela.</p><div class="bfbtns"><button type="button" class="bfbtn" data-tour="1">▶️ Ver o guia de boas-vindas de novo</button><button type="button" class="bfbtn" data-dlog="copy">📋 Copiar logs de diagnóstico</button></div><p class="note">Deu algo estranho na Batalha (convite que não chegou, partida esquisita, voz)? Toque em Copiar logs e mande para o administrador. Os logs ficam neste aparelho e os últimos 60 vão para o banco, para o administrador ver; não têm e-mails nem senhas.</p>
       <details class="hlpG"><summary>📖 O que tem em cada tela</summary>
       <p><b>Topo</b> · ⭐ nível com a barra até o próximo, 🔥 dias seguidos e 📺 jogos assistidos (toque para ver os níveis). Embaixo, a temporada fica fixa à esquerda e uma esteira mostra o Meu time no dia escolhido em Jogos (hoje, por padrão): jogo ou resultado, chance de vitória, ginásio e TV, último e próximo jogo, campanha, sequência, casa e fora, pontos e cestinhas. Toque na esteira para pausar e toque de novo para continuar. Ela fica girando as mesmas informações e só troca quando surge algo novo do dia (no fim da volta) ou quando você escolhe outro dia. ⭐ Meu time pinta o app nas cores do time.</p>
@@ -412,7 +413,7 @@ header.top.tbar.v2 .tstats,header.top.tbar.v2 .tstats b,header.top.tbar.v2 .prog
       <p><b>Lances</b> · vídeos oficiais, com filtros. <b>Rodadas</b> · resultados, cestinhas e gráfico de um time. <b>Tabela</b> · Costa Leste e Oeste; toque num time para o elenco; Um por vez, Abrir todos e Recolher todos. <b>Líderes</b> e <b>Recordes</b> · escolha a estatística. <b>Comparar</b> · escolha time e jogador dos dois lados; Comparação da temporada (com Temporada X e Temporada Y, uma para cada jogador) ou Pontos totais da carreira (com "Todos os jogadores existentes?": Sim traz todos que já jogaram pelo time, com busca pelo nome); cartas nas cores dos times, barras com quem leva vantagem em cada estatística e 👑 coroa para o vencedor da comparação. <b>Guia</b> · índice de tópicos no topo, com regras, pontos, faltas, posições, temporada, tabela, estatísticas, termos, draft e horários, sempre com exemplos. No celular, arraste a barra de abas para ver todas.</p>
       <p><b>Meu jogador</b> · nome, número (joinha), cor do cabelo (olha para cima), rosto com 10 expressões (cada uma com a sua reação), pele (dois joinhas), 👟 30 tênis e 🏀 14 bolas (arraste ou use as setas ‹ ›, que pulam para o próximo modelo liberado; 🎲 Aleatório diário troca todo dia sem repetir), Frente/Costas/Lado, sexo, 🎲 Aleatório, penteado e som da torcida. Vitória e derrota usam o seu visual, o tênis e a bola.</p>
       <p><b>Basketball Friends</b> · grupos e convites, palpites antes do jogo, Ficha de Ouro e bônus contra a estatística, ranking por dia, semana (domingo a sábado) e temporada, com coroas de ouro, prata e bronze para o 1º, 2º e 3º do período escolhido.</p>
-      <p><b>Conta</b> · Visual (Automático, Claro, Escuro e efeitos de datas comemorativas), 🔊 Som (volume geral e de cada som, silenciar, a voz do seu jogador na Batalha, entre 10 vozes, e 🔞 Falas +18 / Trash talk: palavrão e zoeira só para quem liga, desligado por padrão e só depois de confirmar 18 anos ou mais; a data de nascimento é conferida no aparelho e apagada na hora), 👥 Amigos (quem está online agora; tocar num amigo abre o perfil completo, com boneco, nível, emblemas, palpites, Batalha e cartas, e Chamar para jogar), Avisos, 🏅 Emblemas, ⭐ Níveis e itens, 🧭 Ajuda e Instalar app.</p>
+      <p><b>Conta</b> · Visual (Automático, Claro, Escuro e efeitos de datas comemorativas), 🔊 Som (volume geral e de cada som, silenciar, a voz do seu jogador na Batalha, entre 10 vozes, e 🔞 Falas +18 / Trash talk: palavrão e zoeira só para quem liga, desligado por padrão e só depois de confirmar 18 anos ou mais; a data de nascimento é conferida no aparelho e apagada na hora), 👥 Amigos (quem está online agora; tocar num amigo abre o perfil completo, com boneco, nível, emblemas, palpites, Batalha e cartas, e Chamar para jogar), Avisos, 🏅 Emblemas, ⭐ Níveis e itens, 🧭 Ajuda, 🔒 Privacidade (política, termos, licenças, uso de IA, suas escolhas e botões para baixar ou apagar os seus dados) e Instalar app.</p>
       <p><b>Voltar</b> · o botão Voltar do celular, do navegador ou o ‹ Voltar do perfil leva para a tela anterior, na mesma parte em que você estava (Conta › Amigos, Cartas › Loja e Missões, Batalha › Salas…); a carta ampliada e o menu do jogador também fecham no Voltar. Só cai em Jogos quando não há tela anterior. No meio de uma partida da Batalha, o Voltar não tira você da partida: para sair, só tocando em ⏏ Sair.</p>
       <p><b>Emblemas</b> · cada um sobe de nível conforme você completa: Bronze, Prata, Ouro, Platina, Diamante, Rubi, Esmeralda e Lenda (os de dias seguidos vão até 365 dias). Entre eles 👟 Colecionador de tênis, 🏀 Dono da bola, 🔎 Olheiro (jogadores comparados), 🃏 Colecionador de cartas, 💎 Lapidador (cartas Diamante completas), 🏆 Velha Guarda (cartas Vintage completas) e 🎖️ Colecionador de emblemas. Cada nível de emblema também vale 50 moedas na tela Cartas, que soma os níveis de todos.</p>
       <p><b>Rodapé</b> · hora da última atualização da ESPN; todos os horários são de Brasília.</p>
@@ -1693,6 +1694,26 @@ p,.note,li{line-height:var(--lh-txt)}
 /* formulários: rótulo e campo */
 label.swl+:is(input,select,textarea),label+select,.cmpYl+select{margin-top:var(--sp-1)}
 select+select{margin-top:var(--sp-2)}
+
+/* 2026.12.29.3 · Conta › Privacidade */
+#ctPriv>.note{margin:0 0 var(--sp-3)}
+.privD{border:1px solid var(--line);border-radius:var(--ctlR);background:var(--card);margin:0 0 var(--sp-2)}
+.privD>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:var(--sp-2) var(--sp-3);font-weight:700;list-style:none}
+.privD>summary::-webkit-details-marker{display:none}
+.privD>summary::after{content:'⌄';margin-inline-start:auto;transition:transform .2s}
+.privD[open]>summary::after{transform:rotate(180deg)}
+.privB{padding:0 var(--sp-3) var(--sp-3);font-size:14px}
+.privB p,.privB ul{margin:var(--sp-2) 0}.privB ul{padding-inline-start:var(--sp-5)}.privB li+li{margin-top:var(--sp-1)}
+.privB code{font-size:12px;overflow-wrap:anywhere}
+.privT{width:100%;border-collapse:collapse;font-size:12.5px;margin:var(--sp-2) 0}
+.privT th,.privT td{border:1px solid var(--line);padding:6px;text-align:start;vertical-align:top}
+.privT th{background:var(--bg)}
+.privC{margin-top:var(--sp-4);padding:var(--sp-3);border:1px solid var(--line);border-radius:var(--ctlR)}
+.privC h4{margin:0}.privL{margin:var(--sp-2) 0 0;padding-inline-start:var(--sp-5)}
+.privX{border-color:#c92a2a}
+.privDel{background:#c92a2a!important;color:#fff!important;border-color:#c92a2a!important}
+#privW{margin-top:var(--sp-1);-webkit-user-select:text;user-select:text;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.privD>summary::after{transition:none}}
 </style>
 
 <script>
@@ -2377,7 +2398,7 @@ function today(){
     const s=g.fin||g.snap;
     const row=(k,v,lo)=>teamLine(k,v,v==null?'':g.fin?(lo?' lo':' win'):(lo?' lo':''));
     return `<div class="card g${me}" role="button" tabindex="0" data-i="t${i}"><div class="gl">${row(g.a,s&&s.a,s&&s.a<s.h)}${row(g.h,s&&s.h,s&&s.h<s.a)}</div>${started(g)||g.fin||g.snap?'':probHTML(g.a,g.h)}
-    <div class="meta"><span>${g.t} (Brasília)${g.fin?'':g.snap?' · parcial: '+g.snap.txt:''}</span><span class="mr">${started(g)?tvBtn(META.dia,g.a+'-'+g.h):''}${status(g)}</span></div>
+    <div class="meta"><span>${g.t} (Brasília)${g.fin?'':g.snap?' · parcial: '+esc(g.snap.txt):''}</span><span class="mr">${started(g)?tvBtn(META.dia,g.a+'-'+g.h):''}${status(g)}</span></div>
     <div class="det">${qtab(g.q,g.a,g.h,s&&s.a,s&&s.h)||(started(g)&&!g.fin?'<p class="qhint">Os pontos de cada quarto aparecem na próxima atualização.</p>':'')}<p style="margin:0 0 6px">${g.info}</p><div class="rec">Ginásio: ${g.arena}<br>TV: ${g.tv}</div></div></div>`;
   }).join('');
 }
@@ -3453,6 +3474,8 @@ $('#rndBtn').addEventListener('click',randomLook);
 const FB_CFG={apiKey:'AIzaSyBGiXQpLWvlqjZyJKjQvGl5hHP7XTBnA1g',authDomain:'nba-no-bolso.firebaseapp.com',projectId:'nba-no-bolso',storageBucket:'nba-no-bolso.firebasestorage.app',messagingSenderId:'483079117436',appId:'1:483079117436:web:9cd21796bfaffc6339c7f9'};
 const WEB=/(^|\.)github\.io$/.test(location.hostname)||location.hostname==='localhost'||location.hostname==='127.0.0.1';
 const SITE_URL='https://hmhenri.github.io/nba-no-bolso/';
+// 2026.12.29.3: site aberto por http:// vai para https:// (o github.io já força, isto é a segunda trava)
+try{if(WEB&&location.protocol==='http:'&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))location.replace('https://'+location.host+location.pathname+location.search+location.hash)}catch(e){}
 let FB=null,FBU=null,fbP=null,outArm=0,FBOK=false,IS_ADMIN=false,IS_SUPER=false,MY_ROLE='',GUEST=false,ACCH=false;
 const ADMIN='hmchenrique23@gmail.com';
 const loadJs=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
@@ -3471,7 +3494,7 @@ function fbStart(){
 async function useAcct(){
   if(!WEB){if(!window.claude||!claude.use)return null;const db=await claude.use('db'),u=await claude.use('user');return db&&u?{db,user:u}:null}
   const f=await fbStart();if(!f||!FBU||!FBOK)return null;const uid=FBU.uid;
-  return {db:{doc:p=>{const r=f.fs.doc(p);return {get:()=>r.get(),set:o=>r.set(o),update:o=>r.set(o,{merge:true}),put:o=>r.update(o),onSnapshot:(cb,er)=>r.onSnapshot(cb,er||(()=>{}))}},collection:n=>f.fs.collection(n)},user:{id:async()=>uid,can:async()=>true}};
+  const W=fn=>o=>window.__WIPE?Promise.resolve():fn(o);return {db:{doc:p=>{const r=f.fs.doc(p);return {get:()=>r.get(),set:W(o=>r.set(o)),update:W(o=>r.set(o,{merge:true})),put:W(o=>r.update(o)),onSnapshot:(cb,er)=>r.onSnapshot(cb,er||(()=>{}))}},collection:n=>f.fs.collection(n)},user:{id:async()=>uid,can:async()=>true}};
 }
 async function login(){
   const f=await fbStart();if(!f)return;
@@ -3506,17 +3529,96 @@ function ctSecUI(){
   if(ctSec==='emblemas'){bfMemo={};$('#ctBdg').innerHTML=inBF?badgesHTML():'<h4>🏅 Emblemas</h4>'+noBF}
   if(ctSec==='niveis'){bfMemo={};$('#ctLvl').innerHTML=inBF?levelsHTML():'<h4>⭐ Níveis e itens</h4>'+noBF}
   if(ctSec==='ajuda')helpUI();
+  if(ctSec==='priv')privUI();
   if(ctSec==='som')sndUI();
   if(ctSec==='amigos')frUI();
   if(EXPK.has('c_'+ctSec))expHit('c_'+ctSec);
 }
+
+// ===== 2026.12.29.3 · Conta › 🔒 Privacidade, termos e licenças + direitos do titular (ver, baixar e apagar os próprios dados) =====
+// Consentimentos ficam no aparelho (nba-cons): quando ligou as Falas +18, quando permitiu notificações e quando leu esta página.
+let CONS={};try{CONS=JSON.parse(localStorage.getItem('nba-cons')||'{}')||{}}catch(e){CONS={}}
+function consSet(k,v){CONS[k]=v==null?Date.now():v;try{localStorage.setItem('nba-cons',JSON.stringify(CONS))}catch(e){}}
+const fmtDt=t=>t?new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
+function dlJSON(nome,obj){const t=JSON.stringify(obj,null,1);try{const b=new Blob([t],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome;a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(()=>{try{URL.revokeObjectURL(a.href);a.remove()}catch(e){}},1500)}catch(e){}
+  if(!WEB)setTimeout(()=>dlogShow(t),300);/* dentro do Claude o download pode ser bloqueado: mostra o texto para copiar */}
+function privLS(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(teste:)?nba-/.test(k)&&!/mockdb/.test(k))o[k]=localStorage.getItem(k)}}catch(e){}return o}
+async function privExport(){
+  const out={app:'Basquete no bolso',versao:APP_VER,gerado:new Date().toISOString(),aviso:'Seus dados salvos no app. Guarde este arquivo só para você.',conta:WEB&&FBU?{nome:FBU.displayName||'',email:FBU.email||'',id:FBU.uid}:{onde:'conta do Claude'},nuvem:{},aparelho:privLS()};
+  try{const A=await useAcct();if(A){const id=await A.user.id();for(const p of ['data/users/'+id+'/prefs','data/users/'+id+'/cartas']){try{const x=await A.db.doc(p).get();out.nuvem[p]=x&&x.exists?x.data():null}catch(e){out.nuvem[p]='não deu para ler'}}}}catch(e){}
+  const u=BF.uid;if(u){out.nuvem['players/'+u]=BF.players&&BF.players[u]||null;out.nuvem['picks/'+u]=BF.picks&&BF.picks[u]||null}
+  dlJSON('basquete-no-bolso-meus-dados-'+todayBR()+'.json',out);toast('📦 Seus dados foram baixados','#2e7d32');expHit&&expHit('a_meusdados')}
+let privArm=0;
+async function privWipe(){
+  const i=$('#privW'),M=$('#privWM');
+  if(!WEB||!FBU||!FBOK){if(M)M.textContent='Para apagar, entre no site com a sua conta Google. Dentro do Claude, os dados ficam na conta do Claude: peça ao administrador do app para apagar.';return}
+  if(!i||i.value.trim().toUpperCase()!=='APAGAR'){if(M)M.textContent='Digite APAGAR no campo para confirmar.';return}
+  if(!privArm){privArm=1;if(M)M.textContent='Última confirmação: toque de novo em "Apagar meus dados". Isso não tem volta.';setTimeout(()=>{privArm=0},8000);return}
+  privArm=0;window.__WIPE=1;if(M)M.textContent='Apagando…';
+  const u=FBU.uid,P=['data/users/'+u+'/prefs','data/users/'+u+'/cartas','players/'+u,'picks/'+u];let ok=0;
+  for(const p of P){try{await FB.fs.doc(p).delete();ok++}catch(e){}}
+  try{dlog('dados_apagados','',{docs:ok})}catch(e){}
+  const wipeLS=()=>{try{const K=[];for(let j=0;j<localStorage.length;j++){const k=localStorage.key(j);if(/^(teste:)?nba-/.test(k)&&!/nba-testmode/.test(k))K.push(k)}K.forEach(k=>localStorage.removeItem(k))}catch(e){}};wipeLS();
+  try{sessionStorage.clear()}catch(e){}
+  try{if(!window.TESTMODE)await FB.auth.signOut()}catch(e){}
+  alertFim();function alertFim(){const o=document.createElement('div');o.className='btCf';o.innerHTML='<div class="btCfB"><h3>🗑️ Dados apagados</h3><p class="note">Apagamos '+ok+' de '+P.length+' registros na nuvem e tudo do app neste aparelho. O acesso (e-mail na lista de liberados) só o administrador remove: peça a ele se quiser sair de vez. Grupos que você criou continuam existindo para os amigos.</p><div class="bfbtns"><button type="button" class="bfbtn pri" data-x="1">Fechar e recarregar</button></div></div>';document.body.appendChild(o);const go=()=>{wipeLS();location.reload()};o.addEventListener('click',e=>{if(e.target.closest('[data-x]'))go()});setTimeout(go,20000)/* os relógios do app regravam cópias no aparelho: limpa de novo na hora de recarregar */}
+}
+function privUI(){const r=$('#ctPriv');if(!r)return;
+  const nt=('Notification' in window)?Notification.permission:'indisponível',ntT={granted:'permitidas',denied:'bloqueadas',default:'não perguntadas'}[nt]||nt;
+  if(nt==='granted'&&!CONS.ntf)consSet('ntf');if(x18on()&&!CONS.x18)consSet('x18');
+  const D=(id,t,h)=>'<details class="privD" id="'+id+'"><summary>'+t+'</summary><div class="privB">'+h+'</div></details>';
+  r.innerHTML='<p class="note">Resumo: o Basquete no bolso é um app pessoal, gratuito e sem anúncios, para um grupo pequeno de amigos convidados. Ele guarda só o necessário para o jogo funcionar, não vende nem compartilha dados com ninguém e não tem nada pago. Abaixo está tudo explicado, e você pode baixar ou apagar os seus dados quando quiser.</p>'+
+  D('prP','📄 Política de privacidade',
+   '<p><b>Quem cuida:</b> projeto pessoal de HMHenri (Henrique), dono e administrador do app, sem empresa e sem fins lucrativos. Dúvidas ou pedidos: fale com o administrador do seu grupo ou pelo perfil <b>github.com/HMHenri</b>.</p>'+
+   '<p><b>Lei:</b> pela LGPD (Lei 13.709/2018, art. 4º, I), o uso de dados por uma pessoa para fins particulares e não econômicos fica fora da lei. Mesmo assim, o app segue as boas práticas dela. Este texto é informativo e não é um parecer jurídico.</p>'+
+   '<table class="privT"><thead><tr><th>O que</th><th>Para quê</th><th>Onde fica</th></tr></thead><tbody>'+
+   '<tr><td>Nome, e-mail e id da conta Google</td><td>Entrar e conferir se você foi convidado</td><td>Firebase Auth (Google) e lista de liberados</td></tr>'+
+   '<tr><td>Meu jogador, Meu time, visual, som</td><td>Guardar suas escolhas em todos os aparelhos</td><td>Sua área privada (<code>data/users/&lt;id&gt;/prefs</code>)</td></tr>'+
+   '<tr><td>Cartas, moedas, caixas, missões</td><td>Seu progresso em Cartas</td><td>Sua área privada (<code>…/cartas</code>)</td></tr>'+
+   '<tr><td>Apelido, aparência, grupos, palpites, jogos assistidos, Batalha</td><td>Jogar com os amigos (ranking, salas, perfil)</td><td><code>players/&lt;id&gt;</code> e <code>picks/&lt;id&gt;</code>, visíveis só para os convidados</td></tr>'+
+   '<tr><td>Logs de diagnóstico (últimos 60 eventos)</td><td>Achar e corrigir erros da Batalha</td><td><code>picks/&lt;id&gt;.dl</code>, sem e-mail, senha ou token</td></tr>'+
+   '<tr><td>Cópias e ajustes no aparelho (<code>nba-*</code>)</td><td>Abrir rápido e funcionar sem internet</td><td>Só neste navegador</td></tr>'+
+   '<tr><td>Falas +18</td><td>Saber que você confirmou ter 18 anos</td><td>Só "confirmado"; a data de nascimento é apagada na hora</td></tr>'+
+   '</tbody></table>'+
+   '<p><b>Base legal (boas práticas):</b> o seu pedido para usar o app (execução do serviço) para conta, preferências e jogo; interesse legítimo para segurança e logs de erro; consentimento para Falas +18 e notificações.</p>'+
+   '<p><b>Quem processa (operadores):</b> Google Firebase (login e banco, servidor em São Paulo); GitHub Pages e GitHub Actions (hospedagem do site e dados públicos da NBA); Google Fonts (letras do app); ESPN (o navegador busca placares públicos direto nela); Anthropic/Claude (só na versão dentro do Claude). Cada um tem a própria política de privacidade. Ninguém recebe seus dados para propaganda.</p>'+
+   '<p><b>Cookies:</b> o app não usa cookies de propaganda nem rastreamento. Usa o armazenamento do navegador (<code>localStorage</code>) para suas escolhas, um service worker para funcionar sem internet e o login do Firebase, que o próprio Google guarda no navegador.</p>'+
+   '<p><b>Por quanto tempo:</b> enquanto a sua conta existir no app. Logs: últimos 200 eventos no aparelho e 60 na nuvem (os mais antigos somem sozinhos). Avisos: últimos 40. Missões resgatadas: 8 dias. Ao apagar, some na hora.</p>'+
+   '<p><b>Segurança:</b> só convidados entram; cada pessoa só grava os próprios dados (regras do banco); conexão sempre por HTTPS; textos de outras pessoas são tratados antes de aparecer na tela; logs com máscara de e-mail.</p>'+
+   '<p><b>Seus direitos:</b> ver e baixar tudo (botão abaixo), corrigir (Meu jogador e Conta), apagar (botão abaixo), saber com quem os dados são compartilhados (lista acima) e tirar o consentimento (desligue Falas +18 em Conta › Som; notificações nas configurações do navegador).</p>'+
+   '<p><b>Problemas de segurança:</b> se algo der errado (acesso indevido ou vazamento), o administrador avisa todos pelo app e pelo grupo do WhatsApp, diz o que aconteceu e o que foi feito.</p>')+
+  D('prT','📜 Termos de uso',
+   '<ul><li>Uso pessoal, entre amigos convidados pelo administrador. O convite pode ser removido a qualquer momento.</li>'+
+   '<li><b>100% gratuito:</b> não existe compra, assinatura, cobrança ou reembolso. Moedas, caixas, cartas, tênis e bolas são virtuais, sem valor em dinheiro, e não podem ser compradas nem vendidas.</li>'+
+   '<li>Sem anúncios e sem depoimentos: links externos (NBA, ESPN, WhatsApp, GitHub) só aparecem para você abrir se quiser.</li>'+
+   '<li>Convivência: apelidos e nomes de grupo sem ofensa, preconceito ou dados de outras pessoas. As Falas +18 são opcionais, só para maiores, e nunca têm xingamento preconceituoso.</li>'+
+   '<li>Os dados da NBA vêm de fontes públicas não oficiais (ESPN e Basketball-Reference) e podem atrasar ou ter erro. O app não tem ligação com a NBA nem com os times.</li>'+
+   '<li>O app pode mudar ou sair do ar. Mudanças de regras aparecem na lista "o que mudou" (Conta › Conta) e, quando afetam quem já joga, com recompensa de atualização.</li></ul>')+
+  D('prL','🧾 Licenças e créditos',
+   '<ul><li>Firebase JS SDK (Google) · licença Apache-2.0.</li><li>Bandeiras: flag-icons · licença MIT.</li><li>Letras Barlow e Barlow Condensed (Google Fonts) · licença SIL Open Font License.</li>'+
+   '<li>Vozes da Batalha pré-gravadas: edge-tts (serviço de voz da Microsoft), Kokoro (Apache-2.0), Piper (MIT; cada voz com a sua licença) e gTTS (voz do Google Tradutor). Uso pessoal.</li>'+
+   '<li>Histórico de jogadores: dados públicos da Basketball-Reference (conjunto sumitrodatta/bball-reference-datasets) e da ESPN.</li>'+
+   '<li>Agentes de desenvolvimento adaptados de VoltAgent/awesome-claude-code-subagents · licença MIT.</li>'+
+   '<li>Nomes, logos e imagens de times e jogadores da NBA são marcas dos seus donos. Aqui o uso é pessoal, não comercial e sem afiliação.</li>'+
+   '<li>Desenhos de jogadores, cartas, caixas, mesa e mãos: feitos para este app pelo dono, a partir das imagens da pasta do projeto.</li></ul>')+
+  D('prI','🤖 Uso de inteligência artificial',
+   '<ul><li>O app foi programado com ajuda do Claude (Anthropic), sempre a pedido e com revisão do dono.</li><li>As vozes da Batalha são geradas por computador (TTS) e gravadas antes; nenhuma é uma pessoa real.</li><li>Parte das imagens foi gerada com ferramentas de IA pelo dono do app.</li><li>Os robôs da Batalha e do Modo Teste seguem regras simples, não são IA.</li><li>O app não chama nenhuma IA enquanto você usa: nada do que você faz é enviado para modelos de IA.</li></ul>')+
+  '<div class="privC"><h4>✅ Suas escolhas</h4><ul class="privL"><li>Falas +18: <b>'+(x18on()?'ligadas':'desligadas')+'</b>'+(CONS.x18?' · ligadas em '+fmtDt(CONS.x18):'')+'</li><li>Notificações: <b>'+ntT+'</b>'+(CONS.ntf?' · desde '+fmtDt(CONS.ntf):'')+'</li><li>Política lida: <b>'+(CONS.priv?fmtDt(CONS.priv)+' (versão '+esc(CONS.privv||'')+')':'ainda não')+'</b></li></ul>'+
+  '<div class="bfbtns"><button type="button" class="bfbtn" data-pv="ok">✅ Li e entendi</button></div></div>'+
+  '<div class="privC"><h4>📦 Seus dados</h4><p class="note">Baixe um arquivo com tudo o que o app guarda sobre você (na nuvem e neste aparelho).</p><div class="bfbtns"><button type="button" class="bfbtn pri" data-pv="exp">📦 Baixar meus dados</button></div></div>'+
+  '<div class="privC privX"><h4>🗑️ Apagar meus dados</h4><p class="note">Apaga suas preferências, cartas, moedas, palpites, jogos assistidos, Batalha e logs (na nuvem e neste aparelho) e sai da conta. <b>Não tem volta</b>: baixe seus dados antes, se quiser guardar.'+(WEB?'':' Dentro do Claude, peça ao administrador.')+'</p>'+
+  '<label class="swl" for="privW">Para confirmar, digite APAGAR</label><input id="privW" class="bfin" autocomplete="off" maxlength="10" placeholder="APAGAR"><div class="bfbtns"><button type="button" class="bfbtn privDel" data-pv="del">🗑️ Apagar meus dados</button></div><p class="note" id="privWM" aria-live="polite"></p></div>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(!b)return;const a=b.dataset.pv;
+  if(a==='ok'){consSet('priv');consSet('privv',APP_VER);privUI();toast('✅ Obrigado por ler','#2e7d32')}
+  else if(a==='exp')privExport();else if(a==='del')privWipe()});
 // ===== Instalar como app (só no site): manifesto, ícones e service worker ficam no repositório =====
 let instEvt=null;
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function pwaInit(){
   const add=(tag,at)=>{const el=document.createElement(tag);Object.keys(at).forEach(k=>el.setAttribute(k,at[k]));document.head.appendChild(el)};
-  try{add('meta',{'http-equiv':'Content-Security-Policy',content:"object-src 'none'; base-uri 'self'"})}catch(e){}
+  try{add('meta',{'http-equiv':'Content-Security-Policy',content:"object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"})}catch(e){}
   add('link',{rel:'manifest',href:'manifest.webmanifest'});add('link',{rel:'apple-touch-icon',href:'icons/apple-touch-icon.png'});add('link',{rel:'icon',href:'icons/favicon-48.png'});
   add('meta',{name:'theme-color',content:'#e8590c'});add('meta',{name:'apple-mobile-web-app-capable',content:'yes'});add('meta',{name:'mobile-web-app-capable',content:'yes'});add('meta',{name:'apple-mobile-web-app-title',content:'Basquete no bolso'});
   if('serviceWorker' in navigator)setTimeout(()=>navigator.serviceWorker.register('sw.js?v='+encodeURIComponent(APP_VER)).catch(()=>{}),0);
@@ -3833,11 +3935,13 @@ function adNickUI(){const r=$('#adRoot');if(!r||!IS_ADMIN)return;let c=$('#adNic
       (miss.length?'<p class="note">Faltam <b>'+miss.length+'</b>. Copie e cole na lista <code>nomes</code> de <code>data/apelidos.json</code> no GitHub e salve; as vozes ficam prontas em uns 10 minutos.</p><div class="bfbtns"><button type="button" class="bfbtn pri" id="adNkCp">📋 Copiar os que faltam</button><a class="bfbtn" target="_blank" rel="noopener noreferrer" href="https://github.com/HMHenri/nba-no-bolso/edit/main/data/apelidos.json">✏️ Abrir no GitHub</a></div>':'<p class="note">Todos os apelidos já têm voz gravada. 🎉</p>');
     const b=$('#adNkCp');if(b)b.onclick=()=>{const t=miss.map(x=>JSON.stringify(x.nk)).join(',\n');try{navigator.clipboard.writeText(t).then(()=>toast('📋 Apelidos copiados','#2e7d32'),()=>toast(esc(t),'#3a3a3c',{ms:6000}))}catch(e){toast(esc(t),'#3a3a3c',{ms:6000})}}};
   draw();vozMan().then(draw).catch(()=>{})}
+function adBackup(){if(!IS_ADMIN)return;const o={app:'Basquete no bolso',versao:APP_VER,gerado:new Date().toISOString(),aviso:'Cópia do banco feita pelo administrador. Tem e-mails da lista de liberados: guarde em lugar privado.',players:BF.players||{},picks:BF.picks||{},groups:BF.groups||{},allowed:typeof ADL!=='undefined'?ADL:{}};dlJSON('basquete-no-bolso-banco-'+todayBR()+'.json',o);toast('💾 Cópia do banco baixada','#2e7d32');try{dlog('backup_banco',null,{p:Object.keys(o.players).length,k:Object.keys(o.picks).length,g:Object.keys(o.groups).length})}catch(e){}}
+function adBkUI(){const r=$('#adRoot');if(!r||!IS_ADMIN)return;let c=$('#adBk');if(!c){c=document.createElement('div');c.className='card';c.id='adBk';r.appendChild(c)}c.innerHTML='<h3>💾 Cópia do banco</h3><p class="note">O plano gratuito do Firebase não faz cópia automática. Baixe uma cópia (jogadores, palpites, Batalha, grupos e lista de liberados) de vez em quando e guarde no PC, na pasta do projeto. Tem e-mails: não coloque no GitHub.</p><div class="bfbtns"><button type="button" class="bfbtn pri" id="adBkB">💾 Baixar cópia do banco</button></div>';$('#adBkB').onclick=adBackup}
 function adPanel(){
   const r=$('#adRoot');if(!r)return;
   r.innerHTML=(IS_SUPER?'<div class="card adTest"><h3>🧪 Modo Teste</h3><p class="note">'+(window.TESTMODE?'Você está no Modo Teste. Tudo aqui fica só neste aparelho, num banco de teste separado.':'Abre um perfil de teste separado, só neste aparelho: todas as telas, moedas infinitas para abrir caixas e bots no Basketball Friends (Grupo de Teste) e na Batalha de Cartas. Nada mexe no Firestore, no saldo, no ranking ou no progresso da sua conta real.')+'</p><button type="button" class="bfbtn'+(window.TESTMODE?'':' pri')+'" id="adTestBtn">'+(window.TESTMODE?'↩️ Sair do Modo Teste':'🧪 Entrar no Modo Teste')+'</button></div>':'')+'<div class="h2"><h2>🔑 Painel administrativo</h2><span>só para administradores</span></div><p class="note" style="margin-top:-4px">Libere o e-mail Google de quem pode entrar no Basquete no bolso, escolha o perfil e mande o convite. <b>Usuário</b> usa o app; <b>Administrador</b> também abre este painel e libera ou remove acessos. Quem não está na lista só entra como convidado.</p><p class="bfmsg" id="adMsg" role="status" hidden></p><div class="card adc"><h3>Liberar e convidar</h3><label class="swl" for="adEm" style="display:block;margin-top:10px">E-mail Google da pessoa</label><input id="adEm" class="bfin" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="amigo@gmail.com" enterkeyhint="send"><div class="swl" style="margin-top:10px">Perfil</div><div class="seg2 adrole" id="adNewRole" role="group" aria-label="Perfil do novo acesso"><button type="button" data-nr="user" aria-pressed="true">👤 Usuário</button><button type="button" data-nr="admin" aria-pressed="false">🔑 Administrador</button></div><div class="bfbtns"><button type="button" class="bfbtn pri" data-ad="add">Liberar e convidar</button></div><div id="adInvite" hidden></div></div><div class="h2"><h2>Com acesso</h2><span id="adCount"></span></div><div class="card bfrk" id="adList"></div><p class="note">Mudar o perfil ou remover vale a partir da próxima vez que a pessoa abrir o app. O jogador e os palpites dela continuam guardados. O super administrador ('+esc(ADMIN)+') sempre tem acesso e não pode ser removido.</p>';
   adList();const tb=$('#adTestBtn');if(tb)tb.addEventListener('click',()=>window.TESTMODE?testExit():testEnter());
-  adSnd();
+  adSnd();try{adBkUI()}catch(e){}
 }
 // Configurações de som (padrão do app): ajusta e testa aqui; Salvar grava em picks/<você>.somCfg, que todos os aparelhos leem
 const SND_L=[['g','🔈 Volume geral'],['beat','🎵 Beat hip-hop (fundo da Batalha)'],['sfx','🃏 Efeitos de carta (jogar e deslizar)'],['voz','🗣️ Falas e diálogos'],['torc','📣 Som da torcida']];
@@ -3864,6 +3968,7 @@ function adList(){
 let adNewRole='user';
 function adRole(em,r){
   if(!IS_ADMIN||em===ADMIN||!ADL[em]||(ADL[em].role||'user')===r)return;
+  if(!IS_SUPER&&(r==='admin'||(ADL[em].role||'user')==='admin')){adNote('Só o super administrador cria ou muda administradores.');return}
   const me=String((FBU&&FBU.email)||'').toLowerCase();if(em===me&&r!=='admin'){adNote('Você não pode tirar o seu próprio perfil de administrador. Peça para outro administrador.');return}
   FB.fs.doc('allowed/'+em).set({role:r,roleBy:FBU.email||'',roleAt:Date.now()},{merge:true}).then(()=>adNote(em+' agora é '+(r==='admin'?'administrador.':'usuário.'))).catch(()=>adNote('Não deu para mudar o perfil. Confira a conexão e tente de novo.'));
 }
@@ -3877,15 +3982,16 @@ function adInv(em){
 function adCopy(){const ta=$('#adTa');if(!ta)return;const ok=()=>adNote('Convite copiado. Cole onde quiser.');
   const fb=()=>{ta.select();try{document.execCommand('copy');ok()}catch(e){adNote('Selecione o texto do convite e copie.')}};
   try{navigator.clipboard.writeText(ta.value).then(ok,fb)}catch(e){fb()}}
-function adAdd(){
+function adAdd(){if(!rlOk('liberar',2000,10))return;
   const i=$('#adEm'),em=((i&&i.value)||'').trim().toLowerCase();
   if(!/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(em)){adNote('Digite um e-mail válido, por exemplo amigo@gmail.com.');return}
   if(em===ADMIN||ADL[em]){adNote(em+' já tem acesso. O convite está logo abaixo, se quiser mandar de novo.');adInv(em);return}
-  const r=adNewRole==='admin'?'admin':'user';
+  const r=adNewRole==='admin'?'admin':'user';if(r==='admin'&&!IS_SUPER){adNote('Só o super administrador cria administradores. Libere como usuário.');return}
   FB.fs.doc('allowed/'+em).set({by:FBU.email||'',at:Date.now(),role:r}).then(()=>{i.value='';adNote('Pronto: '+em+' já pode entrar como '+(r==='admin'?'administrador':'usuário')+'. Agora mande o convite.');adInv(em)}).catch(()=>adNote('Não deu para salvar. Confira a conexão e tente de novo.'));
 }
 function adDel(em){
   if(em===ADMIN)return;
+  if(!IS_SUPER&&ADL[em]&&(ADL[em].role||'user')==='admin'){adNote('Só o super administrador remove administradores.');return}
   if(adArm!==em){adArm=em;adList();setTimeout(()=>{if(adArm===em){adArm='';adList()}},4000);return}
   adArm='';FB.fs.doc('allowed/'+em).delete().then(()=>adNote('Acesso de '+em+' removido.')).catch(()=>adNote('Não deu para remover. Tente de novo.'));
 }
@@ -5185,7 +5291,7 @@ function table(){try{subbarUI()}catch(e){}
   if(all){const L=rows[0];rows=rows.map((r,i)=>{const gb=((L[1]-r[1])+(r[2]-L[2]))/2,x=r.slice();x[4]=i===0||gb<=0?'-':String(gb).replace('.',',');return x})}
   $('#stTitle').textContent=all?'Todos os times':'Costa '+(conf==='E'?'Leste':'Oeste');
   $('#bE').setAttribute('aria-pressed',conf==='E');$('#bW').setAttribute('aria-pressed',conf==='W');$('#bA').setAttribute('aria-pressed',all);$('#v-tabela').classList.toggle('allc',all);
-  $('#st tbody').innerHTML=rows.map((r,i)=>{
+  $('#st tbody').innerHTML=rows.map(r0=>r0.map(v=>typeof v==='string'?esc(v):v)).map((r,i)=>{
     const z=all?'':i<6?'z1':i<10?'z2':'';const cut=!all&&(i===5||i===9)?' cut':'';const me=r[0]===fav?' me':'';
     const sq=r[9][0]==='W'?'<span class="w">V'+r[9].slice(1)+'</span>':'<span class="l">D'+r[9].slice(1)+'</span>';
     return `<tr class="r ${z}${cut}${me}" data-k="${r[0]}" tabindex="0" aria-expanded="${stOpen.has(r[0])}"><td class="p">${i+1}</td><td><span class="tn" style="--tc:${tcol(r[0])}">${disc(r[0])}<span class="tnn">${short(r[0])}</span>${all?'<span class="cf '+r[11]+'" title="Costa '+(r[11]==='e'?'Leste':'Oeste')+'">'+(r[11]==='e'?'L':'O')+'</span>':''}</span></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[4]}</td><td>${sq}</td></tr>
@@ -5424,7 +5530,7 @@ function navApply(st){st=st&&st.nv?st:{v:location.hash||'#jogos',sh:'',pf:'',md:
 addEventListener('popstate',e=>{NAV.lock=1;try{navApply(e.state)}catch(er){}finally{NAV.lock=0}});
 $('#skinBtn').addEventListener('click',()=>navPush());
 // chamar para jogar: cria uma sala privada e manda o convite (o mesmo aviso de Aceitar/Recusar da revanche)
-function btCall(u){{const c=btCtx();if(c&&!c.gone&&c.isHost&&c.room.st==='lobby'&&c.seats.length<BT_MAX&&!(btMe()||{}).gone){const room=(btMe()||{}).room||c.room;if(!(room.inv||[]).includes(u))btUp({room:Object.assign({},room,{inv:(room.inv||[]).concat(u)})});dlog('convite_enviado',c.rid,{para:dlU(u),na_mesma_sala:1});try{document.querySelectorAll('.frPF,.frD').forEach(x=>x.remove());NAV.pf='';$('#sheet').hidden=true}catch(e){}if(location.hash!=='#batalha')location.hash='#batalha';toast('⚔️ Chamamos '+esc(btNick(u))+' para a sua sala.','#7048e8',{ms:3500});return}
+function btCall(u){if(!rlOk('chamar',3000,8))return;{const c=btCtx();if(c&&!c.gone&&c.isHost&&c.room.st==='lobby'&&c.seats.length<BT_MAX&&!(btMe()||{}).gone){const room=(btMe()||{}).room||c.room;if(!(room.inv||[]).includes(u))btUp({room:Object.assign({},room,{inv:(room.inv||[]).concat(u)})});dlog('convite_enviado',c.rid,{para:dlU(u),na_mesma_sala:1});try{document.querySelectorAll('.frPF,.frD').forEach(x=>x.remove());NAV.pf='';$('#sheet').hidden=true}catch(e){}if(location.hash!=='#batalha')location.hash='#batalha';toast('⚔️ Chamamos '+esc(btNick(u))+' para a sua sala.','#7048e8',{ms:3500});return}
   const k=btKeep();if(k){btKeepMsg(k,'chamar amigo');return}}if(btOk()){toast('Para jogar você precisa do Basketball Friends e de 5 cartas completas.','#c92a2a');return}if(btCdChk())return;if(btBusy()){toast('⚔️ Sua partida ainda está rolando. Volte para ela ou espere terminar.','#e8590c');return}
   const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let rid='';for(let i=0;i<6;i++)rid+=A[Math.floor(Math.random()*A.length)];
   BT.last=null;BT.sel=-1;btSave({rid,j:Date.now(),room:{pub:0,st:'lobby',seats:[],seed:0,t:0,dk:[],n:btDeck().n,rv:'',inv:[u]}},true);expHit('a_chamar');dlog('convite_enviado',rid,{para:dlU(u)});
@@ -5458,10 +5564,10 @@ function x18Check(){const d=$('#x18D'),c=$('#x18C'),M=$('#x18M');let v=d?d.value
   if(!m){M.textContent='Escolha a data de nascimento.';return}const y=+m[1],mo=+m[2],dd=+m[3],n=new Date();let age=n.getFullYear()-y;if(n.getMonth()+1<mo||(n.getMonth()+1===mo&&n.getDate()<dd))age--;
   if(age<0||age>120){M.textContent='Data inválida.';return}if(age<18){M.textContent='As Falas +18 são só para maiores de 18 anos. Nada foi salvo.';if(c)c.checked=false;return}
   if(!c||!c.checked){M.textContent='Marque "Confirmo que tenho 18 anos ou mais".';return}
-  sndFlag('ad18',1);sndFlag('x18',1);voz18Load();sndUI();toast('🔞 Falas +18 ligadas na Batalha','#3a3a3c')}
+  sndFlag('ad18',1);sndFlag('x18',1);try{consSet('x18')}catch(e){}voz18Load();sndUI();toast('🔞 Falas +18 ligadas na Batalha','#3a3a3c')}
 function sndSet(k,v){if(k==='m')USND.m=v?1:0;else USND[k]=Math.max(0,Math.min(1,Math.round(v*100)/100));try{localStorage.setItem('nba-snd',JSON.stringify(USND))}catch(e){}beatVol();if(USND.m)sayStop();clearTimeout(USND.__t);Object.defineProperty(USND,'__t',{value:setTimeout(savePrefs,500),enumerable:false,writable:true,configurable:true})}
 $('#ctSnd').addEventListener('input',e=>{const i=e.target.closest('[data-usnd]');if(!i)return;sndSet(i.dataset.usnd,(+i.value||0)/100);$('#cSv_'+i.dataset.usnd).textContent=i.value+'%';if(i.dataset.usnd==='g')$('#cSg').textContent=(USND.m?0:i.value)+'%'});
-$('#ctSnd').addEventListener('change',e=>{if(e.target.id==='x18Ck'){if(e.target.checked){if(USND.ad18){sndFlag('x18',1);voz18Load();sndUI();toast('🔞 Falas +18 ligadas na Batalha','#3a3a3c')}else{e.target.checked=false;x18AgeUI()}}else{sndFlag('x18',0);sayStop();const r=$('#x18Age');if(r)r.innerHTML='';sndUI()}return}if(e.target.id==='btMuteCk'){btMute=!!e.target.checked;try{localStorage.setItem('nba-btmute',btMute?'1':'0')}catch(er){}if(btMute){beatOff();sayStop()}}});
+$('#ctSnd').addEventListener('change',e=>{if(e.target.id==='x18Ck'){if(e.target.checked){if(USND.ad18){sndFlag('x18',1);try{consSet('x18')}catch(er){}voz18Load();sndUI();toast('🔞 Falas +18 ligadas na Batalha','#3a3a3c')}else{e.target.checked=false;x18AgeUI()}}else{sndFlag('x18',0);sayStop();const r=$('#x18Age');if(r)r.innerHTML='';sndUI()}return}if(e.target.id==='btMuteCk'){btMute=!!e.target.checked;try{localStorage.setItem('nba-btmute',btMute?'1':'0')}catch(er){}if(btMute){beatOff();sayStop()}}});
 $('#ctSnd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;actx();
   if(b.dataset.x18){if(b.dataset.x18==='ok')x18Check();else{const r=$('#x18Age');if(r)r.innerHTML=''}return}
   if(b.dataset.vozp){vozPrev(+b.dataset.vozp);return}if(b.dataset.voz){pvoz=+b.dataset.voz;const n=$('#vozNow');if(n)n.textContent='';vozUI();savePrefs();expHit('j_voz');vozPrev(pvoz);return}
@@ -5475,7 +5581,7 @@ const BF_URL=WEB?SITE_URL:'https://claude.ai/artifact/LArjKUdfMEo2GBbkY3aJkW';
 const LVL=[[0,'Calouro','Seu jogador com nome e número na camisa'],[100,'Reserva','Camisa do Meu time'],[250,'Rotação','Munhequeiras nas cores do time'],[500,'Sexto Homem','Meião alto nas cores do time'],[900,'Titular','Moldura prata no avatar'],[1500,'Capitão','Braçadeira de capitão'],[2400,'All-Star','Estrela All-Star na camisa e no avatar'],[3600,'All-NBA','Moldura dourada e quadra no fundo'],[5200,'MVP','Holofote no seu jogador'],[7500,'Hall da Fama','Moldura de ouro brilhante e selo HOF'],[10000,'Lenda','Título de Lenda'],[13000,'Ícone','Título de Ícone'],[17000,'GOAT','Título de GOAT (o maior de todos)']];
 // Primeiras vezes: cada tela ou opção usada pela primeira vez vale XP (guia de boas-vindas vale 20)
 const EXPF=[['v_jogos','Abrir a tela Jogos'],['v_lances','Abrir a tela Lances'],['v_rodadas','Abrir a tela Rodadas'],['v_tabela','Abrir a tela Tabela'],['v_lideres','Abrir a tela Líderes'],['v_recordes','Abrir a tela Recordes'],['v_guia','Abrir a tela Guia'],
- ['m_ct','Abrir a Conta'],['m_me','Abrir o Meu jogador'],['m_bf','Abrir o Basketball Friends'],['c_visual','Conta › Visual'],['c_som','Conta › Som'],['c_amigos','Conta › Amigos'],['a_chamar','Chamar um amigo para jogar'],['a_btrar','Criar uma Batalha de uma raridade só'],['a_cdtab','Trocar de parte em Cartas (Regras, Loja e Missões, Cartas)'],['a_navhid','Ocultar ou mostrar o menu de baixo'],['a_swipe','Trocar de tela deslizando o dedo para o lado'],['a_bttab','Abrir outra parte da Batalha (Guia, Salas, Cartas, Últimas, Tabela)'],['a_dado','Rolar o 🎲 Dado de Poderes na rodada final da Batalha'],['a_btbot','Jogar uma Batalha com robôs'],['a_perfil','Ver o perfil completo de um amigo'],['c_avisos','Conta › Avisos'],['c_emblemas','Conta › Emblemas'],['c_niveis','Conta › Níveis e itens'],['c_ajuda','Conta › Ajuda'],
+ ['m_ct','Abrir a Conta'],['m_me','Abrir o Meu jogador'],['m_bf','Abrir o Basketball Friends'],['c_visual','Conta › Visual'],['c_som','Conta › Som'],['c_amigos','Conta › Amigos'],['a_chamar','Chamar um amigo para jogar'],['a_btrar','Criar uma Batalha de uma raridade só'],['a_cdtab','Trocar de parte em Cartas (Regras, Loja e Missões, Cartas)'],['a_navhid','Ocultar ou mostrar o menu de baixo'],['a_swipe','Trocar de tela deslizando o dedo para o lado'],['a_bttab','Abrir outra parte da Batalha (Guia, Salas, Cartas, Últimas, Tabela)'],['a_dado','Rolar o 🎲 Dado de Poderes na rodada final da Batalha'],['a_btbot','Jogar uma Batalha com robôs'],['a_perfil','Ver o perfil completo de um amigo'],['c_avisos','Conta › Avisos'],['c_emblemas','Conta › Emblemas'],['c_niveis','Conta › Níveis e itens'],['c_ajuda','Conta › Ajuda'],['c_priv','Conta › Privacidade'],['a_meusdados','Baixar os seus dados'],
  ['a_fav','Escolher o Meu time'],['a_tema','Trocar o visual'],['a_som','Ajustar o som da torcida'],['a_notif','Ativar as notificações'],['a_jogo','Abrir um jogo'],['a_assisti','Usar o "Assisti?"'],['a_dia','Ver outro dia da semana'],
  ['a_costa','Trocar de costa na Tabela'],['a_elenco','Abrir o elenco de um time'],['a_stmode','Usar Abrir todos ou Recolher todos'],['a_lider','Trocar a estatística dos Líderes'],['a_recorde','Trocar o tipo de recorde'],['a_video','Filtrar os Lances'],['a_rodada','Ver outra rodada'],['a_grafico','Ver o gráfico de outro time'],
  ['j_nome','Pôr nome na camisa'],['j_num','Escolher o número'],['j_pele','Escolher o tom de pele'],['j_cabelo','Escolher o penteado'],['j_cor','Escolher a cor do cabelo'],['j_sexo','Escolher o sexo do jogador'],['j_vista','Girar o jogador'],['j_rosto','Escolher a expressão do rosto'],['j_tenis','Escolher o tênis'],['j_bola','Escolher a bola'],['j_aleatorio','Usar o jogador aleatório'],
@@ -5502,7 +5608,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.29.2';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.29.3';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // Versão nova: limpa caches antigos sozinho (sem sair da conta nem apagar dados) e, ao voltar para o app, confere se há versão publicada mais nova.
 async function cacheClear(){try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
   try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}}catch(e){}}
@@ -5664,7 +5770,9 @@ function bfErr(e){
   else BF.msg='Não deu para salvar agora. Confira a conexão e tente de novo.';
   bfRender();
 }
-function bfW(fn){BF.wq=BF.wq.then(fn).catch(bfErr);return BF.wq}
+// 2026.12.29.3: limite contra cliques repetidos e gravações em rajada (por ação: intervalo mínimo e máximo por minuto)
+const RL={};function rlOk(k,ms,max){const n=Date.now(),L=(RL[k]=(RL[k]||[]).filter(t=>n-t<60000));if(L.length&&n-L[L.length-1]<ms||L.length>=max){toast('⏳ Calma: espere uns segundos antes de tentar de novo.','#3a3a3c',{ms:2200});try{dlog('limite',null,{acao:k})}catch(e){}return false}L.push(n);return true}
+function bfW(fn){if(window.__WIPE)return Promise.resolve();BF.wq=BF.wq.then(fn).catch(bfErr);return BF.wq}
 function canSave(){if(BF.ro)return false;if(!bfReady()){BF.msg='Ainda carregando os dados do grupo. Tente de novo em alguns segundos.';return false}return true}
 function savePlayer(patch){
   const u=BF.uid,ref=BF.db.doc('players/'+u);
@@ -5788,7 +5896,7 @@ function tkApply(body,label,restart){
   if(restart){tr.style.animation='none';void tr.offsetWidth;tr.style.animation=''}
 }
 function myGroups(){return (((BF.players[BF.uid]||{}).groups)||[]).filter(g=>BF.groups[g])}
-function createGroup(){
+function createGroup(){if(!rlOk('grupo',3000,4))return;
   if(!canSave())return;const mine=myGroups();
   if(mine.length>=5){BF.msg='Você já está em 5 grupos. Saia de um para criar outro.';return}
   if(!ensureMe())return;
@@ -5796,7 +5904,7 @@ function createGroup(){
   bfW(()=>BF.db.doc('groups/'+gid).set({name:nm,owner:u,created:Date.now(),codes:{[code]:u}}));
   savePlayer({groups:[...mine,gid]});BF.gsel=gid;BF.addg=false;BF.inv=gid;BF.msg='Grupo criado! Agora chame seus amigos.';
 }
-function joinCode(){
+function joinCode(){if(!rlOk('codigo',2000,6))return;
   if(!canSave())return;const c=((($('#bfCode')||{}).value)||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
   if(c.length!==8){BF.msg='O código do convite tem 8 letras e números.';return}
   const gid=Object.keys(BF.groups).find(id=>(BF.groups[id].codes||{})[c]);
@@ -6110,7 +6218,7 @@ const GUIDE={
  v_cartas:[['.cdTabs','🧭 Partes de Cartas','📜 Regras (raridades, partes e moedas), 🛒 Loja e Missões (caixas diárias, loja e missões de hoje) e 🃏 Cartas (o álbum). A barra fica presa no alto quando você rola a tela.'],['.cdAlbH','👟 Filtro de tênis e bolas','Em Mostrar › 👟 Tênis e bolas aparecem filtros só para eles: tênis ou bolas, raridade (com quantos de cada já estão liberados) e liberados ou faltando.'],['#cdAlb','🃏 Álbum','Cada carta segue o modelo da raridade: bandeira do país do jogador no topo, foto, nome e pontos, rebotes e assistências por jogo. A carta 💎 Diamante (a mais forte) e a 🏆 Vintage, de jogadores aposentados, mostram os totais da carreira inteira, com separador de milhar (* nos rebotes = a NBA ainda não contava; filtre por Vintage em Raridade). As partes que faltam ficam cobertas por peças com cadeado. No topo: escudo do time, bandeira do país e posição. Toque numa carta para ampliar e arraste o dedo (ou o mouse) sobre ela para ver o relevo, o reflexo e o jogador mexendo à frente da moldura (nas Lendárias, Diamante e Vintage completas, ele sai da moldura); ao soltar, ela volta ao lugar.'],['.cdHead','🪙 Moedas e coleção','Suas moedas e quantas cartas você já completou em cada raridade. Moedas vêm de tudo: palpites certos, ranking do dia e da semana nos grupos, jogos assistidos, níveis, emblemas, primeiras vezes e missões. Em Regras você vê o extrato.'],['.cdDaily','🎁 Caixas diárias','Grátis, 4 por dia (o número mostra quantas restam hoje): 6 partes de cartas cada, com pelo menos 1 Rara ou melhor. Não acumulam: renovam à meia-noite. As caixas extras de prêmios aparecem aqui também. "Abrir todas" abre tudo de uma vez, com um resumo.'],['.cdShop','🛒 Loja','Troque moedas por caixas comum, rara, lendária, 🏆 Vintage (só jogadores aposentados) ou 💠 Diamante (só Épica, Lendária, Diamante e Vintage). Cada caixa garante partes do próprio tipo (2 Comuns, 2 Raras, 1 Lendária, todas Vintage, 1 Diamante). As chances e a garantia de cada uma estão em Regras. "Várias…" compra e abre várias de uma vez: escolha a quantidade ou toque em Máx. (o que o saldo paga) e veja o custo total antes.'],['.cdMis','🎯 Missões','5 por dia. Toque em "A fazer" para ir direto à tela da missão; quando cumprir, volte e toque em Resgatar.'],['.cdAlbH','🃏 Álbum','Todas as suas cartas. As partes que faltam ficam cobertas; filtre por raridade, time ou situação.']],
  v_batalha:[['#btRar','🎴 Raridade da partida','Antes de criar a sala, escolha Todas as raridades ou só uma (Comum, Rara, Épica, Lendária, 💎 Diamante ou 🏆 Vintage). Na sala o anfitrião ainda pode trocar.'],['.btTabs','🧭 Partes da Batalha','📜 Guia (regras), 🏟️ Salas (criar, entrar com código e salas públicas), 🃏 Cartas (seu baralho, 14 por página, na ordem que quiser), 🕘 Últimas (3 últimas partidas e revanche) e 🏆 Tabela (sua semana e o Top 10).'],['.pgBar','📄 Páginas de cartas','14 cartas por página. Use ‹ › ou deslize para o lado no celular; em Ordem escolha mais fortes, mais fracas, raridade, nome ou time.'],['#btTop','⭐ Sua semana e seu rank','Pontos de batalha da semana (domingo a sábado): 10 por adversário que ficou atrás de você + 5 por partida. O rank (Calouro a Hall da Fama) soma todas as semanas.'],['#btRooms','🏟️ Salas','Crie uma sala pública (aparece para os amigos) ou privada (só com o link ou o código). De 2 a 4 jogadores; todos marcam Pronto e o anfitrião toca em Jogar.'],['#btDeck','🃏 Meu baralho','De 5 a 14 cartas completas, com 2 Lendárias, 3 Épicas, 4 Raras e 5 Comuns em 14 (proporcional com menos). Filtre por raridade, time e força (PTS + REB + AST).'],['#btRank','🏆 Top 10 da semana','Vitórias, derrotas e pontos só desta semana (domingo a sábado). Quando a semana fecha, o top 3 ganha moedas.'],['.btRules','🚪 Sair da partida','Sair no meio pede confirmação. O anfitrião que sai encerra a partida para todos; um jogador que sai deixa os outros seguirem. Quem sai leva derrota com 0 pontos, sem XP, emblemas e prêmios, e espera 3 minutos.'],['#btLast','🕘 Últimas batalhas','Suas 3 últimas partidas, com quem jogou, colocação, pontos e data. 🔁 Revanche cria uma sala nova e chama as mesmas pessoas: elas recebem um aviso no app para Aceitar ou Recusar, em qualquer tela (volta se recarregarem). Quem aceita entra e já fica pronto; os robôs da partida voltam sentados.'],['.btRules','🔊 Som da partida','Na mesa toca um beat de hip-hop, as cartas fazem barulho e os jogadores falam frases de resenha com balão e voz (escolha a sua entre 10 vozes de timbres diferentes, 5 femininas e 5 masculinas, em Conta › Som). Os apelidos são falados na mesma voz da frase; apelido ainda sem gravação: toca só a frase (o administrador vê em #admin quais faltam). Toque em 🔊 no canto de cima para silenciar a Batalha.'],['.btRules','🪙 Apostas','Cada um tem 5 fichas por partida. Em cada rodada aposte de 0 a 3 junto com a carta: se vencer a rodada, soma as fichas aos pontos; se perder, perde as fichas.'],['.btRn','🃏 Cartas da partida','Na sala, o anfitrião escolhe com quantas cartas cada um joga (5 a 14). Todos usam a mesma distribuição de raridades e os baralhos de quem já está pronto se ajustam sozinhos.'],['.btSeats','🤖 Amigos e robôs','Na sala, o anfitrião pode completar a mesa com robôs. O selo 🪙 mostra quanto valem as moedas da partida: 100% só com amigos, 75%, 50% ou 25% com robôs.'],['#btRec','🏆 Recordes','Na Tabela: maior pontuação numa rodada e numa partida, de toda a mesa e os seus.'],['#btWkC','📊 Sua semana','Na Tabela: vitórias, derrotas e pontos de batalha em cada dia, de domingo a sábado.'],['.btRules','🎲 Dado de Poderes','Na última rodada e na morte súbita cada um rola um dado de 6 poderes: Troca de Garrafão, Bloqueio, +2, Enterrada, Dobra de Fichas e Bola de 3. Chacoalhe o celular, arraste o dado com o mouse ou toque em Rolar dado. Empate: valor com o poder, fichas apostadas, fichas que sobraram, outros atributos e morte súbita.']],
  v_comp:[['.cmpMode','📅 Tipo de comparação','Comparação da temporada (médias por jogo de uma temporada) ou Σ Pontos totais (tudo o que cada um fez na carreira).'],['.cmpAll','🏛️ Todos os jogadores existentes?','Só em Pontos totais. Sim: a lista do time traz todos que já jogaram pela franquia desde 1946-47, com uma busca pelo nome no topo da lista. Não: só o elenco atual. Cada lenda comparada conta para o emblema 🏛️ Arqueólogo.'],['.cmpF','⚖️ Escolha os jogadores','Para cada lado, o time, o jogador e a temporada: Temporada X para o jogador 1 e Temporada Y para o jogador 2. Dá para comparar anos diferentes, como um novato hoje contra um astro no ano de estreia. Cada temporada passada vista conta para o emblema 📜 Historiador.'],['#cmpCards','🃏 Cartas','Cada jogador vira uma carta colecionável nas cores do time dele.'],['#cmpTab','📊 Comparativo','Números de cada um e barras com a fatia de cada jogador. Quem vence mais estatísticas ganha a 👑 coroa na carta. Cada jogador novo comparado conta para o emblema 🔎 Olheiro.']],
- m_ct:[['#ctNav','⚙️ Sua conta','Visual (claro, escuro ou automático e os efeitos de datas comemorativas), 🔊 Som (volume geral, de cada som, a voz do seu jogador, entre 10, e as Falas +18 opcionais, só para maiores), 👥 Amigos (quem está online; toque num amigo para o perfil completo e Chamar para jogar; o Voltar do celular volta para a lista), Avisos, Emblemas (cada um com até 8 níveis, mais o Colecionador de emblemas), Níveis e itens e Ajuda, onde você liga ou desliga estas dicas.']],
+ m_ct:[['#ctNav','⚙️ Sua conta','Visual (claro, escuro ou automático e os efeitos de datas comemorativas), 🔊 Som (volume geral, de cada som, a voz do seu jogador, entre 10, e as Falas +18 opcionais, só para maiores), 👥 Amigos (quem está online; toque num amigo para o perfil completo e Chamar para jogar; o Voltar do celular volta para a lista), Avisos, Emblemas (cada um com até 8 níveis, mais o Colecionador de emblemas), Níveis e itens, Ajuda, onde você liga ou desliga estas dicas, e 🔒 Privacidade: política de privacidade, termos de uso, licenças, uso de IA, suas escolhas e os botões para baixar ou apagar os seus dados.']],
  m_me:[['#pname','✍️ Nome na camisa','Até 12 letras.'],['#wheel','🔢 Número','A roleta mostra só os números disponíveis no seu time. Trocou? Ele faz joinha.'],['#faces','😊 Rosto','10 expressões, cada uma com a sua reação: feliz pula, triste abaixa a cabeça, bravo cruza os braços, determinado bate bola…'],['#sw','🎨 Tom de pele','Escolha um dos 6 tons.'],['#shoeW','👟 Tênis','Arraste para escolher. No 🎲 Aleatório diário ele troca de tênis todo dia, sem repetir o do dia anterior.'],['#ballW','🏀 Bola','Com uma bola escolhida, o jogador segura e usa a bola nas reações e na comemoração.'],['#rndBtn','🎲 Aleatório','Sorteia tudo de uma vez.'],['#hcats','💇 Penteado','Escolha o cabelo. A cor fica na roleta ao lado do número.'],['#sndLink','🔊 Som e voz','Abre Conta › Som: volumes e a voz (entre 10) que fala as frases do seu jogador na Batalha de Cartas, com ▶️ para ouvir antes. Os outros jogadores ouvem a sua voz.']],
  m_bf:[['#tabBF','🤝 Basketball Friends','Crie um grupo ou entre com um convite e palpite em quem vence cada jogo antes de começar. Acertar contra a estatística dá bônus.']]
 };
@@ -6310,7 +6418,7 @@ function btLastHTML(){if(!BF.uid)return '';const L=btLast();if(!L.length)return 
     return '<div class="btLr"><div class="btLi"><small>'+fd(x.d)+(x.me.rv?' · 🔁 revanche':'')+'</small><div class="btLp">'+x.ppl.map(p=>'<span class="'+(p.u===BF.uid?'me':'')+'">'+(p.ab?'🚪':['🥇','🥈','🥉','4º'][p.p-1]||p.p+'º')+' '+esc(p.u===BF.uid?'Você':btNick(p.u))+' <b>'+(p.ab?'saiu':(p.s||0)+' pts')+'</b></span>').join('')+'</div></div>'+
       '<button type="button" class="bfbtn" data-bt="rev" data-rid="'+esc(x.rid)+'"'+(oth.length?'':' disabled')+' aria-label="Revanche com '+esc(oth.map(p=>btNick(p.u)).join(', '))+'">🔁 Revanche</button></div>'}).join('')+'</div>'}
 // revanche: cria uma sala privada nova e chama (room.inv) as mesmas pessoas; quem aceitar entra e já fica pronto
-function btRev(rid0){{const k=btKeep();if(k&&k.rid!==rid0){btKeepMsg(k,'revanche');return}}if(btOk()||btCdChk())return;if(btBusy()){toast('⚔️ Sua partida ainda está rolando. Volte para ela ou espere terminar.','#e8590c');return}
+function btRev(rid0){if(!rlOk('revanche',3000,6))return;{const k=btKeep();if(k&&k.rid!==rid0){btKeepMsg(k,'revanche');return}}if(btOk()||btCdChk())return;if(btBusy()){toast('⚔️ Sua partida ainda está rolando. Volte para ela ou espere terminar.','#e8590c');return}
   let ppl=[],k=0;if(BT.last&&BT.last.c.rid===rid0){ppl=BT.last.c.seats.slice();k=btRoomN(BT.last.c)}else{const x=btLast().find(y=>y.rid===rid0);if(x){ppl=x.ppl.map(p=>p.u);k=x.k}}
   const oth=ppl.filter(u=>u!==BF.uid&&!isRB(u)&&(BF.players||{})[u]),rbs=ppl.filter(isRB).slice(0,BT_MAX-1-Math.min(oth.length,BT_MAX-1));if(!oth.length&&!rbs.length){toast('Não achei os jogadores dessa partida.','#c92a2a');return}
   const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let rid='';for(let i=0;i<6;i++)rid+=A[Math.floor(Math.random()*A.length)];
@@ -6338,7 +6446,7 @@ function btInvCancel(u){const c=btCtx();if(!c||c.gone||!c.isHost||c.room.st!=='l
 function btKeep(){try{const me=btMe();if(!me||!me.rid||me.gone)return null;const c=btCtx();if(!c||c.gone)return null;if(c.room.st==='play'){if(!c.seats.includes(BF.uid))return null;let d=false;try{d=btGame(c).done}catch(e){}return d?null:c}
   if(c.room.st==='lobby')return c.seats.some(u=>u!==BF.uid&&!isBotU(u))?c:null;return null}catch(e){return null}}
 function btKeepMsg(c,acao){dlog('nova_sala_bloqueada',c.rid,{acao,status:c.room.st});toast(c.room.st==='play'?'⚔️ Sua partida ainda está rolando. Termine ou toque em ⏏ Sair antes de abrir outra sala.':'🔒 Você está na sala '+esc(c.rid)+' com amigos. Toque em ⏏ Sair dela antes de criar ou entrar em outra.','#e8590c',{ms:4000})}
-function btNew(pub){{const k=btKeep();if(k){btKeepMsg(k,'criar sala');return}}if(btOk()||btCdChk())return;if(btBusy()){toast('⚔️ Sua partida ainda está rolando. Volte para ela ou espere terminar.','#e8590c');return}
+function btNew(pub){if(!rlOk('sala',3000,6))return;{const k=btKeep();if(k){btKeepMsg(k,'criar sala');return}}if(btOk()||btCdChk())return;if(btBusy()){toast('⚔️ Sua partida ainda está rolando. Volte para ela ou espere terminar.','#e8590c');return}
   const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let rid='';for(let i=0;i<6;i++)rid+=A[Math.floor(Math.random()*A.length)];
   btSave({rid,j:Date.now(),room:{pub:pub?1:0,st:'lobby',seats:[],seed:0,t:0,dk:[],n:btDeck().n,rar:btRarSel()}});BT.sel=-1;if(btRarSel()>=0)expHit('a_btrar')}
 // cartas por jogador na sala (o anfitrião escolhe, de 5 a 14; salas antigas: 14)
@@ -6353,7 +6461,7 @@ const btRk=k=>isDia(k)?4:isVin(k)?5:Math.min(3,+(CARDS.f[k]||{}).r||0);
 function btLobbyRR(){try{const c=btCtx();return c&&!c.gone&&c.room&&c.room.st==='lobby'&&c.seats.includes(BF.uid)?btRoomR(c):null}catch(e){return null}}
 const btRarSel=()=>{const x=$('#btRar');const v=x?x.value:'';try{localStorage.setItem('nba-btrar',v)}catch(e){}return v===''?-1:+v};
 const btQtxt=n=>{const q=BT_Q(n);return [4,3,2,1,0].filter(r=>q[4-r]).map(r=>q[4-r]+' '+(q[4-r]>1?['Comuns','Raras','Épicas','Lendárias','Diamantes'][r]:RAR[r][1])).join(', ')};
-function btJoin(rid){rid=String(rid||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(rid.length!==6){toast('Código da sala inválido: são 6 letras e números.','#c92a2a');return}{const k=btKeep();if(k&&k.rid!==rid){btKeepMsg(k,'entrar em outra sala');return}}
+function btJoin(rid){if(!rlOk('entrar',1000,12))return;rid=String(rid||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(rid.length!==6){toast('Código da sala inválido: são 6 letras e números.','#c92a2a');return}{const k=btKeep();if(k&&k.rid!==rid){btKeepMsg(k,'entrar em outra sala');return}}
   if(btOk()){BT.pend=rid;btRender(true);return}const me=btMe();if(me&&me.rid===rid&&!me.gone)return;
   if(me&&me.ab===rid){btHashClear();BT.pend='';toast('🚪 Você saiu dessa partida e não pode voltar para ela.','#c92a2a',{ms:3000});return}if(btCdChk()){btHashClear();return}
   if(btBusy()){toast('⚔️ Sua partida ainda está rolando. Volte para ela ou espere terminar.','#e8590c');return}btSave({rid,j:Date.now()});BT.sel=-1;BT.pend='';dlog('entrou_na_sala',rid,{})}
@@ -6981,7 +7089,7 @@ $('#tabBF').addEventListener('click',e=>{const b=e.target.closest('[data-act]'),
 $('#v-guia').addEventListener('click',e=>{const t=e.target.closest('[data-tour]');if(t){e.preventDefault();location.hash='jogos';setTimeout(()=>tourWelcome(true),450);return}
   const g=e.target.closest('[data-g]');if(!g)return;e.preventDefault();const el=document.getElementById(g.dataset.g);if(!el)return;
   const hh=(document.querySelector('header.top')||{}).offsetHeight||0;window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-hh-10),behavior:RM?'auto':'smooth'});if(g.dataset.g!=='v-guia'){expHit('a_guia');dayAct('guia')}});
-$('#tabCt').addEventListener('click',e=>{const b=e.target.closest('[data-n],[data-th],[data-csec],[data-hl],[data-tour]');if(!b)return;if(b.dataset.hl){helpSet(b.dataset.hl==='1');return}if(b.dataset.tour){$('#sheet').hidden=true;document.body.style.overflow='';if(location.hash&&location.hash!=='#jogos')location.hash='jogos';setTimeout(()=>tourWelcome(true),350);return}if(b.dataset.n==='perm')expHit('a_notif');if(b.dataset.csec){ctSec=b.dataset.csec;ctSecUI();navPush();return}if(b.dataset.th){theme=b.dataset.th;try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme();savePrefs()}else if(b.dataset.n==='perm')Notification.requestPermission().then(()=>ntfUI())});
+$('#tabCt').addEventListener('click',e=>{const b=e.target.closest('[data-n],[data-th],[data-csec],[data-hl],[data-tour]');if(!b)return;if(b.dataset.hl){helpSet(b.dataset.hl==='1');return}if(b.dataset.tour){$('#sheet').hidden=true;document.body.style.overflow='';if(location.hash&&location.hash!=='#jogos')location.hash='jogos';setTimeout(()=>tourWelcome(true),350);return}if(b.dataset.n==='perm')expHit('a_notif');if(b.dataset.csec){ctSec=b.dataset.csec;ctSecUI();navPush();return}if(b.dataset.th){theme=b.dataset.th;try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme();savePrefs()}else if(b.dataset.n==='perm')Notification.requestPermission().then(p=>{try{if(p==='granted')consSet('ntf')}catch(e){}ntfUI()})});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&WEB){if(Date.now()-liveAt>25000)livePoll();if(Date.now()-syncAt>5*60000)espnSync(Date.now()-syncAt>20*60000)}});
 acctUI();if(WEB){try{GUEST=localStorage.getItem('nba-guest')==='1';ACCH=localStorage.getItem('nba-acc')==='1'}catch(e){}gateRender();fbStart();pwaInit();livePoll();ghData().finally(()=>espnSync(true));setInterval(()=>espnSync(false),5*60000);setInterval(()=>espnSync(true),20*60000)}
 document.querySelectorAll('.thBtn').forEach(b=>b.addEventListener('click',()=>{theme=theme==='auto'?'light':theme==='light'?'dark':'auto';try{localStorage.setItem('nba-theme',theme)}catch(x){}applyTheme();savePrefs()}));applyTheme();

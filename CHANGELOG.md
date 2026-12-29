@@ -2,6 +2,28 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.29.3
+
+**🔒 Segurança e conformidade: 40 requisitos auditados, Privacidade em Conta, baixar e apagar os seus dados**
+- **Auditoria** feita pelo agente `seguranca` (40 itens + 8 achados extras). Quadro completo em `docs/CONFORMIDADE-SEGURANCA.md`: o que está atendido, parcial, não aplicável e o que depende do dono.
+- **Conta › 🔒 Privacidade** (nova seção, com primeira vez `c_priv`):
+  - Política de privacidade (quem cuida, o que é guardado, para quê e onde, bases, operadores, cookies, prazos, segurança, direitos e aviso de incidentes), Termos de uso (gratuito, moedas virtuais sem valor, sem anúncios, convivência, sem vínculo com a NBA), Licenças e créditos e Uso de inteligência artificial;
+  - "Suas escolhas": Falas +18, notificações e política lida, com data (`nba-cons`; botão "✅ Li e entendi");
+  - **📦 Baixar meus dados:** um JSON com conta, `prefs`, `cartas`, `players`, `picks` e as chaves `nba-*` do aparelho (primeira vez `a_meusdados`). Dentro do Claude, mostra o texto para copiar;
+  - **🗑️ Apagar meus dados** (site): digitar APAGAR e tocar duas vezes. Apaga os 4 registros da nuvem e as chaves do aparelho e sai da conta. As gravações automáticas ficam bloqueadas durante a exclusão (`window.__WIPE`); testado: nada é recriado.
+- **Limites contra cliques repetidos** (`rlOk`) em Chamar, revanche, criar e entrar em sala, código de convite, criar grupo e liberar e-mail (aviso "⏳ Calma").
+- **Mais proteções:**
+  - `esc()` nos textos da ESPN na Tabela e no relógio ao vivo;
+  - CSP com `form-action 'self'` e `upgrade-insecure-requests`;
+  - `http://` vira `https://`;
+  - só o super administrador cria, promove ou remove administradores (no app e nas regras).
+- **#admin › 💾 Baixar cópia do banco** (backup manual: jogadores, palpites, Batalha, grupos e liberados; tem e-mails, guardar só no PC).
+- **`firestore.rules` revisado (precisa ser publicado no console pelo dono):** administrador comum só mexe em usuários comuns; apelido com no máximo 40 caracteres e nome de grupo com no máximo 60; o código de convite acrescentado tem de ser em nome de quem grava.
+- **`.github/dependabot.yml`:** avisa todo mês quando sai versão nova das actions.
+- `seguranca.md` passa a conferir os 40 pontos, o rate limit, a Privacidade (dado novo entra na política, no exportar e no apagar) e os privilégios de admin.
+- **Testes:** apelido, nome de grupo e log com `<img onerror>` em Basketball Friends, Amigos, #admin e Batalha (nada executou); limite de cliques; exportar; apagar sem recriação; partida e revanche com 2 contas sem erros.
+- Sem `UPREW` (nada muda em regras nem economia). **Progressão:** só 2 primeiras vezes novas (`c_priv`, `a_meusdados`); o teto do Explorador continua fixo.
+
 ## 2026.12.29.2
 
 **🔞 Falas +18 dosadas, espaçamentos padronizados e auditoria de segurança**

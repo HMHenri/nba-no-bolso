@@ -2,6 +2,7 @@ rules_version = '2';
 // Regras do Firestore do NBA no bolso (projeto Firebase "nba-no-bolso").
 // Cópia de referência: o que vale é o que está publicado no console do Firebase
 // (Firestore > Regras). Ao mudar lá, atualize este arquivo, e vice-versa.
+// 2026.12.29.3: versão revisada pela auditoria de segurança — PRECISA ser colada e publicada no console pelo dono.
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -24,11 +25,18 @@ service cloud.firestore {
     // Lista de acessos (id do documento = e-mail em minúsculas; campos by, at, role, roleBy, roleAt)
     match /allowed/{email} {
       allow read: if isAdmin() || (signedIn() && myEmail() == email);
-      allow create, update: if isAdmin()
+      // 2026.12.29.3: administrador comum só libera, muda e remove USUÁRIOS; criar, promover, rebaixar ou remover administradores é só do super
+      allow create: if isAdmin()
         && email != 'hmchenrique23@gmail.com'
         && request.resource.data.get('role', 'user') in ['user', 'admin']
-        && (isSuper() || email != myEmail() || request.resource.data.get('role', 'user') == 'admin');
-      allow delete: if isAdmin() && email != 'hmchenrique23@gmail.com' && email != myEmail();
+        && (isSuper() || request.resource.data.get('role', 'user') == 'user');
+      allow update: if isAdmin()
+        && email != 'hmchenrique23@gmail.com'
+        && request.resource.data.get('role', 'user') in ['user', 'admin']
+        && (isSuper() || (request.resource.data.get('role', 'user') == 'user'
+            && resource.data.get('role', 'user') == 'user'));
+      allow delete: if isAdmin() && email != 'hmchenrique23@gmail.com' && email != myEmail()
+        && (isSuper() || resource.data.get('role', 'user') == 'user');
     }
     // Preferências privadas de cada pessoa (Meu jogador)
     match /data/users/{uid}/{doc=**} {
@@ -37,7 +45,10 @@ service cloud.firestore {
     // Basketball Friends: todos os liberados leem; cada um escreve só o seu
     match /players/{uid} {
       allow read: if allowed();
-      allow write: if allowed() && request.auth.uid == uid;
+      // 2026.12.29.3: apelido com no máximo 40 caracteres (o app limita a 16); apagar o próprio documento continua liberado
+      allow write: if allowed() && request.auth.uid == uid
+        && (request.resource == null || !('nick' in request.resource.data)
+            || (request.resource.data.nick is string && request.resource.data.nick.size() <= 40));
     }
     match /picks/{uid} {
       allow read: if allowed();
@@ -46,11 +57,14 @@ service cloud.firestore {
     // Grupos: o dono cria e administra; os outros só acrescentam o próprio código de convite
     match /groups/{gid} {
       allow read: if allowed();
-      allow create: if allowed() && request.resource.data.owner == request.auth.uid;
+      // 2026.12.29.3: nome do grupo com no máximo 60 caracteres; quem não é dono só acrescenta um código em nome de si mesmo
+      allow create: if allowed() && request.resource.data.owner == request.auth.uid
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60;
       allow update: if allowed() && (resource.data.owner == request.auth.uid
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['codes'])
             && request.resource.data.codes.diff(resource.data.codes).affectedKeys().size() == 1
-            && request.resource.data.codes.diff(resource.data.codes).addedKeys().size() == 1));
+            && request.resource.data.codes.diff(resource.data.codes).addedKeys().size() == 1
+            && request.resource.data.codes.values().removeAll(resource.data.codes.values()).hasOnly([request.auth.uid])));
       allow delete: if false;
     }
   }

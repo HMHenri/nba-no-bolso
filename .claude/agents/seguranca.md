@@ -19,7 +19,12 @@ Checklist (sempre, em cada mudança):
 5. **Firestore (`firestore.rules`):** leitura só para quem está em `allowed/`; cada pessoa escreve só o próprio `players/<uid>`, `picks/<uid>` (inclui `bt`, `bh`, `dl`) e `data/users/<uid>/**`; grupos: dono administra, outros só acrescentam o próprio código; nada apagável que não deva. Mudou regra? Atualize o arquivo e avise o dono para publicar no console (ele publica; você não).
 6. **Estado da Batalha no cliente:** `btSave` grava o campo `bt` inteiro (`put`), `btRoomClean` ignora `res`/`out` de outra sala, `btKeep` impede sala nova com sala viva. Não enfraqueça nada disso.
 7. **Arquivos públicos no GitHub Pages:** tudo em `data/`, `audio/`, `img/` é público. Nada de dado pessoal; apelidos ok.
-8. **CSP:** no site, `object-src 'none'; base-uri 'self'` (meta inserida em `pwaInit`). Uma CSP mais rígida exigiria tirar scripts/estilos inline e liberar gstatic/googleapis/firebaseapp/ESPN; só com teste completo.
+8. **CSP:** no site, `object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests` (meta inserida em `pwaInit`). Uma CSP mais rígida exigiria tirar scripts/estilos inline e liberar gstatic/googleapis/firebaseapp/ESPN; só com teste completo.
 9. **Segredos:** procure no diff por `token`, `secret`, `password`, `Bearer`, chaves privadas e e-mails que não sejam do super admin. Se achar, pare e avise.
+
+10. **Rate limit:** ações que gravam ou convidam passam por `rlOk(chave, ms, máximo/min)` (chamar, revanche, sala, entrar, código, grupo, liberar). Ação nova desse tipo também.
+11. **Privacidade (Conta › 🔒 Privacidade):** recurso novo que guarde dado novo entra na tabela da política (o que, para quê, onde fica), em "Baixar meus dados" (`privExport`) e em "Apagar meus dados" (`privWipe`, com gravações bloqueadas por `window.__WIPE`). Operador novo (serviço de fora) entra na lista de operadores; asset ou biblioteca nova entra em Licenças; uso novo de IA entra em "Uso de inteligência artificial".
+12. **Admins:** só o super cria, promove, rebaixa ou remove administradores (app + regras).
+13. **40 requisitos:** confira e atualize o quadro de `docs/CONFORMIDADE-SEGURANCA.md` (segurança técnica 1–10, LGPD 11–20, termos e consumo 21–30, operação 31–40, achados extras e quadro LGPD/CDC/Marco Civil/políticas internas). Item que muda de status ganha a versão ao lado.
 
 Responda com: achados por gravidade (alta, média, baixa), onde, risco real neste app (4 usuários, repo público), correção mínima, e o que depende de decisão do dono. Não edite arquivos.
