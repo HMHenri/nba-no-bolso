@@ -685,3 +685,18 @@ Se o Claude deixar de ser usado, basta desativar essas tarefas. A GitHub Action 
 - Ausência em `btSim`: `DOUT`/`ARUN`/`OWNM`. Depois de cada passo resolvido, para cada humano: `byA` (jogada vinda de `au`) soma; jogada própria zera e marca `OWNM`. Com `ARUN >= (OWNM ? 3 : 2)`, `DOUT[u] = i + 1`. `isOut`/`outsOf` consideram `DOUT`, e `st.dout` lista quem saiu (vai para o log de fim).
 - Voz: `nmP` usa só `vozNome` (clipe da mesma voz). Sem clipe, toca só a frase. O log `[voz]` também vai para o `dlog`. `vozNomeTTS`/`btVoiceNm` ficam sem uso.
 - UPREW `2026.12.28.20` (250 + 1).
+
+### Ajustes de 2026.12.28.21 — sincronia (só sai pelo ⏏ Sair), logs no banco e missões na conta
+- `btSim` passou a ser um invólucro de `btSim0`: na ordem final, entre os não-`out`, quem não tem nenhuma jogada própria (`mv`) vai para trás (`r.semJogar`). A regra `DOUT` da .20 foi retirada (nada de saída automática).
+  - `run()`: a jogada própria (`mv`) vale antes de `au`.
+  - `BT_GRACE` = 15000.
+- `route()` na partida: `pushState('#batalha')` + toast (sem `btAskLeave`).
+  - `btAskLeave` ignora toques até 3 s depois de `BT.playAt[rid]` (marcado em `btGoPlay`) e registra pergunta, confirmação e continuação.
+  - `btGoPlay` registra `sala_status` (status, resultado/`end`, anfitrião, mesa, fora) a cada mudança.
+- `btKeep()` / `btKeepMsg()`: sala viva = partida não terminada comigo na mesa, ou lobby com outro humano. Bloqueia `btNew`, `btCall` (que, como anfitrião em lobby com vaga, só acrescenta o amigo em `room.inv`), `btRev` (fora da própria sala), `btJoin` (outra sala) e `btInvCheck`.
+- Logs:
+  - `dlogUp()` grava `picks/<id>.dl` (60 eventos, `p` em JSON até 220 caracteres) 3 s depois de um evento que casa com `DLOG_UP`, ou até a cada 20 s.
+  - `dlogAll()` junta os de todos.
+  - `adLogUI` mostra 120 eventos com apelido; `[data-dlog=all]` copia todos.
+- Missões: `dayAct` grava `CARDS.da = {d, a}`; `cardsMerge` junta e atualiza o `DAY` do dia. `visibilitychange` relê `data/users/<id>/cartas`. Log `assisti_marcado`.
+- UPREW `2026.12.28.21` (500 + 3).

@@ -2,6 +2,30 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.28.21
+
+**🚨 Batalha: só sai quem toca em ⏏ Sair, nada de sala nova por cima da antiga, logs no banco e missão do "Assisti" em todos os aparelhos**
+- **Relato do usuário:** a partida começou na conta dele, no aparelho da amiga apareceu como encerrada pelo anfitrião, ela ganhou os pontos e ele ficou na sala.
+  - Os logs do aparelho dele e do dela não estavam acessíveis (ficavam só em cada aparelho). Por isso eles agora sobem para o banco.
+  - Pontos que permitiam esse resultado e foram fechados nesta versão:
+    1. o Voltar durante a partida abria a confirmação de saída;
+    2. a .20 tirava da partida, sozinho, quem ficava 2 rodadas sem jogar;
+    3. a jogada automática feita por outro aparelho valia mais que a jogada da própria pessoa;
+    4. dava para criar ou entrar em outra sala estando numa partida ou numa sala com amigos.
+- **Regras novas (pedido do usuário):**
+  - Quem deu Pronto entra na partida (a largada espera todos na mesa e leva quem estiver em outra tela).
+  - **Só sai quem toca em ⏏ Sair** e confirma. O Voltar, o menu e o deslizar não tiram ninguém da mesa, só mostram um aviso.
+  - O ⏏ Sair ignora o toque nos primeiros 3 s depois do início, para um toque duplo no Jogar não sair da partida.
+  - **Nenhuma saída automática:** quem não joga a tempo tem a carta jogada pelo tempo e continua na partida. Quem não jogou nenhuma carta com a própria mão fica atrás de quem jogou na ordem final.
+  - A **jogada da própria pessoa sempre vale**. A automática, feita por outro aparelho, só entra se ela não jogou, e agora 15 s depois do fim do tempo (antes eram 5 s).
+  - **Nova sala só depois de sair da antiga:** em partida ou numa sala com amigos, criar sala, revanche, entrar por código ou aceitar convite pedem ⏏ Sair antes. "Chamar para jogar" com a sua sala aberta chama o amigo para ela.
+- **Logs no banco:** cada aparelho manda os últimos 60 eventos para `picks/<id>.dl`. O #admin mostra os de todos, na ordem do tempo e com o apelido, com "📋 Copiar logs de todos".
+  - Eventos novos: status da sala em cada aparelho (início, resultado e quem encerrou), pergunta de saída, confirmou ou continuou, Voltar na partida, sala nova bloqueada, toque de Sair ignorado e "Assisti" marcado.
+- **Missão "Marque um jogo como assistido":** as missões do dia ficavam só no aparelho em que a ação foi feita. Agora vão para a conta (`CARDS.da`) e contam em todos os aparelhos. As cartas da conta também são relidas quando o app volta a aparecer na tela.
+- Testado com 2 contas reais: partida inteira com o mesmo resultado nos dois aparelhos, Voltar da convidada no meio sem sair, tentativa de criar outra sala bloqueada, convidada que fecha o app no meio sem ninguém ser tirado, e os logs da convidada aparecendo no #admin do anfitrião.
+- **Recompensa de atualização:** 500 moedas + 3 caixas diárias extras (compensação grande pelo erro da Batalha).
+- **Progressão:** sem mudança. Nenhuma partida antiga é recalculada.
+
 ## 2026.12.28.20
 
 **🐞 Batalha: convites que somem na hora, largada só com todos na mesa, nada de vitória fantasma, logs de diagnóstico e nome na mesma voz**
