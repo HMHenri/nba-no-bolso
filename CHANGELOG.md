@@ -2,6 +2,20 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.31.2
+
+**🔄 Atualização automática do app mais confiável**
+- **Relato do usuário (31/12):** o app não estava mais se atualizando sozinho. A checagem de versão só rodava 8 s depois de abrir e ao voltar para o app, no máximo a cada 5 min. Quem ficava com o app aberto, ou voltava logo, ficava na versão antiga até tocar em Conta › 🔄 Atualizar app.
+- **Agora `verCheck` roda:**
+  - ao abrir, ao voltar para o app (`visibilitychange`, `focus`, `pageshow`) e ao recuperar a internet (`online`);
+  - a cada **3 min** com o app aberto, com intervalo mínimo de 2 min.
+- **Mais leve:** baixa só os primeiros 4 KB do site (`Range`) e lê a versão em `<meta name="app-ver">` no topo do `<head>`. Antes baixava a página inteira (~1 MB) a cada checagem.
+- **Nunca volta para uma versão mais velha** (`verGt` compara número por número), mesmo se o servidor ainda tiver uma cópia antiga no cache.
+- Teste: com uma "versão nova" no servidor de teste, o app avisou e recarregou sozinho, com a checagem pedindo só 4 KB; com uma versão antiga no servidor, continuou na nova.
+- **Dados (placar):** conferido que o app continua buscando a ESPN direto do navegador (18 consultas em 15 s ao abrir). A GitHub Action de dados está saudável, mas o GitHub atrasa os agendamentos (rodou de 4 em 4 a 6 em 6 horas em vez de toda hora). O placar ao vivo não depende dela.
+- **Regra nova de rotina:** a cada versão, `APP_VER` e `<meta name="app-ver">` mudam juntos.
+- Sem `UPREW`. **Progressão:** sem mudança.
+
 ## 2026.12.31
 
 **📺 Limite de 3 telas mais justo: o 4º jogo vale a partir de quando uma tela libera**

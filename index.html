@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="app-ver" content="2026.12.31.2">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Basquete no bolso</title>
 <script>/* Modo Teste (só o super administrador, só no site): o app usa outra área do aparelho (prefixo "teste:") e um banco falso local; nada vai para a conta real */
@@ -5885,7 +5886,7 @@ const BTH=id=>(BDG.find(b=>b[0]===id)||[])[4]||[];
 const TIERN=['','Bronze','Prata','Ouro','Platina','Diamante','Rubi','Esmeralda','Lenda'];
 const MARG=['até 5','6 a 12','13 ou mais'];
 const PCT={};[...EAST,...WEST].forEach(r=>PCT[r[0]]=parseFloat(r[3])||0);
-const APP_VER='2026.12.31';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
+const APP_VER='2026.12.31.2';try{document.getElementById('appVer').textContent=APP_VER}catch(e){}
 // Versão nova: limpa caches antigos sozinho (sem sair da conta nem apagar dados) e, ao voltar para o app, confere se há versão publicada mais nova.
 async function cacheClear(){try{if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
   try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.update().catch(()=>{})))}}catch(e){}}
@@ -5894,9 +5895,14 @@ async function appRefresh(manual){if(manual)toast('🔄 Atualizando o app…<sma
 (()=>{let old='';try{old=localStorage.getItem('nba-ver')||''}catch(e){}
   if(old!==APP_VER){try{localStorage.setItem('nba-ver',APP_VER)}catch(e){}if(old){cacheClear();setTimeout(()=>toast('✅ App atualizado<small>Versão '+APP_VER+'</small>','#2e7d32',{ms:3000}),2500)}}})();
 let verAt=0;
-async function verCheck(){if(!WEB||Date.now()-verAt<5*60000)return;verAt=Date.now();
-  try{const t=await fetch('./?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_VER='([^']+)'/);
-    if(m&&m[1]!==APP_VER){toast('🔄 Nova versão '+esc(m[1])+'<small>Atualizando o app…</small>','#e8590c',{ms:2500});appRefresh(false)}}catch(e){}}
+// 2026.12.31.2: confere a versão nova ao abrir, ao voltar para o app, ao recuperar a internet e a cada 3 min com o app aberto
+// (antes: só ao voltar para o app e no máximo a cada 5 min; com o app aberto direto, nunca). Baixa só o começo do arquivo (<meta name="app-ver">).
+const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}return false};/* evita voltar para uma versão antiga que ainda esteja no cache do servidor */
+async function verCheck(force){if(!WEB||(!force&&Date.now()-verAt<2*60000))return;verAt=Date.now();
+  try{const t=await fetch('./?v='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-4095'}}).then(r=>r.ok||r.status===206?r.text():'');const m=t.match(/name="app-ver" content="([^"]+)"/)||t.match(/const APP_VER='([^']+)'/);
+    if(m&&m[1]!==APP_VER&&verGt(m[1],APP_VER)){toast('🔄 Nova versão '+esc(m[1])+'<small>Atualizando o app…</small>','#e8590c',{ms:2500});try{dlog('versao_nova',null,{de:APP_VER,para:m[1]})}catch(e){}appRefresh(false)}}catch(e){}}
+setInterval(()=>{if(document.visibilityState==='visible')verCheck()},3*60000);
+addEventListener('online',()=>verCheck(true));addEventListener('pageshow',e=>{if(e.persisted)verCheck(true)});addEventListener('focus',()=>verCheck());
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;verCheck();
   if(rollDay()){try{labels();today();yday();week();subbarUI();bfRender()}catch(e){}}});
 setTimeout(verCheck,8000);

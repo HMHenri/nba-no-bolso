@@ -69,3 +69,5 @@ Toda versão que mude regras, economia ou rebalanceie algo que afete quem já jo
 3. Atualize Cartas › Regras (a lista sai sozinha de `UPREW`), CHANGELOG e a doc do projeto, e diga na entrega qual recompensa entrou.
 
 - **Recompensa variável (28/12/2026):** quando a recompensa depende do histórico da conta, use `dyn` no `UPREW` e grave o valor uma vez em `CARDS.rwc[id]` na hora de receber (nunca recalcular depois). Para caixas por tipo, use `CARDS.ob`.
+
+- **Versão (desde 2026.12.31.2):** ao subir `APP_VER`, mude também `<meta name="app-ver" content="…">` no topo do `index.html` (a atualização automática lê esse meta).
