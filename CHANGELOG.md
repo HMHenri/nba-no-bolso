@@ -2,6 +2,19 @@
 
 Versões no formato `AAAA.MM.DD` (data da publicação). Cada versão tem uma etiqueta no Git (`vAAAA.MM.DD`). Commits automáticos de dados ("Dados automáticos (ESPN)" e "Atualiza dados") não mudam a versão.
 
+## 2026.12.31
+
+**📺 Limite de 3 telas mais justo: o 4º jogo vale a partir de quando uma tela libera**
+- **Problema relatado pelo usuário (30/12):** os primeiros jogos já tinham acabado, mas não dava para marcar os outros que ele começou a assistir. A regra antiga olhava só o **início** do jogo novo: se no início dele ainda havia 3 jogos marcados passando, ele era recusado, mesmo que um acabasse 10 minutos depois. Reproduzido com os jogos de 30/12: NOP × DET (21:00), WAS × TOR (21:30) e BOS × CHI (22:00) marcados bloqueavam PHI × PHX (23:00) e NYK × UTA (23:00).
+- **Agora:**
+  - o 4º jogo pode ser marcado se **uma tela liberar antes de ele acabar** (ele conta a partir dali), em `wBlock`;
+  - na contagem de XP, emblemas e moedas, um jogo vale se, em algum momento dele, havia menos de 3 outros passando, em `wValid`;
+  - continua recusado o 4º jogo que ficaria o tempo todo junto com outros 3 (por exemplo, 4 jogos no mesmo horário).
+  - Teste com os horários reais de 30/12: PHI × PHX, NYK × UTA e HOU × GSW liberados; 4 jogos iguais seguem com 3 valendo.
+- Jogos marcados antes e que estavam como "⚠️ Mais de 3 telas" passam a contar quando se encaixam na regra nova. Nada é tirado de ninguém.
+- Textos das Regras, da Ajuda e do guia de Jogos atualizados.
+- `UPREW` 2026.12.31: 100 moedas (mudança pequena de regra). **Progressão:** níveis e emblemas iguais; pode subir para quem tinha jogos recusados.
+
 ## 2026.12.29.6
 
 **🎲 Face Dobra de Fichas sem cantos brancos + 🔐 bateria de 14 ataques de segurança**
